@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-99 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+100 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -38,6 +38,7 @@
 | [Goal-Aware Dynamic Multi-Agent Collaboration (GAD)](goal-aware-dynamic-collaboration.md) | [2026-11-03 / goal-aware-dynamic-collaboration-review](goal-aware-dynamic-collaboration.md) · [2026-11-26 / gad-dependency-acceptance-20261126](../reviews/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) · [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](../reviews/goal-aware-dynamic-collaboration/2026-11-07.md) |
 | [Google Antigravity — agent runtime and lifecycle control](google-antigravity.md) | [2026-11-26 / google-antigravity-20261126-lifecycle](../reviews/google-antigravity/2026-11-26.md) |
 | [Google MCP Toolbox for Databases — PostgreSQL live read-only MCP](mcp-toolbox-postgres.md) | [2026-11-04 / mcp-toolbox-postgres-review](../reviews/mcp-toolbox-postgres/2026-11-04.md) · [2026-11-25 / mcp-toolbox-wiki-pg-temporal-20261125](../reviews/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.md) |
+| [Google Skills — проверка пяти инженерных навыков](google-skills.md) | [2026-11-28 / google-skills-20261128-audit](../reviews/google-skills/2026-11-28.md) |
 | [GPT-6 Astra — Rethinking skills and prompts (BK-009)](gpt6-astra-skills-prompts.md) | [2026-11-06 / bk009-gpt6-astra-live-ab-20261106](../reviews/gpt6-astra-skills-prompts/2026-11-06-live-astra-ab.md) |
 | [gshell — remote execution, SFTP and Cloud Shell lifecycle](gshell.md) | [2026-11-27 / gshell-20261127-audit](../reviews/gshell/2026-11-27.md) |
 | [HarnessSecurity-Bench](harnesssecurity-bench.md) | [2026-11-03 / harnesssecurity-bench-review](harnesssecurity-bench.md) · [2026-11-26 / harnesssecurity-bench-approval-effects-20261126](../reviews/harnesssecurity-bench/2026-11-26-approval-effects.md) |

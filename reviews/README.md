@@ -86,6 +86,7 @@
 | [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](goal-aware-dynamic-collaboration/2026-11-07.md) | 2026-11-07 |
 | [GAD × DSH Runtime — dependency acceptance review](goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) | 2026-11-26 |
 | [Antigravity lifecycle probe](google-antigravity/2026-11-26.md) | 2026-11-26 |
+| [Google Skills — проверка пяти инженерных навыков](google-skills/2026-11-28.md) | 2026-11-28 |
 | [BK-009 original Astra guidance full-text and five-pair live A/B](gpt6-astra-skills-prompts/2026-11-06-live-astra-ab.md) | 2026-11-06 |
 | [gshell — source audit and isolated SFTP reproduction](gshell/2026-11-27.md) | 2026-11-27 |
 | [Полный текст Harness² — метод и ограничения](harness2/2026-11-05-full-text.md) | 2026-11-05 |

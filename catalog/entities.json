@@ -1454,6 +1454,19 @@
         "data/results/gshell/2026-11-27-paper2project.json",
         "data/results/gshell/2026-11-27.json"
       ]
+    },
+    {
+      "id": "google-skills",
+      "title": "Google Skills — проверка пяти инженерных навыков",
+      "kind": "engineering",
+      "card": "studies/google-skills.md",
+      "primary_url": "https://github.com/google/skills",
+      "current_review_id": "google-skills-20261128-audit",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "bc7ae32b43e941b011a47b30e30fa9d6115d060254323afb699a29edd1a0552b",
+      "linked_materials": [
+        "reviews/google-skills/2026-11-28.md"
+      ]
     }
   ],
   "versions": [
@@ -2441,6 +2454,13 @@
       "study_id": "gshell",
       "ref": "4b5ca398a37af94fd36993a59dad4b4e99f8ea7c",
       "url": "https://github.com/Spectra010s/gshell/tree/4b5ca398a37af94fd36993a59dad4b4e99f8ea7c",
+      "unknown_reason": null
+    },
+    {
+      "id": "google-skills-10c799ee69bc",
+      "study_id": "google-skills",
+      "ref": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "url": "https://github.com/google/skills/tree/10c799ee69bcdb10b82836403d1531bfcc3d9d24",
       "unknown_reason": null
     }
   ],
@@ -5057,6 +5077,20 @@
       "document": "reviews/gshell/2026-11-27.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
       "limitations": "First-party Go source and scripts; isolated synthetic SFTP tests, no live Cloud Shell, dependency audit, independent reviewer or target project benefit.",
+      "supersedes": null
+    },
+    {
+      "id": "google-skills-20261128-audit",
+      "study_ids": [
+        "google-skills"
+      ],
+      "version_ids": [
+        "google-skills-10c799ee69bc"
+      ],
+      "date": "2026-11-28",
+      "document": "reviews/google-skills/2026-11-28.md",
+      "source_coverage": "BOUNDED_CODE_REVIEW",
+      "limitations": "Выбранные файлы пяти навыков и предоставленная сводка локальных наблюдений. Первичные артефакты и повторный прогон отсутствуют. Эффект на проекты не измерен.",
       "supersedes": null
     }
   ],
@@ -18350,6 +18384,48 @@
       "project_card_sha256": null,
       "unknown_reason": "Document-backed screening of registry@4366a4d; not current target code.",
       "supersedes": null
+    },
+    {
+      "id": "google-skills-20261128-audit-akuz-issue",
+      "study_id": "google-skills",
+      "project_id": "akuz-issue",
+      "review_id": "google-skills-20261128-audit",
+      "date": "2026-11-28",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сверка качества технических разборов по стабильной человеческой разметке.",
+      "limitations": "Качество Codex и переносимость результатов между инцидентами не измерены.",
+      "next_test": "Сравнить текущую проверку и строгий цикл оценки на одном фиксированном обезличенном наборе с независимыми метками. Сравнить покрытие, число ошибочных допусков, согласие и стоимость.",
+      "next_test_reason": null,
+      "source_document": "reviews/google-skills/2026-11-28.md",
+      "source_line": 23,
+      "source_excerpt": "| [Google Skills](../../studies/google-skills.md) | [akuz-issue](../../projects/akuz-issue.md) | Сверка качества технических разборов по стабильной человеческой разметке. | Качество Codex и переносимость результатов между инцидентами не измерены. | Сравнить текущую проверку и строгий цикл оценки на одном фиксированном обезличенном наборе с независимыми метками. Сравнить покрытие, число ошибочных допусков, согласие и стоимость. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Предварительный отбор по карточкам project-registry@4366a4d80950. Точка интеграции по исходникам проекта не верифицирована.",
+      "supersedes": null
+    },
+    {
+      "id": "google-skills-20261128-audit-agent-skills",
+      "study_id": "google-skills",
+      "project_id": "agent-skills",
+      "review_id": "google-skills-20261128-audit",
+      "date": "2026-11-28",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Воспроизводимое разрешение версий навыков и проверка вспомогательных скриптов.",
+      "limitations": "Структурная проверка каталога не измеряет качество маршрутного выбора модели.",
+      "next_test": "Сравнить закреплённый и текущий обход каталога на одном фиксированном корпусе запросов. Сверить разрешённые файлы, полноту выбора и время выполнения.",
+      "next_test_reason": null,
+      "source_document": "reviews/google-skills/2026-11-28.md",
+      "source_line": 24,
+      "source_excerpt": "| [Google Skills](../../studies/google-skills.md) | [agent-skills](../../projects/agent-skills.md) | Воспроизводимое разрешение версий навыков и проверка вспомогательных скриптов. | Структурная проверка каталога не измеряет качество маршрутного выбора модели. | Сравнить закреплённый и текущий обход каталога на одном фиксированном корпусе запросов. Сверить разрешённые файлы, полноту выбора и время выполнения. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Предварительный отбор по карточкам project-registry@4366a4d80950. Точка интеграции по исходникам проекта не верифицирована.",
+      "supersedes": null
     }
   ],
   "current_assessments": [
@@ -20977,6 +21053,16 @@
       "study_id": "gshell",
       "project_id": "HermesAgent",
       "assessment_id": "gshell-20261127-audit-HermesAgent"
+    },
+    {
+      "study_id": "google-skills",
+      "project_id": "akuz-issue",
+      "assessment_id": "google-skills-20261128-audit-akuz-issue"
+    },
+    {
+      "study_id": "google-skills",
+      "project_id": "agent-skills",
+      "assessment_id": "google-skills-20261128-audit-agent-skills"
     }
   ],
   "relations": [

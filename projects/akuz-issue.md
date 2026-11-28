@@ -11,6 +11,7 @@
 | Источник | Решение | Доказательность | Основание | Проверка |
 | --- | --- | --- | --- | --- |
 | [agent-error-dataset](../catalog/studies/agent-error-dataset.md) | SHORTLIST | PROJECT_PROFILE_MATCH / NEEDS_EVIDENCE | Цепочка evidence → root cause → remediation → control подходит для хранения trace-cited diagnosis и replay evidence; проект не исполняет agent actions. | [Обзор](../reviews/agent-error-dataset/2026-11-08-checkpoint-replay-ab.md) · [Основание](../data/project-fit/agent-error-dataset/2026-11-08-project-fit.json) |
+| [google-skills](../catalog/studies/google-skills.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Сверка качества технических разборов по стабильной человеческой разметке. | [Обзор](../reviews/google-skills/2026-11-28.md) · [Основание](../reviews/google-skills/2026-11-28.md) |
 
 ## Соответствие не подтверждено или применение отложено
 
