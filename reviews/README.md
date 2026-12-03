@@ -26,6 +26,7 @@
 | [Research-to-project source seam, effect and A/B protocol matrix](../portfolio/2026-11-09/targeted-fit.md) | 2026-11-09 |
 | [Source-pinned P0 independent A/B execution plan](../portfolio/2026-11-10-p0-execution-plan.md) | 2026-11-10 |
 | [P0 controlled synthetic trials and sixteen independent adoption gates](../portfolio/2026-11-10-p0-execution.md) | 2026-11-10 |
+| [9NS — Windows DNS client — intake](9ns/2026-12-04-intake.md) | 2026-12-04 |
 | [Agent Error Dataset — Trace-Grounded Diagnosis and Replay — полнотекстовая научная проверка](agent-error-dataset/2026-11-05-full-text.md) | 2026-11-05 |
 | [Agent Error Dataset — checkpoint-bound correction and synthetic replay A/B](agent-error-dataset/2026-11-08-checkpoint-replay-ab.md) | 2026-11-08 |
 | [Agent Error Dataset — Wiki_PG paired read replay](agent-error-dataset/2026-11-25-wiki-pg-paired-replay.md) | 2026-11-25 |
@@ -42,9 +43,11 @@
 | [Anthropic Agent Automations — source bookmark review](anthropic-agent-automations/2026-11-26-source-bookmarks.md) | 2026-11-26 |
 | [NVIDIA Auto Ontology — Semantic Model for Relational Data — source review](auto-ontology/2026-11-13.md) | 2026-11-13 |
 | [Auto-Ontology — Wiki_PG semantic selectors](auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md) | 2026-11-26 |
+| [Awesome Codex Subagents — каталог ролей — intake](awesome-codex-subagents/2026-12-04-intake.md) | 2026-12-04 |
 | [Behavior Beyond Text — observed effect review](behavior-beyond-text/2026-11-26-effect-oracle.md) | 2026-11-26 |
 | [BenchShield — целостность reward и provenance](benchshield/2026-11-04.md) | 2026-11-04 |
 | [BenchShield — Paper2Project report replay](benchshield/2026-11-25-paper2project-report-replay.md) | 2026-11-25 |
+| [BigText — большие текстовые файлы — intake](bigtext/2026-12-04-intake.md) | 2026-12-04 |
 | [BIRD-RL — PostgreSQL isolation review](bird-rl/2026-11-26-postgres-isolation.md) | 2026-11-26 |
 | [Полный текст CERA-MoA — источники и применимость](cera-moa/2026-11-05-full-text.md) | 2026-11-05 |
 | [CERA-MoA — routing contract и актуальная оценка применимости](cera-moa/2026-11-08-routing-contract.md) | 2026-11-08 |
@@ -66,6 +69,7 @@
 | [Decision Geometry practical schema and observation order A/B using pinned DSH serializer and ZCode](decision-geometry-harness/2026-11-07-interface-order-ab.md) | 2026-11-07 |
 | [Decision Geometry native provider tool-use A/B and inert tool-result continuation](decision-geometry-harness/2026-11-07-native-tool-ab.md) | 2026-11-07 |
 | [Decision Geometry Harness — isolated order review](decision-geometry-harness/2026-11-26-order-isolation.md) | 2026-11-26 |
+| [Depthline — cross-exchange spot slippage — intake](depthline/2026-12-04-intake.md) | 2026-12-04 |
 | [DRAG — Dynamic Retriever and Generator Selection — полнотекстовая научная проверка](drag/2026-11-05-full-text.md) | 2026-11-05 |
 | [DRAG — offline evidence gate and adversarial validation](drag/2026-11-06-evidence-gate-ab.md) | 2026-11-06 |
 | [DRAG — bounded offline lexical retrieval A/B](drag/2026-11-06-retrieval-ab.md) | 2026-11-06 |
@@ -120,6 +124,7 @@
 | [KVTether full-source lifecycle ordering contract and backend adoption gate](kvtether/2026-11-07-event-order.md) | 2026-11-07 |
 | [KVTether × DSH Runtime — DeepSeek cache observation](kvtether/2026-11-27-deepseek-cache-observation.md) | 2026-11-27 |
 | [LAGO × DSH Runtime — verified option admission](lago/2026-11-27-option-admission.md) | 2026-11-27 |
+| [LemonSees — безагентный SSH security monitor — intake](lemonsees/2026-12-04-intake.md) | 2026-12-04 |
 | [Local Knowledge Graph — граф рассуждений](local-knowledge-graph/2026-11-04.md) | 2026-11-04 |
 | [Local Knowledge Graph × sequential-rca — typed paths](local-knowledge-graph/2026-11-27-rca-paths.md) | 2026-11-27 |
 | [MAADBench — Multi-Agent Anomaly and Fault Benchmarks — полнотекстовая научная проверка](maadbench/2026-11-05-full-text.md) | 2026-11-05 |
@@ -152,6 +157,7 @@
 | [Полный текст RRSI — метод и ограничения](rrsi/2026-11-05-full-text.md) | 2026-11-05 |
 | [RRSI / Harness² — повторяемый A/B на validation и holdout](rrsi/2026-11-06-validation-ab.md) | 2026-11-06 |
 | [RRSI — citation anchoring review](rrsi/2026-11-26-anchored-citations.md) | 2026-11-26 |
+| [SENTINEL-X — объяснимый fraud risk — intake](sentinel-x/2026-12-04-intake.md) | 2026-12-04 |
 | [TrinMedicalBot — A/B и внедрение Challenger v2](sequential-diagnosis-language-models/2026-11-05-challenger.md) | 2026-11-05 |
 | [MAI-DxO и SDBench — применимость к проектам](sequential-diagnosis-language-models/2026-11-05-project-fit.md) | 2026-11-05 |
 | [Silent Cue Loss — PDF cue transfer in Paper2Project](silent-cue-loss/2026-11-25-paper2project-pdf.md) | 2026-11-25 |
@@ -159,6 +165,8 @@
 | [Silent Cue Loss — Wiki_PG Markdown warnings](silent-cue-loss/2026-11-26-wiki-pg-markdown-cues.md) | 2026-11-26 |
 | [SIMURG — потоковый монитор](simurg/2026-11-04.md) | 2026-11-04 |
 | [SIMURG verified original hash/sketch/SimHash cross-process determinism countercheck](simurg/2026-11-07-hash-stability.md) | 2026-11-07 |
+| [SkillDeck — управление агентными навыками — intake](skilldeck/2026-12-04-intake.md) | 2026-12-04 |
+| [Socktop — удалённый системный монитор — intake](socktop/2026-12-04-intake.md) | 2026-12-04 |
 | [SPILLWAY — Separating Target Admission from Sanitization — full-text review 2026-11-14](spillway/2026-11-14.md) | 2026-11-14 |
 | [StateComp — State-Conditioned Context Compression — полнотекстовая научная проверка](statecomp/2026-11-05-full-text.md) | 2026-11-05 |
 | [Static Analysis Methods for Detection and Mitigation of Code Library Hallucinations — full-text review 2026-11-14](static-library-hallucinations/2026-11-14.md) | 2026-11-14 |
@@ -175,6 +183,7 @@
 | [Unreal Agent — первоисточники и проверка стоимости](unreal-agent/2026-11-06-source-audit.md) | 2026-11-06 |
 | [Unreal Agent — review of scheduling and status polling](unreal-agent/2026-11-26-polling-source-triage.md) | 2026-11-26 |
 | [Unsloth — обучение decision model](unsloth-decision-model/2026-11-04.md) | 2026-11-04 |
+| [VaultUI — TUI для HashiCorp Vault — intake](vaultui/2026-12-04-intake.md) | 2026-12-04 |
 | [Agent Desktop — ссылки и разрешения](vercel-agent-desktop/2026-11-05-source-boundaries.md) | 2026-11-05 |
 | [Agent Desktop — изолированная проверка Wayland](vercel-agent-desktop/2026-11-05-wayland.md) | 2026-11-05 |
 | [Agent Desktop — Qt and Electron observation review](vercel-agent-desktop/2026-11-26-toolkit-observation.md) | 2026-11-26 |

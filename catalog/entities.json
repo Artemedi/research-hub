@@ -1467,6 +1467,132 @@
       "linked_materials": [
         "reviews/google-skills/2026-11-28.md"
       ]
+    },
+    {
+      "id": "socktop",
+      "title": "Socktop — удалённый системный монитор",
+      "kind": "engineering",
+      "card": "studies/socktop.md",
+      "primary_url": "https://github.com/jasonwitty/socktop",
+      "current_review_id": "socktop-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "5463663dc5ff05caa6573a64354a7a69e3a562de22216bbe042d40faf7c96694",
+      "linked_materials": [
+        "reviews/socktop/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "vaultui",
+      "title": "VaultUI — TUI для HashiCorp Vault",
+      "kind": "engineering",
+      "card": "studies/vaultui.md",
+      "primary_url": "https://github.com/miladbeigi/vaultui",
+      "current_review_id": "vaultui-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "cf04a0f3b75575f67e7c491d81feafb1716172cade1a0fce42f5a8bf3f9cab74",
+      "linked_materials": [
+        "reviews/vaultui/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "depthline",
+      "title": "Depthline — cross-exchange spot slippage",
+      "kind": "engineering",
+      "card": "studies/depthline.md",
+      "primary_url": "https://github.com/hilsetapp/cross-exchange-slippage",
+      "current_review_id": "depthline-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "44feeba1858c4f539c9a3ed719e26efa5a60eb50ac17d3e043250d27815558af",
+      "linked_materials": [
+        "reviews/depthline/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "sentinel-x",
+      "title": "SENTINEL-X — объяснимый fraud risk",
+      "kind": "engineering",
+      "card": "studies/sentinel-x.md",
+      "primary_url": "https://github.com/peloyl/SENTINEL-X",
+      "current_review_id": "sentinel-x-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "6abe27835ebf4bcb8e32eb5ba41e17f653314e1c524921124b67ae88ac3fcd60",
+      "linked_materials": [
+        "reviews/sentinel-x/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "9ns",
+      "title": "9NS — Windows DNS client",
+      "kind": "engineering",
+      "card": "studies/9ns.md",
+      "primary_url": "https://github.com/amini8/9ns",
+      "current_review_id": "9ns-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "cdcdfb0fd1723a9acbc28b71792d15929187535f37852bf010e3485bc2d0eccc",
+      "linked_materials": [
+        "reviews/9ns/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "bigtext",
+      "title": "BigText — большие текстовые файлы",
+      "kind": "engineering",
+      "card": "studies/bigtext.md",
+      "primary_url": "https://github.com/erkinbek/bigtext",
+      "current_review_id": "bigtext-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "b74b3944244ed4c4f5bdaadaefb16e2deeb0689bfe718e960772d16e29dda92d",
+      "linked_materials": [
+        "reviews/bigtext/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "lemonsees",
+      "title": "LemonSees — безагентный SSH security monitor",
+      "kind": "engineering",
+      "card": "studies/lemonsees.md",
+      "primary_url": "https://github.com/Altumptic/LemonSees",
+      "current_review_id": "lemonsees-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "ad51c13373cfc34f6e98575994a80291f69f34236535434ce52ebf9c7f6c81c0",
+      "linked_materials": [
+        "reviews/lemonsees/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "skilldeck",
+      "title": "SkillDeck — управление агентными навыками",
+      "kind": "engineering",
+      "card": "studies/skilldeck.md",
+      "primary_url": "https://github.com/crossoverJie/SkillDeck",
+      "current_review_id": "skilldeck-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "e9b80dd777b1a21580509a7ab715022b07e2bc0f50c54edbb126ba1e2b5fb330",
+      "linked_materials": [
+        "reviews/skilldeck/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
+    },
+    {
+      "id": "awesome-codex-subagents",
+      "title": "Awesome Codex Subagents — каталог ролей",
+      "kind": "engineering",
+      "card": "studies/awesome-codex-subagents.md",
+      "primary_url": "https://github.com/VoltAgent/awesome-codex-subagents",
+      "current_review_id": "awesome-codex-subagents-20261204-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "86cdc9841d501a1effe9270703a67a489d57c206f247cd9e4b2010deb91bc433",
+      "linked_materials": [
+        "reviews/awesome-codex-subagents/2026-12-04-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
     }
   ],
   "versions": [
@@ -2461,6 +2587,69 @@
       "study_id": "google-skills",
       "ref": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
       "url": "https://github.com/google/skills/tree/10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+      "unknown_reason": null
+    },
+    {
+      "id": "socktop-f17b60f269da",
+      "study_id": "socktop",
+      "ref": "f17b60f269da099f1dede0361f4ee13a93cc27e8",
+      "url": "https://github.com/jasonwitty/socktop/tree/f17b60f269da099f1dede0361f4ee13a93cc27e8",
+      "unknown_reason": null
+    },
+    {
+      "id": "vaultui-7d7b14bf4144",
+      "study_id": "vaultui",
+      "ref": "7d7b14bf4144be07298cdd5d70e7908e35680c79",
+      "url": "https://github.com/miladbeigi/vaultui/tree/7d7b14bf4144be07298cdd5d70e7908e35680c79",
+      "unknown_reason": null
+    },
+    {
+      "id": "depthline-dd17be5dca94",
+      "study_id": "depthline",
+      "ref": "dd17be5dca941525649391435e07f8580304940a",
+      "url": "https://github.com/hilsetapp/cross-exchange-slippage/tree/dd17be5dca941525649391435e07f8580304940a",
+      "unknown_reason": null
+    },
+    {
+      "id": "sentinel-x-90e42fecd156",
+      "study_id": "sentinel-x",
+      "ref": "90e42fecd1560f8d59214f6fe3ba889dc2531134",
+      "url": "https://github.com/peloyl/SENTINEL-X/tree/90e42fecd1560f8d59214f6fe3ba889dc2531134",
+      "unknown_reason": null
+    },
+    {
+      "id": "9ns-56e3458a2e23",
+      "study_id": "9ns",
+      "ref": "56e3458a2e23b7bb604032c76384b2f8cbac9427",
+      "url": "https://github.com/amini8/9ns/tree/56e3458a2e23b7bb604032c76384b2f8cbac9427",
+      "unknown_reason": null
+    },
+    {
+      "id": "bigtext-afd30a7f8fd2",
+      "study_id": "bigtext",
+      "ref": "afd30a7f8fd2e593bbd074981e46c8034dd0a2d2",
+      "url": "https://github.com/erkinbek/bigtext/tree/afd30a7f8fd2e593bbd074981e46c8034dd0a2d2",
+      "unknown_reason": null
+    },
+    {
+      "id": "lemonsees-9ee56b4919ea",
+      "study_id": "lemonsees",
+      "ref": "9ee56b4919eac57d281016c748e9a1ad9122cc86",
+      "url": "https://github.com/Altumptic/LemonSees/tree/9ee56b4919eac57d281016c748e9a1ad9122cc86",
+      "unknown_reason": null
+    },
+    {
+      "id": "skilldeck-45a31373b062",
+      "study_id": "skilldeck",
+      "ref": "45a31373b0620a7c73f536f377271b9c6c82d235",
+      "url": "https://github.com/crossoverJie/SkillDeck/tree/45a31373b0620a7c73f536f377271b9c6c82d235",
+      "unknown_reason": null
+    },
+    {
+      "id": "awesome-codex-subagents-9abe3279a0aa",
+      "study_id": "awesome-codex-subagents",
+      "ref": "9abe3279a0aa4ee518381af800ca1062398f5433",
+      "url": "https://github.com/VoltAgent/awesome-codex-subagents/tree/9abe3279a0aa4ee518381af800ca1062398f5433",
       "unknown_reason": null
     }
   ],
@@ -5091,6 +5280,132 @@
       "document": "reviews/google-skills/2026-11-28.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
       "limitations": "Выбранные файлы пяти навыков и предоставленная сводка локальных наблюдений. Первичные артефакты и повторный прогон отсутствуют. Эффект на проекты не измерен.",
+      "supersedes": null
+    },
+    {
+      "id": "socktop-20261204-intake",
+      "study_ids": [
+        "socktop"
+      ],
+      "version_ids": [
+        "socktop-f17b60f269da"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/socktop/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "vaultui-20261204-intake",
+      "study_ids": [
+        "vaultui"
+      ],
+      "version_ids": [
+        "vaultui-7d7b14bf4144"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/vaultui/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "depthline-20261204-intake",
+      "study_ids": [
+        "depthline"
+      ],
+      "version_ids": [
+        "depthline-dd17be5dca94"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/depthline/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "sentinel-x-20261204-intake",
+      "study_ids": [
+        "sentinel-x"
+      ],
+      "version_ids": [
+        "sentinel-x-90e42fecd156"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/sentinel-x/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "9ns-20261204-intake",
+      "study_ids": [
+        "9ns"
+      ],
+      "version_ids": [
+        "9ns-56e3458a2e23"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/9ns/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "bigtext-20261204-intake",
+      "study_ids": [
+        "bigtext"
+      ],
+      "version_ids": [
+        "bigtext-afd30a7f8fd2"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/bigtext/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "lemonsees-20261204-intake",
+      "study_ids": [
+        "lemonsees"
+      ],
+      "version_ids": [
+        "lemonsees-9ee56b4919ea"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/lemonsees/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "skilldeck-20261204-intake",
+      "study_ids": [
+        "skilldeck"
+      ],
+      "version_ids": [
+        "skilldeck-45a31373b062"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/skilldeck/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "awesome-codex-subagents-20261204-intake",
+      "study_ids": [
+        "awesome-codex-subagents"
+      ],
+      "version_ids": [
+        "awesome-codex-subagents-9abe3279a0aa"
+      ],
+      "date": "2026-12-04",
+      "document": "reviews/awesome-codex-subagents/2026-12-04-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
       "supersedes": null
     }
   ],

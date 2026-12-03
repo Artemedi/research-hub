@@ -103,7 +103,16 @@
     "studies/postgresql-19-ga-2026.md",
     "studies/google-antigravity.md",
     "studies/gshell.md",
-    "studies/google-skills.md"
+    "studies/google-skills.md",
+    "studies/9ns.md",
+    "studies/awesome-codex-subagents.md",
+    "studies/bigtext.md",
+    "studies/depthline.md",
+    "studies/lemonsees.md",
+    "studies/sentinel-x.md",
+    "studies/skilldeck.md",
+    "studies/socktop.md",
+    "studies/vaultui.md"
   ],
   "documents": [
     {
@@ -4564,6 +4573,76 @@
       "title": "Google Skills — проверка пяти инженерных навыков",
       "kind": "review",
       "date": "2026-11-28"
+    },
+    {
+      "from": null,
+      "to": "reviews/socktop/2026-12-04-intake.md",
+      "title": "Socktop — удалённый системный монитор — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/vaultui/2026-12-04-intake.md",
+      "title": "VaultUI — TUI для HashiCorp Vault — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/depthline/2026-12-04-intake.md",
+      "title": "Depthline — cross-exchange spot slippage — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/sentinel-x/2026-12-04-intake.md",
+      "title": "SENTINEL-X — объяснимый fraud risk — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/9ns/2026-12-04-intake.md",
+      "title": "9NS — Windows DNS client — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/bigtext/2026-12-04-intake.md",
+      "title": "BigText — большие текстовые файлы — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/lemonsees/2026-12-04-intake.md",
+      "title": "LemonSees — безагентный SSH security monitor — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/skilldeck/2026-12-04-intake.md",
+      "title": "SkillDeck — управление агентными навыками — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/awesome-codex-subagents/2026-12-04-intake.md",
+      "title": "Awesome Codex Subagents — каталог ролей — intake",
+      "kind": "review",
+      "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-04/github-community-intake.md",
+      "title": "GitHub Community — очередь Paper2Project",
+      "kind": "portfolio",
+      "date": "2026-12-04"
     }
   ]
 }
