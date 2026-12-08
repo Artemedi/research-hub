@@ -1593,6 +1593,21 @@
         "reviews/awesome-codex-subagents/2026-12-04-intake.md",
         "portfolio/2026-12-04/github-community-intake.md"
       ]
+    },
+    {
+      "id": "freehand",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses",
+      "kind": "paper",
+      "card": "studies/freehand.md",
+      "primary_url": "https://arxiv.org/abs/2612.02442v1",
+      "current_review_id": "freehand-20261209-intake",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "d6f26f2a0bb2fc0a1eba00f79724a0e0d7475998de121818dcd19c1b40eca8c3",
+      "linked_materials": [
+        "reviews/freehand/2026-12-09-intake.md",
+        "portfolio/2026-12-09/review.md",
+        "data/results/freehand/2026-12-09-paper2project.json"
+      ]
     }
   ],
   "versions": [
@@ -2650,6 +2665,13 @@
       "study_id": "awesome-codex-subagents",
       "ref": "9abe3279a0aa4ee518381af800ca1062398f5433",
       "url": "https://github.com/VoltAgent/awesome-codex-subagents/tree/9abe3279a0aa4ee518381af800ca1062398f5433",
+      "unknown_reason": null
+    },
+    {
+      "id": "freehand-arxiv-v1",
+      "study_id": "freehand",
+      "ref": "2612.02442v1",
+      "url": "https://arxiv.org/abs/2612.02442v1",
       "unknown_reason": null
     }
   ],
@@ -5406,6 +5428,20 @@
       "document": "reviews/awesome-codex-subagents/2026-12-04-intake.md",
       "source_coverage": "PARTIAL_SOURCE_REVIEW",
       "limitations": "GitHub metadata and excerpt of pinned README only; source/test audit, target seam and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "freehand-20261209-intake",
+      "study_ids": [
+        "freehand"
+      ],
+      "version_ids": [
+        "freehand-arxiv-v1"
+      ],
+      "date": "2026-12-09",
+      "document": "reviews/freehand/2026-12-09-intake.md",
+      "source_coverage": "FULL_TEXT_REVIEWED",
+      "limitations": "Full HTML reviewed; raw trial logs, author code, target seam, independent replication and local benefit unverified.",
       "supersedes": null
     }
   ],
@@ -18741,6 +18777,69 @@
       "project_card_sha256": null,
       "unknown_reason": "Предварительный отбор по карточкам project-registry@4366a4d80950. Точка интеграции по исходникам проекта не верифицирована.",
       "supersedes": null
+    },
+    {
+      "id": "freehand-20261209-intake-dsh-runtime",
+      "study_id": "freehand",
+      "project_id": "dsh-runtime",
+      "review_id": "freehand-20261209-intake",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сравнение модели принятия решений и объёма инструментального контекста в агентном runtime.",
+      "limitations": "Текущий интеграционный контракт и baseline не верифицированы; режим shell требует изоляции.",
+      "next_test": "Парный A/B на фиксированных локальных задачах: неизменные модель, лимиты и oracle; сравнить task pass, токены, стоимость, latency и ресурсные расходы.",
+      "next_test_reason": null,
+      "source_document": "reviews/freehand/2026-12-09-intake.md",
+      "source_line": 31,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) | [dsh-runtime](../../projects/dsh-runtime.md) | Сравнение модели принятия решений и объёма инструментального контекста в агентном runtime. | Текущий интеграционный контракт и baseline не верифицированы; режим shell требует изоляции. | Парный A/B на фиксированных локальных задачах: неизменные модель, лимиты и oracle; сравнить task pass, токены, стоимость, latency и ресурсные расходы. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@f77fdfc26494ecb13523f08f61029a168f3ace40. Точка интеграции по исходникам проекта не верифицирована.",
+      "supersedes": null
+    },
+    {
+      "id": "freehand-20261209-intake-agent-skills",
+      "study_id": "freehand",
+      "project_id": "agent-skills",
+      "review_id": "freehand-20261209-intake",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сопоставление обязательных процедур навыков и минимальных инструкций; отдельный кандидат UltraReview.",
+      "limitations": "Аудит и принудительные gates не эквивалентны подсказкам; замороженные baseline и RC не изменять.",
+      "next_test": "На независимых fixtures сравнить отдельный сокращённый профиль с frozen baseline по quality, cost, false PASS, пропуску evidence и соблюдению budget stop.",
+      "next_test_reason": null,
+      "source_document": "reviews/freehand/2026-12-09-intake.md",
+      "source_line": 32,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) | [agent-skills](../../projects/agent-skills.md) | Сопоставление обязательных процедур навыков и минимальных инструкций; отдельный кандидат UltraReview. | Аудит и принудительные gates не эквивалентны подсказкам; замороженные baseline и RC не изменять. | На независимых fixtures сравнить отдельный сокращённый профиль с frozen baseline по quality, cost, false PASS, пропуску evidence и соблюдению budget stop. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@f77fdfc26494ecb13523f08f61029a168f3ace40. Точка интеграции по исходникам проекта не верифицирована.",
+      "supersedes": null
+    },
+    {
+      "id": "freehand-20261209-intake-agent-config",
+      "study_id": "freehand",
+      "project_id": "agent-config",
+      "review_id": "freehand-20261209-intake",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Адаптация объёма процедурных инструкций к классу модели.",
+      "limitations": "Эффект зависит от capability и задачи; hooks безопасности и разрешения оставить неизменными.",
+      "next_test": "Факторный пилот: текущий и описательный prompt отдельно для сильной и менее мощной модели; одинаковый oracle, ограничения и инструменты.",
+      "next_test_reason": null,
+      "source_document": "reviews/freehand/2026-12-09-intake.md",
+      "source_line": 33,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) | [agent-config](../../projects/agent-config.md) | Адаптация объёма процедурных инструкций к классу модели. | Эффект зависит от capability и задачи; hooks безопасности и разрешения оставить неизменными. | Факторный пилот: текущий и описательный prompt отдельно для сильной и менее мощной модели; одинаковый oracle, ограничения и инструменты. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@f77fdfc26494ecb13523f08f61029a168f3ace40. Точка интеграции по исходникам проекта не верифицирована.",
+      "supersedes": null
     }
   ],
   "current_assessments": [
@@ -21378,6 +21477,21 @@
       "study_id": "google-skills",
       "project_id": "agent-skills",
       "assessment_id": "google-skills-20261128-audit-agent-skills"
+    },
+    {
+      "study_id": "freehand",
+      "project_id": "dsh-runtime",
+      "assessment_id": "freehand-20261209-intake-dsh-runtime"
+    },
+    {
+      "study_id": "freehand",
+      "project_id": "agent-skills",
+      "assessment_id": "freehand-20261209-intake-agent-skills"
+    },
+    {
+      "study_id": "freehand",
+      "project_id": "agent-config",
+      "assessment_id": "freehand-20261209-intake-agent-config"
     }
   ],
   "relations": [

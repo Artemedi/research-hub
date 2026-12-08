@@ -86,6 +86,7 @@
 | [LIMBO × HermesAgent — issue visibility review](exactly-once-limbo/2026-11-26-hermes-issue-readback.md) | 2026-11-26 |
 | [ExperienceIndex full-source method recheck and explicit-link retrieval A/B](experienceindex/2026-11-07.md) | 2026-11-07 |
 | [ExperienceIndex — Wiki_PG linked-document validity](experienceindex/2026-11-25-wiki-pg-linked-validity.md) | 2026-11-25 |
+| [Freehand — предварительный обзор и Paper2Project](freehand/2026-12-09-intake.md) | 2026-12-09 |
 | [GeoAgent — Paper2Project named-artifact binding](geoagent/2026-11-25-paper2project-artifact-binding.md) | 2026-11-25 |
 | [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](goal-aware-dynamic-collaboration/2026-11-07.md) | 2026-11-07 |
 | [GAD × DSH Runtime — dependency acceptance review](goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) | 2026-11-26 |

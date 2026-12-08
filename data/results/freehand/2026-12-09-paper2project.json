@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "scope": "host-agent profile analysis; redacted summary, not independent review or experiment",
+  "date": "2026-12-09",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "f77fdfc26494ecb13523f08f61029a168f3ace40",
+  "job_id": "job-751a6a1fdadf41ec",
+  "research_snapshot": "5391be41dd6440727e4976ef9f517e75c765762531c4b15da8da7b2a4dbe7d3a",
+  "source_url": "https://arxiv.org/html/2612.02442v1",
+  "source_coverage": "HTML_TEXT_ONLY",
+  "extracted_lines": 6544,
+  "projects_imported": 45,
+  "selftest": {
+    "passed": 7,
+    "total": 7
+  },
+  "analysis_sha256": "aefafec194276a74097bb769ddd8a0b8c01107ea8206d87126af92a67816d557",
+  "local_report_sha256": "65ab0c912fa84fcdd6a71883dafbb4b737ccf446e9816dad02c29601a01e24a0",
+  "citation_warnings": 0,
+  "stale_snapshots": 0,
+  "projects": [
+    {
+      "project_id": "dsh-runtime",
+      "decision": "ANALYSIS_ONLY",
+      "review_current": false
+    },
+    {
+      "project_id": "agent-skills",
+      "decision": "ANALYSIS_ONLY",
+      "review_current": false
+    },
+    {
+      "project_id": "agent-config",
+      "decision": "ANALYSIS_ONLY",
+      "review_current": false
+    }
+  ],
+  "experiment": "NOT_RUN",
+  "limitations": [
+    "Source extraction may omit figures and formatting.",
+    "No independent semantic review, no verified code seam, no measured benefit.",
+    "Private project text and original report intentionally omitted."
+  ]
+}

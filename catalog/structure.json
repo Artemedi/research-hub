@@ -112,7 +112,8 @@
     "studies/sentinel-x.md",
     "studies/skilldeck.md",
     "studies/socktop.md",
-    "studies/vaultui.md"
+    "studies/vaultui.md",
+    "studies/freehand.md"
   ],
   "documents": [
     {
@@ -4643,6 +4644,27 @@
       "title": "GitHub Community — очередь Paper2Project",
       "kind": "portfolio",
       "date": "2026-12-04"
+    },
+    {
+      "from": null,
+      "to": "reviews/freehand/2026-12-09-intake.md",
+      "title": "Freehand — предварительный обзор и Paper2Project",
+      "kind": "review",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/review.md",
+      "title": "Freehand — ручной портфельный intake",
+      "kind": "portfolio",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "data/results/freehand/2026-12-09-paper2project.json",
+      "title": "Freehand — ограниченная сводка Paper2Project",
+      "kind": "data",
+      "date": "2026-12-09"
     }
   ]
 }

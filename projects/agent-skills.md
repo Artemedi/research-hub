@@ -38,6 +38,7 @@
 | [agent-mosaic](../catalog/studies/agent-mosaic.md) | CONDITIONAL_NEEDS_EVIDENCE | PROFILE_TRIAGE_ONLY | Skills могут задавать правила, но не обеспечивают детерминированный контроль финального текста. | [Обзор](../reviews/agent-mosaic/2026-11-07-composite-gate.md) · [Основание](../data/project-fit/agent-mosaic/2026-11-07-composite-gate.json) |
 | [agent-error-dataset](../catalog/studies/agent-error-dataset.md) | CONDITIONAL_NEEDS_EVIDENCE | PROFILE_ADJACENCY / NEEDS_EVIDENCE | Skill может описывать процедуру review, но не может независимо подтвердить provenance trace или итоговое состояние. | [Обзор](../reviews/agent-error-dataset/2026-11-08-checkpoint-replay-ab.md) · [Основание](../data/project-fit/agent-error-dataset/2026-11-08-project-fit.json) |
 | [google-skills](../catalog/studies/google-skills.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Воспроизводимое разрешение версий навыков и проверка вспомогательных скриптов. | [Обзор](../reviews/google-skills/2026-11-28.md) · [Основание](../reviews/google-skills/2026-11-28.md) |
+| [freehand](../catalog/studies/freehand.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Сопоставление обязательных процедур навыков и минимальных инструкций; отдельный кандидат UltraReview. | [Обзор](../reviews/freehand/2026-12-09-intake.md) · [Основание](../reviews/freehand/2026-12-09-intake.md) |
 
 ## Соответствие не подтверждено или применение отложено
 

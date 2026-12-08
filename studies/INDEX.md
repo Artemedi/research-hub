@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-109 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+110 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -37,6 +37,7 @@
 | [Drift Inspector — Atomic Contribution Claims для анализа научных направлений](drift-inspector.md) | [2026-11-13 / drift-inspector-20261113](../reviews/drift-inspector/2026-11-13.md) |
 | [DSH Superagent Prototype](dsh-superagent-prototype.md) | [2026-11-05 / dsh-superagent-prototype-review](../reviews/dsh-superagent-prototype/2026-11-05.md) · [2026-11-25 / dsh-superagent-paper2project-interruption-20261125](../reviews/dsh-superagent-prototype/2026-11-25-paper2project-interruption.md) |
 | [ExperienceIndex](experienceindex.md) | [2026-11-03 / experienceindex-review](experienceindex.md) · [2026-11-25 / experienceindex-wiki-pg-linked-validity-20261125](../reviews/experienceindex/2026-11-25-wiki-pg-linked-validity.md) · [ExperienceIndex full-source method recheck and explicit-link retrieval A/B](../reviews/experienceindex/2026-11-07.md) |
+| [Freehand: The Bitter Lesson Comes to Agent Harnesses](freehand.md) | [2026-12-09 / freehand-20261209-intake](../reviews/freehand/2026-12-09-intake.md) |
 | [GeoAgent — Contract-Constrained Agents](geoagent.md) | [2026-11-03 / geoagent-review](geoagent.md) · [2026-11-25 / geoagent-paper2project-artifact-binding-20261125](../reviews/geoagent/2026-11-25-paper2project-artifact-binding.md) |
 | [GitHub Actions workflow-log secret scanning — public preview](github-actions-log-secret-scanning.md) | [2026-11-11 / github-actions-log-secret-scanning-20261111](../portfolio/2026-11-11/review.md) |
 | [Goal-Aware Dynamic Multi-Agent Collaboration (GAD)](goal-aware-dynamic-collaboration.md) | [2026-11-03 / goal-aware-dynamic-collaboration-review](goal-aware-dynamic-collaboration.md) · [2026-11-26 / gad-dependency-acceptance-20261126](../reviews/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) · [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](../reviews/goal-aware-dynamic-collaboration/2026-11-07.md) |
