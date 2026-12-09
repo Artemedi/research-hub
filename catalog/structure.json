@@ -4694,6 +4694,20 @@
       "title": "MAHE — локальный отчёт о подготовке",
       "kind": "portfolio",
       "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-qualification.md",
+      "title": "MAHE — квалификация компонентов и дизайн H2",
+      "kind": "portfolio",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "data/results/model-adaptive-harness-engineering/2026-12-09-qualification.json",
+      "title": "MAHE — ограниченная компонентная квалификация",
+      "kind": "data",
+      "date": "2026-12-09"
     }
   ]
 }

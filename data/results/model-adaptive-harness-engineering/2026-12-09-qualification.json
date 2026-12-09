@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-09",
+  "status": "ANALYSIS_ONLY",
+  "measurement_status": "MEASUREMENT_MISSING",
+  "dispatch_authorized": false,
+  "paid_calls": 0,
+  "production_changes": 0,
+  "frozen_ref_changes": 0,
+  "anymodel_paid_use_owner_authorized": true,
+  "campaign_finite_budget_authorized": false,
+  "base": "6b187e5252b1bbf489c9f05151c8d64f18a6c5a9",
+  "gates": {
+    "MAHE-02": "RECONCILED_BOUNDED",
+    "MAHE-03": "VERIFIED_COMPONENTS_BOUNDED_LIVE_RUNTIME_PENDING",
+    "MAHE-04": "BLOCKED_BILLING_AND_RUNTIME",
+    "MAHE-05": "DRAFT_H2",
+    "MAHE-06": "PENDING_FULL_INDEPENDENT_REVIEW",
+    "MAHE-07–11": "LOCKED"
+  },
+  "hypotheses": "INSUFFICIENT_EVIDENCE_NOT_RUN",
+  "component_tests": {
+    "total": 966,
+    "passed": 966,
+    "scope": "SELECTED_OFFLINE_SUITES_NOT_LIVE_QUALIFICATION",
+    "suites": [
+      {
+        "repo": "dsh-runtime",
+        "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+        "prompt_usage": 234,
+        "guard": 507,
+        "scratch_contrast": 2,
+        "files": 34,
+        "passed": 743,
+        "archive_blobs": 9953,
+        "exact_blobs": 9952,
+        "normalized_line_endings_only": 1,
+        "fixture_sha256": "8fc8b4e48c0c7807a8abd79d2116deca3d142f1460cdccf25676994b5145ae82"
+      },
+      {
+        "repo": "agent-skills-model-integrity",
+        "revision": "e71af5f9a542f5b128f8a92e475a2b1e2ba840e6",
+        "passed": 71
+      },
+      {
+        "repo": "agent-config",
+        "revision": "489e074ab0daaadb732673c193047172a3744862",
+        "passed": 33
+      },
+      {
+        "repo": "agent-skills",
+        "revision": "d5f3b4dd885f209ecd495262759b8428994150ee",
+        "passed": 25,
+        "base": 11,
+        "observer": 8,
+        "evaluator": 6
+      },
+      {
+        "repo": "Reviewer-MCP",
+        "revision": "e8bd273033043da91f5bccce965a4716646110bb",
+        "passed": 94
+      }
+    ],
+    "initial_environment_failures": [
+      "MI: loopback down; rerun loopback-only passed",
+      "RC observer: archive lacked Git objects; fresh Git copy passed",
+      "DSH: offline pnpm install required package attestation metadata; standard dependency-only provisioning then isolated tests passed"
+    ]
+  },
+  "mi": {
+    "expected_per_run": 576,
+    "source": "OPERATOR_SUPPLIED_UNVERIFIED",
+    "identity_verdict": "INCONCLUSIVE",
+    "billing_admission": "NOT_ESTABLISHED",
+    "runs": [
+      {
+        "run": 1,
+        "observed": 4,
+        "http_200": 4,
+        "delta_total": 1569,
+        "expected_total": 1569,
+        "status": "INCOMPLETE"
+      },
+      {
+        "run": 2,
+        "observed": 8,
+        "http_200": 8,
+        "delta_total": 4460,
+        "expected_total": 4368,
+        "status": "INCOMPLETE",
+        "stop": "SPEND_RECONCILIATION_MISMATCH",
+        "mismatch": {
+          "sequence": 8,
+          "delta": 833,
+          "expected_delta": 742
+        }
+      }
+    ]
+  },
+  "pia": {
+    "status": "PARTIAL_BLOCKED_REVIEW_INDEPENDENCE",
+    "observed": 0,
+    "planned": 8
+  },
+  "rc": {
+    "observed": 0,
+    "planned": 16
+  },
+  "h2": {
+    "status": "DRAFT_NOT_FROZEN",
+    "tasks": 8,
+    "models": 2,
+    "arms": 2,
+    "repeats": 1,
+    "primary_sessions_proposed": 32,
+    "observed_live": 0
+  },
+  "reviewer": {
+    "account_availability": "NOT_VERIFIED",
+    "availability": "UNKNOWN",
+    "independent_full_review": "NOT_RUN"
+  },
+  "private_artifacts": "Retained locally; no raw journal, private source text, oracle or credentials published",
+  "private_manifest": {
+    "sha256": "b38366c9540a0e46d612b797d0ff29103217579586d33140d545a1789b5efead",
+    "artifacts": 22,
+    "source_anchors": 27,
+    "verification": "LOCAL_HASH_ONLY"
+  }
+}

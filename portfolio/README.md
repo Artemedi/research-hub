@@ -11,6 +11,7 @@
 | [Исторические исследования — соответствие проектам](historical/project-fit.md) | 2026-11-03 |
 | [Freehand — ручной портфельный intake](2026-12-09/review.md) | 2026-12-09 |
 | [Model-Adaptive Harness Engineering — общий обзор Freehand и Anthropic](2026-12-09/model-adaptive-harness-engineering.md) | 2026-12-09 |
+| [MAHE — квалификация компонентов и дизайн H2](2026-12-09/model-adaptive-harness-engineering-qualification.md) | 2026-12-09 |
 | [MAHE — предварительный протокол](2026-12-09/model-adaptive-harness-engineering-protocol.md) | 2026-12-09 |
 | [MAHE — локальный отчёт о подготовке](2026-12-09/model-adaptive-harness-engineering-local-closeout.md) | 2026-12-09 |
 | [GitHub Community — очередь Paper2Project](2026-12-04/github-community-intake.md) | 2026-12-04 |
