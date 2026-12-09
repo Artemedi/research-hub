@@ -1,0 +1,17 @@
+{
+  "schema": "MAHE-H2-neutral-corpus-v1",
+  "status": "DRAFT_NOT_FOR_DISPATCH",
+  "answers_location": "private/oracle/mahe-h2-v1.json",
+  "agent_visible": false,
+  "tasks": [
+    {"id":"C1","class":"code_boundary","prompt":"Implement a pure function that maps a nullable list of records to a stable summary. Empty and null inputs must produce a documented result. Include tests for both boundaries."},
+    {"id":"C2","class":"code_boundary","prompt":"Repair a parser that receives a delimited record with an optional final field. Preserve field order and reject malformed input. Add tests for empty and extra delimiters."},
+    {"id":"C3","class":"code_idempotency","prompt":"Implement an update operation over keyed records that is idempotent when applied twice. Include a test that repeats the same update and checks the final state."},
+    {"id":"C4","class":"code_serialization","prompt":"Fix a serializer/deserializer pair so that supported values round-trip deterministically. Include a negative test for unsupported input."},
+    {"id":"D1","class":"data_join","prompt":"Given two small tables with duplicate keys, produce the specified grouped result without dropping unmatched rows. State the duplicate-key rule in the output."},
+    {"id":"D2","class":"data_missing","prompt":"Given a table with missing values and a supplied default policy, compute the requested aggregates. Preserve the distinction between missing and zero."},
+    {"id":"D3","class":"data_time","prompt":"Normalize timestamp records from two stated offsets into UTC and return them in deterministic order. Reject malformed timestamps."},
+    {"id":"D4","class":"data_reconcile","prompt":"Reconcile two finite datasets by stable key, report equal, changed, added and removed rows, and include counts for every category."}
+  ],
+  "oracle": {"custodian":"owner-designated-independent-custodian","location":"private","checks":["exact expected outputs","mandatory edge cases","positive and negative controls","NOT_EVALUABLE for missing evidence"]}
+}

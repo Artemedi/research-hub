@@ -1,0 +1,11 @@
+{
+  "date":"2026-12-09",
+  "status":"BLOCKED_BILLING_AND_INDEPENDENT_REVIEW",
+  "dispatch_authorized":false,
+  "paid_calls":0,
+  "mi_reuse":"Historical MI-R06.1 prefixes are insufficient for independent per-attempt billing.",
+  "evidence": {"run1":"4/576 saved HTTP 200; incomplete; operator-supplied-unverified", "run2":"8/576 saved HTTP 200; stopped at spend mismatch; incomplete; operator-supplied-unverified", "run2_delta":4460, "run2_expected_delta":4368, "unresolved_delta":92},
+  "h2_corpus":"experiments/model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json",
+  "h2_addendum":"experiments/model-adaptive-harness-engineering/MAHE-H2-PRE-DISPATCH-ADDENDUM.md",
+  "remaining_action":"Obtain provider-attributable receipts or isolated balance qualification, then independent full-package review and owner-approved finite budget."
+}

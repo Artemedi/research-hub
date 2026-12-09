@@ -4708,6 +4708,27 @@
       "title": "MAHE — ограниченная компонентная квалификация",
       "kind": "data",
       "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "experiments/model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json",
+      "title": "MAHE H2 corpus manifest",
+      "kind": "data",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "experiments/model-adaptive-harness-engineering/MAHE-H2-PRE-DISPATCH-ADDENDUM.md",
+      "title": "MAHE H2 pre-dispatch addendum",
+      "kind": "experiment",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "data/results/model-adaptive-harness-engineering/2026-12-09-h2-qualification-checkpoint.json",
+      "title": "MAHE H2 qualification checkpoint",
+      "kind": "data",
+      "date": "2026-12-09"
     }
   ]
 }

@@ -125,6 +125,7 @@
 | [data/results/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.json](results/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.json) | Результат ограниченной проверки |
 | [data/results/memcomposer/2026-11-27-procedure-assembly.json](results/memcomposer/2026-11-27-procedure-assembly.json) | Результат ограниченной проверки |
 | [data/results/memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.json](results/memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.json) | Результат ограниченной проверки |
+| [data/results/model-adaptive-harness-engineering/2026-12-09-h2-qualification-checkpoint.json](results/model-adaptive-harness-engineering/2026-12-09-h2-qualification-checkpoint.json) | Результат ограниченной проверки |
 | [data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json](results/model-adaptive-harness-engineering/2026-12-09-paper2project.json) | Результат ограниченной проверки |
 | [data/results/model-adaptive-harness-engineering/2026-12-09-qualification.json](results/model-adaptive-harness-engineering/2026-12-09-qualification.json) | Результат ограниченной проверки |
 | [data/results/novafabric/2026-11-04.json](results/novafabric/2026-11-04.json) | Результат ограниченной проверки |
@@ -204,3 +205,4 @@
 | [data/results/youtube-skills/2026-11-07-provider-boundary.json](results/youtube-skills/2026-11-07-provider-boundary.json) | Результат ограниченной проверки |
 | [data/results/zero-code/2026-11-07-jsonc-oracle.json](results/zero-code/2026-11-07-jsonc-oracle.json) | Результат ограниченной проверки |
 | [data/results/zero-code/2026-11-07-jsonc.json](results/zero-code/2026-11-07-jsonc.json) | Результат ограниченной проверки |
+| [experiments/model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json](../experiments/model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json) | Восстановленная коллекция |
