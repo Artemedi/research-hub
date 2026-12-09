@@ -113,7 +113,8 @@
     "studies/skilldeck.md",
     "studies/socktop.md",
     "studies/vaultui.md",
-    "studies/freehand.md"
+    "studies/freehand.md",
+    "studies/anthropic-unhobbling.md"
   ],
   "documents": [
     {
@@ -4663,6 +4664,20 @@
       "from": null,
       "to": "data/results/freehand/2026-12-09-paper2project.json",
       "title": "Freehand — ограниченная сводка Paper2Project",
+      "kind": "data",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "title": "Model-Adaptive Harness Engineering — общий обзор Freehand и Anthropic",
+      "kind": "portfolio",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json",
+      "title": "Model-Adaptive Harness Engineering — Paper2Project",
       "kind": "data",
       "date": "2026-12-09"
     }

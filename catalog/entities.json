@@ -1600,13 +1600,27 @@
       "kind": "paper",
       "card": "studies/freehand.md",
       "primary_url": "https://arxiv.org/abs/2612.02442v1",
-      "current_review_id": "freehand-20261209-intake",
+      "current_review_id": "model-adaptive-harness-engineering-20261209",
       "fit_coverage": "PARTIAL",
       "card_body_sha256": "d6f26f2a0bb2fc0a1eba00f79724a0e0d7475998de121818dcd19c1b40eca8c3",
       "linked_materials": [
         "reviews/freehand/2026-12-09-intake.md",
         "portfolio/2026-12-09/review.md",
         "data/results/freehand/2026-12-09-paper2project.json"
+      ]
+    },
+    {
+      "id": "anthropic-unhobbling",
+      "title": "Unhobbling agent harnesses — Anthropic",
+      "kind": "engineering",
+      "card": "studies/anthropic-unhobbling.md",
+      "primary_url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "current_review_id": "model-adaptive-harness-engineering-20261209",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "20e8da8fc58fd796eb28736214f6367d95b8820735d0eb3e1169bc1446aed417",
+      "linked_materials": [
+        "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+        "data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json"
       ]
     }
   ],
@@ -2672,6 +2686,13 @@
       "study_id": "freehand",
       "ref": "2612.02442v1",
       "url": "https://arxiv.org/abs/2612.02442v1",
+      "unknown_reason": null
+    },
+    {
+      "id": "anthropic-unhobbling-20261208",
+      "study_id": "anthropic-unhobbling",
+      "ref": "2026-12-08",
+      "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
       "unknown_reason": null
     }
   ],
@@ -5442,6 +5463,22 @@
       "document": "reviews/freehand/2026-12-09-intake.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
       "limitations": "Full HTML reviewed; raw trial logs, author code, target seam, independent replication and local benefit unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209",
+      "study_ids": [
+        "freehand",
+        "anthropic-unhobbling"
+      ],
+      "version_ids": [
+        "freehand-arxiv-v1",
+        "anthropic-unhobbling-20261208"
+      ],
+      "date": "2026-12-09",
+      "document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_coverage": "FULL_TEXT_REVIEWED",
+      "limitations": "Full article text; mixed preprint and engineering playbook, no pooled effect, source code, independent replication, current project seam or measured benefit.",
       "supersedes": null
     }
   ],
@@ -18840,6 +18877,132 @@
       "project_card_sha256": null,
       "unknown_reason": "Профильный отбор по project-registry@f77fdfc26494ecb13523f08f61029a168f3ace40. Точка интеграции по исходникам проекта не верифицирована.",
       "supersedes": null
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209-freehand-dsh-runtime",
+      "study_id": "freehand",
+      "project_id": "dsh-runtime",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сокращение предписывающего agent loop и опциональная делегация.",
+      "limitations": "Текущая точка интеграции не проверена; полномочия, изоляция, hard budget и внешний наблюдатель неизменны.",
+      "next_test": "Отдельные A/B: prompt, обязательная делегация, tool exposure; одинаковые задачи, модель, oracle и лимиты.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_line": 32,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) + [Anthropic](../../studies/anthropic-unhobbling.md) | [dsh-runtime](../../projects/dsh-runtime.md) | Сокращение предписывающего agent loop и опциональная делегация. | Текущая точка интеграции не проверена; полномочия, изоляция, hard budget и внешний наблюдатель неизменны. | Отдельные A/B: prompt, обязательная делегация, tool exposure; одинаковые задачи, модель, oracle и лимиты. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
+      "supersedes": "freehand-20261209-intake-dsh-runtime"
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-dsh-runtime",
+      "study_id": "anthropic-unhobbling",
+      "project_id": "dsh-runtime",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сокращение предписывающего agent loop и опциональная делегация.",
+      "limitations": "Текущая точка интеграции не проверена; полномочия, изоляция, hard budget и внешний наблюдатель неизменны.",
+      "next_test": "Отдельные A/B: prompt, обязательная делегация, tool exposure; одинаковые задачи, модель, oracle и лимиты.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_line": 32,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) + [Anthropic](../../studies/anthropic-unhobbling.md) | [dsh-runtime](../../projects/dsh-runtime.md) | Сокращение предписывающего agent loop и опциональная делегация. | Текущая точка интеграции не проверена; полномочия, изоляция, hard budget и внешний наблюдатель неизменны. | Отдельные A/B: prompt, обязательная делегация, tool exposure; одинаковые задачи, модель, oracle и лимиты. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
+      "supersedes": null
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209-freehand-agent-skills",
+      "study_id": "freehand",
+      "project_id": "agent-skills",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сокращение процедурных подсказок UltraReview без ослабления аудита.",
+      "limitations": "Проверка каждого tool call не эквивалентна независимому gate; frozen baseline и RC не изменять.",
+      "next_test": "Изолированное сравнение сокращённого профиля с frozen baseline по корректности, false PASS, полноте evidence, budget stop и стоимости.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_line": 33,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) + [Anthropic](../../studies/anthropic-unhobbling.md) | [agent-skills](../../projects/agent-skills.md) | Сокращение процедурных подсказок UltraReview без ослабления аудита. | Проверка каждого tool call не эквивалентна независимому gate; frozen baseline и RC не изменять. | Изолированное сравнение сокращённого профиля с frozen baseline по корректности, false PASS, полноте evidence, budget stop и стоимости. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
+      "supersedes": "freehand-20261209-intake-agent-skills"
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-agent-skills",
+      "study_id": "anthropic-unhobbling",
+      "project_id": "agent-skills",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Сокращение процедурных подсказок UltraReview без ослабления аудита.",
+      "limitations": "Проверка каждого tool call не эквивалентна независимому gate; frozen baseline и RC не изменять.",
+      "next_test": "Изолированное сравнение сокращённого профиля с frozen baseline по корректности, false PASS, полноте evidence, budget stop и стоимости.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_line": 33,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) + [Anthropic](../../studies/anthropic-unhobbling.md) | [agent-skills](../../projects/agent-skills.md) | Сокращение процедурных подсказок UltraReview без ослабления аудита. | Проверка каждого tool call не эквивалентна независимому gate; frozen baseline и RC не изменять. | Изолированное сравнение сокращённого профиля с frozen baseline по корректности, false PASS, полноте evidence, budget stop и стоимости. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
+      "supersedes": null
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209-freehand-agent-config",
+      "study_id": "freehand",
+      "project_id": "agent-config",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Адаптация объёма инструкций к модели и типу задачи.",
+      "limitations": "Не считать все модели одинаковыми; hooks безопасности и разрешения оставить неизменными.",
+      "next_test": "Факторный пилот: описательные и предписывающие инструкции для двух классов моделей при фиксированных инструментах, oracle и лимитах.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_line": 34,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) + [Anthropic](../../studies/anthropic-unhobbling.md) | [agent-config](../../projects/agent-config.md) | Адаптация объёма инструкций к модели и типу задачи. | Не считать все модели одинаковыми; hooks безопасности и разрешения оставить неизменными. | Факторный пилот: описательные и предписывающие инструкции для двух классов моделей при фиксированных инструментах, oracle и лимитах. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
+      "supersedes": "freehand-20261209-intake-agent-config"
+    },
+    {
+      "id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-agent-config",
+      "study_id": "anthropic-unhobbling",
+      "project_id": "agent-config",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "date": "2026-12-09",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Адаптация объёма инструкций к модели и типу задачи.",
+      "limitations": "Не считать все модели одинаковыми; hooks безопасности и разрешения оставить неизменными.",
+      "next_test": "Факторный пилот: описательные и предписывающие инструкции для двух классов моделей при фиксированных инструментах, oracle и лимитах.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
+      "source_line": 34,
+      "source_excerpt": "| [Freehand](../../studies/freehand.md) + [Anthropic](../../studies/anthropic-unhobbling.md) | [agent-config](../../projects/agent-config.md) | Адаптация объёма инструкций к модели и типу задачи. | Не считать все модели одинаковыми; hooks безопасности и разрешения оставить неизменными. | Факторный пилот: описательные и предписывающие инструкции для двух классов моделей при фиксированных инструментах, oracle и лимитах. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
+      "supersedes": null
     }
   ],
   "current_assessments": [
@@ -21481,17 +21644,32 @@
     {
       "study_id": "freehand",
       "project_id": "dsh-runtime",
-      "assessment_id": "freehand-20261209-intake-dsh-runtime"
+      "assessment_id": "model-adaptive-harness-engineering-20261209-freehand-dsh-runtime"
     },
     {
       "study_id": "freehand",
       "project_id": "agent-skills",
-      "assessment_id": "freehand-20261209-intake-agent-skills"
+      "assessment_id": "model-adaptive-harness-engineering-20261209-freehand-agent-skills"
     },
     {
       "study_id": "freehand",
       "project_id": "agent-config",
-      "assessment_id": "freehand-20261209-intake-agent-config"
+      "assessment_id": "model-adaptive-harness-engineering-20261209-freehand-agent-config"
+    },
+    {
+      "study_id": "anthropic-unhobbling",
+      "project_id": "dsh-runtime",
+      "assessment_id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-dsh-runtime"
+    },
+    {
+      "study_id": "anthropic-unhobbling",
+      "project_id": "agent-skills",
+      "assessment_id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-agent-skills"
+    },
+    {
+      "study_id": "anthropic-unhobbling",
+      "project_id": "agent-config",
+      "assessment_id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-agent-config"
     }
   ],
   "relations": [
@@ -21502,6 +21680,14 @@
       "type": "compares",
       "review_id": "selection-review",
       "reason": "Общий ограниченный обзор механизмов отбора; не утверждение происхождения одного метода от другого."
+    },
+    {
+      "id": "freehand-anthropic-model-adaptive-harness",
+      "from": "freehand",
+      "to": "anthropic-unhobbling",
+      "type": "compares",
+      "review_id": "model-adaptive-harness-engineering-20261209",
+      "reason": "Shared model-adaptive harness hypothesis; distinct designs and evidence, no direct replication or derivation."
     }
   ],
   "legacy_studies": [],

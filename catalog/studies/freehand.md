@@ -6,25 +6,30 @@
 
 ## Текущий обзор
 
-[freehand-20261209-intake](../../reviews/freehand/2026-12-09-intake.md) — FULL_TEXT_REVIEWED. Full HTML reviewed; raw trial logs, author code, target seam, independent replication and local benefit unverified.
+[model-adaptive-harness-engineering-20261209](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md) — FULL_TEXT_REVIEWED. Full article text; mixed preprint and engineering playbook, no pooled effect, source code, independent replication, current project seam or measured benefit.
 
 
 
 ## Версии и история обзоров
 
 - [freehand-20261209-intake](../../reviews/freehand/2026-12-09-intake.md), 2026-12-09; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2612.02442v1](https://arxiv.org/abs/2612.02442v1).
+- [model-adaptive-harness-engineering-20261209](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md), 2026-12-09; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2612.02442v1](https://arxiv.org/abs/2612.02442v1), [2026-12-08](https://claude.dev/blog/unhobbling-agent-harnesses/).
 
 ## Применимость к проектам
 
 Перенесены явные документальные оценки. Это частичный охват проектов, не проверенный integration seam и не измеренная польза.
 
-- [dsh-runtime](../../projects/dsh-runtime.md): DOCUMENTED_CANDIDATE; DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE. Сравнение модели принятия решений и объёма инструментального контекста в агентном runtime. Ограничения: Текущий интеграционный контракт и baseline не верифицированы; режим shell требует изоляции. Следующий тест: Парный A/B на фиксированных локальных задачах: неизменные модель, лимиты и oracle; сравнить task pass, токены, стоимость, latency и ресурсные расходы. [Основание](../../reviews/freehand/2026-12-09-intake.md); предыдущая оценка: нет.
-- [agent-skills](../../projects/agent-skills.md): DOCUMENTED_CANDIDATE; DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE. Сопоставление обязательных процедур навыков и минимальных инструкций; отдельный кандидат UltraReview. Ограничения: Аудит и принудительные gates не эквивалентны подсказкам; замороженные baseline и RC не изменять. Следующий тест: На независимых fixtures сравнить отдельный сокращённый профиль с frozen baseline по quality, cost, false PASS, пропуску evidence и соблюдению budget stop. [Основание](../../reviews/freehand/2026-12-09-intake.md); предыдущая оценка: нет.
-- [agent-config](../../projects/agent-config.md): DOCUMENTED_CANDIDATE; DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE. Адаптация объёма процедурных инструкций к классу модели. Ограничения: Эффект зависит от capability и задачи; hooks безопасности и разрешения оставить неизменными. Следующий тест: Факторный пилот: текущий и описательный prompt отдельно для сильной и менее мощной модели; одинаковый oracle, ограничения и инструменты. [Основание](../../reviews/freehand/2026-12-09-intake.md); предыдущая оценка: нет.
+- [dsh-runtime](../../projects/dsh-runtime.md): DOCUMENTED_CANDIDATE; DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE. Сокращение предписывающего agent loop и опциональная делегация. Ограничения: Текущая точка интеграции не проверена; полномочия, изоляция, hard budget и внешний наблюдатель неизменны. Следующий тест: Отдельные A/B: prompt, обязательная делегация, tool exposure; одинаковые задачи, модель, oracle и лимиты. [Основание](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md); предыдущая оценка: freehand-20261209-intake-dsh-runtime.
+- [agent-skills](../../projects/agent-skills.md): DOCUMENTED_CANDIDATE; DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE. Сокращение процедурных подсказок UltraReview без ослабления аудита. Ограничения: Проверка каждого tool call не эквивалентна независимому gate; frozen baseline и RC не изменять. Следующий тест: Изолированное сравнение сокращённого профиля с frozen baseline по корректности, false PASS, полноте evidence, budget stop и стоимости. [Основание](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md); предыдущая оценка: freehand-20261209-intake-agent-skills.
+- [agent-config](../../projects/agent-config.md): DOCUMENTED_CANDIDATE; DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE. Адаптация объёма инструкций к модели и типу задачи. Ограничения: Не считать все модели одинаковыми; hooks безопасности и разрешения оставить неизменными. Следующий тест: Факторный пилот: описательные и предписывающие инструкции для двух классов моделей при фиксированных инструментах, oracle и лимитах. [Основание](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md); предыдущая оценка: freehand-20261209-intake-agent-config.
 
 ## Эксперименты
 
 В модели нет отдельной записи эксперимента. Фактический охват и ссылки сохранены в исходной карточке и обзорах; это не утверждение NOT_RUN.
+
+## Связанные исследования
+
+- [anthropic-unhobbling](anthropic-unhobbling.md): compares (freehand → anthropic-unhobbling). Shared model-adaptive harness hypothesis; distinct designs and evidence, no direct replication or derivation. [Основание](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md).
 
 ## Ссылки из исходной карточки
 

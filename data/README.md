@@ -125,6 +125,7 @@
 | [data/results/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.json](results/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.json) | Результат ограниченной проверки |
 | [data/results/memcomposer/2026-11-27-procedure-assembly.json](results/memcomposer/2026-11-27-procedure-assembly.json) | Результат ограниченной проверки |
 | [data/results/memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.json](results/memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.json) | Результат ограниченной проверки |
+| [data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json](results/model-adaptive-harness-engineering/2026-12-09-paper2project.json) | Результат ограниченной проверки |
 | [data/results/novafabric/2026-11-04.json](results/novafabric/2026-11-04.json) | Результат ограниченной проверки |
 | [data/results/paper2agent/2026-11-25-paper2project-qualified-handoff.json](results/paper2agent/2026-11-25-paper2project-qualified-handoff.json) | Результат ограниченной проверки |
 | [data/results/pgbot/2026-11-25-wiki-pg-lock-evidence.json](results/pgbot/2026-11-25-wiki-pg-lock-evidence.json) | Результат ограниченной проверки |

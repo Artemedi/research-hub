@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "direction": "Model-Adaptive Harness Engineering",
+  "date": "2026-12-09",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "selftest": "7/7 PASS",
+  "registry_revision": "e75e113f0b7f40d746bc5254ef73de830cf3ff16",
+  "registry_card_count": 45,
+  "jobs": [
+    {
+      "source": "freehand",
+      "registry_revision": "f77fdfc26494ecb13523f08f61029a168f3ace40",
+      "job_id": "job-751a6a1fdadf41ec",
+      "research_snapshot": "5391be41dd6440727e4976ef9f517e75c765762531c4b15da8da7b2a4dbe7d3a",
+      "source_coverage": "HTML_TEXT_ONLY",
+      "citation_warning_count": 0,
+      "stale_snapshot_count": 0,
+      "projects": [
+        {
+          "project_id": "dsh-runtime",
+          "decision": "ANALYSIS_ONLY",
+          "relevance": "candidate",
+          "review_current": false
+        },
+        {
+          "project_id": "agent-skills",
+          "decision": "ANALYSIS_ONLY",
+          "relevance": "candidate",
+          "review_current": false
+        },
+        {
+          "project_id": "agent-config",
+          "decision": "ANALYSIS_ONLY",
+          "relevance": "candidate",
+          "review_current": false
+        }
+      ]
+    },
+    {
+      "source": "anthropic-unhobbling",
+      "registry_revision": "e75e113f0b7f40d746bc5254ef73de830cf3ff16",
+      "origin": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "raw_html_sha256": "b2d3cadaec2ab5caab5c0080bf1c72a83c5ca3597994bc6ab802b77c5403c075",
+      "text_sha256": "3dcc2f309de31a369b0dbcc6777f31a7cb4aa37569e6dd22e32ee00b70a4b55a",
+      "job_id": "job-213e69cabc524674",
+      "research_snapshot": "7721f0de8a42561617fbb7457de55344fdb5c743363b7132984afaf1bb53b305",
+      "source_coverage": "PROVIDED_TEXT_COMPLETENESS_UNATTESTED",
+      "citation_warning_count": 0,
+      "stale_snapshot_count": 0,
+      "projects": [
+        {
+          "project_id": "dsh-runtime",
+          "decision": "ANALYSIS_ONLY",
+          "relevance": "candidate",
+          "review_current": false
+        },
+        {
+          "project_id": "agent-skills",
+          "decision": "ANALYSIS_ONLY",
+          "relevance": "candidate",
+          "review_current": false
+        },
+        {
+          "project_id": "agent-config",
+          "decision": "ANALYSIS_ONLY",
+          "relevance": "candidate",
+          "review_current": false
+        }
+      ]
+    }
+  ],
+  "synthesis": "CROSS_SOURCE_QUALITATIVE; no pooled estimate; author-reported findings; project profiles only",
+  "experiment_status": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "status": "ANALYSIS_ONLY",
+  "private_artifacts_published": false
+}

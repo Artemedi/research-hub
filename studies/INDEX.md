@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-110 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+111 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -37,7 +37,7 @@
 | [Drift Inspector — Atomic Contribution Claims для анализа научных направлений](drift-inspector.md) | [2026-11-13 / drift-inspector-20261113](../reviews/drift-inspector/2026-11-13.md) |
 | [DSH Superagent Prototype](dsh-superagent-prototype.md) | [2026-11-05 / dsh-superagent-prototype-review](../reviews/dsh-superagent-prototype/2026-11-05.md) · [2026-11-25 / dsh-superagent-paper2project-interruption-20261125](../reviews/dsh-superagent-prototype/2026-11-25-paper2project-interruption.md) |
 | [ExperienceIndex](experienceindex.md) | [2026-11-03 / experienceindex-review](experienceindex.md) · [2026-11-25 / experienceindex-wiki-pg-linked-validity-20261125](../reviews/experienceindex/2026-11-25-wiki-pg-linked-validity.md) · [ExperienceIndex full-source method recheck and explicit-link retrieval A/B](../reviews/experienceindex/2026-11-07.md) |
-| [Freehand: The Bitter Lesson Comes to Agent Harnesses](freehand.md) | [2026-12-09 / freehand-20261209-intake](../reviews/freehand/2026-12-09-intake.md) |
+| [Freehand: The Bitter Lesson Comes to Agent Harnesses](freehand.md) | [2026-12-09 / freehand-20261209-intake](../reviews/freehand/2026-12-09-intake.md) · [2026-12-09 / model-adaptive-harness-engineering-20261209](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
 | [GeoAgent — Contract-Constrained Agents](geoagent.md) | [2026-11-03 / geoagent-review](geoagent.md) · [2026-11-25 / geoagent-paper2project-artifact-binding-20261125](../reviews/geoagent/2026-11-25-paper2project-artifact-binding.md) |
 | [GitHub Actions workflow-log secret scanning — public preview](github-actions-log-secret-scanning.md) | [2026-11-11 / github-actions-log-secret-scanning-20261111](../portfolio/2026-11-11/review.md) |
 | [Goal-Aware Dynamic Multi-Agent Collaboration (GAD)](goal-aware-dynamic-collaboration.md) | [2026-11-03 / goal-aware-dynamic-collaboration-review](goal-aware-dynamic-collaboration.md) · [2026-11-26 / gad-dependency-acceptance-20261126](../reviews/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) · [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](../reviews/goal-aware-dynamic-collaboration/2026-11-07.md) |
@@ -106,6 +106,7 @@
 | [Training Small LMs for Transferable Tool Selection](transferable-tool-selection.md) | [2026-11-03 / transferable-tool-selection-review](../portfolio/2026-10-20--2026-10-26/review.md) |
 | [TufaZip v2 — online Transformer для lossless-сжатия enwik9](tufazip.md) | [2026-11-21 / tufazip-full-source-review-20261121](../reviews/tufazip/2026-11-21.md) |
 | [Understand Anything — графы исходников и wiki](understand-anything.md) | [2026-11-04 / understand-anything-review](../reviews/understand-anything/2026-11-04.md) · [2026-11-08 / understand-anything-mcp-head-security-20261108](../reviews/understand-anything/2026-11-08-mcp-head-security.md) |
+| [Unhobbling agent harnesses — Anthropic](anthropic-unhobbling.md) | [2026-12-09 / model-adaptive-harness-engineering-20261209](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
 | [Unreal Agent — исходное видео и инженерные материалы](unreal-agent-bk025.md) | [2026-11-04 / unreal-access](../reviews/unreal-agent/2026-11-04.md) · [2026-11-06 / unreal-source-audit-2026-11-06](../reviews/unreal-agent/2026-11-06-source-audit.md) · [2026-11-26 / unreal-polling-source-triage-20261126](../reviews/unreal-agent/2026-11-26-polling-source-triage.md) |
 | [Unsloth — обучение decision model](unsloth-decision-model.md) | [2026-11-04 / unsloth-decision-model-review](../reviews/unsloth-decision-model/2026-11-04.md) |
 | [VaultUI — TUI для HashiCorp Vault](vaultui.md) | [2026-12-04 / vaultui-20261204-intake](../reviews/vaultui/2026-12-04-intake.md) |
