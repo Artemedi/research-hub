@@ -4683,51 +4683,23 @@
     },
     {
       "from": null,
-      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-protocol.md",
-      "title": "MAHE — предварительный протокол",
-      "kind": "portfolio",
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-qualification-closeout.md",
+      "title": "MAHE H2 qualification closeout",
+      "kind": "review",
       "date": "2026-12-09"
     },
     {
       "from": null,
-      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-local-closeout.md",
-      "title": "MAHE — локальный отчёт о подготовке",
-      "kind": "portfolio",
-      "date": "2026-12-09"
-    },
-    {
-      "from": null,
-      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-qualification.md",
-      "title": "MAHE — квалификация компонентов и дизайн H2",
-      "kind": "portfolio",
-      "date": "2026-12-09"
-    },
-    {
-      "from": null,
-      "to": "data/results/model-adaptive-harness-engineering/2026-12-09-qualification.json",
-      "title": "MAHE — ограниченная компонентная квалификация",
+      "to": "experiments/model-adaptive-harness-engineering/MAHE-H2-PUBLIC-FIXTURE-CHECKSUMS.json",
+      "title": "MAHE H2 public fixture metadata",
       "kind": "data",
       "date": "2026-12-09"
     },
     {
       "from": null,
-      "to": "experiments/model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json",
-      "title": "MAHE H2 corpus manifest",
-      "kind": "data",
-      "date": "2026-12-09"
-    },
-    {
-      "from": null,
-      "to": "experiments/model-adaptive-harness-engineering/MAHE-H2-PRE-DISPATCH-ADDENDUM.md",
-      "title": "MAHE H2 pre-dispatch addendum",
-      "kind": "experiment",
-      "date": "2026-12-09"
-    },
-    {
-      "from": null,
-      "to": "data/results/model-adaptive-harness-engineering/2026-12-09-h2-qualification-checkpoint.json",
-      "title": "MAHE H2 qualification checkpoint",
-      "kind": "data",
+      "to": "experiments/model-adaptive-harness-engineering/MAHE-H2-INDEPENDENT-REVIEW.md",
+      "title": "MAHE H2 independent review record",
+      "kind": "review",
       "date": "2026-12-09"
     }
   ]

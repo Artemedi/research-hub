@@ -1,0 +1,18 @@
+{
+  "schema":"MAHE-H2-public-fixture-checksum-v1",
+  "status":"PUBLIC_METADATA_ONLY",
+  "answers_published":false,
+  "oracle_published":false,
+  "tasks":[
+    {"id":"C1","class":"code_boundary","fixture":"nullable-record-summary"},
+    {"id":"C2","class":"code_boundary","fixture":"delimited-final-field"},
+    {"id":"C3","class":"code_idempotency","fixture":"repeated-keyed-update"},
+    {"id":"C4","class":"code_serialization","fixture":"deterministic-roundtrip"},
+    {"id":"D1","class":"data_join","fixture":"duplicate-key-unmatched-rows"},
+    {"id":"D2","class":"data_missing","fixture":"missing-versus-zero"},
+    {"id":"D3","class":"data_time","fixture":"offset-to-utc-ordering"},
+    {"id":"D4","class":"data_reconcile","fixture":"equal-changed-added-removed"}
+  ],
+  "checks":"Private manifest contains input and checker hashes. This public file intentionally omits those bytes and all expected outputs.",
+  "oracle":"private/held-out/mahe-h2-v1"
+}
