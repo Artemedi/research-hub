@@ -199,6 +199,8 @@
 - [memcomposer/procedure-assembly.mjs](memcomposer/procedure-assembly.mjs)
 - [memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention-protocol.md](memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention-protocol.md)
 - [memory-centric-continual-learning/wiki-pg-catalogue-retention.py](memory-centric-continual-learning/wiki-pg-catalogue-retention.py)
+- [memscope/recall-diagnosis.mjs](memscope/recall-diagnosis.mjs)
+- [model-adaptive-harness-engineering/DESIGN-DRAFT.md](model-adaptive-harness-engineering/DESIGN-DRAFT.md)
 - [paper2agent/2026-11-25-paper2project-qualified-handoff-protocol.md](paper2agent/2026-11-25-paper2project-qualified-handoff-protocol.md)
 - [paper2agent/paper2project-qualified-handoff.py](paper2agent/paper2project-qualified-handoff.py)
 - [pgbot/2026-11-25-wiki-pg-lock-evidence-protocol.md](pgbot/2026-11-25-wiki-pg-lock-evidence-protocol.md)

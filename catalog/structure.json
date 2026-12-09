@@ -4680,6 +4680,20 @@
       "title": "Model-Adaptive Harness Engineering — Paper2Project",
       "kind": "data",
       "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-protocol.md",
+      "title": "MAHE — предварительный протокол",
+      "kind": "portfolio",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-local-closeout.md",
+      "title": "MAHE — локальный отчёт о подготовке",
+      "kind": "portfolio",
+      "date": "2026-12-09"
     }
   ]
 }
