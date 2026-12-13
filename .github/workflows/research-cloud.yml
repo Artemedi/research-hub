@@ -374,3 +374,11 @@ jobs:
             --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
             -v "$RUNNER_TEMP/author.sql:/author.sql:ro" \
             -v "$PWD/experiments/auto-ontology/2026-12-13-fks.sh:/check.sh:ro" "$image" /check.sh
+      - name: Synthetic SQL Server CPU accounting with indistinguishable aggregates
+        run: |
+          set -euo pipefail
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
+            -v "$PWD/experiments/sequential-diagnosis-language-models/2026-12-13-cpu.py:/cpu.py:ro" \
+            "$image" python3 -B /cpu.py
