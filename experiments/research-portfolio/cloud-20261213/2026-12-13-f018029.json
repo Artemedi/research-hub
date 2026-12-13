@@ -1,0 +1,47 @@
+{
+  "scope": "Synthetic Query Store projection in SQLite and Python, scripted A2 offline. No live model, production data, T-SQL execution or independent DBA adjudication.",
+  "reference_commit": "0f2c6b74c6249f8556be78fe6b7b35e8617002fd",
+  "oracle_sha256": "b43370cdbe86b78d1137352696d29cc18b620c83db88a7f3458fc13b885780db",
+  "experiments": [
+    {
+      "commit": "e4c29f94ac36c89ffaebfb6d4ae7bc783e874dbc",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/49155281213"
+    },
+    {
+      "commit": "c105e9468dc2787ca7ce4e0152db1f3f500c82a2",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/49155629612"
+    },
+    {
+      "commit": "f018029bde48310d1f819c9aba0e34d93f696260",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/49155755444"
+    }
+  ],
+  "selected_log_lines": [
+    "EVIDENCE QS {\"legacy_unsupported\": [\"new_id_same_count\", \"partial_left\", \"active_right\", \"gap\", \"overlap\", \"mixed_execution_types\", \"no_manifest\"], \"orders\": 2, \"outcomes\": {\"cost\": 2, \"mix\": 1, \"multiple_factors\": 1, \"no_plan_detail\": 1, \"not_selected\": 3, \"plan_set_changed\": 3, \"rank_uncertain\": 1, \"scope_unknown\": 1, \"totals_mismatch\": 1, \"type_unknown\": 1, \"unchanged\": 2, \"volume\": 2, \"window_unknown\": 5}}",
+    "EVIDENCE QS {\"legacy_unsupported\": [\"new_id_same_count\", \"partial_left\", \"active_right\", \"gap\", \"overlap\", \"mixed_execution_types\", \"no_manifest\"], \"orders\": 2, \"outcomes\": {\"cost\": 2, \"mix\": 1, \"multiple_factors\": 1, \"no_plan_detail\": 1, \"not_selected\": 3, \"plan_set_changed\": 3, \"rank_uncertain\": 1, \"scope_unknown\": 1, \"totals_mismatch\": 1, \"type_unknown\": 1, \"unchanged\": 2, \"volume\": 2, \"window_unknown\": 5}}",
+    "EVIDENCE QS_PAIRS cutoff_cpu=80,20 projected=100 plan_count=2 id_change=1 hidden_cpu=40,0 N=1,2,5,10 visible_controls=8",
+    "EVIDENCE QS_JOINT histories=39 visible_summaries=1 distinct_contributions=39 delta_us=100"
+  ],
+  "runner": {
+    "project": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "red": {
+      "workflow": "6ca425ccd5095d5f69f2a142b4c28fd2d99a4e6e",
+      "run": 49155367547,
+      "reason": "Unrecognized action, harness assumed observation was returned."
+    },
+    "correction": {
+      "workflow": "3e64c6e5885193ef2c382f5b35cf2789c055dfe4",
+      "run": 49155482562,
+      "checks": 49155482540,
+      "tests": {
+        "3.11": 235,
+        "3.14": 235
+      },
+      "selected_log_lines": [
+        "SYNTHETIC rootfs=ro caps=empty no_new_privs=1 interfaces=lo",
+        "Python image 9d7e0f964ba1348eed5805424131844dd261277ec623f70cf9adbebcf3e08cac",
+        "EVIDENCE WINDOWS Counter({'INSUFFICIENT_EVIDENCE': 17, 'DIAGNOSED': 7}) orders=2 denied_controls=96 scripted=1"
+      ]
+    }
+  }
+}
