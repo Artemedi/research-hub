@@ -103,6 +103,8 @@
 - [daedalus/2026-11-26-frozen-bank-protocol.md](daedalus/2026-11-26-frozen-bank-protocol.md)
 - [daedalus/frozen-bank.py](daedalus/frozen-bank.py)
 - [database-agent-observability/2026-11-26-wiki-pg-counter-evidence-protocol.md](database-agent-observability/2026-11-26-wiki-pg-counter-evidence-protocol.md)
+- [database-agent-observability/2026-12-13-reference.json](database-agent-observability/2026-12-13-reference.json)
+- [database-agent-observability/2026-12-13-window.py](database-agent-observability/2026-12-13-window.py)
 - [database-agent-observability/wiki-pg-counter-evidence.py](database-agent-observability/wiki-pg-counter-evidence.py)
 - [decision-geometry-harness/2026-11-07-bandit-oracle.py](decision-geometry-harness/2026-11-07-bandit-oracle.py)
 - [decision-geometry-harness/2026-11-07-bandit.py](decision-geometry-harness/2026-11-07-bandit.py)

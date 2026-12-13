@@ -1,0 +1,19 @@
+{
+  "scope": "SYNTHETIC, no external DBA adjudication",
+  "window": "(100,110] seconds",
+  "columns": ["ground_truth", "snapshot", "with_history"],
+  "cases": {
+    "live": ["A", "A", "A"],
+    "ended": ["B", null, "B"],
+    "right": ["C", null, "C"],
+    "correct_skew": ["D", null, "D"],
+    "multi_event": ["E", null, "E"],
+    "left": [null, null, null],
+    "future": [null, null, null],
+    "wrong_host": [null, null, null],
+    "wrong_port": [null, null, null],
+    "wrong_database": [null, null, null],
+    "unknown_clock": [null, null, null],
+    "conflict": [null, null, null]
+  }
+}

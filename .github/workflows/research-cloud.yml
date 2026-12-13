@@ -253,3 +253,12 @@ jobs:
           podman run "${controls[@]}" -e OUTPUT=/tmp/replay.json "$node_image" \
             sh -ec 'node /lab/2026-11-07-event-order.mjs >&2; cat /tmp/replay.json' > "$lab/replay.json"
           podman run "${controls[@]}" "$python_image" python3 -B /lab/2026-12-13-coverage.py
+      - name: Synthetic database incident evidence availability
+        run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          cp experiments/database-agent-observability/2026-12-13-{reference.json,window.py} "$lab/"
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=1g --cpus=1 --timeout=60 \
+            -v "$lab:/lab:ro" "$image" python3 -B /lab/2026-12-13-window.py
