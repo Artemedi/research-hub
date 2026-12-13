@@ -1,7 +1,5 @@
 # Awesome ChatGPT Trading — agentic trading desk and learning toolkit
 
-[Структурированная запись и связи](../catalog/studies/awesome-chatgpt-trading.md)
-
 - **Источник:** [51bodila/awesome-chatgpt-trading @ 7e7beae](https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233); latest observed commit 2026-12-12.
 - **Kind:** engineering.
 - **Лицензия:** code MIT; written content CC BY 4.0, according to the repository LICENSE. This is not a license audit.
