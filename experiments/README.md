@@ -48,6 +48,8 @@
 - [agent-mosaic/2026-11-07-composite-gate-oracle.py](agent-mosaic/2026-11-07-composite-gate-oracle.py)
 - [agent-mosaic/2026-11-07-composite-gate.py](agent-mosaic/2026-11-07-composite-gate.py)
 - [agent-mosaic/2026-11-25-wiki-pg-policy-protocol.md](agent-mosaic/2026-11-25-wiki-pg-policy-protocol.md)
+- [agent-mosaic/2026-12-13-oracle.py](agent-mosaic/2026-12-13-oracle.py)
+- [agent-mosaic/2026-12-13-release.py](agent-mosaic/2026-12-13-release.py)
 - [agent-mosaic/wiki-pg-session-policy.py](agent-mosaic/wiki-pg-session-policy.py)
 - [agent-risk/2026-11-09-replay-boundary.py](agent-risk/2026-11-09-replay-boundary.py)
 - [agent-risk/2026-11-26-snapshot-admission-protocol.md](agent-risk/2026-11-26-snapshot-admission-protocol.md)
