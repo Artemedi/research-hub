@@ -4702,6 +4702,13 @@
       "title": "MAHE H2 independent review record",
       "kind": "review",
       "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "reviews/awesome-chatgpt-trading/2026-12-13-intake.md",
+      "title": "Awesome ChatGPT Trading — screening intake",
+      "kind": "review",
+      "date": "2026-12-13"
     }
   ]
 }
