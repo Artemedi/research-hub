@@ -317,3 +317,40 @@ jobs:
               assert run[key] == ref[key], key
           print("EVIDENCE ATP", json.dumps(run, separators=(",", ":")))
           PY
+      - name: Agent Risk original finite checks and synthetic snapshot admission
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          pin=a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/yzhao062/agent-risk "$pin"
+          test "$(git -C "$repo" rev-parse FETCH_HEAD)" = "$pin"
+          git -C "$repo" show "$pin:checks/verify_replay.py" > "$lab/verify_replay.py"
+          echo "7550e5ef96d6117ff66b8e16a2ff8d1e4d4c739ec1f5c8ab3e04729d96a716b9  $lab/verify_replay.py" | sha256sum -c -
+          cp experiments/agent-risk/snapshot-admission.py "$lab/"
+          result=$(mktemp)
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman run -i --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            -v "$lab:/lab:ro" -w /lab "$image" python3 -B - > "$result" <<'PY'
+          import json, runpy
+          import contextlib, io
+          output = io.StringIO()
+          with contextlib.redirect_stdout(output):
+              runpy.run_path("verify_replay.py", run_name="__main__")
+          assert [line.split()[1] for line in output.getvalue().splitlines()] == [f"T1-{i}" for i in range(1, 18)]
+          import verify_replay
+          suite = runpy.run_path("snapshot-admission.py")
+          trials = [suite["lab"](verify_replay) for _ in range(3)]
+          assert trials[0] == trials[1] == trials[2]
+          print(json.dumps(dict(source_commit=suite["COMMIT"], repeat_count=len(trials), **trials[0])))
+          PY
+          echo 'cea2e98aa6363c5817b26d1b13efd438f5a7e922d77812d0868e79bbea9458dc  data/results/agent-risk/2026-11-26-snapshot-admission.json' | sha256sum -c -
+          python3 - "$result" <<'PY'
+          import json, sys
+          actual = json.load(open(sys.argv[1]))
+          assert actual == json.load(open("data/results/agent-risk/2026-11-26-snapshot-admission.json"))
+          print("EVIDENCE RISK", actual["case_count"], actual["replay_mismatches"],
+                actual["log_only_unknown_fraction"], sum(actual["unknown_controls_by_reason"].values()))
+          PY

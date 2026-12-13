@@ -1,0 +1,33 @@
+{
+  "commit": "589b593310df18ab695befbb08669d4dd5707530",
+  "run": "https://github.com/Artemedi/research-hub/actions/runs/49149619210",
+  "scope": "Isolated observations only. Project benefit unverified.",
+  "selected_log_lines": [
+    "EVIDENCE MOSAIC rows=320 allow=160 denied=96 unknown=64 mismatch=0 p95_ns= 3124",
+    "EVIDENCE MOSAIC rows=320 allow=160 denied=96 unknown=64 mismatch=0 p95_ns= 3114",
+    "EVIDENCE SETUP arm=seed us=178467 wal=11134120 db_bytes=10712767 cgroup_bytes=100982784",
+    "EVIDENCE SETUP arm=rebuild us=151889 wal=11133256 db_bytes=10712767 cgroup_bytes=117776384",
+    "EVIDENCE SETUP arm=clone us=32832 wal=7092120 db_bytes=10712767 cgroup_bytes=121491456",
+    "EVIDENCE SETUP arm=clone us=32549 wal=7089800 db_bytes=10712767 cgroup_bytes=121450496",
+    "EVIDENCE SETUP arm=rebuild us=148179 wal=11134872 db_bytes=10712767 cgroup_bytes=124334080",
+    "EVIDENCE SETUP arm=rebuild us=148509 wal=11135072 db_bytes=10712767 cgroup_bytes=124301312",
+    "EVIDENCE SETUP arm=clone us=32384 wal=7090368 db_bytes=10712767 cgroup_bytes=121925632",
+    "EVIDENCE SETUP arm=clone us=32966 wal=7090544 db_bytes=10712767 cgroup_bytes=121737216",
+    "EVIDENCE SETUP arm=rebuild us=148564 wal=11135600 db_bytes=10712767 cgroup_bytes=124481536",
+    "EVIDENCE SETUP arm=rebuild us=148737 wal=11135784 db_bytes=10712767 cgroup_bytes=124588032",
+    "EVIDENCE SETUP arm=clone us=32419 wal=7091048 db_bytes=10712767 cgroup_bytes=121520128",
+    "EVIDENCE SETUP clean=10 unchanged_seed=10 postgres=180007",
+    "EVIDENCE SQLITE seed 12710 us 3.46.1",
+    "EVIDENCE SQLITE rebuild 11848 us 3.46.1",
+    "EVIDENCE SQLITE backup 67 us 3.46.1",
+    "EVIDENCE SQLITE backup 67 us 3.46.1",
+    "EVIDENCE SQLITE rebuild 11387 us 3.46.1",
+    "EVIDENCE SQLITE rebuild 11189 us 3.46.1",
+    "EVIDENCE SQLITE backup 63 us 3.46.1",
+    "EVIDENCE SQLITE backup 58 us 3.46.1",
+    "EVIDENCE SQLITE rebuild 11289 us 3.46.1",
+    "EVIDENCE SQLITE rebuild 11077 us 3.46.1",
+    "EVIDENCE SQLITE backup 61 us 3.46.1",
+    "EVIDENCE SQLITE clean=10 unchanged_seed=10"
+  ]
+}
