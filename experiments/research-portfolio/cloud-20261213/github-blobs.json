@@ -1,0 +1,212 @@
+[
+  {
+    "id": "rea",
+    "repository_full_name": "morluto/rea",
+    "ref": "92f332652d352e60b550567adf2399d83d8ebe78",
+    "readme": "a6343e167a3c91b210b7252e32467d69a6651d86",
+    "license": "2d476d24fa5a9ae2ab35e5fd121494049eb2ee5d"
+  },
+  {
+    "id": "vercel-agent-desktop",
+    "repository_full_name": "vercel-labs/agent-desktop",
+    "ref": "b43ac4f6e892ef608f8851428613c4009f0e84c7",
+    "readme": "32dee9630df91348cb7202f5e4329b30b5237e3c",
+    "license": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  {
+    "id": "alphaxiv-openresearch",
+    "repository_full_name": "alphaXiv/OpenResearch",
+    "ref": "23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d",
+    "readme": "b9b61f4f8e51abce2b0c88c32b23b95d4c677756",
+    "license": "9797032ba850015adf4eed913c8cf879c20f2617"
+  },
+  {
+    "id": "chartli",
+    "repository_full_name": "ahmadawais/chartli",
+    "ref": "3b39b97aeb564646437b2b7501b60541994d7575",
+    "readme": "9f6b7c283d62c99d33382121622f772a0fb4489e",
+    "license": null
+  },
+  {
+    "id": "claude-swarm",
+    "repository_full_name": "cj-vana/claude-swarm",
+    "ref": "31f19199bf3557cda4860231186a06b72c8edb94",
+    "readme": "2e8531940ff42f4b7307c7e67f002d1b317eea4c",
+    "license": "f5f2145670de7e7075c1ccecc135e5b7bf09a3ef"
+  },
+  {
+    "id": "dsh-superagent-prototype",
+    "repository_full_name": "deepseek-ai/dsh-superagent-prototype",
+    "ref": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4",
+    "readme": "39e1c4af122f11dd72ac0d2b34b79d6f8ae259ea",
+    "license": "df5ef0e6d9cf2989975742db0a13ad15050ee89b"
+  },
+  {
+    "id": "inspektor-gadget",
+    "repository_full_name": "inspektor-gadget/inspektor-gadget",
+    "ref": "29d60de9f7924607784915533dd5f3cc0052ee1a",
+    "readme": "0cc8fb8ec7a6e9972a240693b50bfcdd7a09c93e",
+    "license": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64"
+  },
+  {
+    "id": "karpathy-autoresearch",
+    "repository_full_name": "karpathy/autoresearch",
+    "ref": "228791fb499afffb54b46200aca536f79142f117",
+    "readme": "953ea55d5599c45c1be7dad93ec03e47dfa7df9d",
+    "license": null
+  },
+  {
+    "id": "local-knowledge-graph",
+    "repository_full_name": "punnerud/Local_Knowledge_Graph",
+    "ref": "58fce402c7d15a3f5abcc8d0b1e920c1be5071b5",
+    "readme": "1201f925bc0a89c3b4103db3ddc00db401b6fc9b",
+    "license": "ba23e45606f83005d9c21d57a09ffc8d80f8b456"
+  },
+  {
+    "id": "mcp-toolbox-postgres",
+    "repository_full_name": "googleapis/mcp-toolbox",
+    "ref": "3e536bb683c914b26bdf9046a65b805a160af8dc",
+    "readme": "0de8aac968368169f7ea20500d59ba731eb9dc13",
+    "license": "7a4a3ea2424c09fbe48d455aed1eaa94d9124835"
+  },
+  {
+    "id": "microsoft-skill-recorder",
+    "repository_full_name": "microsoft/skill-recorder",
+    "ref": "505c97ae47be5642c0e1b44ebb8d1c1530c298fa",
+    "readme": "ea16a46aebf005ffb221dce6e1820a1e5d90e799",
+    "license": "9e841e7a26e4eb057b24511e7b92d42b257a80e5"
+  },
+  {
+    "id": "open-steps",
+    "repository_full_name": "kharmanskyi/open-steps",
+    "ref": "4fa744ba8ea06ccf128a39853824c46ac391dd00",
+    "readme": "ea081d9050145deadf8201d86e6bd36e659f0456",
+    "license": "0debf0cc948075b224722509141d116ca1ad22c4"
+  },
+  {
+    "id": "pgbot",
+    "repository_full_name": "pgrundev/pgbot",
+    "ref": "826531fefd7d13b4381327acd4cce5be98bd71eb",
+    "readme": "3f39509cb6a059a1df4e8f9321ae171cf8063dee",
+    "license": "03f6f4910c89c246b690e0a82070c713a64ed9fc"
+  },
+  {
+    "id": "simurg",
+    "repository_full_name": "doofzoff/SIMURG",
+    "ref": "2831a92359cdaf1b38cc14f55e74251e09a91e0b",
+    "readme": "0d8557fa368be5b1baad7d27b488a485b57a8cc3",
+    "license": "6e6746d0dd19eca284142f25c1481cb69caaa11d"
+  },
+  {
+    "id": "understand-anything",
+    "repository_full_name": "Egonex-AI/Understand-Anything",
+    "ref": "a6ea4024767df85ce4f99140d4f12ecfc5a81eb6",
+    "readme": "903d7319ca66ff868f7b04950a258236867db7ec",
+    "license": "5df102e8a2e29cdfb881ae7ec5040f2766564680"
+  },
+  {
+    "id": "yahont-ce",
+    "repository_full_name": "pipedude/yahont-ce",
+    "ref": "367b48da9de2d296f905aca4bf0eb384043bf643",
+    "readme": "a756595cdb0ef13915a850a88bdeead9c5d27c3c",
+    "license": "e12ebad6211f95c7a5abd44f8739bf1338e2e267"
+  },
+  {
+    "id": "youtube-skills",
+    "repository_full_name": "ZeroPointRepo/youtube-skills",
+    "ref": "4f7994b94e7d5e250c3b51102d609992e04d5d0d",
+    "readme": "cefb452ca5cef712109618277c1e3b810b6db89d",
+    "license": "b3a72de31eae6d3beecf813bfb8e7e775125fe79"
+  },
+  {
+    "id": "zero-code",
+    "repository_full_name": "0-SOFT/0-CODE",
+    "ref": "47f6a81724e87ff5e916f0eb146516d801a8fb28",
+    "readme": "875baa12b159d8cbc4d0559783e9e8d37d702231",
+    "license": "3340996795def9c715ecbf2062277f77e3bc749e"
+  },
+  {
+    "id": "auto-ontology",
+    "repository_full_name": "NVIDIA/auto-ontology",
+    "ref": "fc43a82600e18b19d159c52023f54f5572f537ac",
+    "readme": "464a6484b4dc36cd2120578bc6b6e7dcfe236b23",
+    "license": "3d2a1f75048008cf5006b88cf1b9e4224beff03d"
+  },
+  {
+    "id": "gshell",
+    "repository_full_name": "Spectra010s/gshell",
+    "ref": "4b5ca398a37af94fd36993a59dad4b4e99f8ea7c",
+    "readme": "498bb7c216d497af5fb07d2cf30550f0e35975f1",
+    "license": "613ae6d49ac5372e779d434f0ffe1c0c02c8dd3e"
+  },
+  {
+    "id": "google-skills",
+    "repository_full_name": "google/skills",
+    "ref": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+    "readme": "0e750abb1fa03551580901cc199bfbbe1b3dfa90",
+    "license": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+  },
+  {
+    "id": "socktop",
+    "repository_full_name": "jasonwitty/socktop",
+    "ref": "f17b60f269da099f1dede0361f4ee13a93cc27e8",
+    "readme": "89bf26c965466be34ab959735589013b84177bd2",
+    "license": "f5b7aee586ed8901cdf0643e22b25b1cafe65ef2"
+  },
+  {
+    "id": "vaultui",
+    "repository_full_name": "miladbeigi/vaultui",
+    "ref": "7d7b14bf4144be07298cdd5d70e7908e35680c79",
+    "readme": "8d67e275cd5242d0a12432ec32a49c5069816842",
+    "license": "0c473ee525857250687730a1776b2ef0108dbd18"
+  },
+  {
+    "id": "depthline",
+    "repository_full_name": "hilsetapp/cross-exchange-slippage",
+    "ref": "dd17be5dca941525649391435e07f8580304940a",
+    "readme": "b8bf053a4c2fa7b936f006892d9493775d825e7a",
+    "license": "c37fc23663bf99e137d21dcdf31128b8a65b20b5"
+  },
+  {
+    "id": "sentinel-x",
+    "repository_full_name": "peloyl/SENTINEL-X",
+    "ref": "90e42fecd1560f8d59214f6fe3ba889dc2531134",
+    "readme": "b1a1b5dc864523b069d90bf90b09d28a6f411aba",
+    "license": "c2a11af13492a2387e42c37b03cd75b47f864490"
+  },
+  {
+    "id": "9ns",
+    "repository_full_name": "amini8/9ns",
+    "ref": "56e3458a2e23b7bb604032c76384b2f8cbac9427",
+    "readme": "b0effe9e084c9a6d263b392ef272bd9e25def1b5",
+    "license": "be3f7b28e564e7dd05eaf59d64adba1a4065ac0e"
+  },
+  {
+    "id": "bigtext",
+    "repository_full_name": "erkinbek/bigtext",
+    "ref": "afd30a7f8fd2e593bbd074981e46c8034dd0a2d2",
+    "readme": "10cbfa2e8f2a3d22e89cea0d7103c6531046e421",
+    "license": "5c8e35e61b9e61a6d995d778b93915aba121ed19"
+  },
+  {
+    "id": "lemonsees",
+    "repository_full_name": "Altumptic/LemonSees",
+    "ref": "9ee56b4919eac57d281016c748e9a1ad9122cc86",
+    "readme": "cf0bbd5984ce8834d64d4b4043db577a8e74bca4",
+    "license": "f912bff34cfc362943b50acdc5d4b608939ef972"
+  },
+  {
+    "id": "skilldeck",
+    "repository_full_name": "crossoverJie/SkillDeck",
+    "ref": "45a31373b0620a7c73f536f377271b9c6c82d235",
+    "readme": "b361678b96a68dc91dad875a97cf5773cb29684b",
+    "license": "23d20de920945b61acb2c44c620e694afe7156e9"
+  },
+  {
+    "id": "awesome-codex-subagents",
+    "repository_full_name": "VoltAgent/awesome-codex-subagents",
+    "ref": "9abe3279a0aa4ee518381af800ca1062398f5433",
+    "readme": "9335a81494daff795da0b1b2fd1c56bcb3cc8089",
+    "license": "5cea5d78a41df83eafe1fb9fc0710675a5b7acf6"
+  }
+]
