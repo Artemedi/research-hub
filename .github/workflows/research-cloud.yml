@@ -170,3 +170,10 @@ jobs:
           done
           git -C "$repo" fetch --no-tags --depth=1 https://github.com/google/skills.git d5ed5688df08e230961657a6d1886e1df2f1d8ff
           python3 experiments/google-skills/2026-12-13-catalog.py "$repo"
+      - name: Recompute published BigText benchmark ranges from pinned Git objects
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/erkinbek/bigtext.git afd30a7f8fd2e593bbd074981e46c8034dd0a2d2
+          python3 experiments/bigtext/2026-12-13-reports.py "$repo"
