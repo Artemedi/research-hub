@@ -214,3 +214,18 @@ jobs:
             --tmpfs /tmp:rw,nosuid,nodev,size=384m,exec --tmpfs /data:rw,nosuid,nodev,noexec,size=32m \
             -v "$lab/src:/lab/src:ro" -e CARGO_TARGET_DIR=/tmp/target "$image" \
             sh -ec 'cp -r "$CARGO_HOME/registry" /tmp/registry; CARGO_HOME=/tmp cargo run --frozen'
+      - name: LIMBO author simulation and isolated restart schedules
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/jaxblack/limbo-bench.git 2db09fba22a0572a70639162a808906409f612a8
+          test "$(git -C "$repo" rev-parse FETCH_HEAD:limbo)" = 08f1f252d55da50345618a45a12b978be19b052f
+          git -C "$repo" archive FETCH_HEAD limbo/{__init__,services,world,runtime}.py | tar -x -C "$lab"
+          cp experiments/2026-11-04-limbo-telegrambot-send-retry.py "$lab/replay.py"
+          cp experiments/exactly-once-limbo/2026-12-13-restart.py "$lab/check.py"
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m -v "$lab:/lab:ro" "$image" python3 -B /lab/check.py
