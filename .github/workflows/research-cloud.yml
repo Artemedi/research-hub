@@ -168,3 +168,5 @@ jobs:
               --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
               -v "$lab:/lab:ro" "$image" python3 -B /lab/check.py
           done
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/google/skills.git d5ed5688df08e230961657a6d1886e1df2f1d8ff
+          python3 experiments/google-skills/2026-12-13-catalog.py "$repo"
