@@ -307,6 +307,7 @@
 - [reverse-engineer-anything/run-managed-metadata.ps1](reverse-engineer-anything/run-managed-metadata.ps1)
 - [rrsi/2026-11-26-anchored-citations-protocol.md](rrsi/2026-11-26-anchored-citations-protocol.md)
 - [rrsi/anchored-citations.py](rrsi/anchored-citations.py)
+- [sequential-diagnosis-language-models/2026-12-13-collisions.py](sequential-diagnosis-language-models/2026-12-13-collisions.py)
 - [sequential-diagnosis-language-models/2026-12-13-cpu.py](sequential-diagnosis-language-models/2026-12-13-cpu.py)
 - [sequential-diagnosis-language-models/2026-12-13-window-oracle.json](sequential-diagnosis-language-models/2026-12-13-window-oracle.json)
 - [sequential-diagnosis-language-models/2026-12-13-windows.py](sequential-diagnosis-language-models/2026-12-13-windows.py)
