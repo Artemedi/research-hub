@@ -1,0 +1,94 @@
+{
+  "scope": "Synthetic indexed SQLite in tmpfs. No SQL Server execution, production data or network transfer. rss_kib is per-process high-water mark. Wall and CPU in ms. Sizes in bytes.",
+  "private_audit": {
+    "source": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "workflow": "38579b1aa045afd34ea53f3d5c150bd8fc84d86e",
+    "run": 49159092380,
+    "checks": 49159092301,
+    "tests": {
+      "3.11": 235,
+      "3.14": 235
+    },
+    "selected": [
+      "EVIDENCE AVAIL files=4 qs_present,plans_present,key_count,joint_rows [(0, 0, 0, 0), (0, 0, 0, 0), (1, 0, 0, 0), (1, 0, 0, 0)]"
+    ]
+  },
+  "runs": [
+    {
+      "commit": "d707f8d6bdb88f40df9b8c0fbd3be7d4bcd64656",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49159301740",
+      "selected": [
+        "EVIDENCE QSCOST image d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "EVIDENCE QSCOST engine 3.46.1 3.12.16",
+        "EVIDENCE QSCOST 0 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 58.075, \"cpu_ms\": 64.924, \"wall_ms\": 64.93, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 0 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 5.532, \"cpu_ms\": 28.515, \"wall_ms\": 28.529, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 0 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 236.118, \"cpu_ms\": 1152.319, \"wall_ms\": 1152.452, \"rss_kib\": 56356}",
+        "EVIDENCE QSCOST 1 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 5.578, \"cpu_ms\": 28.48, \"wall_ms\": 28.487, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 1 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 238.506, \"cpu_ms\": 1146.947, \"wall_ms\": 1147.025, \"rss_kib\": 56656}",
+        "EVIDENCE QSCOST 1 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 56.611, \"cpu_ms\": 63.707, \"wall_ms\": 63.741, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 2 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 235.571, \"cpu_ms\": 1157.991, \"wall_ms\": 1158.074, \"rss_kib\": 56664}",
+        "EVIDENCE QSCOST 2 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 56.936, \"cpu_ms\": 63.804, \"wall_ms\": 63.816, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 2 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 5.606, \"cpu_ms\": 28.646, \"wall_ms\": 28.651, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 3 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 56.59, \"cpu_ms\": 63.492, \"wall_ms\": 63.505, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 3 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 5.572, \"cpu_ms\": 28.794, \"wall_ms\": 28.798, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 3 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 236.32, \"cpu_ms\": 1151.165, \"wall_ms\": 1151.233, \"rss_kib\": 56748}",
+        "EVIDENCE QSCOST 4 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 5.575, \"cpu_ms\": 28.44, \"wall_ms\": 28.454, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 4 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 238.149, \"cpu_ms\": 1159.484, \"wall_ms\": 1159.544, \"rss_kib\": 56704}",
+        "EVIDENCE QSCOST 4 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 56.585, \"cpu_ms\": 63.394, \"wall_ms\": 63.401, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 5 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 234.599, \"cpu_ms\": 1138.798, \"wall_ms\": 1138.914, \"rss_kib\": 56816}",
+        "EVIDENCE QSCOST 5 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 56.394, \"cpu_ms\": 63.217, \"wall_ms\": 63.23, \"rss_kib\": 24912}",
+        "EVIDENCE QSCOST 5 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 5.575, \"cpu_ms\": 28.543, \"wall_ms\": 28.549, \"rss_kib\": 24912}"
+      ]
+    },
+    {
+      "commit": "a2f35362348b62f7acc6c9ccc1039f186afdb3dd",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49159435311",
+      "selected": [
+        "EVIDENCE QSCOST image d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "EVIDENCE QSCOST engine 3.46.1 3.12.16",
+        "EVIDENCE QSCOST 0 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 43.612, \"cpu_ms\": 49.269, \"wall_ms\": 49.288, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 0 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 4.215, \"cpu_ms\": 22.767, \"wall_ms\": 22.775, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 0 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 189.979, \"cpu_ms\": 895.851, \"wall_ms\": 895.924, \"rss_kib\": 56656}",
+        "EVIDENCE QSCOST 1 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 4.439, \"cpu_ms\": 22.61, \"wall_ms\": 22.627, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 1 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 189.618, \"cpu_ms\": 896.184, \"wall_ms\": 896.284, \"rss_kib\": 56732}",
+        "EVIDENCE QSCOST 1 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 43.733, \"cpu_ms\": 49.177, \"wall_ms\": 49.182, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 2 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 186.055, \"cpu_ms\": 886.199, \"wall_ms\": 886.303, \"rss_kib\": 56668}",
+        "EVIDENCE QSCOST 2 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 44.131, \"cpu_ms\": 49.613, \"wall_ms\": 49.623, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 2 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 4.138, \"cpu_ms\": 21.964, \"wall_ms\": 21.972, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 3 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 50.315, \"cpu_ms\": 55.878, \"wall_ms\": 55.899, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 3 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 4.28, \"cpu_ms\": 21.952, \"wall_ms\": 21.969, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 3 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 184.815, \"cpu_ms\": 889.481, \"wall_ms\": 889.616, \"rss_kib\": 56524}",
+        "EVIDENCE QSCOST 4 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 4.243, \"cpu_ms\": 22.413, \"wall_ms\": 22.419, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 4 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 187.113, \"cpu_ms\": 900.162, \"wall_ms\": 900.318, \"rss_kib\": 56988}",
+        "EVIDENCE QSCOST 4 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 53.24, \"cpu_ms\": 57.112, \"wall_ms\": 58.824, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 5 {\"arm\": \"detail2000\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"query_ms\": 195.652, \"cpu_ms\": 908.213, \"wall_ms\": 908.917, \"rss_kib\": 56712}",
+        "EVIDENCE QSCOST 5 {\"arm\": \"summary\", \"rows\": 2000, \"raw\": 122774, \"gzip\": 10192, \"digest\": \"8fe53c3cc45907656472d0ebc039e9c6abf2abc871d76a4f646e4f7b4d15d472\", \"query_ms\": 52.6, \"cpu_ms\": 58.229, \"wall_ms\": 58.238, \"rss_kib\": 25072}",
+        "EVIDENCE QSCOST 5 {\"arm\": \"detail50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"query_ms\": 4.24, \"cpu_ms\": 22.06, \"wall_ms\": 22.068, \"rss_kib\": 25072}",
+        "EVIDENCE QSFIT 0 {\"arm\": \"buffer\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 909.109, \"cpu_ms\": 908.06, \"rss_kib\": 58628}",
+        "EVIDENCE QSFIT 0 {\"arm\": \"stream\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 883.151, \"cpu_ms\": 883.05, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 0 {\"arm\": \"index50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 23.148, \"cpu_ms\": 23.144, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 0 {\"arm\": \"scan50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 30.016, \"cpu_ms\": 30.004, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 1 {\"arm\": \"scan50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 30.84, \"cpu_ms\": 30.824, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 1 {\"arm\": \"index50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 22.333, \"cpu_ms\": 22.345, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 1 {\"arm\": \"stream\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 902.967, \"cpu_ms\": 902.886, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 1 {\"arm\": \"buffer\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 908.657, \"cpu_ms\": 908.526, \"rss_kib\": 58560}",
+        "EVIDENCE QSFIT 2 {\"arm\": \"buffer\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 915.952, \"cpu_ms\": 915.165, \"rss_kib\": 58456}",
+        "EVIDENCE QSFIT 2 {\"arm\": \"stream\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 925.361, \"cpu_ms\": 925.186, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 2 {\"arm\": \"index50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 23.578, \"cpu_ms\": 23.58, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 2 {\"arm\": \"scan50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 31.027, \"cpu_ms\": 31.03, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 3 {\"arm\": \"scan50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 31.814, \"cpu_ms\": 31.816, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 3 {\"arm\": \"index50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 23.0, \"cpu_ms\": 23.002, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 3 {\"arm\": \"stream\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 922.707, \"cpu_ms\": 922.578, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 3 {\"arm\": \"buffer\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 895.845, \"cpu_ms\": 895.795, \"rss_kib\": 58492}",
+        "EVIDENCE QSFIT 4 {\"arm\": \"buffer\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 881.371, \"cpu_ms\": 881.276, \"rss_kib\": 58648}",
+        "EVIDENCE QSFIT 4 {\"arm\": \"stream\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 910.043, \"cpu_ms\": 909.543, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 4 {\"arm\": \"index50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 22.077, \"cpu_ms\": 22.076, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 4 {\"arm\": \"scan50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 31.249, \"cpu_ms\": 31.248, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 5 {\"arm\": \"scan50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 30.07, \"cpu_ms\": 30.071, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 5 {\"arm\": \"index50\", \"rows\": 4800, \"raw\": 567482, \"gzip\": 23084, \"digest\": \"e0c15c0cb9fc13d046bf88084737757964790dfb78a38748f0f4afa69f62de6d\", \"wall_ms\": 22.084, \"cpu_ms\": 22.084, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 5 {\"arm\": \"stream\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 891.897, \"cpu_ms\": 890.678, \"rss_kib\": 27188}",
+        "EVIDENCE QSFIT 5 {\"arm\": \"buffer\", \"rows\": 192000, \"raw\": 23364162, \"gzip\": 908873, \"digest\": \"721836db16ad8caedf6419ab1b201de3f811806b01e29b9223f9847092d926df\", \"wall_ms\": 893.43, \"cpu_ms\": 892.45, \"rss_kib\": 58480}"
+      ]
+    }
+  ]
+}
