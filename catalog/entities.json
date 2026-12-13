@@ -1631,7 +1631,7 @@
       "primary_url": "https://github.com/51bodila/awesome-chatgpt-trading",
       "current_review_id": "awesome-chatgpt-trading-20261213-intake",
       "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
-      "card_body_sha256": "PLACEHOLDER",
+      "card_body_sha256": "94fbacdd855ebb36bd8c12d2af58fd1cd4d6714402061a07c1ee15d3a08d09ea",
       "linked_materials": [
         "reviews/awesome-chatgpt-trading/2026-12-13-intake.md",
         "portfolio/2026-12-04/github-community-intake.md"
@@ -2708,6 +2708,12 @@
       "ref": "2026-12-08",
       "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
       "unknown_reason": null
+    },
+    {
+      "id": "awesome-chatgpt-trading-7e7beae",
+      "study_id": "awesome-chatgpt-trading",
+      "ref": "7e7beaeffc283f8b3f93e5bc888138cc217ea233",
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233"
     }
   ],
   "reviews": [
@@ -5726,6 +5732,20 @@
       "document": "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
       "limitations": "Full article text; mixed preprint and engineering playbook, no pooled effect, source code, independent replication, current project seam or measured benefit.",
+      "supersedes": null
+    },
+    {
+      "id": "awesome-chatgpt-trading-20261213-intake",
+      "study_ids": [
+        "awesome-chatgpt-trading"
+      ],
+      "version_ids": [
+        "awesome-chatgpt-trading-7e7beae"
+      ],
+      "date": "2026-12-13",
+      "document": "reviews/awesome-chatgpt-trading/2026-12-13-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "README and LICENSE were screened; implementation, tests, runtime, model/provider behavior and paper-trading execution were not audited.",
       "supersedes": null
     }
   ],
