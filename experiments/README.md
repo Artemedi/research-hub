@@ -313,6 +313,7 @@
 - [sequential-diagnosis-language-models/2026-12-13-cohort.sql](sequential-diagnosis-language-models/2026-12-13-cohort.sql)
 - [sequential-diagnosis-language-models/2026-12-13-collisions.py](sequential-diagnosis-language-models/2026-12-13-collisions.py)
 - [sequential-diagnosis-language-models/2026-12-13-cost.py](sequential-diagnosis-language-models/2026-12-13-cost.py)
+- [sequential-diagnosis-language-models/2026-12-13-coverage.py](sequential-diagnosis-language-models/2026-12-13-coverage.py)
 - [sequential-diagnosis-language-models/2026-12-13-cpu.py](sequential-diagnosis-language-models/2026-12-13-cpu.py)
 - [sequential-diagnosis-language-models/2026-12-13-joint.py](sequential-diagnosis-language-models/2026-12-13-joint.py)
 - [sequential-diagnosis-language-models/2026-12-13-stream.py](sequential-diagnosis-language-models/2026-12-13-stream.py)
