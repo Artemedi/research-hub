@@ -275,6 +275,7 @@
 - [research-portfolio/audit-micro.py](research-portfolio/audit-micro.py)
 - [research-portfolio/cloud-20261213/2026-12-13-589b593.json](research-portfolio/cloud-20261213/2026-12-13-589b593.json)
 - [research-portfolio/cloud-20261213/2026-12-13-6e4b871.json](research-portfolio/cloud-20261213/2026-12-13-6e4b871.json)
+- [research-portfolio/cloud-20261213/2026-12-13-adb9ef3.json](research-portfolio/cloud-20261213/2026-12-13-adb9ef3.json)
 - [research-portfolio/cloud-20261213/2026-12-13-c20d0c8.json](research-portfolio/cloud-20261213/2026-12-13-c20d0c8.json)
 - [research-portfolio/cloud-20261213/2026-12-13-regression.json](research-portfolio/cloud-20261213/2026-12-13-regression.json)
 - [research-portfolio/cloud-20261213/coverage.md](research-portfolio/cloud-20261213/coverage.md)
