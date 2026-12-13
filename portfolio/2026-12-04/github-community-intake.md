@@ -26,3 +26,10 @@ Pinned project-registry: [f77fdfc26494](https://github.com/Artemedi/project-regi
 - G3: сохранить результаты и hashes, отдельный reviewer, ограниченный verdict. Не переносить PASS на production.
 
 Все девять новых source-to-project экспериментов NOT_RUN; Chartli имеет прежние ограниченные эксперименты, новый follow-up NOT_RUN. Приоритет P1: Depthline, BigText, LemonSees, Awesome Codex Subagents и follow-up Chartli; порядок не является approval.
+
+### Awesome ChatGPT Trading (added 2026-12-13)
+
+- Source card: [Awesome ChatGPT Trading](../../studies/awesome-chatgpt-trading.md); pinned revision [7e7beae](https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233).
+- Priority: **P1 / intake-only**.
+- Possible target: **ТрейдАгент** (outside pinned project-registry; HYPOTHESIS, not an assessment).
+- Screened README and LICENSE only. Next gate: read implementation and tests, then pre-register offline dry-run A/B with frozen synthetic market data, independent Decimal oracle, fixed budget, explicit no-order assertion and artifact hashes. No integration or broker calls are authorized.
