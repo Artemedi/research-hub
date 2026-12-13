@@ -72,6 +72,7 @@
 - [bigtext/2026-12-13-reports.py](bigtext/2026-12-13-reports.py)
 - [bigtext/2026-12-13-sparse.rs](bigtext/2026-12-13-sparse.rs)
 - [bird-rl/2026-11-26-postgres-isolation-protocol.md](bird-rl/2026-11-26-postgres-isolation-protocol.md)
+- [bird-rl/2026-12-13-clones.sh](bird-rl/2026-12-13-clones.sh)
 - [bird-rl/postgres-isolation.py](bird-rl/postgres-isolation.py)
 - [bk006-open-steps/fingerprint-fixture.sh](bk006-open-steps/fingerprint-fixture.sh)
 - [bk011-simurg/check-fixture.py](bk011-simurg/check-fixture.py)

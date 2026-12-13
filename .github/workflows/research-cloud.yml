@@ -262,3 +262,14 @@ jobs:
           podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
             --security-opt=no-new-privileges --pids-limit=64 --memory=1g --cpus=1 --timeout=60 \
             -v "$lab:/lab:ro" "$image" python3 -B /lab/2026-12-13-window.py
+      - name: PostgreSQL synthetic trajectory isolation
+        run: |
+          set -euo pipefail
+          image=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+          podman pull "$image"
+          for repeat in 1 2; do
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
+              --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
+              -v "$PWD/experiments/bird-rl/2026-12-13-clones.sh:/check.sh:ro" "$image" /check.sh
+          done
