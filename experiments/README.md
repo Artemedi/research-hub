@@ -316,6 +316,7 @@
 - [sequential-diagnosis-language-models/2026-12-13-coverage.py](sequential-diagnosis-language-models/2026-12-13-coverage.py)
 - [sequential-diagnosis-language-models/2026-12-13-cpu.py](sequential-diagnosis-language-models/2026-12-13-cpu.py)
 - [sequential-diagnosis-language-models/2026-12-13-joint.py](sequential-diagnosis-language-models/2026-12-13-joint.py)
+- [sequential-diagnosis-language-models/2026-12-13-rotation.py](sequential-diagnosis-language-models/2026-12-13-rotation.py)
 - [sequential-diagnosis-language-models/2026-12-13-stream.py](sequential-diagnosis-language-models/2026-12-13-stream.py)
 - [sequential-diagnosis-language-models/2026-12-13-window-oracle.json](sequential-diagnosis-language-models/2026-12-13-window-oracle.json)
 - [sequential-diagnosis-language-models/2026-12-13-windows.py](sequential-diagnosis-language-models/2026-12-13-windows.py)
