@@ -144,6 +144,7 @@
 - [goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance-protocol.md](goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance-protocol.md)
 - [goal-aware-dynamic-collaboration/dependency-acceptance.mjs](goal-aware-dynamic-collaboration/dependency-acceptance.mjs)
 - [google-antigravity/lifecycle-probe.py](google-antigravity/lifecycle-probe.py)
+- [google-skills/2026-12-13-metrics.py](google-skills/2026-12-13-metrics.py)
 - [gshell/arm_test.go](gshell/arm_test.go)
 - [gshell/audit_test.go](gshell/audit_test.go)
 - [gshell/engine-protocol.md](gshell/engine-protocol.md)
