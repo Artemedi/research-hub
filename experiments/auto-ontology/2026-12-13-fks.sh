@@ -42,6 +42,19 @@ fp=$(comm -13 /tmp/expected /tmp/unique | wc -l)
 fn=$(comm -23 /tmp/expected /tmp/unique | wc -l)
 echo "EVIDENCE FKS tables=24 expected=24 catalog=24 tp=$tp fp=$fp fn=$fn raw=$(wc -l < /tmp/observed)"
 # This is a defect reproduction, never an acceptance of incorrect output.
-[[ $tp = 18 && $fp = 12 && $fn = 6 ]]
+[[ $tp = 18 && $fp = 18 && $fn = 6 ]]
 [[ $(comm -13 /tmp/expected /tmp/unique | grep -Fc '|pair|') = 12 ]]
 [[ $(comm -23 /tmp/expected /tmp/unique | grep -Fc '|other|') = 6 ]]
+# Identical constraint names in adjacent schemas must not resolve to a local parent.
+for n in {0..5}; do
+  grep -Fxq "s$n|other|parent|s$n|base|id" /tmp/unique
+  grep -Fxq "s$n|pair|a|s$n|base|part" /tmp/unique
+  grep -Fxq "s$n|pair|b|s$n|base|id" /tmp/unique
+  sql postgres "ALTER TABLE s$n.other RENAME CONSTRAINT other_parent_fkey TO unique_parent_$n"
+done
+# Rename only the constraints. The six cross-schema misses should remain.
+psql -X -v ON_ERROR_STOP=1 -Atq -d postgres -f /author.sql | sort -u > /tmp/renamed
+grep -Fv '|other|' /tmp/unique > /tmp/without_local_alias
+[[ $(cat /tmp/renamed) = "$(cat /tmp/without_local_alias)" ]]
+[[ $(comm -23 /tmp/expected /tmp/renamed | wc -l) = 6 ]]
+echo "EVIDENCE FKS unique_names tp=18 fp=12 fn=6 removed_local_aliases=6"
