@@ -86,6 +86,9 @@ jobs:
           git -C "$lab" fetch --no-tags --depth=1 https://github.com/NVIDIA/auto-ontology.git fc43a82600e18b19d159c52023f54f5572f537ac
           test "$(git -C "$lab" rev-parse FETCH_HEAD:auto_ontology)" = 342a8b105c379f0b20ca7bf551eb37884ed82495
           git -C "$lab" checkout FETCH_HEAD -- auto_ontology
+          connector="$lab/auto_ontology/connectors/postgres.py"
+          echo "5148523a993cbc8a28c710a903be3c7b793c006a8cb0fd8e418c7af85ec8ad70  $connector" | sha256sum -c -
+          sed -n '274,290p' "$connector" > "$RUNNER_TEMP/author.sql"
           build=$(mktemp -d)
           cp experiments/auto-ontology/2026-12-13-wheels.txt "$build/wheels.txt"
           printf '%s\n' 'FROM docker.io/library/python:3.12-slim' 'COPY wheels.txt /wheels.txt' 'RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r /wheels.txt' > "$build/Containerfile"
@@ -362,3 +365,12 @@ jobs:
             --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
             --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
             -v "$PWD/experiments/database-agent-observability/2026-12-13-blocking.sh:/check.sh:ro" "$image" /check.sh
+      - name: Auto Ontology PostgreSQL foreign key accuracy and defect reproduction
+        run: |
+          set -euo pipefail
+          image=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
+            --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
+            -v "$RUNNER_TEMP/author.sql:/author.sql:ro" \
+            -v "$PWD/experiments/auto-ontology/2026-12-13-fks.sh:/check.sh:ro" "$image" /check.sh

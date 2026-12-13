@@ -65,6 +65,7 @@
 - [anthropic-agent-automations/source-bookmarks.py](anthropic-agent-automations/source-bookmarks.py)
 - [auto-ontology/2026-11-26-wiki-pg-semantic-selectors-protocol.md](auto-ontology/2026-11-26-wiki-pg-semantic-selectors-protocol.md)
 - [auto-ontology/2026-12-13-catalog.py](auto-ontology/2026-12-13-catalog.py)
+- [auto-ontology/2026-12-13-fks.sh](auto-ontology/2026-12-13-fks.sh)
 - [auto-ontology/2026-12-13-wheels.txt](auto-ontology/2026-12-13-wheels.txt)
 - [auto-ontology/wiki-pg-semantic-selectors.py](auto-ontology/wiki-pg-semantic-selectors.py)
 - [behavior-beyond-text/2026-11-26-effect-oracle-protocol.md](behavior-beyond-text/2026-11-26-effect-oracle-protocol.md)
