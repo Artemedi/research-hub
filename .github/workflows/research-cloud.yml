@@ -29,3 +29,14 @@ jobs:
           node --test scripts/check.test.mjs scripts/entity-model.test.mjs scripts/document-assessment.test.mjs scripts/private-tmux.test.mjs
       - name: Qualify rootless isolation using a synthetic probe only
         run: bash scripts/qualify-research-runner.sh
+      - name: KVSET pinned author replay with a frozen reference
+        run: |
+          set -euo pipefail
+          echo '0c1b4f5f0f1dd40619304acf70f2646ac281fa8c19581b3d0c3145e927389673  experiments/kvset/cloud-20261213/reference.json' | sha256sum -c -
+          source_dir=$(mktemp -d)
+          git init -q "$source_dir"
+          git -C "$source_dir" fetch --no-tags --depth=1 https://github.com/llc-kc/kv_cache_capacity_estimator.git fab8ac99017e4ca6f22c811ee874b72a2e1a7296
+          git -C "$source_dir" switch --detach FETCH_HEAD
+          podman pull docker.io/library/python:3.12-slim
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          python3 experiments/kvset/cloud-20261213/replay.py "$source_dir" "$image"

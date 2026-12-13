@@ -1,0 +1,132 @@
+{
+  "baseline": {
+    "sha256": "dd7667f059678e4d52f2c85de27cb3d8362db0addfe2ed728126c73c2796542e",
+    "width": 1,
+    "capacity": 60,
+    "expected": [
+      0,
+      0,
+      6
+    ]
+  },
+  "candidate": {
+    "sha256": "8c21a5a8323eaa16f15ded24ec4f3c627c7d4fe24ec88e56c440f344274c0a4c",
+    "width": 1,
+    "capacity": 60,
+    "expected": [
+      2,
+      2,
+      4
+    ]
+  },
+  "eviction": {
+    "sha256": "678f4d71b546262d845257e69dbf70482f3e6a3e54f2f72d8ba59a223d0ce2c0",
+    "width": 1,
+    "capacity": 20,
+    "expected": [
+      0,
+      0,
+      6
+    ]
+  },
+  "exact-fit": {
+    "sha256": "678f4d71b546262d845257e69dbf70482f3e6a3e54f2f72d8ba59a223d0ce2c0",
+    "width": 1,
+    "capacity": 30,
+    "expected": [
+      3,
+      3,
+      3
+    ]
+  },
+  "partial": {
+    "sha256": "00768869deb3748d1d80444825ac24c7e532aa8f3229a6a5eb3b9b5407400723",
+    "width": 2,
+    "capacity": 20,
+    "expected": [
+      1,
+      1,
+      1
+    ]
+  },
+  "grid-1-1": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 1,
+    "capacity": 10,
+    "expected": [
+      0,
+      0,
+      648
+    ]
+  },
+  "grid-1-3": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 1,
+    "capacity": 30,
+    "expected": [
+      0,
+      0,
+      648
+    ]
+  },
+  "grid-1-6": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 1,
+    "capacity": 60,
+    "expected": [
+      414,
+      414,
+      234
+    ]
+  },
+  "grid-1-12": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 1,
+    "capacity": 120,
+    "expected": [
+      420,
+      420,
+      228
+    ]
+  },
+  "grid-2-1": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 2,
+    "capacity": 20,
+    "expected": [
+      0,
+      0,
+      324
+    ]
+  },
+  "grid-2-3": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 2,
+    "capacity": 60,
+    "expected": [
+      147,
+      147,
+      177
+    ]
+  },
+  "grid-2-6": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 2,
+    "capacity": 120,
+    "expected": [
+      150,
+      150,
+      174
+    ]
+  },
+  "grid-2-12": {
+    "sha256": "09dfaa53b1051528a2f880c5f661b6522dd5e970eb3ca8b5666ef32230f555c5",
+    "width": 2,
+    "capacity": 240,
+    "expected": [
+      156,
+      156,
+      168
+    ]
+  }
+}
