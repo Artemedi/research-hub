@@ -410,3 +410,13 @@ jobs:
             --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
             -v "$PWD/experiments/sequential-diagnosis-language-models/2026-12-13-joint.py:/joint.py:ro" \
             "$image" python3 -B /joint.py
+      - name: Synthetic joint Query Store projection and compression cost
+        run: |
+          set -euo pipefail
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          echo "EVIDENCE QSCOST image $image"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=1g --cpus=1 --timeout=120 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=192m,mode=1777 \
+            -v "$PWD/experiments/sequential-diagnosis-language-models/2026-12-13-cost.py:/cost.py:ro" \
+            "$image" python3 -B /cost.py
