@@ -402,3 +402,11 @@ jobs:
             --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
             -v "$PWD/experiments/sequential-diagnosis-language-models/2026-12-13-collisions.py:/pairs.py:ro" \
             "$image" python3 -B /pairs.py
+      - name: Query Store totals by plan versus totals by window
+        run: |
+          set -euo pipefail
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
+            -v "$PWD/experiments/sequential-diagnosis-language-models/2026-12-13-joint.py:/joint.py:ro" \
+            "$image" python3 -B /joint.py

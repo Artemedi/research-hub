@@ -309,6 +309,7 @@
 - [rrsi/anchored-citations.py](rrsi/anchored-citations.py)
 - [sequential-diagnosis-language-models/2026-12-13-collisions.py](sequential-diagnosis-language-models/2026-12-13-collisions.py)
 - [sequential-diagnosis-language-models/2026-12-13-cpu.py](sequential-diagnosis-language-models/2026-12-13-cpu.py)
+- [sequential-diagnosis-language-models/2026-12-13-joint.py](sequential-diagnosis-language-models/2026-12-13-joint.py)
 - [sequential-diagnosis-language-models/2026-12-13-window-oracle.json](sequential-diagnosis-language-models/2026-12-13-window-oracle.json)
 - [sequential-diagnosis-language-models/2026-12-13-windows.py](sequential-diagnosis-language-models/2026-12-13-windows.py)
 - [silent-cue-loss/2026-11-25-pdf-cue-ab.py](silent-cue-loss/2026-11-25-pdf-cue-ab.py)
