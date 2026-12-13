@@ -84,6 +84,7 @@
 - [chartli/2026-11-07-svg-fixtures.mts](chartli/2026-11-07-svg-fixtures.mts)
 - [chartli/2026-11-07-svg-oracle.py](chartli/2026-11-07-svg-oracle.py)
 - [chartli/2026-11-26-numeric-table-oracle-protocol.md](chartli/2026-11-26-numeric-table-oracle-protocol.md)
+- [chartli/cloud-20261213/check.mjs](chartli/cloud-20261213/check.mjs)
 - [chartli/numeric-table-oracle.py](chartli/numeric-table-oracle.py)
 - [chartli/render-numeric-fixtures.mjs](chartli/render-numeric-fixtures.mjs)
 - [concordat/2026-11-26-approval-binding-protocol.md](concordat/2026-11-26-approval-binding-protocol.md)
