@@ -58,3 +58,23 @@ jobs:
               --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
               -v "$lab:/lab:ro" "$image" node --import /lab/check.mjs /lab/validated.mjs
           done
+      - name: Check SIMURG against pairwise AUROC
+        run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          git init -q "$lab"
+          git -C "$lab" fetch --no-tags --depth=1 https://github.com/doofzoff/SIMURG.git 2831a92359cdaf1b38cc14f55e74251e09a91e0b
+          test "$(git -C "$lab" rev-parse FETCH_HEAD:src)" = 32fc84a43e640284ca634708a3a70ae1975e4884
+          git -C "$lab" checkout FETCH_HEAD -- src
+          build=$(mktemp -d)
+          printf '%s\n' 'FROM docker.io/library/python:3.12-slim' 'RUN pip install --no-cache-dir --only-binary=:all: numpy==2.3.5' > "$build/Containerfile"
+          podman build -t localhost/simurg-test "$build"
+          image=$(podman image inspect --format '{{.Id}}' localhost/simurg-test)
+          echo "SIMURG image $image"
+          cp experiments/simurg/2026-12-13-auroc.py "$lab/src/check.py"
+          for seed in 1 42; do
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
+              -e PYTHONHASHSEED="$seed" -e OPENBLAS_NUM_THREADS=1 -v "$lab/src:/lab:ro" \
+              "$image" python3 -B /lab/check.py
+          done

@@ -287,6 +287,7 @@
 - [silent-cue-loss/wiki-pg-markdown-cues.py](silent-cue-loss/wiki-pg-markdown-cues.py)
 - [simurg/2026-11-07-hash-stability.py](simurg/2026-11-07-hash-stability.py)
 - [simurg/2026-11-07-hash-worker.py](simurg/2026-11-07-hash-worker.py)
+- [simurg/2026-12-13-auroc.py](simurg/2026-12-13-auroc.py)
 - [static-library-hallucinations/2026-11-25-paper2project-pyright-ab.py](static-library-hallucinations/2026-11-25-paper2project-pyright-ab.py)
 - [static-library-hallucinations/2026-11-25-protocol.md](static-library-hallucinations/2026-11-25-protocol.md)
 - [tests/test_drag_evidence_gate.py](tests/test_drag_evidence_gate.py)
