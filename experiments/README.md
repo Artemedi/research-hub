@@ -273,6 +273,7 @@
 - [research-portfolio/2026-11-09-targeted-fit.py](research-portfolio/2026-11-09-targeted-fit.py)
 - [research-portfolio/2026-11-09-telegram-ack-fixture.py](research-portfolio/2026-11-09-telegram-ack-fixture.py)
 - [research-portfolio/audit-micro.py](research-portfolio/audit-micro.py)
+- [research-portfolio/cloud-20261213/2026-12-13-2eaa32b.json](research-portfolio/cloud-20261213/2026-12-13-2eaa32b.json)
 - [research-portfolio/cloud-20261213/2026-12-13-589b593.json](research-portfolio/cloud-20261213/2026-12-13-589b593.json)
 - [research-portfolio/cloud-20261213/2026-12-13-6e4b871.json](research-portfolio/cloud-20261213/2026-12-13-6e4b871.json)
 - [research-portfolio/cloud-20261213/2026-12-13-adb9ef3.json](research-portfolio/cloud-20261213/2026-12-13-adb9ef3.json)

@@ -1,0 +1,24 @@
+{
+  "project": "sequential-rca",
+  "project_revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+  "workflow_revision": "2eaa32bfa616a1d272a55383a2136a46babef685",
+  "execution_run": 49154083285,
+  "checks_run": 49154083198,
+  "project_tests": {
+    "3.11": 235,
+    "3.14": 235
+  },
+  "paired_reference_sha256": "f8bce0993fdf1376180c66f521495cb4a1fa280d0f78aa90512e5999c02b857d",
+  "cpu_harness": "fe55d1205be21a98e2df653caf34b33c14d5d106",
+  "cpu_harness_sha256": "866dc61b90e40bd31774ed7f5ed4fb9a9f35f57c97525e58231e007e6835e652",
+  "scope": "Scripted replies on synthetic incidents. No external model, expert adjudication or production database. Each A3 row compares unverified reuse to source verification. Repetitions share fixtures.",
+  "selected_log_lines": [
+    "SYNTHETIC rootfs=ro caps=empty no_new_privs=1 interfaces=lo",
+    "Python image 9d7e0f964ba1348eed5805424131844dd261277ec623f70cf9adbebcf3e08cac",
+    "EVIDENCE RCA 20 40 2",
+    "EVIDENCE DIAG ([Counter({'false': 30, 'correct': 10}), Counter({'abstain': 25, 'correct': 15})], [0, 35])",
+    "EVIDENCE CASCADE 0 errors [30, 0] reuse [60, 15] p95_ns 722704 748376 within_budget True external_tokens 0",
+    "EVIDENCE CASCADE 1 errors [30, 0] reuse [60, 15] p95_ns 714090 725590 within_budget True external_tokens 0",
+    "EVIDENCE CASCADE 2 errors [30, 0] reuse [60, 15] p95_ns 1106562 1157993 within_budget True external_tokens 0"
+  ]
+}
