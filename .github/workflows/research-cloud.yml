@@ -97,3 +97,19 @@ jobs:
             --security-opt=no-new-privileges --pids-limit=64 --memory=768m --cpus=1 --timeout=60 \
             -e OPENBLAS_NUM_THREADS=1 -v "$lab/auto_ontology:/lab/auto_ontology:ro" \
             -v "$lab/check.py:/lab/check.py:ro" "$image" python3 -B /lab/check.py
+      - name: Compare Understand Anything SQLParser with in-memory SQLite
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/Egonex-AI/Understand-Anything.git 4e6d3299017a7432da15957874992837a315c5b4
+          git -C "$repo" show 4e6d3299017a7432da15957874992837a315c5b4:understand-anything-plugin/packages/core/src/plugins/parsers/sql-parser.ts > "$lab/sql-parser.ts"
+          echo "52b24eb14aa42684cb50f48d8e3172f11a0f298f4a3603c539da33f4bfd95cf0  $lab/sql-parser.ts" | sha256sum -c -
+          cp experiments/understand-anything/2026-12-13-schema.mjs "$lab/check.mjs"
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/node:24-slim)
+          for repeat in 1 2; do
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
+              -v "$lab:/lab:ro" "$image" node /lab/check.mjs
+          done

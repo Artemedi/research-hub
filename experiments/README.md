@@ -296,6 +296,7 @@
 - [toolgrad/2026-11-26-paper2project-chain-evidence-protocol.md](toolgrad/2026-11-26-paper2project-chain-evidence-protocol.md)
 - [toolgrad/paper2project-chain-evidence.py](toolgrad/paper2project-chain-evidence.py)
 - [understand-anything/2026-11-08-viewer-symlink-probe.mjs](understand-anything/2026-11-08-viewer-symlink-probe.mjs)
+- [understand-anything/2026-12-13-schema.mjs](understand-anything/2026-12-13-schema.mjs)
 - [vercel-agent-desktop/2026-11-26-toolkit-observation-protocol.md](vercel-agent-desktop/2026-11-26-toolkit-observation-protocol.md)
 - [vercel-agent-desktop/Dockerfile](vercel-agent-desktop/Dockerfile)
 - [vercel-agent-desktop/electron-fixture.cjs](vercel-agent-desktop/electron-fixture.cjs)

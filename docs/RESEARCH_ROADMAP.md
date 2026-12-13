@@ -93,3 +93,9 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 ## Auto Ontology · перенос метаданных
 
 [Оригинал Apache-2.0](https://github.com/NVIDIA/auto-ontology/blob/fc43a82600e18b19d159c52023f54f5572f537ac/auto_ontology/catalog/normalize.py). [Синтетический тест](../experiments/auto-ontology/2026-12-13-catalog.py) использует хэши колёс из uv.lock. Для akuz-schema-inventory проверяем различение одноимённых таблиц в двух схемах и четырёх столбцов в двух порядках. Для akuz-optimizer-twin важно разделить NO, YES и неизвестность. Три недопустимых маркера должны приводить к ошибке. Проверка не подключается к БД. Для Wiki_PG отдельно нужны проверка поиска по схеме и сравнение точности ответов.
+
+[Auto Ontology · 296779c](https://github.com/Artemedi/research-hub/actions/runs/49143065166) — два идентификатора таблиц сохранены, четыре столбца совпали в обоих порядках. Все три ошибочных маркера отвергнуты. В этой узкой проверке нормализатор годится для подготовки синтетического каталога. Не проверены реальные коннекторы, перенос данных в граф и точность text-to-SQL.
+
+## Understand Anything · сверка с SQLite
+
+[SQLParser автора](https://github.com/Egonex-AI/Understand-Anything/blob/4e6d3299017a7432da15957874992837a315c5b4/understand-anything-plugin/packages/core/src/plugins/parsers/sql-parser.ts), MIT. [Стенд](../experiments/understand-anything/2026-12-13-schema.mjs) сравнивает наборы объектов и столбцов с sqlite_schema и pragma_table_info в памяти. Для akuz-schema-inventory неприемлемы пропуски и вымышленные объекты. Сравнить четыре базовых и три граничных сценария в двух контейнерах. Гипотеза о дефекте — фильтр по началу имени отбросит keyword и checksum, а комментарий и строковый литерал дадут лишние определения. Проверка не оценивает PostgreSQL, полноту графа документации MyWiki или dsh-team-context.
