@@ -113,3 +113,21 @@ jobs:
               --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
               -v "$lab:/lab:ro" "$image" node /lab/check.mjs
           done
+      - name: Compare Open Steps with actual file digests
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/kharmanskyi/open-steps.git 4fa744ba8ea06ccf128a39853824c46ac391dd00
+          git -C "$repo" show 4fa744ba8ea06ccf128a39853824c46ac391dd00:hooks/fingerprint.sh > "$lab/fingerprint.sh"
+          echo "0433d8ed704260668a3974c6c9eee85949fef3feb01b0b17a2813b62f4f8bb0b  $lab/fingerprint.sh" | sha256sum -c -
+          cp experiments/open-steps/2026-12-13-fingerprint.sh "$lab/check.sh"
+          podman pull docker.io/library/buildpack-deps:bookworm-scm
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/buildpack-deps:bookworm-scm)
+          echo "Open Steps image $image"
+          for repeat in 1 2; do
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
+              --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m -v "$lab:/lab:ro" "$image" bash /lab/check.sh
+          done

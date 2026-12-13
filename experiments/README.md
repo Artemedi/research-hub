@@ -208,6 +208,7 @@
 - [model-adaptive-harness-engineering/DESIGN-DRAFT.md](model-adaptive-harness-engineering/DESIGN-DRAFT.md)
 - [model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json](model-adaptive-harness-engineering/MAHE-H2-CORPUS-MANIFEST.json)
 - [model-adaptive-harness-engineering/MAHE-H2-PRE-DISPATCH-ADDENDUM.md](model-adaptive-harness-engineering/MAHE-H2-PRE-DISPATCH-ADDENDUM.md)
+- [open-steps/2026-12-13-fingerprint.sh](open-steps/2026-12-13-fingerprint.sh)
 - [paper2agent/2026-11-25-paper2project-qualified-handoff-protocol.md](paper2agent/2026-11-25-paper2project-qualified-handoff-protocol.md)
 - [paper2agent/paper2project-qualified-handoff.py](paper2agent/paper2project-qualified-handoff.py)
 - [pgbot/2026-11-25-wiki-pg-lock-evidence-protocol.md](pgbot/2026-11-25-wiki-pg-lock-evidence-protocol.md)

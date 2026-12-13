@@ -99,3 +99,9 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 ## Understand Anything · сверка с SQLite
 
 [SQLParser автора](https://github.com/Egonex-AI/Understand-Anything/blob/4e6d3299017a7432da15957874992837a315c5b4/understand-anything-plugin/packages/core/src/plugins/parsers/sql-parser.ts), MIT. [Стенд](../experiments/understand-anything/2026-12-13-schema.mjs) сравнивает наборы объектов и столбцов с sqlite_schema и pragma_table_info в памяти. Для akuz-schema-inventory неприемлемы пропуски и вымышленные объекты. Сравнить четыре базовых и три граничных сценария в двух контейнерах. Гипотеза о дефекте — фильтр по началу имени отбросит keyword и checksum, а комментарий и строковый литерал дадут лишние определения. Проверка не оценивает PostgreSQL, полноту графа документации MyWiki или dsh-team-context.
+
+[SQLParser · 1915d42](https://github.com/Artemedi/research-hub/actions/runs/49143245587) — в обоих повторах четыре контроля совпали с SQLite. Потеряны два столбца keyword и checksum. Появились таблица из комментария и представление из строкового литерала. Для akuz-schema-inventory опровергнута пригодность парсера как единственного источника инвентаризации на этих DDL. Проверять результат по системному каталогу.
+
+## Open Steps · обнаружение повторных правок
+
+[Авторский fingerprint.sh](https://github.com/kharmanskyi/open-steps/blob/4fa744ba8ea06ccf128a39853824c46ac391dd00/hooks/fingerprint.sh), MIT. [Стенд](../experiments/open-steps/2026-12-13-fingerprint.sh) сравнивает сигнал с SHA-256 файлов в одноразовом Git-репозитории. Два запуска, шесть переходов. Для agent-config, agent-skills и dsh-team-context автоматический отчёт по изменению файлов требует обнаружения повторных правок до добавления в индекс. Ожидается пропуск повторного изменения нового файла. Качество текста отчётов здесь не проверяется.
