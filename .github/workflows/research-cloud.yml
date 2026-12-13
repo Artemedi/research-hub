@@ -177,3 +177,40 @@ jobs:
           git init -q "$repo"
           git -C "$repo" fetch --no-tags --depth=1 https://github.com/erkinbek/bigtext.git afd30a7f8fd2e593bbd074981e46c8034dd0a2d2
           python3 experiments/bigtext/2026-12-13-reports.py "$repo"
+      - name: BigText original file module with synthetic sparse data
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          build=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/erkinbek/bigtext.git afd30a7f8fd2e593bbd074981e46c8034dd0a2d2
+          git -C "$repo" archive FETCH_HEAD src/file.rs src/jobs.rs | tar -x -C "$lab"
+          echo "981e63427429084eeba70cc758e589edeb1b0321bca0c4603fff09d314e2c470  $lab/src/file.rs" | sha256sum -c -
+          echo "ce99cf17ea8571143a7500af4f86d326fd3ee09271c7d57a6763120726b5417c  $lab/src/jobs.rs" | sha256sum -c -
+          cp experiments/bigtext/2026-12-13-sparse.rs "$lab/src/main.rs"
+          cat > "$build/Cargo.toml" <<'MANIFEST'
+          [package]
+          name = "sparse-check"
+          version = "0.1.0"
+          edition = "2021"
+          [dependencies]
+          libc = "=0.2.191"
+          memmap2 = "=0.9.12"
+          MANIFEST
+          cat > "$build/Containerfile" <<'BUILD'
+          FROM docker.io/library/rust:1-slim-bookworm
+          WORKDIR /lab
+          COPY Cargo.toml .
+          RUN mkdir src && touch src/main.rs && cargo fetch && \
+              grep -q 65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a Cargo.lock && \
+              grep -q 6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157 Cargo.lock
+          BUILD
+          podman build -t localhost/sparse-test "$build"
+          image=$(podman image inspect --format '{{.Id}}' localhost/sparse-test)
+          echo "BigText image $image"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=150 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=384m,exec --tmpfs /data:rw,nosuid,nodev,noexec,size=32m \
+            -v "$lab/src:/lab/src:ro" -e CARGO_TARGET_DIR=/tmp/target "$image" \
+            sh -ec 'cp -r "$CARGO_HOME/registry" /tmp/registry; CARGO_HOME=/tmp cargo run --frozen'
