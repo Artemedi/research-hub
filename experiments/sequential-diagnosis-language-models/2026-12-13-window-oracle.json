@@ -1,0 +1,30 @@
+{
+  "scope": "Authored SQL Server counterfactuals, no DBA adjudication. Two equal half-open windows [0,20) and [20,40). Target query 1. Top 1 per measure unless stated.",
+  "columns": ["case", "expected", "inclusion_after"],
+  "cases": [
+    ["stable", "unchanged", "both"],
+    ["reordered", "unchanged", "both"],
+    ["volume", "volume", "both"],
+    ["mix", "mix", "both"],
+    ["cost", "cost", "both"],
+    ["new_id_same_count", "plan_set_changed", "both"],
+    ["added", "plan_set_changed", "both"],
+    ["retired", "plan_set_changed", "both"],
+    ["partial_left", "window_unknown", "both"],
+    ["active_right", "window_unknown", "both"],
+    ["gap", "window_unknown", "both"],
+    ["overlap", "window_unknown", "both"],
+    ["missing_detail", "totals_mismatch", "both"],
+    ["other_query", "scope_unknown", "both"],
+    ["mixed_execution_types", "type_unknown", "both"],
+    ["cpu_only", "cost", "cpu"],
+    ["exec_only", "volume", "exec"],
+    ["evicted_after", "not_selected", "neither"],
+    ["evicted_before", "not_selected", "both"],
+    ["boundary_tie", "rank_uncertain", "tie"],
+    ["no_manifest", "window_unknown", "both"],
+    ["summary_only", "no_plan_detail", "both"],
+    ["combined", "multiple_factors", "both"],
+    ["partial_and_evicted", "not_selected", "neither"]
+  ]
+}
