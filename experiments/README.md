@@ -196,6 +196,7 @@
 - [kvtether/2026-11-07-event-oracle.py](kvtether/2026-11-07-event-oracle.py)
 - [kvtether/2026-11-07-event-order.mjs](kvtether/2026-11-07-event-order.mjs)
 - [kvtether/2026-11-27-deepseek-cache-observation-protocol.md](kvtether/2026-11-27-deepseek-cache-observation-protocol.md)
+- [kvtether/2026-12-13-coverage.py](kvtether/2026-12-13-coverage.py)
 - [kvtether/deepseek-cache-observation.mjs](kvtether/deepseek-cache-observation.mjs)
 - [lago/2026-11-27-option-admission-protocol.md](lago/2026-11-27-option-admission-protocol.md)
 - [lago/option-admission.mjs](lago/option-admission.mjs)
