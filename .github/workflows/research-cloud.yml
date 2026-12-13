@@ -229,3 +229,13 @@ jobs:
           podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
             --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m -v "$lab:/lab:ro" "$image" python3 -B /lab/check.py
+      - name: Agent Error Dataset synthetic replay and coverage mutations
+        run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          cp experiments/agent-error-dataset/{2026-11-08-checkpoint-replay-ab.py,2026-11-08-independent-oracle.py,2026-12-13-coverage.py} "$lab/"
+          cp data/results/agent-error-dataset/2026-11-08-checkpoint-replay-ab.json "$lab/reference.json"
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
+            -v "$lab:/lab/replay:ro" "$image" python3 -B /lab/replay/2026-12-13-coverage.py

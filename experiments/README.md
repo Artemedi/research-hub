@@ -43,6 +43,7 @@
 - [agent-error-dataset/2026-11-08-checkpoint-replay-ab.py](agent-error-dataset/2026-11-08-checkpoint-replay-ab.py)
 - [agent-error-dataset/2026-11-08-independent-oracle.py](agent-error-dataset/2026-11-08-independent-oracle.py)
 - [agent-error-dataset/2026-11-25-wiki-pg-replay-protocol.md](agent-error-dataset/2026-11-25-wiki-pg-replay-protocol.md)
+- [agent-error-dataset/2026-12-13-coverage.py](agent-error-dataset/2026-12-13-coverage.py)
 - [agent-error-dataset/wiki-pg-paired-replay.py](agent-error-dataset/wiki-pg-paired-replay.py)
 - [agent-mosaic/2026-11-07-composite-gate-oracle.py](agent-mosaic/2026-11-07-composite-gate-oracle.py)
 - [agent-mosaic/2026-11-07-composite-gate.py](agent-mosaic/2026-11-07-composite-gate.py)
