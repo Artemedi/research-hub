@@ -131,3 +131,24 @@ jobs:
               --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=60 \
               --tmpfs /tmp:rw,noexec,nosuid,nodev,size=32m -v "$lab:/lab:ro" "$image" bash /lab/check.sh
           done
+      - name: Check pgbot counters and PostgreSQL JSON stream boundaries
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/pgrundev/pgbot.git 826531fefd7d13b4381327acd4cce5be98bd71eb
+          test "$(git -C "$repo" rev-parse FETCH_HEAD:internal/rate)" = 339cbec2d844b0ecd091b04cd55fdb5428ad7978
+          test "$(git -C "$repo" rev-parse FETCH_HEAD:internal/pglog)" = a57f60ecd65bb6f712fd3f5f2092bc40109a7da6
+          git -C "$repo" archive FETCH_HEAD internal/rate internal/pglog/{parse,parse_test,pglog}.go | tar -x -C "$lab"
+          printf 'module github.com/pgrundev/pgbot\n\ngo 1.27\n' > "$lab/go.mod"
+          cp experiments/pgbot/2026-12-13-stream_test.go "$lab/stream_test.go"
+          gofmt -w "$lab/stream_test.go"
+          podman pull docker.io/library/golang:1.27.3
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/golang:1.27.3)
+          echo "pgbot image $image"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=96 --memory=1536m --cpus=2 --timeout=210 \
+            --tmpfs /tmp:rw,nosuid,nodev,size=768m,exec -e GOPROXY=off -e GOTOOLCHAIN=local \
+            -e GOCACHE=/tmp/cache -e CGO_ENABLED=0 -e GOMAXPROCS=2 -v "$lab:/lab:ro" -w /lab \
+            "$image" go test -v -count=2 ./...

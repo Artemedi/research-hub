@@ -212,6 +212,7 @@
 - [paper2agent/2026-11-25-paper2project-qualified-handoff-protocol.md](paper2agent/2026-11-25-paper2project-qualified-handoff-protocol.md)
 - [paper2agent/paper2project-qualified-handoff.py](paper2agent/paper2project-qualified-handoff.py)
 - [pgbot/2026-11-25-wiki-pg-lock-evidence-protocol.md](pgbot/2026-11-25-wiki-pg-lock-evidence-protocol.md)
+- [pgbot/2026-12-13-stream_test.go](pgbot/2026-12-13-stream_test.go)
 - [pgbot/wiki-pg-lock-evidence.py](pgbot/wiki-pg-lock-evidence.py)
 - [postgresql-19-ga-2026/2026-11-25-protocol.md](postgresql-19-ga-2026/2026-11-25-protocol.md)
 - [postgresql-19-ga-2026/2026-11-25-wiki-pg-settings-ab.py](postgresql-19-ga-2026/2026-11-25-wiki-pg-settings-ab.py)
