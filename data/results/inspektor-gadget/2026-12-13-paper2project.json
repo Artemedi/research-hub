@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "study_id": "inspektor-gadget",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-91af10b7099948a8",
+  "research_snapshot": "c700f467158eb443b071ac5cb91fbe40fde00a08b8ba5ab4d3303a8bd47c3e13",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "c2e0a11c2d0845890d98ef70e987d68bf470d38cfcee6d2b9233b7f8b2833af5",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (не указана в предоставленных снимках; требуется проверка по исходному репозиторию v0.57.0)",
+  "source_revision": "v0.57.0 (tag SHA 29d60de9f7924607784915533dd5f3cc0052ee1a)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: на изолированном непродуктивном Linux-стенде с контейнером PostgreSQL в rootless Podman использовать закреплённый бинарник Inspektor Gadget v0.57.0 и digest-закреплённый образ trace_exec с параметрами --verify-image, --allowed-gadgets, --pull never и фильтрацией через --filter.exec. Выполнить 5–10 рандомизированных A/B-прогонов (с трассировкой и без) на контролируемой нагрузке с известными событиями запуска/открытия файлов и отрицательными контролями. До сохранения на диск или передачи в диагностический контур выполнять строгую санитизацию JSON-вывода с удалением args, cwd, exepath, parent_exepath и file, проецируя только агрегированные счётчики и явные статусы полноты сбора (ok/degraded/unknown), с проверкой отсутствия остаточных BPF-ресурсов после завершения.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный контур состоит из: (1) внешнего генератора эталонной нагрузки, фиксирующего точное число ожидаемых запусков, PID, временные метки и отрицательные контроли независимо от eBPF; (2) базового прогона без трассировщика для сравнения времени выполнения, p95 latency, CPU, RAM и IO; (3) независимого состояния PostgreSQL через системные представления и маркеры запросов; (4) лексического контроля отсутствия чувствительных меток аргументов и путей в итоговых артефактах.",
+    "acceptance_criteria_ru": "1) Полнота и точность: 100% воспроизведение ожидаемых синтетических событий и 0 ложных срабатываний на отрицательных контролях во всех рандомизированных A/B-прогонах; 0 ошибок парсинга JSON и 0 потерянных событий ядра.\n2) Контракт статусов: пустой сбор, таймаут, несовпадение счётчиков или посторонние события переводятся в статус degraded или unknown, а не ok.\n3) Минимизация данных: 0 утечек сырых полей args, cwd, exepath, parent_exepath и file в сохранённых артефактах и импортируемых отчётах.\n4) Накладные расходы и очистка: зафиксированные метрики p95 latency, CPU, RAM, IO и счётчики BPF-карт укладываются в допустимый порог на непродуктивном стенде, а после завершения отсутствуют остаточные BPF-ссылки и карты.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_PODMAN_INPUTS: отсутствуют локальный checkout автора и офлайн-входы для Podman; также требуются локальная ОС-аутентификация для привилегированного eBPF и проверка реальной нагрузки PostgreSQL с санитизацией сырых JSON-полей.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования inspektor-gadget (v0.57.0) пройдена по всем трём проектам (wiki-pg, akuz, sequential-rca): цитаты дословны и подтверждают заявленные уровни релевантности, ограничения и пробелы в доказательствах изложены честно, приватные сведения PROJECT.md и локальные пути не раскрыты в публичных полях. Экспериментальные квитанции Podman отсутствуют (experiment_executed=false), поэтому verify_experiment=false; для wiki-pg установлен статус ANALYSIS_ONLY с add_backlink=true, для akuz и sequential-rca — NEEDS_PROJECT_EVIDENCE с add_backlink=false, итоговый статус — ANALYSIS_ONLY."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Условный кандидат для дополнительного наблюдаемого слоя системных событий: подтверждена совместимость штатного импорта со статусами полноты сбора на синтетических счётчиках, однако интеграция с реальной трассировкой PostgreSQL остаётся исследовательской гипотезой.",
+      "limitations_ru": "Подтверждён только синтетический перенос счётчиков и статусов сбора в локальный импорт; реальный формат вывода гаджета на нагрузке PostgreSQL, привязка событий ядра к конкретным запросам и PID, накладные расходы и гарантированная санитизация аргументов и путей при импорте не проверены.",
+      "next_test_ru": "На изолированном непродуктивном контейнере PostgreSQL выполнить рандомизированный A/B-прогон с закреплённым образом trace_exec, независимым оракулом нагрузки и проверкой удаления чувствительных полей до импорта в Wiki_PG."
+    },
+    {
+      "project_id": "AKUZ",
+      "p2p_project_id": "akuz",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Требуются дополнительные свидетельства: прямое применение для Windows MSSQL исключено, а гипотеза использования eBPF-событий для Linux/PostgreSQL не подкреплена подтверждённой точкой интеграции и замерами накладных расходов.",
+      "limitations_ru": "Инструмент неприменим к Windows MSSQL; для потенциальных Linux/PostgreSQL компонентов отсутствуют подтверждённая точка интеграции в исходном коде, тестовый контур, измерение накладных расходов и политика изоляции чувствительных данных процессов.",
+      "next_test_ru": "Подтвердить наличие и границы целевой Linux/PostgreSQL подсистемы в исходниках, после чего провести ограниченный по времени изолированный стендовый прогон с независимым оракулом событий без доступа к рабочим БД."
+    },
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Требуются дополнительные свидетельства: инструмент может рассматриваться только как офлайн-источник санитизированных системных событий для анализа инцидентов, но парсер, схема атрибуции и вклад в точность диагностики не проверены.",
+      "limitations_ru": "В кодовой базе не проверены схема входных событий, парсер трасс Inspektor Gadget, цепь причинно-следственной атрибуции и очистка чувствительных полей JSON-вывода; не доказано влияние eBPF-событий на точность RCA.",
+      "next_test_ru": "Определить допустимый формат санитизированного офлайн-артефакта событий и проверить в изолированном прогоне, повышает ли он точность атрибуции по сравнению с базовым набором свидетельств без утечки сырых аргументов."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

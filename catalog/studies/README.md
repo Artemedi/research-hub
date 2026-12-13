@@ -45,7 +45,7 @@
 - [Julia 1 — типизированная модель выбора](julia-1.md); project fit: PARTIAL.
 - [Karpathy AutoResearch и BK-034 — циклы и проверка](karpathy-autoresearch.md); project fit: PARTIAL.
 - [KVSET — The KV Cache Working Set](kvset.md); project fit: PARTIAL.
-- [KVTether — KV Cache Lifecycle Management in ReAct Agents](kvtether.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [KVTether — KV Cache Lifecycle Management in ReAct Agents](kvtether.md); project fit: PARTIAL.
 - [LAGO](lago.md); project fit: PARTIAL.
 - [Local Knowledge Graph — граф шагов рассуждения модели](local-knowledge-graph.md); project fit: PARTIAL.
 - [MAADBench — Multi-Agent Anomaly and Fault Benchmarks](maadbench.md); project fit: PARTIAL.
@@ -62,7 +62,7 @@
 - [pgbot — deterministic PostgreSQL diagnostics for AI agents](pgbot.md); project fit: PARTIAL.
 - [Poisoned Skills — Agent Markdown Config Injection](poisoned-skills.md); project fit: PARTIAL.
 - [POLAR](polar.md); project fit: PARTIAL.
-- [Random Attention — KV eviction for reasoning](random-attention.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [Random Attention — KV eviction for reasoning](random-attention.md); project fit: PARTIAL.
 - [REALM — Retrieval-Driven Memory Reconsolidation](realm.md); project fit: PARTIAL.
 - [ReCAP — Persistent Context Graphs for Memory Compaction](recap.md); project fit: PARTIAL.
 - [Red-Teaming Auto Mode](red-teaming-auto-mode.md); project fit: PARTIAL.
@@ -89,29 +89,29 @@
 - [Rethinking skills and prompts for GPT-6 Astra](gpt6-astra-skills-prompts.md); project fit: PARTIAL.
 - [Drift Inspector — Atomic Contribution Claims for Scientific Drift](drift-inspector.md); project fit: PARTIAL.
 - [NVIDIA Auto Ontology — Semantic Model for Relational Data](auto-ontology.md); project fit: PARTIAL.
-- [AvalancheBench — latent-world recovery and cascading analytical errors](avalanchebench.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [Scaling Adaptive Prompt Injection Attacks with Agent Swarms](adaptive-prompt-injection-swarms.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [GitHub Actions workflow-log secret scanning — public preview](github-actions-log-secret-scanning.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [AvalancheBench — latent-world recovery and cascading analytical errors](avalanchebench.md); project fit: PARTIAL.
+- [Scaling Adaptive Prompt Injection Attacks with Agent Swarms](adaptive-prompt-injection-swarms.md); project fit: PARTIAL.
+- [GitHub Actions workflow-log secret scanning — public preview](github-actions-log-secret-scanning.md); project fit: PARTIAL.
 - [JetStream — Generating Verified Query Accelerators for Existing Database Systems](jetstream.md); project fit: PARTIAL.
 - [Static Analysis Methods for Detection and Mitigation of Code Library Hallucinations](static-library-hallucinations.md); project fit: PARTIAL.
 - [Where LLM Agents Get Stuck Debugging Databases: Access More Than Reasoning](database-agent-observability.md); project fit: PARTIAL.
 - [ReA-Bench — Benchmarking Responsible Agent Auditing](rea-bench.md); project fit: PARTIAL.
 - [SPILLWAY — Separating Target Admission from Sanitization](spillway.md); project fit: PARTIAL.
-- [MobileProbe — Adaptive Security Evaluation of Mobile Agents](mobileprobe.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [TufaZip v2 — online Transformer lossless compression of enwik9](tufazip.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [MobileProbe — Adaptive Security Evaluation of Mobile Agents](mobileprobe.md); project fit: PARTIAL.
+- [TufaZip v2 — online Transformer lossless compression of enwik9](tufazip.md); project fit: PARTIAL.
 - [PostgreSQL 2026-11-12 minor maintenance releases](postgresql-2026-11-minor-releases.md); project fit: PARTIAL.
 - [PostgreSQL 19 GA — 2026-11-19](postgresql-19-ga-2026.md); project fit: PARTIAL.
 - [Google Antigravity — agent runtime and lifecycle control](google-antigravity.md); project fit: PARTIAL.
 - [gshell — remote execution, SFTP and Cloud Shell lifecycle](gshell.md); project fit: PARTIAL.
 - [Google Skills — проверка пяти инженерных навыков](google-skills.md); project fit: PARTIAL.
-- [Socktop — удалённый системный монитор](socktop.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [VaultUI — TUI для HashiCorp Vault](vaultui.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [Depthline — cross-exchange spot slippage](depthline.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [SENTINEL-X — объяснимый fraud risk](sentinel-x.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [9NS — Windows DNS client](9ns.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [BigText — большие текстовые файлы](bigtext.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [LemonSees — безагентный SSH security monitor](lemonsees.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [SkillDeck — управление агентными навыками](skilldeck.md); project fit: NO_DOCUMENTED_ASSESSMENT.
-- [Awesome Codex Subagents — каталог ролей](awesome-codex-subagents.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [Socktop — удалённый системный монитор](socktop.md); project fit: PARTIAL.
+- [VaultUI — TUI для HashiCorp Vault](vaultui.md); project fit: PARTIAL.
+- [Depthline — cross-exchange spot slippage](depthline.md); project fit: PARTIAL.
+- [SENTINEL-X — объяснимый fraud risk](sentinel-x.md); project fit: PARTIAL.
+- [9NS — Windows DNS client](9ns.md); project fit: PARTIAL.
+- [BigText — большие текстовые файлы](bigtext.md); project fit: PARTIAL.
+- [LemonSees — безагентный SSH security monitor](lemonsees.md); project fit: PARTIAL.
+- [SkillDeck — управление агентными навыками](skilldeck.md); project fit: PARTIAL.
+- [Awesome Codex Subagents — каталог ролей](awesome-codex-subagents.md); project fit: PARTIAL.
 - [Freehand: The Bitter Lesson Comes to Agent Harnesses](freehand.md); project fit: PARTIAL.
 - [Unhobbling agent harnesses — Anthropic](anthropic-unhobbling.md); project fit: PARTIAL.

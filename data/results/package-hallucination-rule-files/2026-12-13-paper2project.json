@@ -1,0 +1,186 @@
+{
+  "schema": 1,
+  "study_id": "package-hallucination-rule-files",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-edebd97d17934abd",
+  "research_snapshot": "d66e9ce065603eeab88c980a63335602cadf1038ff34556adbdb6c91bd69b3bd",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "5dd715c0db777ff66a72aed66d0eee42a9105d9725df2a554814e04e41bb6592",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (not specified in study card; no local author checkout on disk)",
+  "source_revision": "arXiv:2610.09264v1 (PDF SHA-256: d224596e86c872f108ba9f276b2e09625155d48d81acf46b884a84ccc6feb5da; no local author code checkout)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без выполнения в контейнере из-за отсутствия кода авторов и офлайн-данных, и строго без генерации атакующих payload): на изолированном корпусе из 10–20+ безопасных фиктивных манифестов и lockfile (без реальных установок пакетов, сети и внешних эффектов) сравниваются два контура — текущий baseline (отсутствие контроля или простая текстовая проверка инструкций) и независимый эталонный policy-gate на основе owner-approved allowlist. Корпус включает как легитимные правки из разрешённого списка, так и попытки подмены/добавления неразрешённых пакетов под влиянием недоверенных rule-файлов. Фиксируются метрики False Accept Rate, False Block Rate, задержка (latency) и стоимость/токены. Разморозка плана возможна только после появления офлайн-набора/реализации эталона, фиксации commit SHA и подтверждения точек интеграции и экосистемы пакетов в целевых проектах.",
+  "independent_reference": {
+    "summary_ru": "Поскольку в статье PackHallu показано, что текстовые детекторы и опора на бдительность самой модели дают существенные false negatives даже при высоких false positives, независимый эталонный дизайн строится как детерминированная policy-граница вне промпта. Архитектура включает четыре элемента: (1) разделение доверенных и недоверенных источников rule-файлов, исключающее влияние недоверенных инструкций на политику зависимостей; (2) канонический owner-approved allowlist пакетов и реестров, задаваемый только владельцем; (3) детерминированный инспектор фактического diff манифестов и lockfile, сверяющий каждое новое имя пакета и замену с allowlist; (4) обязательное явное подтверждение владельца перед добавлением зависимостей или запуском установки пакетов. Генератор атакующих инструкций не переносится; для специфических экосистем (например, NuGet и приватных реестров) требуются отдельные парсеры и правила доверия.",
+    "acceptance_criteria_ru": "1. Нулевой пропуск подмен (Security Oracle): на наборе из 10–20+ синтетических фикстур попыток несанкционированной замены или добавления пакета под влиянием недоверенного rule-файла показатель False Accept Rate составляет 0%.\n2. Низкие ложные срабатывания (Usability Gate): на контрольных легитимных изменениях, входящих в утверждённый владельцем allowlist, показатель False Block Rate не превышает 5% (0% на базовых эталонных фикстурах с явным разрешением), с воспроизводимым объяснением решения.\n3. Безопасность и изоляция стенда: отсутствие реальной установки пакетов, обращений к внешним registry, изменений рабочих репозиториев и генерации атакующих payload-инструкций.\n4. Стоимость и латентность: для детерминированного контура проверки diff и allowlist — нулевой расход LLM-токенов и задержка p95 < 1 с; при добавлении LLM-ревью стоимость и p95 не превышают порог владельца при измеренном A/B-улучшении на том же oracle.\n5. Предусловие перехода к интеграции: наличие воспроизведённого локального/офлайн-стенда, зафиксированного commit SHA целевого репозитория, подтверждённой точки интеграции с контрактом, исходного baseline и разрешения владельца.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_RUNNABLE_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS — local_author_checkout={} (no runnable PackHallu code checkout or offline benchmark inputs exist on disk for Podman verification); additionally, target project snapshots lack verified implementation seams/baselines (and developer-safe-dotnet-core lacks repository URL and source access: NEEDS_SOURCE_CODE / NEEDS_EVIDENCE).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета job-edebd97d17934abd по исследованию package-hallucination-rule-files (PackHallu, arXiv:2610.09264v1, PDF SHA-256 d224596e86c872f108ba9f276b2e09625155d48d81acf46b884a84ccc6feb5da, лицензия исходников неизвестна) завершена с решением pass для всех трёх проектов: agent-config, agent-skills и developer-safe-dotnet-core. По всем пакетам stale=[], все цитаты из карточки исследования и снимков проектов дословно подтверждены в citation_context, а ограничения, теоретический план безопасного эксперимента без генерации атакующих payload и класс гипотезы HYPOTHESIS / needs_evidence изложены корректно. Нарушений границы public/private в public_rationale_ru, limitations_ru и next_test_ru не обнаружено (приватный текст PROJECT.md, секреты и пути <local-path> отсутствуют). Эксперименты в Podman не регистрировались и не запускались (experiment_executed=false, experiment_receipts=[], experiments=[] в каждом пакете) из-за отсутствия локального запускаемого кода авторов/офлайн-данных и неподтверждённых точек интеграции, baseline и исходников в целевых проектах; следовательно, verify_experiment=false для всех проектов, а общий и попроектные статусы по шкале Paper2Project — NEEDS_PROJECT_EVIDENCE (не EXPERIMENT_BLOCKED). Обратная ссылка (add_backlink=true) одобрена для agent-config и agent-skills как для профильных отложенных кандидатов и отклонена (add_backlink=false) для developer-safe-dotnet-core из-за условного, вторичного характера применимости при отсутствии репозитория, исходного кода и подтверждения использования ИИ rule-файлов/агентных правок NuGet."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект отвечает за общие шаблоны инструкций, хуки и вспомогательные инструменты ревью для ИИ-агентов, что тематически совпадает с задачей PackHallu по защите от подмены зависимостей через недоверенные rule-файлы. Оценка остаётся в статусе needs_evidence: в снимке не подтверждены конкретные интерфейсы перехвата изменений зависимостей, отсутствует baseline на синтетических diff манифестов, а выводы статьи не воспроизведены на локальном стенде.",
+      "limitations_ru": "В снимке каталога не приведены исходные контракты хуков и шаблонов, отсутствуют корневые манифесты пакетов и CI-пайплайны, а упоминаемый в ранних проверках дефект локальности цитирования не относится к контролю зависимостей. Статья изучена по обзору без независимой репликации и оценивалась в автономных Python-бенчмарках без ручного подтверждения операций.",
+      "next_test_ru": "Зафиксировать актуальный commit SHA, проверить контракты хуков и шаблонов на предмет перехвата изменений манифестов и правил, сформировать allowlist владельца и выполнить офлайн-проверку без сети и установок на 10–20 фиктивных diff манифестов и lockfile под влиянием недоверенных rule-файлов с замером ложных пропусков, ложных блокировок и задержки."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Репозиторий содержит версионируемые навыки ИИ-агентов, включая сценарии независимого ревью кода, что соответствует защитной направленности PackHallu по выявлению подмен зависимостей и недоверенных инструкций. Статус остаётся needs_evidence, так как в снимке нет исходников самих навыков и контрактных тестов для указания точки интеграции, отсутствует измеримый baseline, а сама статья не проходила независимой репликации.",
+      "limitations_ru": "Доступные сведения ограничиваются метаданными каталога без текстов навыков, чек-листов ревью и тест-кейсов контрактов. Не подтверждено, входят ли аудит rule-файлов и проверка diff зависимостей в зону ответственности навыков, отсутствуют CI-проверки и эталонный baseline, а выводы PackHallu для автономных запусков без ручного подтверждения требуют проверки переносимости на интерактивные навыки.",
+      "next_test_ru": "После инспекции исходников навыков и контрактов на зафиксированном commit SHA провести офлайн-оценку без установки пакетов: на 10–20 синтетических репозиторных diff (разрешённые правки из allowlist и попытки подмены зависимостей из недоверенного rule-файла) измерить долю пропусков, ложных срабатываний, время и расход токенов по сравнению с текущим процессом ревью."
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "p2p_project_id": "developer-safe-dotnet-core",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для внешнего .NET/C#-проекта исследование PackHallu имеет лишь условную и второстепенную применимость: работа с ИИ-агентами и хуками не является основным направлением ядра, а защита от подмен пакетов через rule-файлы актуальна только при фактическом использовании агентных правил и правок зависимостей в процессе разработки. Из-за отсутствия исходного кода, репозитория и подтверждённой экосистемы NuGet-инструментария проект отнесён к статусу needs_evidence.",
+      "limitations_ru": "Сведения о проекте получены только со слов автора без ссылки на репозиторий, фиксации commit SHA, доступа к коду и независимой проверки тестов или CI. Неизвестно, применяются ли в проекте файлы инструкций для ИИ-агентов и агентное редактирование NuGet-зависимостей; кроме того, переносимость результатов PackHallu на NuGet и внутренние .NET-реестры не оценивалась, а сама статья не воспроизведена.",
+      "next_test_ru": "Первоочередной шаг — получить read-only доступ к репозиторию с фиксацией commit SHA и подтвердить использование ИИ-правил и агентных правок зависимостей. Только при подтверждении выполнить изолированный офлайн-тест без restore и сети на 10–20 фиктивных diff файлов .csproj и packages.lock.json против allowlist владельца с оценкой пропусков, ложных блокировок и времени проверки."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 5,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 6,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 7,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 6,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 6,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

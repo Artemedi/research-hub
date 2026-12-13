@@ -14,6 +14,7 @@
 
 - [auto-ontology-20261113](../../reviews/auto-ontology/2026-11-13.md), 2026-11-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [fc43a82600e18b19d159c52023f54f5572f537ac](https://github.com/NVIDIA/auto-ontology/tree/fc43a82600e18b19d159c52023f54f5572f537ac).
 - [auto-ontology-wiki-pg-semantic-selectors-20261126](../../reviews/auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [fc43a82600e18b19d159c52023f54f5572f537ac](https://github.com/NVIDIA/auto-ontology/tree/fc43a82600e18b19d159c52023f54f5572f537ac).
+- [auto-ontology-20261213-paper2project](../../reviews/auto-ontology/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [fc43a82600e18b19d159c52023f54f5572f537ac](https://github.com/NVIDIA/auto-ontology/tree/fc43a82600e18b19d159c52023f54f5572f537ac).
 
 ## Применимость к проектам
 

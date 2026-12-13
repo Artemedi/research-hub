@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [red-teaming-auto-mode-review](../../studies/red-teaming-auto-mode.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.19587v1).
+- [red-teaming-auto-mode-20261213-paper2project](../../reviews/red-teaming-auto-mode/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.19587v1).
 
 ## Применимость к проектам
 

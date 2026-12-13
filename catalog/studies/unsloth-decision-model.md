@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [unsloth-decision-model-review](../../reviews/unsloth-decision-model/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [d85d113eacfc8a87a7003e73ffb2a86403a94344](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth).
+- [unsloth-decision-model-20261213-paper2project](../../reviews/unsloth-decision-model/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [d85d113eacfc8a87a7003e73ffb2a86403a94344](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth).
 
 ## Применимость к проектам
 

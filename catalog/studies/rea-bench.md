@@ -13,6 +13,7 @@
 ## Версии и история обзоров
 
 - [rea-bench-fulltext-20261114](../../reviews/rea-bench/2026-11-14.md), 2026-11-14; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2611.16493v1](https://arxiv.org/pdf/2611.16493v1).
+- [rea-bench-20261213-paper2project](../../reviews/rea-bench/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2611.16493v1](https://arxiv.org/pdf/2611.16493v1).
 
 ## Применимость к проектам
 

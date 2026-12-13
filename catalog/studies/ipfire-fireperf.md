@@ -22,6 +22,7 @@
 
 - [ipfire-fireperf-review](../../reviews/ipfire-fireperf/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [v0.3.0](https://source.ipfire.org/releases/fireperf/fireperf-0.3.0.tar.gz).
 - [ipfire-fireperf-rca-evidence-20261127](../../reviews/ipfire-fireperf/2026-11-27-rca-evidence.md), 2026-11-27; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [v0.3.0](https://source.ipfire.org/releases/fireperf/fireperf-0.3.0.tar.gz).
+- [ipfire-fireperf-20261213-paper2project](../../reviews/ipfire-fireperf/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [v0.3.0](https://source.ipfire.org/releases/fireperf/fireperf-0.3.0.tar.gz).
 
 ## Применимость к проектам
 

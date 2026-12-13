@@ -22,6 +22,7 @@
 
 - [chartli-review](../../reviews/chartli/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [3b39b97aeb564646437b2b7501b60541994d7575](https://github.com/ahmadawais/chartli/tree/3b39b97aeb564646437b2b7501b60541994d7575).
 - [chartli-numeric-table-oracle-20261126](../../reviews/chartli/2026-11-26-numeric-table-oracle.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [3b39b97aeb564646437b2b7501b60541994d7575](https://github.com/ahmadawais/chartli/tree/3b39b97aeb564646437b2b7501b60541994d7575).
+- [chartli-20261213-paper2project](../../reviews/chartli/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [3b39b97aeb564646437b2b7501b60541994d7575](https://github.com/ahmadawais/chartli/tree/3b39b97aeb564646437b2b7501b60541994d7575).
 - [Chartli pinned TS SVG renderer and independent XML plus finite-geometry audit](../../reviews/chartli/2026-11-07-svg-validation.md) — ссылка на материал вне структурированной истории.
 
 ## Применимость к проектам

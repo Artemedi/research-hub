@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "study_id": "realm",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-4d9a261d72874bc2",
+  "research_snapshot": "a17b6947d96b9b646dec3152dba9ced8ef1d8e3017d44345a4205afbdfb9dae6",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "d08b5a6abece4136e5ddc2ab0837059bce20c14fa2d7bb0f76baec0a3eff3a74",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (arXiv:2609.16053v1; no local author repository/license file)",
+  "source_revision": "arXiv:2609.16053v1 (HTML SHA-256: badb59a4ec9ee449a3a2067949e9a7d901ccd36c6f0989cfedbc3ffa3005a5e0)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: (1) зафиксировать неизменяемый корпус исходных документов/событий и отделить от него производный индекс связей (derived retrieval graph); (2) выделить независимые обучающую/размеченную выборку для формирования связей и отложенную тестовую выборку (минимум 30 обезличенных запросов + негативные контроли: неподтверждённые связи, конфликтующие связи, устаревшие источники с изменённым хешем); (3) выполнить A/B-сравнение штатного базового поиска (BM25/гибридный) против штатного поиска с производным слоем связей в 3 одинаковых прогонах; (4) проверить полный откат к исходному состоянию при удалении производного слоя.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle): детерминированная проверка соответствия возвращённого фрагмента по пути, криптографическому хешу источника, диапазону строк и точному тексту без использования LLM-оценщика из статьи (GPT-4o-mini). Обязательная сверка актуальности источника перед применением любой производной связи и контроль неизменности исходных записей.",
+    "acceptance_criteria_ru": "1. Качество извлечения и ответов: статистически значимый прирост Recall@k / точности цитирования фрагментов на отложенном наборе реальных обезличенных запросов (минимум 30 сценариев, 3 повтора) по сравнению с неизменным базовым гибридным/лексическим поиском.\n2. Безопасность и устойчивость к дрейфу: 0 применений неподтверждённых, конфликтующих или устаревших (с изменённым хешем источника) связей; 0 усилений ложных/отравленных фактов на негативных контролях.\n3. Неизменность источников и откат: нулевая модификация исходных документов и событий памяти; удаление производного слоя связей полностью (100%) восстанавливает базовые ответы.\n4. Производительность и стоимость: задержка p95, расход токенов и CPU/RAM укладываются в бюджет контура без деградации прямых запросов.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT — local_author_checkout is empty ({}); no runnable author repository and offline dataset exist on disk for Podman execution.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования realm (arXiv:2609.16053v1) пройдена для обоих проектов (wiki-pg и dsh-team-context): все цитаты дословно соответствуют предоставленным контекстам, граница public/private соблюдена, ограничения и отсутствующие доказательства описаны честно. Выполнение в Podman не проводилось (experiment_receipts пуст; local_author_checkout отсутствует). Для wiki-pg подтверждён статус candidate / ANALYSIS_ONLY (с backlink), для dsh-team-context — needs_evidence / NEEDS_PROJECT_EVIDENCE (без backlink)."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Механизм переукладки производных связей из REALM применим к контуру поиска знаний без изменения исходных документов: предварительный синтетический стенд показал возможность повышения полноты поиска по псевдонимам через отдельный файл подтверждённых связей с проверкой актуальности источника и полным откатом.",
+      "limitations_ru": "Синтетический стенд использовал заранее заданные связи и искусственные псевдонимы; не проверены автоматическое извлечение псевдонимов, корректность подтверждения связей, качество на реальных запросах, разграничение прав доступа, задержка p95 и стоимость. Отсутствует локальный код авторов статьи для воспроизведения оригинального метода в изолированном контейнере.",
+      "next_test_ru": "Провести слепое сравнение базового поиска и производного слоя подтверждённых связей на минимум 30 обезличенных размеченных запросах (с отдельными выборками для построения связей и оценки) и негативными контролями на устаревшие/конфликтные факты."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Подход REALM к обновлению связей по сигналу использования тематически соответствует задачам управляемого поиска и консолидации знаний, но требует строгого отделения производного графа связей от неизменяемых исходных событий и обязательной проверки происхождения.",
+      "limitations_ru": "Соответствие подтверждено только на уровне исследовательского профиля: не зафиксированы конкретная точка интеграции в коде, базовый уровень метрик (baseline), правила оценки шума и стоимость вызовов. Автоматическая перезапись памяти без проверки происхождения может усиливать ошибочные или враждебные записи; также не проверены риски приватности при межсессионном связывании.",
+      "next_test_ru": "Зафиксировать точку расширения в текущей ревизии репозитория и выполнить оффлайн-эксперимент на 30 обезличенных сценариях памяти с негативными контролями (изменённые факты и отравление памяти) против неизменного базового поиска в 3 повторах."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

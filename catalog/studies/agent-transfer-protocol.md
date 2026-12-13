@@ -22,6 +22,7 @@
 
 - [agent-transfer-protocol-review](../../studies/agent-transfer-protocol.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.38398vv1).
 - [agent-transfer-protocol-signed-queue-20261126](../../reviews/agent-transfer-protocol/2026-11-26-signed-queue.md), 2026-11-26; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arXiv:2610.38398v1](https://arxiv.org/pdf/2610.38398v1).
+- [agent-transfer-protocol-20261213-paper2project](../../reviews/agent-transfer-protocol/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.38398vv1), [arXiv:2610.38398v1](https://arxiv.org/pdf/2610.38398v1).
 
 ## Применимость к проектам
 

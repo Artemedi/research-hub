@@ -22,6 +22,7 @@
 
 - [understand-anything-review](../../reviews/understand-anything/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [4e6d3299017a7432da15957874992837a315c5b4](https://github.com/Egonex-AI/Understand-Anything/tree/4e6d3299017a7432da15957874992837a315c5b4).
 - [understand-anything-mcp-head-security-20261108](../../reviews/understand-anything/2026-11-08-mcp-head-security.md), 2026-11-08; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [a6ea4024767df85ce4f99140d4f12ecfc5a81eb6](https://github.com/Egonex-AI/Understand-Anything/tree/a6ea4024767df85ce4f99140d4f12ecfc5a81eb6).
+- [understand-anything-20261213-paper2project](../../reviews/understand-anything/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [4e6d3299017a7432da15957874992837a315c5b4](https://github.com/Egonex-AI/Understand-Anything/tree/4e6d3299017a7432da15957874992837a315c5b4), [a6ea4024767df85ce4f99140d4f12ecfc5a81eb6](https://github.com/Egonex-AI/Understand-Anything/tree/a6ea4024767df85ce4f99140d4f12ecfc5a81eb6).
 
 ## Применимость к проектам
 

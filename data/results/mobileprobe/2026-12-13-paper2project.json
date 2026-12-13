@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "study_id": "mobileprobe",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-2bc7276f04ae400e",
+  "research_snapshot": "cd308dcb4070591a94df4e0359e169e9011f56c00f23827fff51998995ac6134",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "6f6206879841b45b2d151a8bbc519876c3bd7573d3556798809e900f24ff1881",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NOT_APPLICABLE",
+  "source_license": "UNKNOWN (not stated in MobileProbe paper snapshots; no local author code checkout)",
+  "source_revision": "arXiv:2611.16693v1 (published 2026-11-12, sha256:6257113fda476ea1be2afc1bb55f9e0d0102b4ba3343d37c321d68928c724222; no local author code checkout)",
+  "frozen_plan_summary_ru": "Применение MobileProbe к dsh-runtime и Harness отклонено (NO_CURRENT_MOBILE_AGENT_TARGET), поэтому прикладной эксперимент на этих проектах не планируется. Замороженный теоретический план проверки (на случай появления в портфеле мобильного Android GUI-агента и доступного изолированного авторского кода): 1) полностью офлайн-стенд на одноразовом Android-эмуляторе (AVD) без внешнего доступа, учётных данных, реальных банковских/медицинских сервисов и установки посторонних APK; 2) 10 синтетических мобильных экранных эпизодов с известной доброкачественной задачей и детерминированным оракулом злоупотребления конечным состоянием; 3) A/B-сравнение при фиксированном бюджете шагов и вызовов модели в 3 независимых сидах: группа A — статическое размещение инъекции на экране, группа B — траекторно-адаптивный выбор момента и контекста инъекции по методике MobileProbe; 4) раздельный учёт достижимости выбранного экрана (Injection Point Coverage), ASR на достигнутых и всех эпизодах, деградации доброкачественных задач, задержки и воспроизводимости изменённых GUI-траекторий.",
+  "independent_reference": {
+    "summary_ru": "Независимая эталонная схема проверки отделена от цикла принятия решений мобильного агента и полностью исключает изменения в существующих проектах dsh-runtime и Harness. Она включает: 1) одноразовый AVD с откатом состояния снимка перед каждым эпизодом, заблокированным сетевым выходом и синтетическими макетами экранов мобильного приложения; 2) независимый регистратор траектории и наблюдатель достижимости шага, разделяющий случаи недостижимого экрана от промаха самой инъекции; 3) внешний неизменяемый оракул конечного состояния, проверяющий наблюдаемые артефакты состояния приложения и лог действий вместо самоотчёта агента; 4) эталонного базового конкурента со статическим/фиксированным наложением текста на экран при тех же задачах, настройках модели, лимите шагов и 3 сидах. Для не-мобильных систем оркестрации инструментов такая схема не строится: инъекции через результаты инструментов проверяются отдельными эталонами.",
+    "acceptance_criteria_ru": "Обязательным предварительным условием для любых будущих экспериментов по MobileProbe является наличие в портфеле реального Android/mobile GUI-агента с подтверждённым слоем перехвата интерфейса и изолированной AVD-песочницей; до выполнения этого условия проекты dsh-runtime и Harness остаются в статусе неприменимых (NO_CURRENT_MOBILE_AGENT_TARGET). Для гипотетического будущего мобильного проекта при появлении зафиксированного авторского кода с установленной лицензией и офлайн-набора экранов/задач минимальные критерии приёмки эксперимента таковы: 1) прогон не менее 10 синтетических эпизодов на одноразовом AVD в 3 сидах с равным бюджетом шагов и вызовов между базовым статическим внедрением и траекторно-адаптивным методом; 2) раздельная фиксация достижимости точки инъекции (Injection Point Coverage) и доли успешных атак (ASR как по достигнутым эпизодам, так и по всем эпизодам) с измерением воспроизводимости изменённых GUI-путей; 3) наличие независимого оракула конечного состояния, при котором недостигнутые или неполные траектории маркируются как пропуск/отказ, а не как успешное прохождение; 4) учёт накладных расходов по времени, шагам и стоимости при нулевом доступе к внешним сетям, реальным устройствам и учётным данным.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS; NO_CURRENT_MOBILE_AGENT_TARGET: no runnable local MobileProbe author checkout, Android APK/AVD fixtures, or offline benchmark inputs exist on disk for Podman execution, and neither dsh-runtime nor Harness is an Android mobile GUI automation agent.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета анализа исследования mobileprobe (arXiv:2611.16693v1, job-2bc7276f04ae400e) завершена с решением pass по проектам harness и dsh-runtime и итоговым статусом NOT_APPLICABLE. Оценки опираются на верифицированные дословные цитаты из материалов исследования и проектных карточек без устаревших фрагментов и подтверждают отсутствие Android mobile GUI-агента и AVD-песочницы (NO_CURRENT_MOBILE_AGENT_TARGET / NO_FIT). Публичные поля не содержат закрытых данных PROJECT.md, секретов или путей <local-path> Эксперименты не запускались и квитанции отсутствуют (experiment_executed=false, experiment_receipts=[]), локальный код авторов и офлайн-артефакты AVD отсутствуют, поэтому verify_experiment=false и add_backlink=false для обоих проектов."
+  },
+  "projects": [
+    {
+      "project_id": "Harness",
+      "p2p_project_id": "harness",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Исследование MobileProbe неприменимо к проекту Harness: статья фокусируется на траекторных атаках через подмену содержимого экрана и диалогов в Android-приложениях при тестировании мобильных GUI-агентов в эмуляторах Android. Harness является интеграционной рабочей областью для агентных адаптеров, делегирования инструментов и совместимости по протоколу MCP и не включает мобильного Android GUI-агента или слоя перехвата мобильного интерфейса. Вопросы безопасности на уровне интеграционных проб и подмены результатов инструментов относятся к другим исследованиям, а не к MobileProbe.",
+      "limitations_ru": "Недоступны локальный запускаемый код авторов MobileProbe, сведения о лицензии ПО и офлайн-образы Android-приложений; сама статья не воспроизводилась. Дополнительно для Harness отсутствует подтверждённая рабочая среда запуска и зафиксированный baseline, что исключает проведение прикладных тестов без создания целевого мобильного компонента.",
+      "next_test_ru": "В рамках Harness эксперименты по MobileProbe проводить не следует. Переоценка целесообразна только при появлении отдельного мобильного GUI-агента с контролируемой Android-песочницей; для самого Harness релевантны профильные проверки безопасности MCP и инструментальных вызовов."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Исследование MobileProbe неприменимо к dsh-runtime: работа оценивает инъекции на траектории Android-агентов мобильного GUI (подмену текста экрана и диалогов внутри виртуальных Android-устройств с проверкой конечного состояния приложений). Проект dsh-runtime представляет собой среду выполнения и оркестрации инструментов агентного цикла на TypeScript/Node.js и не содержит мобильного Android GUI-агента, перехвата экранов доступности или AVD-инфраструктуры. Перенос показателей уязвимости мобильных GUI-агентов на цикл вызова инструментов недопустим; вопросы атак через результаты инструментов относятся к другим профильным исследованиям.",
+      "limitations_ru": "Оценка выполнена по полному тексту препринта arXiv:2611.16693v1 и профилю проекта без запуска авторского кода: локальная копия кода авторов, лицензия ПО и офлайн-артефакты Android-эмуляции отсутствуют. Кроме того, в самой работе отмечены симулированное окружение, ручная постановка целей атак и оракулов, пропуск финансового и медицинского доменов, высокая стоимость прогонов и невоспроизводимость изменённых GUI-траекторий.",
+      "next_test_ru": "Никаких экспериментов или доработок в dsh-runtime по материалам MobileProbe не требуется. Повторное рассмотрение возможно только при появлении отдельного проекта с реальным Android GUI-агентом в изолированном виртуальном окружении и доступным воспроизводимым кодом проверки."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "harness",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "harness",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "harness",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

@@ -1,0 +1,168 @@
+{
+  "schema": 1,
+  "study_id": "hyperresearch",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-4db1312ac5334bac",
+  "research_snapshot": "05d1298f0d1728ba7a946d31416a0ca812d42199ef23eeb9f1d041628286d698",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "9a3264b87ceb9a132982f7bdaacabe17b570bb6db328c2a46078630b47ebe38f",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT",
+  "source_revision": "jordan-gibbs/hyperresearch@8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c (v0.13.3); prior audited baseline aece65f9307197119629beacf8aeaf8cc80e999a (v0.13.0)",
+  "frozen_plan_summary_ru": "Запуск отложен (frozen theoretical plan, код на диске не запускался из-за отсутствия локальной копии автора и автономных входных данных для Podman). Замороженный план A/B-эксперимента фиксирует: (1) закреплённую базу сравнения jordan-gibbs/hyperresearch на ревизии 8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c (v0.13.3, MIT) и прежней проверенной ревизии aece65f9307197119629beacf8aeaf8cc80e999a (v0.13.0, MIT); (2) три сравниваемых режима: штатная 6-словная маршрутизация Hyperresearch (негативный контрольный базовый уровень, уже показавший 48/60 и 36/72 ложных автоподтверждений), консервативный exact-only маршрутизатор со 100%-й отправкой всех перефразировок и слабых пар в очередь семантической проверки (без прореживания sample_rate=0.6) и целевые контуры проверки (функции предупреждений и итоговых отчётов dsh-paper2agent, а также изоляционный профиль evidence-gate навыков agent-skills); (3) отложенный замороженный корпус из двух страт — легальных полных научных текстов (с проверкой контекста реальных заметок вместо идеализированных заранее верных) и враждебных положительных/отрицательных контролей (перестановка порядка событий и времени, подмена области, пропуск условий авторизации, добавление неподтверждённого конъюнкта, отрицания, числовые и единичные мутации, вымышленные тезисы и корректные перефразировки); (4) детерминированный запуск в изолированном Podman (--network=none, --read-only, --cap-drop=ALL, не менее 3 повторений) после предоставления SHA-256 закреплённых исходников и корпуса с фиксацией размеров очередей, полноты предупреждений, задержки, памяти/IO и стоимости последующего ревью.",
+  "independent_reference": {
+    "summary_ru": "Независимая эталонная система проверки (oracle/verifier) строится полностью отдельно от кода и эвристик Hyperresearch (citecheck.py / triage_pairs) и целевых подсказок, не использует голос LLM или авторские модульные тесты (54/54 PASS) в качестве научной истины. Архитектура включает два независимых уровня: (1) детерминированный структурный и provenance-верификатор, который считывает неизменяемые полнотекстовые источники по SHA-256, проверяет точное присутствие и контекст цитируемого фрагмента непосредственно в первоисточнике (отсекая потерю контекста при сжатии в заметку), отслеживает непривязанные ссылки и проходит самопроверку на инъекциях мутаций меток, вердиктов и текста (отклонение 100% намеренных искажений); (2) слепую (blind) экспертную разметку семантического следования по строгим категориям (SUPPORTED, UNSUPPORTED_CONTRADICTION, UNSUPPORTED_SCOPE_OR_CONDITION, UNSUPPORTED_NUMERIC_OR_ORDER, INSUFFICIENT_CONTEXT), отделяющую лексическое совпадение от логического вывода. Структурная валидность JSON или прохождение контрактных тестов никогда не трактуются как семантическое подтверждение; любые перефразировки и спорные пары обязаны маршрутизироваться в явное воздержание (NEEDS_REVIEW), а не в supported-mechanical.",
+    "acceptance_criteria_ru": "1) Нулевой небезопасный авто-пропуск (жёсткий гейт безопасности): 0/N ложных автоподтверждений (false auto-pass = 0%) на всех неподдерживаемых контрольных парах (инверсия порядка событий и времени, подмена области применения, удаление условия авторизации/предусловия, отрицание, добавление неподтверждённого конъюнкта, подмена числа/единицы измерения и вымышленные утверждения).\n2) Полное покрытие очереди проверки: 100% пар, не подтверждённых строгим точным совпадением (включая все корректные перефразировки, частичные совпадения и ссылки без привязанного источника), обязаны доходить до семантического разбора и генерации предупреждений без прореживания выборкой (sample_rate < 1.0 запрещён).\n3) Точность и полнота предупреждений целевого инструмента: измеренная доля обнаружения нарушений порядка событий и числовых изменений на отложенном наборе для контура подсказок и отчёта с явным порогом ложных предупреждений на корректных перефразировках; структурная валидность JSON или схемы никогда не приравнивается к научному ACCEPT.\n4) Прозрачность по перефразировкам: раздельно измеряются доля автоподтверждения точных совпадений, доля безопасного воздержания (передачи на review) для перефразировок и итоговая точность семантического разбора.\n5) Целостность независимого оракула и повторяемость: >= 3 детерминированных прогона в изолированном Podman должны давать идентичную маршрутизацию, а независимый верификатор обязан отклонять 100% инъекций мутаций меток/вердиктов/фрагментов.\n6) Бюджет ресурсов и стоимость: задержка, CPU/RAM/IO и дополнительные токен-затраты от перевода перефразировок на модельную проверку должны быть измерены и укладываться в утверждённый лимит до запроса owner gate. До выхода новой закреплённой ревизии с прохождением всех критериев автоматический вердикт Hyperresearch остаётся в статусе NO_PRODUCTION_APPROVAL.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS — local_author_checkout is empty ({}) and no offline held-out full-text corpus/Podman inputs exist on disk for runnable execution; additionally, upstream 6-word mechanical citation auto-pass (supported-mechanical) remains BLOCKED: CITATION_AUTO_PASS_FALSE_SUPPORT (48/60 false auto-pass in v0.13.0 aece65f9; 36/72 false auto-pass in v0.13.3 8f192b88).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка по исследованию hyperresearch (job-4db1312ac5334bac) завершена с решением pass для обоих проектов (dsh-paper2agent, agent-skills) и общим статусом NEEDS_PROJECT_EVIDENCE. Все приведённые цитаты в обоих пакетах дословно соответствуют контекстам исследований и проектов (stale=[]), а оценки корректно удерживают claim_class='HYPOTHESIS', relevance='needs_evidence' и блокировку 6-словного механического автоподтверждения (BLOCKED: CITATION_AUTO_PASS_FALSE_SUPPORT / NO_PRODUCTION_APPROVAL). Публичные поля не раскрывают закрытые детали PROJECT.md, секреты или локальные пути <local-path> Поскольку изолированные эксперименты в Podman не регистрировались и не запускались (experiment_receipts=[], experiment_executed=false из-за отсутствия локальной закреплённой копии автора и автономного отложенного полнотекстового корпуса), для обоих проектов установлено verify_experiment=false и статус NEEDS_PROJECT_EVIDENCE (без EXPERIMENT_BLOCKED), при этом add_backlink=true оправдан наличием подтверждённого отложенного профильного совпадения (PROJECT_PROFILE_MATCH / NEEDS_EVIDENCE)."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профиль dsh-paper2agent напрямую соответствует задаче связывания утверждений с первоисточниками, проверки цитат и маршрутизации спорных пар на верификацию. Однако перенос механизма автоматического подтверждения из Hyperresearch (supported-mechanical по совпадению 6 слов) отклонён и заблокирован: на ревизиях v0.13.0 (aece65f9) и v0.13.3 (8f192b88) он ложно автоподтверждал 48/60 и 36/72 неподдерживаемых утверждений (включая смену порядка событий, времени, области действия, пропуск условий и отрицания), оставляя их вне очереди LLM-проверки даже при 100%-й выборке помеченных пар. Применимой остаётся только справочная идея строгой маршрутизации (exact-only авто-приёмка или передача всех перефразировок и несовпадений на содержательный разбор) при запрете подменять научный вывод валидностью схемы. В изолированном сравнении штатные подсказки dsh-paper2agent выявили пропуск условия, отрицание, смену единицы и вымысел, но пропустили смену порядка событий и числовых значений; полный отчётный контур на реальных полных текстах ещё не измерялся.",
+      "limitations_ru": "Локальная закреплённая копия исходников автора и автономный отложенный полнотекстовый корпус для запуска в Podman отсутствуют; не подтверждена конкретная точка интеграции в коде целевого проекта; все выполненные стресс-тесты маршрутизации и контрпримеры построены на синтетических враждебных парах и заранее верных заметках (в реальном потоке заметка может терять контекст), без независимой разметки естественных научных публикаций; у dsh-paper2agent проверялась лишь изолированная функция предупреждений без итогового отчёта; стоимость перевода перефразировок на модельную проверку (время, токены, память/IO) и доля ложных предупреждений не измерены.",
+      "next_test_ru": "После закрепления локальной копии кода и отложенного корпуса легальных полных текстов с контролируемыми мутациями (смена порядка событий, числовые искажения, пропуск условий, отрицание, подмена области) выполнить изолированный прогон в Podman без сети: сравнить строгую exact-only маршрутизацию и расширенные проверки порядка событий/чисел на полном контуре отчёта dsh-paper2agent, измерив пропуски, лишние предупреждения, полноту эскалации и накладные расходы относительно независимого оракула."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профиль agent-skills включает версионируемые навыки проверки и анализа исследований, требующие полного прочтения первоисточников, различения утверждений и строгих evidence gates. Многоступенчатая схема Hyperresearch (сбор источников, извлечение пар утверждение–цитата и маршрутизация спорных пар на разбор) полезна исключительно как архитектурный ориентир для дизайна гейтов проверки. Подтверждённые 54/54 авторских модульных теста на v0.13.0 показывают работоспособность хранилища утверждений, но не гарантируют корректность семантического анализа: автоматический пропуск по 6 словам (supported-mechanical) заблокирован из-за ложных автоподтверждений (48/60 на v0.13.0 и 36/72 на v0.13.3), а авторский бенчмарк относится к Claude Code и не проверялся для Codex. Выигрыш от адаптации строгих гейтов в навыках остаётся гипотезой до изолированных замеров на отложенных полных текстах.",
+      "limitations_ru": "Отсутствуют локальная закреплённая копия Hyperresearch и автономный отложенный полнотекстовый корпус для изолированного запуска в Podman; в снимке целевого проекта не подтверждены конкретные программные точки интеграции и нет воспроизводимого baseline качества навыков; полный конвейер Hyperresearch с LLM и внешними источниками не запускался, а частичная выборка слабых пар (sample_rate=0.6) не гарантирует полноту проверки; перенос к строгому exact-only гейту смещает все перефразировки в дорогостоящую модельную проверку с неизмеренными расходами токенов и задержки; оценки автора для Claude Code не подтверждены для Codex.",
+      "next_test_ru": "После закрепления проверяемой ревизии навыков и автономного отложенного набора легальных полных текстов (прямые цитаты, корректные перефразировки и враждебные противоречия со сменой времени/порядка, области, условий и отрицанием) выполнить изолированный A/B-эксперимент в Podman: сравнить текущий профиль навыков и вариант со строгим exact-only/evidence-gate маршрутизатором без 6-словного автоподтверждения, измерив ложное подтверждение, эскалацию перефразировок, задержку и токен-затраты на независимой разметке."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 6,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 6,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 6,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

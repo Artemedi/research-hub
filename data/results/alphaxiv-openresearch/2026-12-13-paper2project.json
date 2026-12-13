@@ -1,0 +1,115 @@
+{
+  "schema": 1,
+  "study_id": "alphaxiv-openresearch",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-3e15ce2502184f14",
+  "research_snapshot": "d94b4d34c4d45652cffb8ac6eb4da1e7fa9039da03edab0b8e8feb459e33ac0f",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "18adeb7d1587e6ade84591793b4263c5ce8091f5d9828b999fd92720f1daf44e",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "MIT",
+  "source_revision": "23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d",
+  "frozen_plan_summary_ru": "Замороженный план офлайн-эксперимента (без запуска на реальных данных до снятия блокера): сравнить в изолированном rootless Podman без сети (--network=none, --read-only, --cap-drop=ALL, временный HOME) базовый вариант A (текущий механизм снимков и экспорта dsh-paper2agent) с вариантом B (добавление неизменяемого контентно-адресуемого tar-архива коммита с манифестом commit/SHA-256/size и обязательным dirty preflight). Набор данных: 5 синтетических и несекретных проектных Git-деревьев с полными текстами и ведомостью покрытия, 5 повторений с перестановкой порядка A/B, плюс негативные контроли (удаление исходного checkout, незакоммиченные правки, повреждение архива, изменение .git-метаданных, отсутствие полного текста). Измеряются корректность восстановления, время p50/p95, пиковая память RSS, CPU, объём записи на диск и сетевой egress.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle) проверяет результаты вне кода испытуемых вариантов: 1) стандартные системные утилиты tar и sha256sum сверяют побайтовую целостность и совпадение дайджестов восстановленного дерева с исходным коммитом; 2) детерминированный JSON-оракул тестовых прогонов проверяет воспроизводимость результатов после удаления исходного checkout; 3) внешний FULL_TEXT gate независимо блокирует записи без подтверждённых разделов методов, результатов и ограничений; 4) контроль изоляции подтверждает отсутствие исходящего сетевого трафика и записей за пределы временного каталога.",
+    "acceptance_criteria_ru": "Обязательные пороги приёмки: 100% совпадение по детерминированному SHA-256 и содержимому восстановленных файлов (0 потерь в контрольных сценариях), 0 невосстановленных запусков после удаления исходного checkout, 0 непредусмотренных исходящих сетевых соединений и 0 несанкционированных записей за пределы изолированной рабочей области. Обязательно прохождение внешнего FULL_TEXT_VERIFIED gate (блокировка отсутствующих полных текстов 100%) и независимого dirty preflight при работе с коммитами. Приёмка отклоняется (вердикт NO_ADOPTION / YAGNI), если вариант B не даёт подтверждённых гарантий восстановления/переноса сверх штатного локального снимка при приемлемых накладных расходах на CPU, память и дисковый IO.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования alphaxiv-openresearch (зафиксированная ревизия 23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d, MIT) пройдена: оценка по единственному кандидату dsh-paper2agent обоснована дословными цитатами из обоих корпусов, честно отражает ограничения (отсутствие изоляции хоста в локальном исполнителе OpenResearch, отсутствие full-text gate в orx paper, проверка только на синтетических фикстурах) и не нарушает границу публичности. Офлайн-эксперимент в Podman не выполнялся из-за отсутствия локального checkout и офлайн-входов, поэтому итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "OpenResearch представляет интерес для dsh-paper2agent исключительно как референс контентно-адресуемого архивирования коммитов (git archive + SHA-256) и связывания истории запусков, а не как замена исполнителя. Текущий конвейер dsh-paper2agent уже использует более строгую изоляцию Podman (--network=none, --read-only, --cap-drop=ALL) и при штатной регистрации опыта локально сохраняет байты рабочего дерева. Единственный подтверждённый потенциальный зазор — перенос исходников при экспорте отчёта (где штатный ZIP содержит только метаданные и хеш снимка, без исходных файлов), поэтому возможное применение ограничено опциональным добавлением неизменяемого архива исходников.",
+      "limitations_ru": "Локальный исполнитель OpenResearch запускает команды в окружении хоста без сетевой и capability-изоляции Podman, а встроенный загрузчик статей не гарантирует полнотекстовое покрытие для PubMed/OpenAlex/bioRxiv и не заменяет обязательный FULL_TEXT gate. Предыдущие тесты проводились только на синтетических Git-фикстурах; сквозной жизненный цикл OpenResearch (SQLite WAL, восстановление супервизора, удалённые вычисления) и реальная польза для продуктивности или воспроизводимости на реальных проектах не измерены. Архив коммита в стиле OpenResearch не фиксирует незакоммиченные правки рабочего дерева без отдельной preflight-проверки.",
+      "next_test_ru": "При подтверждённой необходимости переноса исходников между рабочими областями провести изолированный офлайн-эксперимент на несекретных копиях реальных проектов: сравнить штатный экспорт без исходных байтов с вариантом, включающим неизменяемый архив коммита и манифест (ревизия, SHA-256, размер), с независимой проверкой восстановления байтов в новой рабочей области, dirty preflight и замером накладных расходов на диск и IO."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

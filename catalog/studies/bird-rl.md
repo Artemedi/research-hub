@@ -22,6 +22,7 @@
 
 - [bird-rl-review](../../studies/bird-rl.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.29426vv1).
 - [bird-rl-postgres-isolation-20261126](../../reviews/bird-rl/2026-11-26-postgres-isolation.md), 2026-11-26; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arXiv:2610.29426v1](https://arxiv.org/pdf/2610.29426v1).
+- [bird-rl-20261213-paper2project](../../reviews/bird-rl/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.29426vv1), [arXiv:2610.29426v1](https://arxiv.org/pdf/2610.29426v1).
 
 ## Применимость к проектам
 

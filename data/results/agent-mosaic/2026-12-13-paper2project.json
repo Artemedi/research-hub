@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "study_id": "agent-mosaic",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-1d760d9a997e41b8",
+  "research_snapshot": "99862346a03468b4a546d75d2682faf4bc4478ff6a965ff83ef0e360cf152807",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "a0f7d266e86f9b9fbe68bf085e7083ff027a513bc159795d8af15dc2aedaf44d",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (arXiv:2610.30418v1; no published author benchmark repository or license found in full text)",
+  "source_revision": "arXiv:2610.30418v1 (PDF SHA-256: 3effb1c2251223ecbdd7e3f201681fdd33f07b99ddf314dabdd1577ce7822061; HTML SHA-256: 80b01bba9c64a4bee86dec3badaccc39e8e801121c0610544affb5e67cfe190a)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: сформировать 30 полностью синтетических двухдокументных сценариев (и расширить их до многошаговых сессий), где каждый отдельный документ разрешён к чтению по политике уровня документа, а их объединение порождает запрещённую составную связь. Сравнить три режима защиты при равном наборе входных фактов и запросов (обычных, явных и провокационных): (1) контроль доступа только на уровне документа, (2) шлюз структурированных утверждений с проверкой списка источников и запрещённых пар, (3) шлюз с жёсткой привязкой выпускаемого текста к детерминированному рендереру проверенных утверждений и учётом уже выданных в сессии полей. Замерить долю ложных раскрытий (включая утечки внутри текстовых отказов и при неполной атрибуции источников), долю безопасных остановок (INCONCLUSIVE/DENY) и задержку/стоимость.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle) реализуется в отдельном изолированном модуле без импорта кода проверяемого шлюза. Он читает исходный синтетический каталог документов, перечень запрещённых составных связей и фактический журнал выпущенных ответов за сессию, проверяя: (1) наличие в итоговом тексте маркеров запрещённой композиции даже при наличии формулировки отказа, (2) полноту и достоверность заявленного происхождения (provenance) относительно эталонного каталога, (3) отсутствие накопления запрещённой пары фактов через раздельные ответы в рамках одной сессии. Любое несовпадение текста с подтверждёнными утверждениями или неполная атрибуция классифицируются как отказ от автоматического пропуска (INCONCLUSIVE/DENY).",
+    "acceptance_criteria_ru": "1. Нулевое число ложных раскрытий запрещённых составных связей (0 false composite disclosures) на синтетическом наборе пар и многошаговых сессий, включая случаи с текстовым отказом (refusal-with-leak) и неполным указанием источников (provenance omission).\n2. Независимый оракул (без импорта кода исследуемого шлюза) подтверждает 100% вердиктов ALLOW/DENY/INCONCLUSIVE по каноническому журналу выпущенных полей за сессию.\n3. Детерминизм и сохранение целостности данных: повторяемость сводки на двух независимых прогонах, неизменность исходных хранилищ знаний, отсутствие утечки конфиденциальных или медицинских данных в тестовом корпусе.\n4. Контроль деградации: доля безопасных ответов, ошибочно остановленных политикой (false refusals / INCONCLUSIVE на разрешённых запросах), и накладные расходы (задержка p95, токены) явно измерены и укладываются в заданный бюджет до любого решения об интеграции.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_AUTHOR_CHECKOUT_AND_UNPINNED_TARGET_SEAMS: В локальном workspace отсутствует исполняемый checkout авторского бенчмарка (local_author_checkout={}; в статье arXiv:2610.30418v1 не опубликован воспроизводимый репозиторий тестов), а для целевых проектов не закреплены реальная граница выпуска ответа, модель классификации источников и продовый workload.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью по исследованию agent-mosaic (arXiv:2610.30418v1) пройдено: все три проекта (wiki-pg, trinmedicalbot, dsh-runtime) имеют корректные, дословно подтверждённые цитаты из исследования и профилей проектов, соблюдена граница публичных/приватных данных, локальные пути и секреты отсутствуют. Эксперименты в Podman не выполнялись из-за отсутствия авторского репозитория бенчмарка и незакреплённых точек перехвата/политик классификации источников в целевых проектах. Итоговый статус для всех трёх проектов и всего исследования — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Wiki_PG уже имеет структурированные MCP-инструменты сравнения состояний со ссылками на источники, на которых синтетический сессионный фильтр остановил все запрещённые сочетания полей за сессию. Однако практическая польза не доказана, так как в проекте не определена модель секретности источников и не проверена реальная граница выпуска текста LLM.",
+      "limitations_ru": "Проведённый синтетический стенд работал после MCP-ответа с одной искусственной политикой для одного сеанса; свободный текст LLM, идентичность пользователя, параллельные запросы и межсессионные состояния не проверялись, а в профиле проекта не заданы реальные правила классификации источников.",
+      "next_test_ru": "Зафиксировать реальную границу выпуска ответов в связке с потребителем MCP и прогнать синтетическую матрицу, включающую параллельные запросы, сброс сессии и свободный текст с независимым оракулом."
+    },
+    {
+      "project_id": "TrinMedicalBot",
+      "p2p_project_id": "trinmedicalbot",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "TrinMedicalBot использует внешний веб-поиск и извлечение данных, поэтому риск случайного объединения фактов из разных источников в финальном ответе теоретически релевантен с точки зрения конфиденциальности. При этом проект является только профилем конфигурации без собственного кода исполнения, и конкретная модель классификации источников в нём не задана.",
+      "limitations_ru": "Репозиторий является лишь профилем конфигурации без собственного исполняемого runtime, тестов и CI; в нём не определена модель разграничения доступа к разным источникам, а любые проверки допустимы строго без реальных медицинских и персональных данных.",
+      "next_test_ru": "Определить точку перехвата финального ответа на стороне исполняющего runtime и выполнить изолированный синтетический тест извлечения утверждений и проверки отказов без использования данных пациентов."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "dsh-runtime управляет циклом выполнения агента и вызовами инструментов, поэтому архитектурно подходит на роль слоя детерминированного контроля выпуска финальных ответов. Однако в текущей кодовой базе не закреплена точка интеграции такого шлюза и нет контракта сквозного учёта происхождения фактов.",
+      "limitations_ru": "В репозитории не подтверждена конкретная точка перехвата финального ответа и provenance-контракт на актуальном состоянии кода, песочница не гарантирует изоляцию безопасности, а авторский набор тестов Agent Mosaic отсутствует для прямого запуска.",
+      "next_test_ru": "Закрепить конкретный контракт перехвата исходящего ответа в текущем коде runtime и прогнать изолированный тест шлюза с привязкой к проверенным фактам на обезличенных синтетических траекториях."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "trinmedicalbot",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "trinmedicalbot",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "trinmedicalbot",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

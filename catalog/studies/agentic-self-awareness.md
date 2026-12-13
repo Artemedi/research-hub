@@ -22,6 +22,7 @@
 
 - [agentic-self-awareness-review](../../studies/agentic-self-awareness.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.19226vv1).
 - [agentic-self-awareness-paired-rca-20261126](../../reviews/agentic-self-awareness/2026-11-26-paired-rca.md), 2026-11-26; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arXiv:2610.19226v1](https://arxiv.org/pdf/2610.19226v1).
+- [agentic-self-awareness-20261213-paper2project](../../reviews/agentic-self-awareness/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.19226vv1), [arXiv:2610.19226v1](https://arxiv.org/pdf/2610.19226v1).
 
 ## Применимость к проектам
 

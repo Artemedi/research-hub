@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [claude-swarm-review](../../reviews/claude-swarm/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [31f19199bf3557cda4860231186a06b72c8edb94](https://github.com/cj-vana/claude-swarm/tree/31f19199bf3557cda4860231186a06b72c8edb94).
+- [claude-swarm-20261213-paper2project](../../reviews/claude-swarm/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [31f19199bf3557cda4860231186a06b72c8edb94](https://github.com/cj-vana/claude-swarm/tree/31f19199bf3557cda4860231186a06b72c8edb94).
 
 ## Применимость к проектам
 

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "pgbot",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-fec3d696765c412a",
+  "research_snapshot": "e8d2bbbb4720ae4297db7dbf43bafd1cb3b73171cfd8c1f59d37100132573ba9",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "6584dab52cff574b06037b2742f3c48dbdc8f02d763365a5e5d50886b949ba36",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "Apache-2.0",
+  "source_revision": "pgrundev/pgbot@826531fefd7d13b4381327acd4cce5be98bd71eb (v0.9.0)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: на изолированном одноразовом стенде PostgreSQL 15 и 18 без внешней сети под ролью с правами только CONNECT и pg_monitor (и отдельной контрольной ролью без pg_monitor) воспроизвести >=30 размеченных инцидентов (блокировки с одним и несколькими блокирующими/ожидающими сеансами, отключённый autovacuum, table bloat, долгоживущие транзакции). Для каждого состояния снять парные снимки pgbot (v0.9.0, --json --no-store --fail-on none) и эталонного коллектора/SQL-проб, зафиксировав время выполнения (p50/p95), размер JSON, неизменность пользовательских таблиц и счётчиков DML, а также корректность отсечения при has_pg_monitor=false.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle): прямые SQL-запросы к системным представлениям PostgreSQL (pg_stat_activity, pg_blocking_pids(), pg_stat_user_tables, pg_class.reloptions) на тех же временных снимках и валидация структуры ответа по официальной JSON Schema 1.5.0. Для сопоставления с Wiki_PG используется единая проекция уникальных ожидающих PID против пар «ожидающий–блокирующий», а также проверка контрольных сумм и DML-счётчиков фикстуры до и после серии запусков.",
+    "acceptance_criteria_ru": "1. Контракт JSON и прав: 100% валидация вывода по JSON Schema 1.5.0 и обязательный отказ (ABSTAIN/PARTIAL_STATS) при server.has_pg_monitor != true или несовпадении schema_version.\n2. Согласованность с независимым SQL-oracle: совпадение по наличию инцидента и единице агрегации (уникальные ожидающие PID против пар «ожидающий–блокирующий») на >=30 размеченных инцидентах PG 15/18.\n3. Безопасность и read-only: неизменность контрольных сумм и DML-счётчиков, отсутствие утечек SQL-литералов/секретов в LLM-маршрут, отсутствие автокоррекции.\n4. Производительность: измеренные p95 wall-time, CPU/IO overhead и размер payload не хуже или экономически оправданы относительно встроенных SQL-проб при одинаковой нагрузке.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_PODMAN_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка study pgbot (v0.9.0, Apache-2.0) пройдена по всем трём проектам шортлиста (wiki-pg, hermes-akuz-agents, sequential-rca): все цитаты дословно подтверждены контекстом из исследований и PROJECT.md, ограничения и пробелы доказательств изложены честно, приватные данные и локальные пути не попали в публичные поля. Экспериментальные прогоны в Podman не выполнялись (experiment_receipts пуст, experiment_executed=false), поэтому verify_experiment=false для всех проектов. Для wiki-pg подтверждён статус ANALYSIS_ONLY с add_backlink=true; для hermes-akuz-agents и sequential-rca подтверждён статус NEEDS_PROJECT_EVIDENCE без backlink."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "pgbot v0.9.0 подтверждён в изолированных лабораторных сценариях как детерминированный read-only источник сигналов PostgreSQL с валидной JSON-схемой 1.5.0 и в сравнении по блокировкам на PG 15.20/18.3 совпал с коллектором Wiki_PG по факту наличия блокировки (различаясь лишь единицей подсчёта: ожидающие сеансы против пар «ожидающий–блокирующий»). Он может дополнять Wiki_PG как независимый evidence producer, но не заменяет его базу знаний, индексацию и MCP-инструменты.",
+      "limitations_ru": "Проверены только два изолированных стенда (блокировки и autovacuum/bloat, а также сравнение единицы подсчёта блокировок на PG 15.20/18.3). Полный коллектор Wiki_PG/Hermes MCP, репликация, высокая нагрузка, p95 и 30+ разнородных инцидентов не тестировались; без проверки server.has_pg_monitor=true возможен тихий пропуск неполной статистики.",
+      "next_test_ru": "Запустить на изолированном стенде PG 15/18 набор из >=30 размеченных инцидентов (включая несколько ожидающих и несколько блокирующих PID) с общим SQL-oracle, сравнив pgbot и полный коллектор Wiki_PG по точности, ложноположительным срабатываниям, p95 и накладным расходам."
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "p2p_project_id": "hermes-akuz-agents",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "pgbot потенциально подходит как read-only источник диагностического сигнала для агентной оркестрации и маршрутизации DBA-задач. Однако интеграция не подтверждена исходным кодом: требуется проверить наличие исполняемого слоя MCP и обеспечить строгий контроль доступа к тексту запросов перед передачей в LLM.",
+      "limitations_ru": "Не подтверждено наличие исполняемого кода интеграции MCP (репозиторий может быть преимущественно документационным), отсутствуют baseline-метрики, тесты/CI и проверенная граница фильтрации данных перед маршрутизацией в LLM.",
+      "next_test_ru": "Проверить исходный код на наличие исполняемого MCP-потребителя и при подтверждении описать read-only контракт вызова с обязательным отказом при неполных правах и контролем утечки запросов."
+    },
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Детерминированные JSON-снимки pgbot могут служить структурированным offline-источником диагностической телеметрии для пошагового анализа первопричин без прямого доступа к production-БД и без автоисправлений. На текущем этапе применимость ограничена гипотезой до подтверждения контракта адаптера в коде и проверки политики доступа к данным.",
+      "limitations_ru": "Не подтверждена конкретная точка интеграции в исходном коде для приёма JSON-снимков pgbot, отсутствует независимый RCA-oracle на >=30 инцидентах, а также не верифицирована политика фильтрации чувствительных фрагментов перед передачей в модель.",
+      "next_test_ru": "Определить и проверить в коде контракт адаптера для записанных JSON-снимков pgbot (с обязательной проверкой прав и минимизацией данных) и провести offline-прогон на размеченных инцидентах с независимым oracle."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

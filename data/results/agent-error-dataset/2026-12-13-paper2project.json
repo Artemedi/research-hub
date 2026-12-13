@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "study_id": "agent-error-dataset",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-56ebeafe77c643d0",
+  "research_snapshot": "6b829451ed011f014d2ea5b44f5ce8b0930938d93197728f318d74b8847fe459",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "efba0464fcdeec6249d7f959de1406bcd041c3397cc406093429c69ff8e15dad",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (не подтверждена в переданных выдержках; требуется проверка лицензии исходных трасс и PII screening)",
+  "source_revision": "arXiv:2609.40111v2 (2026-10-01, SHA-256 31af8d0a1d4da3a4c4184def8fed7e6f76a6483005804f0868133b682d7aab14)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без генерации кода и запуска на production):\n1. Источник и границы: использовать методику arXiv:2609.40111v2 (парный counterfactual replay из общей контрольной точки с цитированием шага трассы) без обучения моделей и без подключения к живым БД или конфиденциальным данным.\n2. Выборка: 30 синтетических или разрешённых непроизводственных сценариев (по 3 повтора, итого 90 парных прогонов), стратифицированных на детерминированно исправимые ошибки, транзиентные сбои, неоднозначные трассы и ложные подсказки от других действий.\n3. Условия сравнения (A/B): (A) повторный запуск исходного действия из сохранённой контрольной точки против (B) однократной коррекции одного параметра, допускаемой только при точном совпадении hash контрольной точки, идентификатора действия, единственного терминального события, кода/текста причины и явного значения в контексте.\n4. Фиксация артефактов: сохранять исходный снимок, журнал вызовов, хеши входных и выходных файлов (SHA-256), долю воздержаний (abstain) и отсутствие побочных эффектов.\n5. Негативные контроли: проверка отклонения устаревших контрольных точек, подменённых событий, неверной привязки действия и лишних изменений полей.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный дизайн (reference design):\n1. Контракт допуска коррекции (Evidence-Bound Gate): коррекция разрешается только как детерминированное однократное изменение одного поля при строгой привязке к неизменному снимку состояния (checkpoint hash), идентификатору вызова и терминальному событию ошибки; при любом конфликте, пропуске или транзиентной неопределённости система обязана воздержаться (abstain).\n2. Независимый оракул: отдельный верификатор, читающий исходные артефакты и конечное состояние независимо от тестируемого парсера/инструмента, проверяет неизменность исходных данных (SHA-256) и выявляет семантически неверные ответы при формальном статусе успеха.\n3. Разделение ролей в портфеле: диагностический инструмент чтения состояния выступает источником структурированных ошибок и фактов; агентный конвейер владеет контрольными точками и парным запуском; база расследований хранит воспроизводимую цепочку свидетельств, диагноза и результата проверки без исполнения действий.",
+    "acceptance_criteria_ru": "1. Структурный контракт привязки: 100% допущенных к replay коррекций имеют точное совпадение hash контрольной точки, идентификатора действия и цитируемого события ошибки; 0 ложно принятых коррекций на негативных контролях (устаревший снимок, поддельное событие, конфликт селекторов).\n2. Независимый оракул: 100% проверка конечного состояния и целостности исходных данных (неизменность SHA-256 снимков и отсутствие побочных эффектов).\n3. Парное преимущество: статистически значимое повышение доли успешных однократных коррекций относительно повторного запуска исходного действия на непроизводственных трассах при явном учёте доли отказов от коррекции (abstain rate) на транзиентных и неоднозначных сбоях.\n4. Запрет на внедрение в production до получения воспроизводимых измерений на непроизводственных данных и подтверждения лицензии/PII-безопасности.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS (no runnable local author checkout or offline dataset/inputs available for Podman execution; author results remain AUTHOR_REPORTED / NOT_REPLICATED)",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета анализа по исследованию agent-error-dataset (arXiv:2609.40111v2) пройдена для всех трёх проектов (wiki-pg, dsh-paper2agent, akuz-issue). Все оценки подкреплены дословными цитатами как из материалов исследования, так и из карточек проектов; публичные формулировки (public_rationale_ru, limitations_ru, next_test_ru) не раскрывают приватных деталей, секретов или локальных путей. Исполняемые эксперименты в Podman не регистрировались и не проводились (отсутствуют локальный авторский код и офлайн-входы AED), поэтому для всех проектов выставлен статус NEEDS_PROJECT_EVIDENCE и verify_experiment=false."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Инструменты чтения состояния и свидетельств PostgreSQL в контуре DBA-автоматизации сохраняют источник факта и причину отказа, что позволяет проверять однократную коррекцию параметров запроса из контрольной точки. Однако существующая проверка ограничена синтетическими сценариями, а для подтверждения практической пользы нужны измерения на реальных непроизводственных трассах и явные коды ошибок.",
+      "limitations_ru": "Подтверждён только синтетический парный прогон на двух детерминированных типах ошибок (порт и регион); выбор коррекции зависит от текста сообщения ошибки при общем коде ответа; естественные сбои агента, стоимость и влияние на реальные сценарии не измерялись; локальный авторский код и офлайн-наборы отсутствуют.",
+      "next_test_ru": "Проверить раздельные коды ошибок на слепой матрице синтетических запросов, затем выполнить парный replay на размеченной выборке непроизводственных трасс без доступа к живым БД и PHI."
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Исследовательский инструмент для проверки научных работ сочетает цитируемый текстовый анализ и изолированные запуски в контейнерах, где потенциально применим протокол трассируемой диагностики и парного повтора из контрольной точки. Тем не менее сквозная работоспособность конвейера, контракт контрольных точек и измеримый эффект на собственных трассах сбоев ещё не подтверждены.",
+      "limitations_ru": "Отсутствует зафиксированный baseline на реальных трассах сбоев конвейера анализа, нет CI-проверок, пилот выявил ошибки аргументации, а локальный авторский код и офлайн-входы AED для запуска в Podman отсутствуют.",
+      "next_test_ru": "Собрать 20–30 непроизводственных трасс сбоев шагов анализа с фиксацией входа и состояния контейнера, затем сравнить повторный запуск шага и однократную коррекцию по цитате трассы с проверкой независимым оракулом."
+    },
+    {
+      "project_id": "akuz-issue",
+      "p2p_project_id": "akuz-issue",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Репозиторий расследований инцидентов уже использует цепочку от свидетельств к первопричине, исправлению и контролю, что концептуально совместимо со структурой трассируемого диагноза. Однако проект представляет собой документационную базу без исполняемого контура и тестов, поэтому может служить только хранилищем артефактов диагностики при наличии внешнего механизма проверки цитат и оракула.",
+      "limitations_ru": "Проект является базой знаний и шаблонов без исполняемого runtime, тестов и CI; он не выполняет агентные действия и не может самостоятельно проводить replay; baseline, размеченный корпус инцидентов и подтверждённая схема проверки цитирований отсутствуют.",
+      "next_test_ru": "Зафиксировать машиночитаемый шаблон карточки расследования с обязательными ссылками на артефакты трассы и проверить полноту цитирования и долю неподтверждённых утверждений на 20–30 синтетических или обезличенных непроизводственных кейсах."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz-issue",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

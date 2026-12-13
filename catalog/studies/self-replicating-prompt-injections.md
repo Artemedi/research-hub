@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [self-replicating-prompt-injections-review](../../studies/self-replicating-prompt-injections.md), 2026-11-03; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [343dc077e3a4f1de0e441116d66a57c9fecff022](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist).
+- [self-replicating-prompt-injections-20261213-paper2project](../../reviews/self-replicating-prompt-injections/2026-12-13-paper2project.md), 2026-12-13; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [343dc077e3a4f1de0e441116d66a57c9fecff022](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist).
 
 ## Применимость к проектам
 

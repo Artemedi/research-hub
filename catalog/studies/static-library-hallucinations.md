@@ -14,6 +14,7 @@
 
 - [static-library-hallucinations-fulltext-20261114](../../reviews/static-library-hallucinations/2026-11-14.md), 2026-11-14; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2604.07755v3](https://arxiv.org/pdf/2604.07755v3).
 - [static-library-hallucinations-paper2project-pyright-20261125](../../reviews/static-library-hallucinations/2026-11-25-paper2project-pyright.md), 2026-11-25; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:2604.07755v3](https://arxiv.org/pdf/2604.07755v3).
+- [static-library-hallucinations-20261213-paper2project](../../reviews/static-library-hallucinations/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2604.07755v3](https://arxiv.org/pdf/2604.07755v3).
 
 ## Применимость к проектам
 

@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [warp-skill-doctor-review](../../reviews/warp-skill-doctor/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [8792394ff1b655e0af451b8fabb68ef0cfcbd208](https://www.warp.dev/skill-doctor).
+- [warp-skill-doctor-20261213-paper2project](../../reviews/warp-skill-doctor/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [8792394ff1b655e0af451b8fabb68ef0cfcbd208](https://www.warp.dev/skill-doctor).
 
 ## Применимость к проектам
 

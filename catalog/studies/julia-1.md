@@ -22,6 +22,7 @@
 
 - [julia-1-review](../../reviews/julia-1/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [a85b127321d580d65176c89ced8273f305745d85](https://huggingface.co/SupersonicLabs/Julia-1/tree/a85b127321d580d65176c89ced8273f305745d85).
 - [julia-1-shortlist-replay-20261127](../../reviews/julia-1/2026-11-27-shortlist-replay.md), 2026-11-27; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [a85b127321d580d65176c89ced8273f305745d85](https://huggingface.co/SupersonicLabs/Julia-1/tree/a85b127321d580d65176c89ced8273f305745d85).
+- [julia-1-20261213-paper2project](../../reviews/julia-1/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [a85b127321d580d65176c89ced8273f305745d85](https://huggingface.co/SupersonicLabs/Julia-1/tree/a85b127321d580d65176c89ced8273f305745d85).
 
 ## Применимость к проектам
 

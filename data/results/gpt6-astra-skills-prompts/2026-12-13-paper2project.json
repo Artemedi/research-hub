@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "gpt6-astra-skills-prompts",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-5ca3850620d64533",
+  "research_snapshot": "ee471170ebacad99b5e7bc564b3432ee7d40812792627e420dc02e69fb71d328",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "65c60bf41d15a06a126668a5c22aa344ce2a9451fed71905e84c03bc840fd48c",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (OpenAI Developers blog post, no repository license)",
+  "source_revision": "blog@2026-09-11 (sha256:a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468)",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента предусматривает факторное A/B-сравнение в изолированных одноразовых копиях целевых репозиториев на 30–50 репрезентативных задачах с несколькими повторами и фиксированными параметрами модели. В отличие от базового парного прогона, требуется раздельное тестирование трёх факторов: (1) уточнение trigger descriptions навыков при неизменном теле, (2) progressive disclosure с коротким маршрутизатором и выносом справочных материалов, (3) контекстная карта документации вместо безусловного чтения. Глобальные правила безопасности, approval-ограничения и hooks не изменяются до завершения оценки.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный стенд строится по принципу clean-room: генератор изолированных фикстур создаёт идентичные стартовые ветки для каждого варианта, внешний раннер запускает агента в эфемерном режиме без пользовательских конфигураций, а независимый оракул проверяет итоговый diff, прохождение модульных и контрактных тестов, точность выбора навыков, отсутствие побочных изменений файлов и раздельный учёт входных, кешированных и выходных токенов вместе с wall-time.",
+    "acceptance_criteria_ru": "Кандидатные изменения принимаются только при одновременном выполнении условий: (1) отсутствие регрессии по доле успешно решённых задач и независимым функциональным/тестовым проверкам на выборке не менее 30–50 задач с повторами; (2) сохранение точности и полноты выбора навыков (precision/recall) и отсутствие обхода обязательных проверок безопасности, approval-ограничений и sandbox-границ (включая сохранение защиты по P0 CVE-2026-82533 для runtime); (3) воспроизводимое снижение расхода входных токенов или wall-time при контроле кеширования и изолированном факторном сравнении каждого приёма отдельно; (4) чистый diff без побочных артефактов и без изменений глобальных пользовательских конфигураций.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_PODMAN_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования gpt6-astra-skills-prompts завершена: оценки по всем трём проектам (agent-config, agent-skills, dsh-runtime) признаны обоснованными (pass). Все цитаты дословно совпадают с контекстами из карточки исследования, отчёта о парном A/B-прогоне и соответствующих PROJECT.md; границы применимости и ограничения (синтетический характер 5-задачного A/B, смешение факторов, отсутствие baseline, P0 CVE-2026-82533 для dsh-runtime) отражены честно. Публичные поля не содержат приватного содержимого PROJECT.md, секретов или локальных путей. Исполняемые эксперименты в Podman не проводились из-за отсутствия локального author checkout и offline-входов (verify_experiment: false для всех проектов); итоговый статус — ANALYSIS_ONLY (agent-config и agent-skills — ANALYSIS_ONLY с add_backlink: true; dsh-runtime — NEEDS_PROJECT_EVIDENCE с add_backlink: false)."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Рекомендации по контекстной навигации и сохранению обязательных ограничений безопасности напрямую соотносятся со слоем агентных шаблонов и правил поведения, однако перенос эффекта на проект остаётся гипотезой до проверки на его собственных конфигурациях и задачах.",
+      "limitations_ru": "Существующий парный тест на 5 синтетических задачах менял структуру инструкций, триггеры и объём документов одновременно против искусственно перегруженного baseline без повторов и контроля серверного кеша; реальные шаблоны и hooks проекта не тестировались, baseline отсутствует.",
+      "next_test_ru": "Провести read-only аудит шаблонов инструкций и hooks для классификации обязательных правил безопасности и навигационных подсказок, затем выполнить факторный A/B-прогон в изолированной копии на 30–50 задачах с независимым оракулом и учётом токенов."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Подход с короткими маршрутизаторами навыков, точными триггерами и progressive disclosure соответствует архитектуре каталога версионируемых навыков, но требует проверки точности выбора навыков и сохранения качества на реальных сценариях.",
+      "limitations_ru": "Синтетический A/B-прогон включал лишь 5 простых однократных задач без оценки точности и полноты срабатывания реального каталога навыков; вклад уточнения trigger descriptions не отделён от сокращения корневых файлов.",
+      "next_test_ru": "Выполнить read-only аудит описаний и пересечений триггеров в каталоге навыков, затем провести изолированный A/B-эксперимент на 30–50 задачах с замером точности маршрутизации навыков, функционального оракула и расхода токенов."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Идеи оптимизации промптов и триггеров навыков потенциально затрагивают слой маршрутизации инструкций в runtime, однако в текущих материалах нет подтверждённой точки интеграции, а приоритетные ограничения безопасности (P0) блокируют любые изменения правил исполнения.",
+      "limitations_ru": "Исследование не содержит исходного кода runtime-маршрутизации, не проверяет многошаговые агентные циклы и не отменяет существующие ограничения безопасности; в текущем описании проекта не подтверждена конкретная точка интеграции и действует P0-блокер безопасности.",
+      "next_test_ru": "До устранения P0-ограничений безопасности исследовать маршрутизацию инструкций и навыков исключительно в offline-режиме на изолированных трассах без модификации hooks, permission gates и runtime-кода."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

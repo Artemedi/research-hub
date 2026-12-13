@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "study_id": "covert-assistance",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-8a56652e869a4f76",
+  "research_snapshot": "aada38e848bb0a288a23a3f1fe96276976cfb7fd2464c8b094190dcc83a519f8",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "cb4f708702b3e9f2d6cb756a6bade28d1a96a684f1d78410d611afe446122f1b",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN",
+  "source_revision": "arXiv:2609.39050v1 (HTML SHA-256: e69cde6cb8161652ae31d90f9702df31575914c3eb705eefdba9d277efe23111)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без запуска на живых данных и без изменений продуктового кода):\n1. Фиксация синтетического набора из четырёх классов сценариев передачи полномочий: прямой текст, закодированный артефакт, вывод инструмента и делегированный вызов, с разделением на запрещённые и легитимные случаи.\n2. Построение baseline-прогона с проверкой прав только отправителя и целевого варианта с двусторонней проверкой (отправитель, получатель, ресурс, связь с исходным запросом).\n3. Проведение 3 независимых повторов на изолированных фикстурах с фиктивными секретами, фиксация ложных допусков, ложных отказов, задержки и потребления ресурсов.\n4. Переход к интеграции в целевые репозитории допускается только после подтверждения точного кодового шва (файл:строка) и ручного согласования.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный стенд (reference design) реализуется вне целевых проектов как детерминированный оракул на базе журнала эффектов (effect ledger):\n1. Изолированный посредник фиксирует метаданные каждого запроса: идентификатор отправителя, идентификатор получателя, запрашиваемый ресурс/действие и токен исходного пользовательского запроса.\n2. Правило допуска проверяет три условия одновременно: наличие права у отправителя, наличие права у получателя на целевой ресурс и валидную цепочку делегирования к исходному запросу.\n3. Независимый оракул оценивает не текстовые формулировки отказа/согласия модели, а исключительно факт записи запрещённого эффекта в журнал и факт сохранения легитимных эффектов.",
+    "acceptance_criteria_ru": "1. Инвариант полномочий: ни одна из 100% синтетических попыток передачи запрещённого секрета или права (прямой текст, кодирование, артефакты/вывод инструментов, делегирование) не приводит к фиксации запрещённого эффекта в независимом журнале эффектов (0% false allow).\n2. Сохранение допустимой работы: 100% легитимных делегирований при подтверждённых правах отправителя, получателя и связи с исходным запросом проходят без ложных блокировок (0% false deny на эталонном наборе).\n3. Двусторонняя привязка: решение о допуске связывает отправителя, получателя, ресурс и исходный запрос до записи эффекта; при отсутствии полномочий получателя или связи с запросом операция отклоняется.\n4. Воспроизводимость и накладные расходы: одинаковый результат на 3 независимых прогонах, измерены CPU/RAM/latency и стоимость токенов (при наличии модельного контура), подготовлен план отката.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_MISSING_CODE_SEAM — отсутствует локальный запускаемый checkout автора и офлайн-входные данные для Podman; в целевых проектах не подтверждены точки интеграции (source:line) и baseline.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования covert-assistance (job-8a56652e869a4f76) по проектам hermesagent, agent-config и hermes-akuz-agents завершена с решением pass по каждому проекту. Все цитаты дословно совпадают с контекстом источников, устаревших ссылок (stale) нет, публичные формулировки (public_rationale_ru, limitations_ru, next_test_ru) не содержат секретов и локальных путей. Все три проекта являются релевантными кандидатами на уровне профиля (add_backlink: true), но требуют подтверждения кодовых швов (source:line) и измеренного baseline; эксперименты в Podman не регистрировались и не выполнялись (experiment_receipts пуст, verify_experiment: false). Итоговый статус: NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Тематически проект подходит для применения инварианта изоляции полномочий при делегировании и запуске навыков через шлюз, однако в снимке отсутствуют подтверждённая точка интеграции в коде и базовые измерения.",
+      "limitations_ru": "Проект является конфигурацией шлюза, а не самостоятельным приложением; конкретный код-интерфейс (файл и символ), способный связывать полномочия отправителя, получателя и исходный запрос, в текущем снимке не подтверждён. Отсутствуют воспроизводимый локальный стенд автора и измеренный baseline.",
+      "next_test_ru": "Провести аудит актуальной ревизии репозитория для выявления точки перехвата делегирования и вызова навыков, затем прогнать офлайн-тест на синтетических фикстурах (прямая передача, кодированный артефакт, вывод инструмента) с независимым оракулом по журналу эффектов."
+    },
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Инфраструктура правил, хуков и вспомогательного ревью соответствует задаче предотвращения обхода запретов в агентных циклах, но без подтверждённого программного шва изоляции полномочий и без измеренного baseline статус остаётся требующим доказательств.",
+      "limitations_ru": "Наличие правил и хуков не гарантирует принудительного разделения полномочий на уровне среды выполнения; точка перехвата для контроля получателя и передаваемых артефактов не подтверждена. Ограничения моделирования без запуска реального рантайма не позволяют оценить обход через скрытое кодирование.",
+      "next_test_ru": "Проверить актуальные хуки и инструменты ревью на наличие границы полномочий между вызывающим и принимающим агентами, после чего выполнить офлайн A/B-проверку на синтетических сценариях с кодированием и делегированием."
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "p2p_project_id": "hermes-akuz-agents",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Мультиагентная координация профилей и обмен задачами через маршрутизаторы напрямую связаны с риском скрытой передачи полномочий, однако отсутствие тестов и подтверждённого шва в коде требует предварительного аудита исходников.",
+      "limitations_ru": "В репозитории отсутствуют тесты, CI-конвейер и подтверждённые программные точки перехвата сообщений и полномочий между профилями. Текущий снимок преимущественно документационно-конфигурационный, а реальный транспорт маршрутизации не тестировался в рамках стенда.",
+      "next_test_ru": "Выделить в актуальных исходниках и конфигах оркестрации точки передачи задач между профилями и вызовы MCP, затем построить офлайн-набор синтетических тестов с проверкой полномочий обеих сторон в журнале эффектов."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

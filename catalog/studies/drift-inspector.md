@@ -13,6 +13,7 @@
 ## Версии и история обзоров
 
 - [drift-inspector-20261113](../../reviews/drift-inspector/2026-11-13.md), 2026-11-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2609.39710](https://arxiv.org/abs/2609.39710), [6c643d6ebfaa771d01c743d921dac839dd771c40](https://github.com/Hamyrappy/drift-inspector/tree/6c643d6ebfaa771d01c743d921dac839dd771c40).
+- [drift-inspector-20261213-paper2project](../../reviews/drift-inspector/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2609.39710](https://arxiv.org/abs/2609.39710), [6c643d6ebfaa771d01c743d921dac839dd771c40](https://github.com/Hamyrappy/drift-inspector/tree/6c643d6ebfaa771d01c743d921dac839dd771c40).
 
 ## Применимость к проектам
 

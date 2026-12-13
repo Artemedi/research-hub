@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "study_id": "local-knowledge-graph",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-b6b6d7d40f4e470e",
+  "research_snapshot": "cdbf3900df05b95eaa0cc0ec6d48ea3edd6399b27b5649043f2d0fb1805bfc92",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "cfc9252715d424a83111a1c074ed180bab8b7259c138fa2f2122ff75ef99c093",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "mpedb License 1.0 (not OSI-approved; requires owner review for large-group terms)",
+  "source_revision": "punnerud/Local_Knowledge_Graph@58fce402c7d15a3f5abcc8d0b1e920c1be5071b5",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: в полностью изолированной offline-среде без доступа к сети, production-БД и внешним LLM зафиксировать ревизию sequential-rca и набор из не менее 20 синтетических и воспроизводимых replay-кейсов с эталонной разметкой источников, направлений и противоречий (включая сложные случаи и кейсы с воздержанием от ответа). Вариант A — штатная валидация и граф атрибуции sequential-rca без модельной связности по сходству; вариант B — дополнительное отображение направленного типизированного маршрута с явным разделением ролей связей (поддержка / противоречие) без подмены подтверждённых evidence. Выполнить не менее 3 повторов на фиксированных fixtures, включая negative controls (правдоподобные несвязанные тексты и обратные рёбра) и mutation controls (инверсия направления ребра, удаление источника). Предварительное условие запуска — разрешение владельца по лицензии mpedb License 1.0.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle) состоит из двух заранее зафиксированных контуров: (1) экспертная разметка точных источников свидетельств, причинных гипотез и противоречий для каждого кейса; (2) ориентированный ациклический граф (DAG) допустимых причинно-следственных переходов с явными типами рёбер. Для проверки надёжности используются независимые контрпримеры: наборы с инверсией направления связей, удалением исходного свидетельства и семантически близкими, но несвязанными фрагментами текста.",
+    "acceptance_criteria_ru": "1. На замороженном наборе из >=20 offline-кейсов RCA с экспертной разметкой источников, направлений и противоречий направленный типизированный обход не допускает ни одного прохода против направления ребра и ни одного принятия связи «противоречие» в качестве подтверждения.\n2. Покрытие подтверждающих/опровергающих ссылок, точность атрибуции причин и доля корректного воздержания (abstention) не деградируют относительно baseline sequential-rca.\n3. Положительное прохождение negative controls (правдоподобные, но несвязанные формулировки и обратные рёбра) и mutation controls (инверсия направления, удаление источника).\n4. Зафиксированы и укладываются в бюджет p50/p95 latency, потребление CPU/RAM/IO и отсутствие обращений к production БД и внешним LLM.\n5. Юридически согласована лицензия mpedb License 1.0.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_CHECKOUT_AND_MISSING_ORACLE: No runnable local author checkout or offline inputs exist on disk for Podman execution; mpedb License 1.0 requires owner review; real RCA effect and independent expert-labeled oracle remain unmeasured.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования local-knowledge-graph (mpe-lkg 0.9.1 @ 58fce402) завершено с решением pass. Для проекта sequential-rca подтверждён статус NEEDS_PROJECT_EVIDENCE: цитирования из карточки исследования, обзора RCA-путей и PROJECT.md точны, ограничения и публичная граница соблюдены. Эксперимент в Podman не выполнялся (нет локального runnable checkout, отсутствует независимый экспертный oracle на >=20 replay-кейсах, не получено юридическое согласование mpedb License 1.0), поэтому verify_experiment=false, add_backlink=true."
+  },
+  "projects": [
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проектор sequential-rca строит граф атрибуции свидетельств к гипотезам в режиме deterministic replay, что тематически пересекается с графом шагов рассуждения Local Knowledge Graph. Изолированный стенд на 60 синтетических графах подтвердил, что исходный поиск по сходству ошибается при обратных рёбрах и противоречиях (12/60), тогда как направленный типизированный обход воспроизводит эталон (60/60). Однако это остаётся гипотезой: полезность для реального RCA, точность атрибуции причин и работа на несинтетических текстах не доказаны.",
+      "limitations_ru": "Модельная семантическая близость не равна доказательству или причинности; исходный алгоритм Local Knowledge Graph использует ненаправленный граф, из-за чего на синтетических графах проходил рёбра в обратном направлении и принимал противоречия за поддержку. Эффект на реальном RCA, затраты на embeddings/LLM и корректность на естественном тексте не измерены. Лицензия mpedb License 1.0 не является OSI-approved и требует отдельной юридической проверки.",
+      "next_test_ru": "Провести A/B-сравнение в изолированной offline-среде на замороженном наборе из не менее 20 replay-кейсов sequential-rca с экспертной разметкой: сопоставить штатную валидацию (A) и отображение типизированных направленных путей (B) без подмены evidence, включая negative и mutation controls, после согласования лицензии mpedb License 1.0."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

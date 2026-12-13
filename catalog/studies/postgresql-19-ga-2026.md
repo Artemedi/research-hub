@@ -14,6 +14,7 @@
 
 - [postgresql-19-ga-2026-release-notes](../../portfolio/2026-11-23/review.md), 2026-11-23; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [19.0](https://www.postgresql.org/docs/19/release-19.html).
 - [postgresql-19-wiki-pg-settings-20261125](../../reviews/postgresql-19-ga-2026/2026-11-25-wiki-pg-settings.md), 2026-11-25; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [19.0](https://www.postgresql.org/docs/19/release-19.html).
+- [postgresql-19-ga-2026-20261213-paper2project](../../reviews/postgresql-19-ga-2026/2026-12-13-paper2project.md), 2026-12-13; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [19.0](https://www.postgresql.org/docs/19/release-19.html).
 
 ## Применимость к проектам
 

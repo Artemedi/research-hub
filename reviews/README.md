@@ -27,131 +27,213 @@
 | [Source-pinned P0 independent A/B execution plan](../portfolio/2026-11-10-p0-execution-plan.md) | 2026-11-10 |
 | [P0 controlled synthetic trials and sixteen independent adoption gates](../portfolio/2026-11-10-p0-execution.md) | 2026-11-10 |
 | [9NS — Windows DNS client — intake](9ns/2026-12-04-intake.md) | 2026-12-04 |
+| [9NS — Windows DNS client — Paper2Project (2026-12-13)](9ns/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Scaling Adaptive Prompt Injection Attacks with Agent Swarms — Paper2Project (2026-12-13)](adaptive-prompt-injection-swarms/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Agent Error Dataset — Trace-Grounded Diagnosis and Replay — полнотекстовая научная проверка](agent-error-dataset/2026-11-05-full-text.md) | 2026-11-05 |
 | [Agent Error Dataset — checkpoint-bound correction and synthetic replay A/B](agent-error-dataset/2026-11-08-checkpoint-replay-ab.md) | 2026-11-08 |
 | [Agent Error Dataset — Wiki_PG paired read replay](agent-error-dataset/2026-11-25-wiki-pg-paired-replay.md) | 2026-11-25 |
+| [Agent Error Dataset — Trace-Grounded Diagnosis and Replay — Paper2Project (2026-12-13)](agent-error-dataset/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Agent Mosaic — полнотекстовый follow-up и synthetic composite-gate lab](agent-mosaic/2026-11-07-composite-gate.md) | 2026-11-07 |
 | [Agent Mosaic — Wiki_PG session release policy](agent-mosaic/2026-11-25-wiki-pg-session-policy.md) | 2026-11-25 |
+| [Agent Mosaic — Composite Disclosure Risk — Paper2Project (2026-12-13)](agent-mosaic/2026-12-13-paper2project.md) | 2026-12-13 |
 | [agent-risk — replay assumptions and targeted continuation](agent-risk/2026-11-09-replay-assumptions.md) | 2026-11-09 |
 | [Agent Risk — snapshot admission review](agent-risk/2026-11-26-snapshot-admission.md) | 2026-11-26 |
+| [agent-risk — Paper2Project (2026-12-13)](agent-risk/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Agent Transfer Protocol — signed queue review](agent-transfer-protocol/2026-11-26-signed-queue.md) | 2026-11-26 |
+| [Agent Transfer Protocol (ATP) — Server-Mediated Communication — Paper2Project (2026-12-13)](agent-transfer-protocol/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Agentic Self-Awareness — paired RCA review](agentic-self-awareness/2026-11-26-paired-rca.md) | 2026-11-26 |
+| [Agentic Self-Awareness — Paper2Project (2026-12-13)](agentic-self-awareness/2026-12-13-paper2project.md) | 2026-12-13 |
 | [alphaXiv OpenResearch — источники и границы доступа](alphaxiv-openresearch/2026-11-04.md) | 2026-11-04 |
 | [BK-014 OpenResearch provenance evidence and bounded source A/B](alphaxiv-openresearch/2026-11-06-provenance-ab.md) | 2026-11-06 |
 | [OpenResearch — source snapshot portability](alphaxiv-openresearch/2026-11-25-snapshot-portability.md) | 2026-11-25 |
+| [alphaXiv OpenResearch — Paper2Project (2026-12-13)](alphaxiv-openresearch/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Anthropic agent automations — исходные контракты](anthropic-agent-automations/2026-11-04.md) | 2026-11-04 |
 | [Anthropic Agent Automations — source bookmark review](anthropic-agent-automations/2026-11-26-source-bookmarks.md) | 2026-11-26 |
+| [Anthropic — scheduled agent automations — Paper2Project (2026-12-13)](anthropic-agent-automations/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Unhobbling agent harnesses — Anthropic — Paper2Project (2026-12-13)](anthropic-unhobbling/2026-12-13-paper2project.md) | 2026-12-13 |
 | [NVIDIA Auto Ontology — Semantic Model for Relational Data — source review](auto-ontology/2026-11-13.md) | 2026-11-13 |
 | [Auto-Ontology — Wiki_PG semantic selectors](auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md) | 2026-11-26 |
+| [NVIDIA Auto Ontology — Semantic Model for Relational Data — Paper2Project (2026-12-13)](auto-ontology/2026-12-13-paper2project.md) | 2026-12-13 |
+| [AvalancheBench — latent-world recovery and cascading analytical errors — Paper2Project (2026-12-13)](avalanchebench/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Awesome Codex Subagents — каталог ролей — intake](awesome-codex-subagents/2026-12-04-intake.md) | 2026-12-04 |
+| [Awesome Codex Subagents — каталог ролей — Paper2Project (2026-12-13)](awesome-codex-subagents/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Behavior Beyond Text — observed effect review](behavior-beyond-text/2026-11-26-effect-oracle.md) | 2026-11-26 |
+| [Behavior Beyond Text — Refusal Transfer Failure — Paper2Project (2026-12-13)](behavior-beyond-text/2026-12-13-paper2project.md) | 2026-12-13 |
 | [BenchShield — целостность reward и provenance](benchshield/2026-11-04.md) | 2026-11-04 |
 | [BenchShield — Paper2Project report replay](benchshield/2026-11-25-paper2project-report-replay.md) | 2026-11-25 |
+| [BenchShield — reward-integrity instrumentation — Paper2Project (2026-12-13)](benchshield/2026-12-13-paper2project.md) | 2026-12-13 |
 | [BigText — большие текстовые файлы — intake](bigtext/2026-12-04-intake.md) | 2026-12-04 |
+| [BigText — большие текстовые файлы — Paper2Project (2026-12-13)](bigtext/2026-12-13-paper2project.md) | 2026-12-13 |
 | [BIRD-RL — PostgreSQL isolation review](bird-rl/2026-11-26-postgres-isolation.md) | 2026-11-26 |
+| [BIRD-RL — Stateful SQL Agent Evaluation — Paper2Project (2026-12-13)](bird-rl/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Полный текст CERA-MoA — источники и применимость](cera-moa/2026-11-05-full-text.md) | 2026-11-05 |
 | [CERA-MoA — routing contract и актуальная оценка применимости](cera-moa/2026-11-08-routing-contract.md) | 2026-11-08 |
+| [CERA-MoA — Adaptive Multi-Agent Routing — Paper2Project (2026-12-13)](cera-moa/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Chartli — parser и отображение](chartli/2026-11-04.md) | 2026-11-04 |
 | [Chartli pinned TS SVG renderer and independent XML plus finite-geometry audit](chartli/2026-11-07-svg-validation.md) | 2026-11-07 |
 | [Chartli — numeric table comparison review](chartli/2026-11-26-numeric-table-oracle.md) | 2026-11-26 |
+| [Chartli — числовые графики в терминале — Paper2Project (2026-12-13)](chartli/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Claude Swarm — workers и изоляция](claude-swarm/2026-11-04.md) | 2026-11-04 |
+| [Claude Swarm — оркестрация параллельных Claude workers — Paper2Project (2026-12-13)](claude-swarm/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Concordat — approval binding review](concordat/2026-11-26-approval-binding.md) | 2026-11-26 |
+| [Concordat — Typed Sessions for LLM Agents — Paper2Project (2026-12-13)](concordat/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Covert Assistance — Helpful LLM Agents Evade Oversight — полнотекстовая научная проверка](covert-assistance/2026-11-05-full-text.md) | 2026-11-05 |
 | [Covert Assistance — recipient authority review](covert-assistance/2026-11-26-recipient-authority.md) | 2026-11-26 |
+| [Covert Assistance — Helpful LLM Agents Evade Oversight — Paper2Project (2026-12-13)](covert-assistance/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Cursor — инженерный источник и пределы доказательств](cursor-token-efficiency/2026-11-05-primary.md) | 2026-11-05 |
 | [BK-021 Cursor token efficiency independent GPT-6 versus ZCode council](cursor-token-efficiency/2026-11-07-council-vs-single.md) | 2026-11-07 |
 | [Cursor Token Efficiency — local token budget review](cursor-token-efficiency/2026-11-26-token-budget.md) | 2026-11-26 |
+| [Cursor — Improved Token Efficiency — Paper2Project (2026-12-13)](cursor-token-efficiency/2026-12-13-paper2project.md) | 2026-12-13 |
 | [CVE-2026-82533 — техническое раскрытие — Paper2Project (2026-12-13)](cve-2026-82533-technical-disclosure/2026-12-13-paper2project.md) | 2026-12-13 |
 | [CVE-2026-82533 — аудит риска текущей установки DSH](cve-2026-82533/2026-11-06-readonly-risk.md) | 2026-11-06 |
 | [Daedalus — frozen memory bank review](daedalus/2026-11-26-frozen-bank.md) | 2026-11-26 |
+| [DAEDALUS — Paper2Project (2026-12-13)](daedalus/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Where LLM Agents Get Stuck Debugging Databases: Access More Than Reasoning — full-text review 2026-11-14](database-agent-observability/2026-11-14.md) | 2026-11-14 |
 | [Database Agent Observability — Wiki_PG counter and event evidence](database-agent-observability/2026-11-26-wiki-pg-counter-evidence.md) | 2026-11-26 |
+| [Where LLM Agents Get Stuck Debugging Databases: Access More Than Reasoning — Paper2Project (2026-12-13)](database-agent-observability/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Decision Geometry exact two-action bandit source reproduction and project-fit gate](decision-geometry-harness/2026-11-07-bandit-countercheck.md) | 2026-11-07 |
 | [Decision Geometry practical schema and observation order A/B using pinned DSH serializer and ZCode](decision-geometry-harness/2026-11-07-interface-order-ab.md) | 2026-11-07 |
 | [Decision Geometry native provider tool-use A/B and inert tool-result continuation](decision-geometry-harness/2026-11-07-native-tool-ab.md) | 2026-11-07 |
 | [Decision Geometry Harness — isolated order review](decision-geometry-harness/2026-11-26-order-isolation.md) | 2026-11-26 |
+| [Your Policy Is Secretly a Harness — Decision Geometry — Paper2Project (2026-12-13)](decision-geometry-harness/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Depthline — cross-exchange spot slippage — intake](depthline/2026-12-04-intake.md) | 2026-12-04 |
+| [Depthline — cross-exchange spot slippage — Paper2Project (2026-12-13)](depthline/2026-12-13-paper2project.md) | 2026-12-13 |
 | [DRAG — Dynamic Retriever and Generator Selection — полнотекстовая научная проверка](drag/2026-11-05-full-text.md) | 2026-11-05 |
 | [DRAG — offline evidence gate and adversarial validation](drag/2026-11-06-evidence-gate-ab.md) | 2026-11-06 |
 | [DRAG — bounded offline lexical retrieval A/B](drag/2026-11-06-retrieval-ab.md) | 2026-11-06 |
 | [DRAG — Wiki_PG FTS routing comparison](drag/2026-11-25-wiki-pg-fts-routing.md) | 2026-11-25 |
+| [DRAG — Dynamic Retriever and Generator Selection — Paper2Project (2026-12-13)](drag/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Drift Inspector — Atomic Contribution Claims for Scientific Drift — source review](drift-inspector/2026-11-13.md) | 2026-11-13 |
+| [Drift Inspector — Atomic Contribution Claims for Scientific Drift — Paper2Project (2026-12-13)](drift-inspector/2026-12-13-paper2project.md) | 2026-12-13 |
 | [BK-064 — Codex generated Client plugin, synthetic Cordis test](dsh-creator-mode/2026-11-06-external-generator-probe.md) | 2026-11-06 |
 | [BK-064 — ограниченный опыт Creator Mode](dsh-creator-mode/2026-11-06-local-probe.md) | 2026-11-06 |
 | [DSH Creator Mode — saved offline evidence checks](dsh-creator-mode/2026-11-26-offline-admission-evidence.md) | 2026-11-26 |
+| [DeepSeek Harness Creator Mode — демо-подсказки и offline plugin probe — Paper2Project (2026-12-13)](dsh-creator-mode/2026-12-13-paper2project.md) | 2026-12-13 |
 | [DSH Superagent Prototype — полномочия и lifecycle](dsh-superagent-prototype/2026-11-05.md) | 2026-11-05 |
 | [DSH Superagent Prototype — Paper2Project interruption recovery](dsh-superagent-prototype/2026-11-25-paper2project-interruption.md) | 2026-11-25 |
+| [DSH Superagent Prototype — Paper2Project (2026-12-13)](dsh-superagent-prototype/2026-12-13-paper2project.md) | 2026-12-13 |
 | [LIMBO и TelegramBot — неоднозначная доставка](exactly-once-limbo/2026-11-04.md) | 2026-11-04 |
 | [Where Does Exactly-Once Live? / LIMBO — полнотекстовая научная проверка](exactly-once-limbo/2026-11-05-full-text.md) | 2026-11-05 |
 | [LIMBO / TelegramBot — synthetic A/B политик доставки](exactly-once-limbo/2026-11-06-policy-ab.md) | 2026-11-06 |
 | [LIMBO × HermesAgent — issue visibility review](exactly-once-limbo/2026-11-26-hermes-issue-readback.md) | 2026-11-26 |
+| [Where Does Exactly-Once Live? / LIMBO — Paper2Project (2026-12-13)](exactly-once-limbo/2026-12-13-paper2project.md) | 2026-12-13 |
 | [ExperienceIndex full-source method recheck and explicit-link retrieval A/B](experienceindex/2026-11-07.md) | 2026-11-07 |
 | [ExperienceIndex — Wiki_PG linked-document validity](experienceindex/2026-11-25-wiki-pg-linked-validity.md) | 2026-11-25 |
+| [ExperienceIndex — Paper2Project (2026-12-13)](experienceindex/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Freehand — предварительный обзор и Paper2Project](freehand/2026-12-09-intake.md) | 2026-12-09 |
+| [Freehand: The Bitter Lesson Comes to Agent Harnesses — Paper2Project (2026-12-13)](freehand/2026-12-13-paper2project.md) | 2026-12-13 |
 | [GeoAgent — Paper2Project named-artifact binding](geoagent/2026-11-25-paper2project-artifact-binding.md) | 2026-11-25 |
+| [GeoAgent — Contract-Constrained Agents — Paper2Project (2026-12-13)](geoagent/2026-12-13-paper2project.md) | 2026-12-13 |
+| [GitHub Actions workflow-log secret scanning — public preview — Paper2Project (2026-12-13)](github-actions-log-secret-scanning/2026-12-13-paper2project.md) | 2026-12-13 |
 | [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](goal-aware-dynamic-collaboration/2026-11-07.md) | 2026-11-07 |
 | [GAD × DSH Runtime — dependency acceptance review](goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) | 2026-11-26 |
+| [Goal-Aware Dynamic Multi-Agent Collaboration (GAD) — Paper2Project (2026-12-13)](goal-aware-dynamic-collaboration/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Antigravity lifecycle probe](google-antigravity/2026-11-26.md) | 2026-11-26 |
+| [Google Antigravity — agent runtime and lifecycle control — Paper2Project (2026-12-13)](google-antigravity/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Google Skills — проверка пяти инженерных навыков](google-skills/2026-11-28.md) | 2026-11-28 |
+| [Google Skills — проверка пяти инженерных навыков — Paper2Project (2026-12-13)](google-skills/2026-12-13-paper2project.md) | 2026-12-13 |
 | [BK-009 original Astra guidance full-text and five-pair live A/B](gpt6-astra-skills-prompts/2026-11-06-live-astra-ab.md) | 2026-11-06 |
+| [Rethinking skills and prompts for GPT-6 Astra — Paper2Project (2026-12-13)](gpt6-astra-skills-prompts/2026-12-13-paper2project.md) | 2026-12-13 |
 | [gshell — source audit and isolated SFTP reproduction](gshell/2026-11-27.md) | 2026-11-27 |
+| [gshell — remote execution, SFTP and Cloud Shell lifecycle — Paper2Project (2026-12-13)](gshell/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Полный текст Harness² — метод и ограничения](harness2/2026-11-05-full-text.md) | 2026-11-05 |
 | [Harness² — final selection review](harness2/2026-11-26-final-selection.md) | 2026-11-26 |
+| [Harness² — Recursive Agent Harnessing for an Open World — Paper2Project (2026-12-13)](harness2/2026-12-13-paper2project.md) | 2026-12-13 |
 | [HarnessSecurity-Bench × DSH Runtime — approval effects review](harnesssecurity-bench/2026-11-26-approval-effects.md) | 2026-11-26 |
+| [HarnessSecurity-Bench — Paper2Project (2026-12-13)](harnesssecurity-bench/2026-12-13-paper2project.md) | 2026-12-13 |
 | [HTN-Orchestrate — paired ablation and synthetic DAG follow-up](htn-orchestrate/2026-11-08-paired-audit-followup.md) | 2026-11-08 |
 | [HTN-Orchestrate — deferred expansion review](htn-orchestrate/2026-11-26-deferred-expansion.md) | 2026-11-26 |
+| [HTN-Orchestrate — Paper2Project (2026-12-13)](htn-orchestrate/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Hyperresearch — проверка цитирования](hyperresearch/2026-11-04.md) | 2026-11-04 |
 | [Pinned upstream Hyperresearch 54 test execution and existing citation limits](hyperresearch/2026-11-07-upstream-tests.md) | 2026-11-07 |
 | [Hyperresearch — citation auto-pass source blocker](hyperresearch/2026-11-09-citation-adjudication.md) | 2026-11-09 |
 | [Hyperresearch 0.13.3 — report citation routing](hyperresearch/2026-11-26-report-citation-routing.md) | 2026-11-26 |
+| [Hyperresearch — исследовательский harness и vault — Paper2Project (2026-12-13)](hyperresearch/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Hyra 2.0 — архитектура исследовательских агентов](hyra-2/2026-11-05.md) | 2026-11-05 |
 | [Hyra 2.0 — Paper2Project review lifecycle](hyra-2/2026-11-25-paper2project-review-lifecycle.md) | 2026-11-25 |
+| [Hyra 2.0 — Paper2Project (2026-12-13)](hyra-2/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Inspektor Gadget — разрешения eBPF](inspektor-gadget/2026-11-04.md) | 2026-11-04 |
 | [BK-041 — проверка системного допуска](inspektor-gadget/2026-11-06-privilege-gate.md) | 2026-11-06 |
 | [BK-041 privileged Podman eBPF trace audit](inspektor-gadget/2026-11-06-privileged-podman-trace.md) | 2026-11-06 |
 | [Inspektor Gadget — Wiki_PG diagnostic collection coverage](inspektor-gadget/2026-11-25-wiki-pg-collection-coverage.md) | 2026-11-25 |
+| [Inspektor Gadget — Paper2Project (2026-12-13)](inspektor-gadget/2026-12-13-paper2project.md) | 2026-12-13 |
 | [IPFire fireperf — TCP loopback](ipfire-fireperf/2026-11-04.md) | 2026-11-04 |
 | [IPFire fireperf × sequential-rca — scope of imported evidence](ipfire-fireperf/2026-11-27-rca-evidence.md) | 2026-11-27 |
+| [IPFire fireperf — Paper2Project (2026-12-13)](ipfire-fireperf/2026-12-13-paper2project.md) | 2026-12-13 |
 | [JetStream — Generating Verified Query Accelerators for Existing Database Systems — full-text review 2026-11-14](jetstream/2026-11-14.md) | 2026-11-14 |
 | [JetStream — synthetic transaction contract for AKUZ Optimizer Twin](jetstream/2026-11-25-twin-maintenance.md) | 2026-11-25 |
+| [JetStream — Generating Verified Query Accelerators for Existing Database Systems — Paper2Project (2026-12-13)](jetstream/2026-12-13-paper2project.md) | 2026-12-13 |
 | [JevAgentHarness × DSH Runtime — calibrated tool-choice shift](jevagentharness/2026-11-27-tool-choice-shift.md) | 2026-11-27 |
+| [JevAgentHarness — Paper2Project (2026-12-13)](jevagentharness/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Julia 1 — типы и вероятности](julia-1/2026-11-04.md) | 2026-11-04 |
 | [Julia 1 × 9router — shortlist replay review](julia-1/2026-11-27-shortlist-replay.md) | 2026-11-27 |
+| [Julia 1 — типизированная модель выбора — Paper2Project (2026-12-13)](julia-1/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Karpathy autoresearch — исходники и ограничения](karpathy-autoresearch/2026-11-04.md) | 2026-11-04 |
 | [BK-034 Karpathy/AI LABS and Wiki_PG autoloop](karpathy-autoresearch/2026-11-06-loop-audit.md) | 2026-11-06 |
 | [Karpathy AutoResearch — Paper2Project metrics and independent guard](karpathy-autoresearch/2026-11-25-paper2project-holdout.md) | 2026-11-25 |
+| [Karpathy AutoResearch и BK-034 — циклы и проверка — Paper2Project (2026-12-13)](karpathy-autoresearch/2026-12-13-paper2project.md) | 2026-12-13 |
 | [KVSET — The KV Cache Working Set — полнотекстовая научная проверка](kvset/2026-11-05-full-text.md) | 2026-11-05 |
 | [KVSET — historical pilot package reconstruction](kvset/2026-11-25-pilot-archive-rebuild.md) | 2026-11-25 |
+| [KVSET — The KV Cache Working Set — Paper2Project (2026-12-13)](kvset/2026-12-13-paper2project.md) | 2026-12-13 |
 | [KVTether — KV Cache Lifecycle Management in ReAct Agents — полнотекстовая научная проверка](kvtether/2026-11-05-full-text.md) | 2026-11-05 |
 | [KVTether full-source lifecycle ordering contract and backend adoption gate](kvtether/2026-11-07-event-order.md) | 2026-11-07 |
 | [KVTether × DSH Runtime — DeepSeek cache observation](kvtether/2026-11-27-deepseek-cache-observation.md) | 2026-11-27 |
+| [KVTether — KV Cache Lifecycle Management in ReAct Agents — Paper2Project (2026-12-13)](kvtether/2026-12-13-paper2project.md) | 2026-12-13 |
 | [LAGO × DSH Runtime — verified option admission](lago/2026-11-27-option-admission.md) | 2026-11-27 |
+| [LAGO — Paper2Project (2026-12-13)](lago/2026-12-13-paper2project.md) | 2026-12-13 |
 | [LemonSees — безагентный SSH security monitor — intake](lemonsees/2026-12-04-intake.md) | 2026-12-04 |
+| [LemonSees — безагентный SSH security monitor — Paper2Project (2026-12-13)](lemonsees/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Local Knowledge Graph — граф рассуждений](local-knowledge-graph/2026-11-04.md) | 2026-11-04 |
 | [Local Knowledge Graph × sequential-rca — typed paths](local-knowledge-graph/2026-11-27-rca-paths.md) | 2026-11-27 |
+| [Local Knowledge Graph — граф шагов рассуждения модели — Paper2Project (2026-12-13)](local-knowledge-graph/2026-12-13-paper2project.md) | 2026-12-13 |
 | [MAADBench — Multi-Agent Anomaly and Fault Benchmarks — полнотекстовая научная проверка](maadbench/2026-11-05-full-text.md) | 2026-11-05 |
 | [MAADBench × DSH Runtime — trace attribution](maadbench/2026-11-27-trace-attribution.md) | 2026-11-27 |
+| [MAADBench — Multi-Agent Anomaly and Fault Benchmarks — Paper2Project (2026-12-13)](maadbench/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Matoi × DSH Runtime — effect revalidation](matoi/2026-11-27-effect-revalidation.md) | 2026-11-27 |
+| [Matoi — Paper2Project (2026-12-13)](matoi/2026-12-13-paper2project.md) | 2026-12-13 |
 | [MCP Toolbox и Wiki_PG — настройки PostgreSQL](mcp-toolbox-postgres/2026-11-04.md) | 2026-11-04 |
 | [MCP Toolbox — live values and Wiki_PG snapshot dates](mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.md) | 2026-11-25 |
+| [Google MCP Toolbox for Databases — PostgreSQL live read-only MCP — Paper2Project (2026-12-13)](mcp-toolbox-postgres/2026-12-13-paper2project.md) | 2026-12-13 |
 | [MemComposer × DSH Runtime — procedure selection and ordering](memcomposer/2026-11-27-procedure-assembly.md) | 2026-11-27 |
+| [MemComposer — Paper2Project (2026-12-13)](memcomposer/2026-12-13-paper2project.md) | 2026-12-13 |
 | [MCCL — Wiki_PG snapshot retention and catalogue updates](memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.md) | 2026-11-25 |
+| [Memory-Centric Continual Learning (MCCL) — Paper2Project (2026-12-13)](memory-centric-continual-learning/2026-12-13-paper2project.md) | 2026-12-13 |
+| [MemScope — Paper2Project (2026-12-13)](memscope/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Microsoft Skill Recorder — действия и приватность](microsoft-skill-recorder/2026-11-04.md) | 2026-11-04 |
+| [Microsoft Skill Recorder — запись действий и создание навыка — Paper2Project (2026-12-13)](microsoft-skill-recorder/2026-12-13-paper2project.md) | 2026-12-13 |
 | [MobileProbe — Adaptive Security Evaluation of Mobile Agents — full-text review 2026-11-14](mobileprobe/2026-11-14.md) | 2026-11-14 |
+| [MobileProbe — Adaptive Security Evaluation of Mobile Agents — Paper2Project (2026-12-13)](mobileprobe/2026-12-13-paper2project.md) | 2026-12-13 |
 | [NovaFabric — капсулы, replay и проверка evidence](novafabric/2026-11-04.md) | 2026-11-04 |
+| [NovaFabric — tamper-evident agent run evidence — Paper2Project (2026-12-13)](novafabric/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Open Steps — хуки и ограничения](open-steps/2026-11-04.md) | 2026-11-04 |
+| [Open Steps — понятные статусы и навыки агентной разработки — Paper2Project (2026-12-13)](open-steps/2026-12-13-paper2project.md) | 2026-12-13 |
+| [PackHallu — Paper2Project (2026-12-13)](package-hallucination-rule-files/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Paper2Agent — Research Papers as Reliable AI Agents — полнотекстовая научная проверка](paper2agent/2026-11-05-full-text.md) | 2026-11-05 |
 | [Paper2Agent — qualified handoff and snapshot revisions](paper2agent/2026-11-25-paper2project-qualified-handoff.md) | 2026-11-25 |
+| [Paper2Agent — Research Papers as Reliable AI Agents — Paper2Project (2026-12-13)](paper2agent/2026-12-13-paper2project.md) | 2026-12-13 |
 | [pgbot — диагностические проверки PostgreSQL](pgbot/2026-11-04.md) | 2026-11-04 |
 | [PGBot and Wiki_PG — PostgreSQL lock evidence and count units](pgbot/2026-11-25-wiki-pg-lock-evidence.md) | 2026-11-25 |
+| [pgbot — deterministic PostgreSQL diagnostics for AI agents — Paper2Project (2026-12-13)](pgbot/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Poisoned Skills — Agent Markdown Config Injection — Paper2Project (2026-12-13)](poisoned-skills/2026-12-13-paper2project.md) | 2026-12-13 |
+| [POLAR — Paper2Project (2026-12-13)](polar/2026-12-13-paper2project.md) | 2026-12-13 |
 | [PostgreSQL 19 — version-aware settings evidence in Wiki_PG](postgresql-19-ga-2026/2026-11-25-wiki-pg-settings.md) | 2026-11-25 |
+| [PostgreSQL 19 GA — 2026-11-19 — Paper2Project (2026-12-13)](postgresql-19-ga-2026/2026-12-13-paper2project.md) | 2026-12-13 |
 | [PostgreSQL 15.20 and 18.7 — Wiki_PG index inventory](postgresql-2026-11-minor-releases/2026-11-25-wiki-pg-inventory.md) | 2026-11-25 |
+| [PostgreSQL 2026-11-12 minor maintenance releases — Paper2Project (2026-12-13)](postgresql-2026-11-minor-releases/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Random Attention — KV eviction for reasoning — Paper2Project (2026-12-13)](random-attention/2026-12-13-paper2project.md) | 2026-12-13 |
 | [ReA-Bench — Benchmarking Responsible Agent Auditing — full-text review 2026-11-14](rea-bench/2026-11-14.md) | 2026-11-14 |
+| [ReA-Bench — Benchmarking Responsible Agent Auditing — Paper2Project (2026-12-13)](rea-bench/2026-12-13-paper2project.md) | 2026-12-13 |
+| [REA — Reverse Engineer Anything — Paper2Project (2026-12-13)](rea/2026-12-13-paper2project.md) | 2026-12-13 |
 | [REALM — Retrieval-Driven Memory Reconsolidation — полнотекстовая научная проверка](realm/2026-11-05-full-text.md) | 2026-11-05 |
 | [REALM — reversible Wiki_PG retrieval feedback](realm/2026-11-25-wiki-pg-retrieval-feedback.md) | 2026-11-25 |
+| [REALM — Retrieval-Driven Memory Reconsolidation — Paper2Project (2026-12-13)](realm/2026-12-13-paper2project.md) | 2026-12-13 |
 | [ReCAP — Persistent Context Graphs for Memory Compaction — полнотекстовая научная проверка](recap/2026-11-05-full-text.md) | 2026-11-05 |
 | [ReCAP — scoped context recovery in Wiki_PG](recap/2026-11-26-wiki-pg-context-recovery.md) | 2026-11-26 |
+| [ReCAP — Persistent Context Graphs for Memory Compaction — Paper2Project (2026-12-13)](recap/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Red-Teaming Auto Mode — Paper2Project (2026-12-13)](red-teaming-auto-mode/2026-12-13-paper2project.md) | 2026-12-13 |
+| [REMORY — Paper2Project (2026-12-13)](remory/2026-12-13-paper2project.md) | 2026-12-13 |
 | [REVA — frozen span rankings in Wiki_PG](reva/2026-11-26-wiki-pg-frozen-span-views.md) | 2026-11-26 |
+| [REVA — Reusable Evidence View Aggregation — Paper2Project (2026-12-13)](reva/2026-12-13-paper2project.md) | 2026-12-13 |
 | [REA — проверка PE layout](reverse-engineer-anything/2026-11-05-pe-layout.md) | 2026-11-05 |
 | [REA — границы статического анализа](reverse-engineer-anything/2026-11-05-source-boundaries.md) | 2026-11-05 |
 | [REA — managed metadata review](reverse-engineer-anything/2026-11-26-managed-metadata.md) | 2026-11-26 |
@@ -159,44 +241,72 @@
 | [Полный текст RRSI — метод и ограничения](rrsi/2026-11-05-full-text.md) | 2026-11-05 |
 | [RRSI / Harness² — повторяемый A/B на validation и holdout](rrsi/2026-11-06-validation-ab.md) | 2026-11-06 |
 | [RRSI — citation anchoring review](rrsi/2026-11-26-anchored-citations.md) | 2026-11-26 |
+| [RRSI — Regularized Recursive Self-Improvement of Agent Harnesses — Paper2Project (2026-12-13)](rrsi/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Self-Replicating Prompt Injections Exist — Paper2Project (2026-12-13)](self-replicating-prompt-injections/2026-12-13-paper2project.md) | 2026-12-13 |
 | [SENTINEL-X — объяснимый fraud risk — intake](sentinel-x/2026-12-04-intake.md) | 2026-12-04 |
+| [SENTINEL-X — объяснимый fraud risk — Paper2Project (2026-12-13)](sentinel-x/2026-12-13-paper2project.md) | 2026-12-13 |
 | [TrinMedicalBot — A/B и внедрение Challenger v2](sequential-diagnosis-language-models/2026-11-05-challenger.md) | 2026-11-05 |
 | [MAI-DxO и SDBench — применимость к проектам](sequential-diagnosis-language-models/2026-11-05-project-fit.md) | 2026-11-05 |
+| [Sequential diagnosis with language models — MAI-DxO / SDBench — Paper2Project (2026-12-13)](sequential-diagnosis-language-models/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Silent Cue Loss — PDF cue transfer in Paper2Project](silent-cue-loss/2026-11-25-paper2project-pdf.md) | 2026-11-25 |
 | [Silent Cue Loss — уточнение измерения штатного импорта PDF](silent-cue-loss/2026-11-25-pdf-measurement-correction.md) | 2026-11-25 |
 | [Silent Cue Loss — Wiki_PG Markdown warnings](silent-cue-loss/2026-11-26-wiki-pg-markdown-cues.md) | 2026-11-26 |
+| [Silent Cue Loss — Formatting in Document Ingestion — Paper2Project (2026-12-13)](silent-cue-loss/2026-12-13-paper2project.md) | 2026-12-13 |
 | [SIMURG — потоковый монитор](simurg/2026-11-04.md) | 2026-11-04 |
 | [SIMURG verified original hash/sketch/SimHash cross-process determinism countercheck](simurg/2026-11-07-hash-stability.md) | 2026-11-07 |
+| [SIMURG — монитор целостности потоковой генерации — Paper2Project (2026-12-13)](simurg/2026-12-13-paper2project.md) | 2026-12-13 |
 | [SkillDeck — управление агентными навыками — intake](skilldeck/2026-12-04-intake.md) | 2026-12-04 |
+| [SkillDeck — управление агентными навыками — Paper2Project (2026-12-13)](skilldeck/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Socktop — удалённый системный монитор — intake](socktop/2026-12-04-intake.md) | 2026-12-04 |
+| [Socktop — удалённый системный монитор — Paper2Project (2026-12-13)](socktop/2026-12-13-paper2project.md) | 2026-12-13 |
 | [SPILLWAY — Separating Target Admission from Sanitization — full-text review 2026-11-14](spillway/2026-11-14.md) | 2026-11-14 |
+| [SPILLWAY — Separating Target Admission from Sanitization — Paper2Project (2026-12-13)](spillway/2026-12-13-paper2project.md) | 2026-12-13 |
+| [SquidAgent — Paper2Project (2026-12-13)](squidagent/2026-12-13-paper2project.md) | 2026-12-13 |
 | [StateComp — State-Conditioned Context Compression — полнотекстовая научная проверка](statecomp/2026-11-05-full-text.md) | 2026-11-05 |
+| [StateComp — State-Conditioned Context Compression — Paper2Project (2026-12-13)](statecomp/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Static Analysis Methods for Detection and Mitigation of Code Library Hallucinations — full-text review 2026-11-14](static-library-hallucinations/2026-11-14.md) | 2026-11-14 |
 | [Static library hallucinations — Pyright on Paper2Project API calls](static-library-hallucinations/2026-11-25-paper2project-pyright.md) | 2026-11-25 |
+| [Static Analysis Methods for Detection and Mitigation of Code Library Hallucinations — Paper2Project (2026-12-13)](static-library-hallucinations/2026-12-13-paper2project.md) | 2026-12-13 |
+| [SWRouter — multi-turn context-aware model routing — Paper2Project (2026-12-13)](swrouter/2026-12-13-paper2project.md) | 2026-12-13 |
 | [BK-025/034 — пользовательские транскрипты и ограничения](telegram-transcripts/2026-11-06-user-provided.md) | 2026-11-06 |
 | [Tencent TeamAI CLI — исходники и расхождение форка](tencent-teamai-cli/2026-11-04.md) | 2026-11-04 |
 | [BK-002 TeamAI CLI independent distribution and scope A/B](tencent-teamai-cli/2026-11-06-distribution-ab.md) | 2026-11-06 |
+| [Tencent TeamAI CLI — Paper2Project (2026-12-13)](tencent-teamai-cli/2026-12-13-paper2project.md) | 2026-12-13 |
 | [ToolGrad BK-005 original code and local chain-first DFS experiment](toolgrad/2026-11-06-chain-validation-ab.md) | 2026-11-06 |
 | [ToolGrad — Paper2Project chain state and trace evidence](toolgrad/2026-11-26-paper2project-chain-evidence.md) | 2026-11-26 |
+| [ToolGrad — verified chain-first tool-use dataset generation — Paper2Project (2026-12-13)](toolgrad/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Training Small LMs for Transferable Tool Selection — Paper2Project (2026-12-13)](transferable-tool-selection/2026-12-13-paper2project.md) | 2026-12-13 |
+| [Where You Inject Matters — Trust Region Effect — Paper2Project (2026-12-13)](trust-region-injection/2026-12-13-paper2project.md) | 2026-12-13 |
 | [TufaZip — complete engineering source and project-fit review](tufazip/2026-11-21.md) | 2026-11-21 |
+| [TufaZip v2 — online Transformer lossless compression of enwik9 — Paper2Project (2026-12-13)](tufazip/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Understand Anything — граф и SQL parser](understand-anything/2026-11-04.md) | 2026-11-04 |
 | [Understand Anything — bounded MCP HEAD and viewer security review](understand-anything/2026-11-08-mcp-head-security.md) | 2026-11-08 |
+| [Understand Anything — графы исходников и wiki — Paper2Project (2026-12-13)](understand-anything/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Unreal Agent — доступность исходного видео](unreal-agent/2026-11-04.md) | 2026-11-04 |
 | [Unreal Agent — первоисточники и проверка стоимости](unreal-agent/2026-11-06-source-audit.md) | 2026-11-06 |
 | [Unreal Agent — review of scheduling and status polling](unreal-agent/2026-11-26-polling-source-triage.md) | 2026-11-26 |
+| [Unreal Agent — видео и инженерный обзор — Paper2Project (2026-12-13)](unreal-agent/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Unsloth — обучение decision model](unsloth-decision-model/2026-11-04.md) | 2026-11-04 |
+| [Unsloth — обучение decision model — Paper2Project (2026-12-13)](unsloth-decision-model/2026-12-13-paper2project.md) | 2026-12-13 |
 | [VaultUI — TUI для HashiCorp Vault — intake](vaultui/2026-12-04-intake.md) | 2026-12-04 |
+| [VaultUI — TUI для HashiCorp Vault — Paper2Project (2026-12-13)](vaultui/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Agent Desktop — ссылки и разрешения](vercel-agent-desktop/2026-11-05-source-boundaries.md) | 2026-11-05 |
 | [Agent Desktop — изолированная проверка Wayland](vercel-agent-desktop/2026-11-05-wayland.md) | 2026-11-05 |
 | [Agent Desktop — Qt and Electron observation review](vercel-agent-desktop/2026-11-26-toolkit-observation.md) | 2026-11-26 |
+| [Vercel Agent Desktop — Paper2Project (2026-12-13)](vercel-agent-desktop/2026-12-13-paper2project.md) | 2026-12-13 |
 | [VeriHarness и agent-config — проверка gates](veriharness/2026-11-04.md) | 2026-11-04 |
 | [VeriHarness — Evidence-Grounded Agentic Verification — полнотекстовая научная проверка](veriharness/2026-11-05-full-text.md) | 2026-11-05 |
 | [VeriHarness/agent-config — offline A/B по близости цитаты](veriharness/2026-11-06-citation-locality-ab.md) | 2026-11-06 |
 | [VeriHarness — Paper2Project consensus and evidence checks](veriharness/2026-11-26-paper2project-consensus-evidence.md) | 2026-11-26 |
+| [VeriHarness — Evidence-Grounded Agentic Verification — Paper2Project (2026-12-13)](veriharness/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Warp Skill Doctor — атрибуция и приватность](warp-skill-doctor/2026-11-04.md) | 2026-11-04 |
+| [Warp Skill Doctor — анализ сессий и предложения по навыкам — Paper2Project (2026-12-13)](warp-skill-doctor/2026-12-13-paper2project.md) | 2026-12-13 |
 | [Yahont CE — поиск, ACL и лицензия](yahont-ce/2026-11-04.md) | 2026-11-04 |
 | [Yahont CE — source identity comparison with Wiki_PG](yahont-ce/2026-11-26-wiki-pg-source-identity.md) | 2026-11-26 |
+| [Yahont CE — поиск и корпоративный контекст — Paper2Project (2026-12-13)](yahont-ce/2026-12-13-paper2project.md) | 2026-12-13 |
 | [youtube-skills — инструкции и внешние зависимости](youtube-skills/2026-11-04.md) | 2026-11-04 |
 | [YouTube Skills pinned API and secret bootstrap instructions boundary audit](youtube-skills/2026-11-07-provider-boundary.md) | 2026-11-07 |
+| [youtube-skills — инструкции к TranscriptAPI — Paper2Project (2026-12-13)](youtube-skills/2026-12-13-paper2project.md) | 2026-12-13 |
 | [0-CODE — состояние и фильтры](zero-code/2026-11-04.md) | 2026-11-04 |
 | [0-CODE pinned JSONC parser conformance and duplicate-key consumer boundary](zero-code/2026-11-07-jsonc-countercheck.md) | 2026-11-07 |
+| [0-CODE — автономные циклы разработки — Paper2Project (2026-12-13)](zero-code/2026-12-13-paper2project.md) | 2026-12-13 |

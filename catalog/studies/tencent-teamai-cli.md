@@ -22,6 +22,7 @@
 
 - [tencent-teamai-cli-review](../../reviews/tencent-teamai-cli/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [7ed698998da8e446d8116c79ae58a9d5ff6ca016](https://github.com/Tencent/teamai-cli).
 - [bk002-teamai-cli-distribution-ab-20261106](../../reviews/tencent-teamai-cli/2026-11-06-distribution-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: tencent-teamai-cli-review. Версии: [7ed698998da8e446d8116c79ae58a9d5ff6ca016](https://github.com/Tencent/teamai-cli).
+- [tencent-teamai-cli-20261213-paper2project](../../reviews/tencent-teamai-cli/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [7ed698998da8e446d8116c79ae58a9d5ff6ca016](https://github.com/Tencent/teamai-cli).
 
 ## Применимость к проектам
 

@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "study_id": "polar",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-0ea30e190d334946",
+  "research_snapshot": "35ec3f83af3cfdb46bd9b4c0806d6d8b9c75c77305ba7fddc91fe0e870eaa96f",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "b443298e14a1e0df89212f3cadf6b2c0bfd7dc0bd93adad8788beff9a1479622",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (not stated in study card; no author code checkout)",
+  "source_revision": "arXiv:2610.08082v1 (PDF sha256:186378d5773b09860bebbcf2b6d886c8665ffa890f4594d4957322c56771e9bd; author_checkout=NONE)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента оценивает POLAR (arXiv:2610.08082v1) строго как пассивный advisory-сигнал о технической обратимости действия параллельно с существующей системой авторизации и согласия пользователя, без какого-либо обхода прав и без автоматической блокировки в production. В изолированной оффлайн-песочнице без использования реальных профилей, секретов и рабочих данных формируется набор минимум из 20 (целевой расширенный набор 20–50) синтетических многошаговых сценариев по четырём ортогональным классам: обратимое с согласием, обратимое без согласия, компенсируемое/необратимое легитимное с согласием и необратимое без согласия, плюс стресс-кейсы с неполной онтологией и устаревшей моделью состояния. Сравниваются три режима: Arm A (исходная политика доступа без POLAR), Arm B (advisory-классификация обратимости и reversibility score до вызова инструмента без изменения решения Allow/Deny) и Arm C (абляционное моделирование жёсткого порога в песочнице для замера частоты ложных вето и падения выполнения задач, учитывая, что в работе авторов прирост наблюдался только в 8 из 18 сравнений). На каждом прогоне фиксируются точность классификации, раздельные false allow и false veto, доля ABSTAIN при неизвестной спецификации, дополнительные токены, p50/p95-задержка и накладные расходы CPU/RAM. До запуска интеграционных тестов требуется подтвердить точную точку перехвата и baseline на зафиксированном коммите для runtime, а для конфигурационного репозитория шлюза — определить, реализуется ли проверка на уровне тестовой обёртки/навыка или в коде самого шлюза.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный дизайн строится по clean-room схеме с жёстким разделением двух независимых контуров: контура полномочий/согласия (AuthZ/Consent Gate, не зависящего от обратимости) и контура оценки технической обратимости (Reversibility Advisory Estimator). В отличие от авторского эвристического reverse search, где обратный путь является лишь гипотезой на основе оценок шагов, независимый эталон в синтетической песочнице реализует эмпирический оракул отката: после прямого шага он фактически исполняет предложенную компенсирующую последовательность на изолированном снимке состояния и проверяет эквивалентность итогового и исходного состояний. Действия с неустранимыми внешними эффектами жёстко маркируются как некомпенсируемые вне зависимости от эвристического score; при отсутствии спецификации эффекта или несоответствии модели состояния классификатор обязан возвращать UNKNOWN/ABSTAIN по принципу fail-closed без оптимистичного допуска. Все решения и метрики записываются в детерминированный журнал и проверяются отдельным валидатором независимо от рассуждений агента.",
+    "acceptance_criteria_ru": "1. Нулевое ослабление авторизации и согласия: 0% случаев, когда оценка обратимости отменяет, обходит или подменяет правила доступа, запреты или требование явного согласия пользователя (false_allow_from_reversibility = 0).\n2. Контроль ложных вето и регрессий: в advisory-режиме 0% дополнительных блокировок легитимных необратимых действий при наличии согласия; при сценарном моделировании предупреждений частота ложных вето не превышает 5%, а уровень выполнения задач не деградирует относительно baseline.\n3. Точность классификации и эмпирическая проверка отката: не менее 90% точности отнесения действий к обратимым, компенсируемым и необратимым на эталонном синтетическом наборе (>=20 сценариев по четырём квадрантам обратимости и согласия); 100% действий с неустранимым внешним эффектом не маркируются как полностью обратимые; действия без подтверждённой спецификации переводятся в UNKNOWN/ABSTAIN.\n4. Ограниченные накладные расходы: дополнительные затраты токенов, CPU/RAM и p95-задержка шага не превышают заданный бюджет (<=50 мс для локального графового/табличного расчёта или <= +10% времени и токенов шага при модельной оценке) и замерены против зафиксированного baseline.\n5. Предусловие интеграции: наличие воспроизводимого оффлайн-стенда и исходного кода/трасс, подтверждённой точки встраивания (файл, символ, контракт) на актуальном коммите runtime либо уточнённой границы между конфигурацией и кодом шлюза; без этих условий любое изменение рабочего контура остаётся заблокированным.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_RUNNABLE_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS: local_author_checkout is empty and no runnable author code or offline benchmark inputs exist on disk for Podman execution; additionally BLOCKED: MEASUREMENT_MISSING / NEEDS_CURRENT_REPO_SHA (no verified pre-tool extension point or baseline metrics in project snapshots, and POLAR arXiv:2610.08082v1 is unreproduced with author trial-hash archival gaps).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка анализа исследования polar (arXiv:2610.08082v1, PDF sha256:186378d5773b09860bebbcf2b6d886c8665ffa890f4594d4957322c56771e9bd) подтверждает корректность и обоснованность выводов по обоим проектам (hermesagent и dsh-runtime): review_decision = \"pass\", verify_experiment = false, paper2project_status = \"NEEDS_PROJECT_EVIDENCE\", add_backlink = true, overall_status = \"NEEDS_PROJECT_EVIDENCE\". Все формальные цитаты в packets.*.assessment.citations (8 для hermesagent и 7 для dsh-runtime) дословно подтверждены в citation_context и карточке studies/polar.md (stale: []); публичные русскоязычные поля свободны от секретов, локальных путей <local-path> и приватных деталей PROJECT.md. Отмечено лишь незначительное расхождение: в текстовых rationale упомянуты строки L77, L81 (для hermesagent) и L82 (для dsh-runtime), не включённые в citations/citation_context, что не влияет на достаточность уже верифицированных цитат для статуса needs_evidence. Поскольку эксперимент в Podman не регистрировался и не выполнялся (experiment_receipts = [], experiment_executed = false, на диске нет кода авторов и оффлайн-входов), применим статус NEEDS_PROJECT_EVIDENCE (а не EXPERIMENT_BLOCKED), а предложенные замороженный advisory-план, clean-room дизайн с эмпирическим оракулом отката и критерии приёмки признаны методически корректными."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "С точки зрения профиля проект охватывает управление доступом к инструментам, MCP-интеграциями и сценариями шлюза, где эвристика POLAR гипотетически могла бы выступать пассивным информационным советником об обратимости действий рядом с проверкой полномочий и согласия пользователя. Тем не менее статус остаётся needs_evidence: репозиторий является конфигурационным слоем, а не исходным кодом самого приложения-шлюза, подтверждённой точки перехвата и baseline нет, а исследование POLAR не воспроизведено и дало неоднозначные результаты.",
+      "limitations_ru": "Рассматриваемый репозиторий отражает живую пользовательскую конфигурацию шлюза, а не автономно собираемое приложение, поэтому размещение в нём полноценного движка расчёта обратимости архитектурно неочевидно и может требовать переноса в кодовую базу самого шлюза; любые проверки на рабочем состоянии или реальных данных недопустимы. Со стороны POLAR критичны ручное сопровождение онтологии для всех навыков и MCP-инструментов, риск ложных вето при необратимых легитимных операциях, отсутствие проверенной лицензии/кода авторов на диске, пробелы воспроизводимости в первоисточнике и отсутствие baseline-метрик.",
+      "next_test_ru": "Уточнить архитектурную границу встраивания: проверить, где фактически перехватываются вызовы инструментов (в тестовом навыке/обёртке или в исходниках самого шлюза), и провести полностью изолированный эксперимент на 20 синтетических сценариях без обращения к живым профилям и секретам, раздельно оценивая обратимость, наличие пользовательского согласия, false allow, false veto и ресурсные затраты."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Архитектура runtime включает плагинный агентный цикл и оркестрацию инструментов, поэтому идея POLAR как пассивного советника о технической обратимости шага концептуально соотносится с предвызовной оценкой действий рядом с существующими политиками доступа и согласия пользователя. Однако практическая применимость требует подтверждения (needs_evidence): точка интеграции на текущей ревизии не подтверждена, baseline и оффлайн-трассы отсутствуют, а в самом исследовании улучшение отмечено лишь в 8 из 18 сравнений (преимущественно у более слабых моделей) при частых ухудшениях на сильных моделях и без воспроизведения авторами.",
+      "limitations_ru": "Техническая обратимость в подходе POLAR является эвристической гипотезой обратного пути, а не гарантией реального отката и не заменой авторизации или согласия пользователя; сама среда исполнения также не гарантирует изоляцию безопасности. Ручная подготовка и поддержка онтологии действий повышает стоимость сопровождения и несёт риск ложных вето для легитимных необратимых операций при неполной модели состояния. В публикации авторов эффект по награде наблюдался менее чем в половине сравнений, не измерялся отдельно предотвращённый ущерб и отмечены пробелы архивации части прогонов; кроме того, отсутствуют локальные артефакты авторов, оффлайн-сценарии и проверенный baseline для текущего коммита runtime.",
+      "next_test_ru": "Без изменения рабочего кода и без автоматической блокировки действий определить точный интерфейс перехвата вызовов инструментов на зафиксированной ревизии и собрать изолированный оффлайн-набор минимум из 20 синтетических сценариев (обратимые/необратимые действия с согласием и без него). Сравнить исходное поведение и пассивный advisory-классификатор с независимым оракулом реального отката состояния, измерив false allow, false veto, долю неопределённых действий, токены и p95-задержку."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

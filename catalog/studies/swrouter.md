@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [swrouter-review](../../portfolio/2026-09-03--2026-09-15/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.11414;v1).
+- [swrouter-20261213-paper2project](../../reviews/swrouter/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.11414;v1).
 
 ## Применимость к проектам
 

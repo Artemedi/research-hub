@@ -22,6 +22,7 @@
 
 - [hyra-2-primary](../../reviews/hyra-2/2026-11-05.md), 2026-11-05; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [sha256:03c939a9f924c2026e5d4b47da591fe1f223a6a50e71dc3dfbe3d4b96b645688](https://hy.tencent.com/research/hyra2).
 - [hyra-2-paper2project-review-lifecycle-20261125](../../reviews/hyra-2/2026-11-25-paper2project-review-lifecycle.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [sha256:03c939a9f924c2026e5d4b47da591fe1f223a6a50e71dc3dfbe3d4b96b645688](https://hy.tencent.com/research/hyra2).
+- [hyra-2-20261213-paper2project](../../reviews/hyra-2/2026-12-13-paper2project.md), 2026-12-13; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [sha256:03c939a9f924c2026e5d4b47da591fe1f223a6a50e71dc3dfbe3d4b96b645688](https://hy.tencent.com/research/hyra2).
 
 ## Применимость к проектам
 

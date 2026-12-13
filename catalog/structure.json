@@ -4732,6 +4732,314 @@
     },
     {
       "from": null,
+      "to": "portfolio/2026-12-13/paper2project-hub-pass.md",
+      "title": "Paper2Project — локальный проход по каталогу (2026-12-13)",
+      "kind": "portfolio",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/research-portfolio/2026-12-13-paper2project-hub-pass.json",
+      "title": "Paper2Project — сводные результаты прохода (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/9ns/2026-12-13-paper2project.md",
+      "title": "9NS — Windows DNS client — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/9ns/2026-12-13-paper2project.json",
+      "title": "9NS — Windows DNS client — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/kvset/2026-12-13-paper2project.md",
+      "title": "KVSET — The KV Cache Working Set — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/kvset/2026-12-13-paper2project.json",
+      "title": "KVSET — The KV Cache Working Set — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/gshell/2026-12-13-paper2project.md",
+      "title": "gshell — remote execution, SFTP and Cloud Shell lifecycle — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/gshell/2026-12-13-paper2project.json",
+      "title": "gshell — remote execution, SFTP and Cloud Shell lifecycle — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/claude-swarm/2026-12-13-paper2project.md",
+      "title": "Claude Swarm — оркестрация параллельных Claude workers — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/claude-swarm/2026-12-13-paper2project.json",
+      "title": "Claude Swarm — оркестрация параллельных Claude workers — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/hyperresearch/2026-12-13-paper2project.md",
+      "title": "Hyperresearch — исследовательский harness и vault — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/hyperresearch/2026-12-13-paper2project.json",
+      "title": "Hyperresearch — исследовательский harness и vault — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/kvtether/2026-12-13-paper2project.md",
+      "title": "KVTether — KV Cache Lifecycle Management in ReAct Agents — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/kvtether/2026-12-13-paper2project.json",
+      "title": "KVTether — KV Cache Lifecycle Management in ReAct Agents — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/random-attention/2026-12-13-paper2project.md",
+      "title": "Random Attention — KV eviction for reasoning — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/random-attention/2026-12-13-paper2project.json",
+      "title": "Random Attention — KV eviction for reasoning — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/avalanchebench/2026-12-13-paper2project.md",
+      "title": "AvalancheBench — latent-world recovery and cascading analytical errors — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/avalanchebench/2026-12-13-paper2project.json",
+      "title": "AvalancheBench — latent-world recovery and cascading analytical errors — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/adaptive-prompt-injection-swarms/2026-12-13-paper2project.md",
+      "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/adaptive-prompt-injection-swarms/2026-12-13-paper2project.json",
+      "title": "Scaling Adaptive Prompt Injection Attacks with Agent Swarms — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/github-actions-log-secret-scanning/2026-12-13-paper2project.md",
+      "title": "GitHub Actions workflow-log secret scanning — public preview — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/github-actions-log-secret-scanning/2026-12-13-paper2project.json",
+      "title": "GitHub Actions workflow-log secret scanning — public preview — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/mobileprobe/2026-12-13-paper2project.md",
+      "title": "MobileProbe — Adaptive Security Evaluation of Mobile Agents — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/mobileprobe/2026-12-13-paper2project.json",
+      "title": "MobileProbe — Adaptive Security Evaluation of Mobile Agents — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/tufazip/2026-12-13-paper2project.md",
+      "title": "TufaZip v2 — online Transformer lossless compression of enwik9 — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/tufazip/2026-12-13-paper2project.json",
+      "title": "TufaZip v2 — online Transformer lossless compression of enwik9 — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/socktop/2026-12-13-paper2project.md",
+      "title": "Socktop — удалённый системный монитор — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/socktop/2026-12-13-paper2project.json",
+      "title": "Socktop — удалённый системный монитор — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/vaultui/2026-12-13-paper2project.md",
+      "title": "VaultUI — TUI для HashiCorp Vault — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/vaultui/2026-12-13-paper2project.json",
+      "title": "VaultUI — TUI для HashiCorp Vault — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/depthline/2026-12-13-paper2project.md",
+      "title": "Depthline — cross-exchange spot slippage — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/depthline/2026-12-13-paper2project.json",
+      "title": "Depthline — cross-exchange spot slippage — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/sentinel-x/2026-12-13-paper2project.md",
+      "title": "SENTINEL-X — объяснимый fraud risk — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/sentinel-x/2026-12-13-paper2project.json",
+      "title": "SENTINEL-X — объяснимый fraud risk — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/bigtext/2026-12-13-paper2project.md",
+      "title": "BigText — большие текстовые файлы — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/bigtext/2026-12-13-paper2project.json",
+      "title": "BigText — большие текстовые файлы — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/lemonsees/2026-12-13-paper2project.md",
+      "title": "LemonSees — безагентный SSH security monitor — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/lemonsees/2026-12-13-paper2project.json",
+      "title": "LemonSees — безагентный SSH security monitor — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/skilldeck/2026-12-13-paper2project.md",
+      "title": "SkillDeck — управление агентными навыками — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/skilldeck/2026-12-13-paper2project.json",
+      "title": "SkillDeck — управление агентными навыками — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/awesome-codex-subagents/2026-12-13-paper2project.md",
+      "title": "Awesome Codex Subagents — каталог ролей — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/awesome-codex-subagents/2026-12-13-paper2project.json",
+      "title": "Awesome Codex Subagents — каталог ролей — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/unreal-agent/2026-12-13-paper2project.md",
+      "title": "Unreal Agent — видео и инженерный обзор — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/unreal-agent/2026-12-13-paper2project.json",
+      "title": "Unreal Agent — видео и инженерный обзор — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
       "to": "reviews/cve-2026-82533-technical-disclosure/2026-12-13-paper2project.md",
       "title": "CVE-2026-82533 — техническое раскрытие — Paper2Project (2026-12-13)",
       "kind": "review",
@@ -4741,6 +5049,1252 @@
       "from": null,
       "to": "data/results/cve-2026-82533-technical-disclosure/2026-12-13-paper2project.json",
       "title": "CVE-2026-82533 — техническое раскрытие — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/memscope/2026-12-13-paper2project.md",
+      "title": "MemScope — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/memscope/2026-12-13-paper2project.json",
+      "title": "MemScope — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/microsoft-skill-recorder/2026-12-13-paper2project.md",
+      "title": "Microsoft Skill Recorder — запись действий и создание навыка — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/microsoft-skill-recorder/2026-12-13-paper2project.json",
+      "title": "Microsoft Skill Recorder — запись действий и создание навыка — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/novafabric/2026-12-13-paper2project.md",
+      "title": "NovaFabric — tamper-evident agent run evidence — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/novafabric/2026-12-13-paper2project.json",
+      "title": "NovaFabric — tamper-evident agent run evidence — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/open-steps/2026-12-13-paper2project.md",
+      "title": "Open Steps — понятные статусы и навыки агентной разработки — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/open-steps/2026-12-13-paper2project.json",
+      "title": "Open Steps — понятные статусы и навыки агентной разработки — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/package-hallucination-rule-files/2026-12-13-paper2project.md",
+      "title": "PackHallu — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/package-hallucination-rule-files/2026-12-13-paper2project.json",
+      "title": "PackHallu — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/paper2agent/2026-12-13-paper2project.md",
+      "title": "Paper2Agent — Research Papers as Reliable AI Agents — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/paper2agent/2026-12-13-paper2project.json",
+      "title": "Paper2Agent — Research Papers as Reliable AI Agents — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/poisoned-skills/2026-12-13-paper2project.md",
+      "title": "Poisoned Skills — Agent Markdown Config Injection — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/poisoned-skills/2026-12-13-paper2project.json",
+      "title": "Poisoned Skills — Agent Markdown Config Injection — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/polar/2026-12-13-paper2project.md",
+      "title": "POLAR — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/polar/2026-12-13-paper2project.json",
+      "title": "POLAR — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/red-teaming-auto-mode/2026-12-13-paper2project.md",
+      "title": "Red-Teaming Auto Mode — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/red-teaming-auto-mode/2026-12-13-paper2project.json",
+      "title": "Red-Teaming Auto Mode — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/remory/2026-12-13-paper2project.md",
+      "title": "REMORY — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/remory/2026-12-13-paper2project.json",
+      "title": "REMORY — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/self-replicating-prompt-injections/2026-12-13-paper2project.md",
+      "title": "Self-Replicating Prompt Injections Exist — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/self-replicating-prompt-injections/2026-12-13-paper2project.json",
+      "title": "Self-Replicating Prompt Injections Exist — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/sequential-diagnosis-language-models/2026-12-13-paper2project.md",
+      "title": "Sequential diagnosis with language models — MAI-DxO / SDBench — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/sequential-diagnosis-language-models/2026-12-13-paper2project.json",
+      "title": "Sequential diagnosis with language models — MAI-DxO / SDBench — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/simurg/2026-12-13-paper2project.md",
+      "title": "SIMURG — монитор целостности потоковой генерации — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/simurg/2026-12-13-paper2project.json",
+      "title": "SIMURG — монитор целостности потоковой генерации — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/unsloth-decision-model/2026-12-13-paper2project.md",
+      "title": "Unsloth — обучение decision model — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/unsloth-decision-model/2026-12-13-paper2project.json",
+      "title": "Unsloth — обучение decision model — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/squidagent/2026-12-13-paper2project.md",
+      "title": "SquidAgent — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/squidagent/2026-12-13-paper2project.json",
+      "title": "SquidAgent — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/statecomp/2026-12-13-paper2project.md",
+      "title": "StateComp — State-Conditioned Context Compression — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/statecomp/2026-12-13-paper2project.json",
+      "title": "StateComp — State-Conditioned Context Compression — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/swrouter/2026-12-13-paper2project.md",
+      "title": "SWRouter — multi-turn context-aware model routing — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/swrouter/2026-12-13-paper2project.json",
+      "title": "SWRouter — multi-turn context-aware model routing — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/tencent-teamai-cli/2026-12-13-paper2project.md",
+      "title": "Tencent TeamAI CLI — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/tencent-teamai-cli/2026-12-13-paper2project.json",
+      "title": "Tencent TeamAI CLI — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/transferable-tool-selection/2026-12-13-paper2project.md",
+      "title": "Training Small LMs for Transferable Tool Selection — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/transferable-tool-selection/2026-12-13-paper2project.json",
+      "title": "Training Small LMs for Transferable Tool Selection — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/trust-region-injection/2026-12-13-paper2project.md",
+      "title": "Where You Inject Matters — Trust Region Effect — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/trust-region-injection/2026-12-13-paper2project.json",
+      "title": "Where You Inject Matters — Trust Region Effect — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/warp-skill-doctor/2026-12-13-paper2project.md",
+      "title": "Warp Skill Doctor — анализ сессий и предложения по навыкам — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/warp-skill-doctor/2026-12-13-paper2project.json",
+      "title": "Warp Skill Doctor — анализ сессий и предложения по навыкам — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/youtube-skills/2026-12-13-paper2project.md",
+      "title": "youtube-skills — инструкции к TranscriptAPI — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/youtube-skills/2026-12-13-paper2project.json",
+      "title": "youtube-skills — инструкции к TranscriptAPI — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/zero-code/2026-12-13-paper2project.md",
+      "title": "0-CODE — автономные циклы разработки — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/zero-code/2026-12-13-paper2project.json",
+      "title": "0-CODE — автономные циклы разработки — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/drift-inspector/2026-12-13-paper2project.md",
+      "title": "Drift Inspector — Atomic Contribution Claims for Scientific Drift — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/drift-inspector/2026-12-13-paper2project.json",
+      "title": "Drift Inspector — Atomic Contribution Claims for Scientific Drift — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/rea-bench/2026-12-13-paper2project.md",
+      "title": "ReA-Bench — Benchmarking Responsible Agent Auditing — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/rea-bench/2026-12-13-paper2project.json",
+      "title": "ReA-Bench — Benchmarking Responsible Agent Auditing — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/spillway/2026-12-13-paper2project.md",
+      "title": "SPILLWAY — Separating Target Admission from Sanitization — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/spillway/2026-12-13-paper2project.json",
+      "title": "SPILLWAY — Separating Target Admission from Sanitization — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/google-skills/2026-12-13-paper2project.md",
+      "title": "Google Skills — проверка пяти инженерных навыков — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/google-skills/2026-12-13-paper2project.json",
+      "title": "Google Skills — проверка пяти инженерных навыков — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/freehand/2026-12-13-paper2project.md",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/freehand/2026-12-13-paper2project.json",
+      "title": "Freehand: The Bitter Lesson Comes to Agent Harnesses — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/anthropic-unhobbling/2026-12-13-paper2project.md",
+      "title": "Unhobbling agent harnesses — Anthropic — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/anthropic-unhobbling/2026-12-13-paper2project.json",
+      "title": "Unhobbling agent harnesses — Anthropic — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/benchshield/2026-12-13-paper2project.md",
+      "title": "BenchShield — reward-integrity instrumentation — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/benchshield/2026-12-13-paper2project.json",
+      "title": "BenchShield — reward-integrity instrumentation — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/dsh-creator-mode/2026-12-13-paper2project.md",
+      "title": "DeepSeek Harness Creator Mode — демо-подсказки и offline plugin probe — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/dsh-creator-mode/2026-12-13-paper2project.json",
+      "title": "DeepSeek Harness Creator Mode — демо-подсказки и offline plugin probe — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/rea/2026-12-13-paper2project.md",
+      "title": "REA — Reverse Engineer Anything — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/rea/2026-12-13-paper2project.json",
+      "title": "REA — Reverse Engineer Anything — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/rrsi/2026-12-13-paper2project.md",
+      "title": "RRSI — Regularized Recursive Self-Improvement of Agent Harnesses — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/rrsi/2026-12-13-paper2project.json",
+      "title": "RRSI — Regularized Recursive Self-Improvement of Agent Harnesses — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/harness2/2026-12-13-paper2project.md",
+      "title": "Harness² — Recursive Agent Harnessing for an Open World — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/harness2/2026-12-13-paper2project.json",
+      "title": "Harness² — Recursive Agent Harnessing for an Open World — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/hyra-2/2026-12-13-paper2project.md",
+      "title": "Hyra 2.0 — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/hyra-2/2026-12-13-paper2project.json",
+      "title": "Hyra 2.0 — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/vercel-agent-desktop/2026-12-13-paper2project.md",
+      "title": "Vercel Agent Desktop — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/vercel-agent-desktop/2026-12-13-paper2project.json",
+      "title": "Vercel Agent Desktop — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/agent-error-dataset/2026-12-13-paper2project.md",
+      "title": "Agent Error Dataset — Trace-Grounded Diagnosis and Replay — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/agent-error-dataset/2026-12-13-paper2project.json",
+      "title": "Agent Error Dataset — Trace-Grounded Diagnosis and Replay — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/agent-mosaic/2026-12-13-paper2project.md",
+      "title": "Agent Mosaic — Composite Disclosure Risk — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/agent-mosaic/2026-12-13-paper2project.json",
+      "title": "Agent Mosaic — Composite Disclosure Risk — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/agent-risk/2026-12-13-paper2project.md",
+      "title": "agent-risk — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/agent-risk/2026-12-13-paper2project.json",
+      "title": "agent-risk — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/agent-transfer-protocol/2026-12-13-paper2project.md",
+      "title": "Agent Transfer Protocol (ATP) — Server-Mediated Communication — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/agent-transfer-protocol/2026-12-13-paper2project.json",
+      "title": "Agent Transfer Protocol (ATP) — Server-Mediated Communication — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/agentic-self-awareness/2026-12-13-paper2project.md",
+      "title": "Agentic Self-Awareness — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/agentic-self-awareness/2026-12-13-paper2project.json",
+      "title": "Agentic Self-Awareness — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/alphaxiv-openresearch/2026-12-13-paper2project.md",
+      "title": "alphaXiv OpenResearch — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/alphaxiv-openresearch/2026-12-13-paper2project.json",
+      "title": "alphaXiv OpenResearch — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/anthropic-agent-automations/2026-12-13-paper2project.md",
+      "title": "Anthropic — scheduled agent automations — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/anthropic-agent-automations/2026-12-13-paper2project.json",
+      "title": "Anthropic — scheduled agent automations — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/behavior-beyond-text/2026-12-13-paper2project.md",
+      "title": "Behavior Beyond Text — Refusal Transfer Failure — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/behavior-beyond-text/2026-12-13-paper2project.json",
+      "title": "Behavior Beyond Text — Refusal Transfer Failure — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/bird-rl/2026-12-13-paper2project.md",
+      "title": "BIRD-RL — Stateful SQL Agent Evaluation — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/bird-rl/2026-12-13-paper2project.json",
+      "title": "BIRD-RL — Stateful SQL Agent Evaluation — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/cera-moa/2026-12-13-paper2project.md",
+      "title": "CERA-MoA — Adaptive Multi-Agent Routing — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/cera-moa/2026-12-13-paper2project.json",
+      "title": "CERA-MoA — Adaptive Multi-Agent Routing — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/chartli/2026-12-13-paper2project.md",
+      "title": "Chartli — числовые графики в терминале — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/chartli/2026-12-13-paper2project.json",
+      "title": "Chartli — числовые графики в терминале — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/concordat/2026-12-13-paper2project.md",
+      "title": "Concordat — Typed Sessions for LLM Agents — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/concordat/2026-12-13-paper2project.json",
+      "title": "Concordat — Typed Sessions for LLM Agents — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/covert-assistance/2026-12-13-paper2project.md",
+      "title": "Covert Assistance — Helpful LLM Agents Evade Oversight — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/covert-assistance/2026-12-13-paper2project.json",
+      "title": "Covert Assistance — Helpful LLM Agents Evade Oversight — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/cursor-token-efficiency/2026-12-13-paper2project.md",
+      "title": "Cursor — Improved Token Efficiency — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/cursor-token-efficiency/2026-12-13-paper2project.json",
+      "title": "Cursor — Improved Token Efficiency — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/daedalus/2026-12-13-paper2project.md",
+      "title": "DAEDALUS — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/daedalus/2026-12-13-paper2project.json",
+      "title": "DAEDALUS — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/decision-geometry-harness/2026-12-13-paper2project.md",
+      "title": "Your Policy Is Secretly a Harness — Decision Geometry — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/decision-geometry-harness/2026-12-13-paper2project.json",
+      "title": "Your Policy Is Secretly a Harness — Decision Geometry — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/drag/2026-12-13-paper2project.md",
+      "title": "DRAG — Dynamic Retriever and Generator Selection — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/drag/2026-12-13-paper2project.json",
+      "title": "DRAG — Dynamic Retriever and Generator Selection — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/dsh-superagent-prototype/2026-12-13-paper2project.md",
+      "title": "DSH Superagent Prototype — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/dsh-superagent-prototype/2026-12-13-paper2project.json",
+      "title": "DSH Superagent Prototype — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/exactly-once-limbo/2026-12-13-paper2project.md",
+      "title": "Where Does Exactly-Once Live? / LIMBO — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/exactly-once-limbo/2026-12-13-paper2project.json",
+      "title": "Where Does Exactly-Once Live? / LIMBO — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/experienceindex/2026-12-13-paper2project.md",
+      "title": "ExperienceIndex — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/experienceindex/2026-12-13-paper2project.json",
+      "title": "ExperienceIndex — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/geoagent/2026-12-13-paper2project.md",
+      "title": "GeoAgent — Contract-Constrained Agents — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/geoagent/2026-12-13-paper2project.json",
+      "title": "GeoAgent — Contract-Constrained Agents — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/goal-aware-dynamic-collaboration/2026-12-13-paper2project.md",
+      "title": "Goal-Aware Dynamic Multi-Agent Collaboration (GAD) — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/goal-aware-dynamic-collaboration/2026-12-13-paper2project.json",
+      "title": "Goal-Aware Dynamic Multi-Agent Collaboration (GAD) — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/harnesssecurity-bench/2026-12-13-paper2project.md",
+      "title": "HarnessSecurity-Bench — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/harnesssecurity-bench/2026-12-13-paper2project.json",
+      "title": "HarnessSecurity-Bench — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/htn-orchestrate/2026-12-13-paper2project.md",
+      "title": "HTN-Orchestrate — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/htn-orchestrate/2026-12-13-paper2project.json",
+      "title": "HTN-Orchestrate — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/inspektor-gadget/2026-12-13-paper2project.md",
+      "title": "Inspektor Gadget — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/inspektor-gadget/2026-12-13-paper2project.json",
+      "title": "Inspektor Gadget — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/ipfire-fireperf/2026-12-13-paper2project.md",
+      "title": "IPFire fireperf — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/ipfire-fireperf/2026-12-13-paper2project.json",
+      "title": "IPFire fireperf — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/jevagentharness/2026-12-13-paper2project.md",
+      "title": "JevAgentHarness — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/jevagentharness/2026-12-13-paper2project.json",
+      "title": "JevAgentHarness — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/julia-1/2026-12-13-paper2project.md",
+      "title": "Julia 1 — типизированная модель выбора — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/julia-1/2026-12-13-paper2project.json",
+      "title": "Julia 1 — типизированная модель выбора — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/karpathy-autoresearch/2026-12-13-paper2project.md",
+      "title": "Karpathy AutoResearch и BK-034 — циклы и проверка — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/karpathy-autoresearch/2026-12-13-paper2project.json",
+      "title": "Karpathy AutoResearch и BK-034 — циклы и проверка — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/lago/2026-12-13-paper2project.md",
+      "title": "LAGO — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/lago/2026-12-13-paper2project.json",
+      "title": "LAGO — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/local-knowledge-graph/2026-12-13-paper2project.md",
+      "title": "Local Knowledge Graph — граф шагов рассуждения модели — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/local-knowledge-graph/2026-12-13-paper2project.json",
+      "title": "Local Knowledge Graph — граф шагов рассуждения модели — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/maadbench/2026-12-13-paper2project.md",
+      "title": "MAADBench — Multi-Agent Anomaly and Fault Benchmarks — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/maadbench/2026-12-13-paper2project.json",
+      "title": "MAADBench — Multi-Agent Anomaly and Fault Benchmarks — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/matoi/2026-12-13-paper2project.md",
+      "title": "Matoi — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/matoi/2026-12-13-paper2project.json",
+      "title": "Matoi — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/mcp-toolbox-postgres/2026-12-13-paper2project.md",
+      "title": "Google MCP Toolbox for Databases — PostgreSQL live read-only MCP — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/mcp-toolbox-postgres/2026-12-13-paper2project.json",
+      "title": "Google MCP Toolbox for Databases — PostgreSQL live read-only MCP — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/memcomposer/2026-12-13-paper2project.md",
+      "title": "MemComposer — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/memcomposer/2026-12-13-paper2project.json",
+      "title": "MemComposer — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/memory-centric-continual-learning/2026-12-13-paper2project.md",
+      "title": "Memory-Centric Continual Learning (MCCL) — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/memory-centric-continual-learning/2026-12-13-paper2project.json",
+      "title": "Memory-Centric Continual Learning (MCCL) — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/pgbot/2026-12-13-paper2project.md",
+      "title": "pgbot — deterministic PostgreSQL diagnostics for AI agents — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/pgbot/2026-12-13-paper2project.json",
+      "title": "pgbot — deterministic PostgreSQL diagnostics for AI agents — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/realm/2026-12-13-paper2project.md",
+      "title": "REALM — Retrieval-Driven Memory Reconsolidation — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/realm/2026-12-13-paper2project.json",
+      "title": "REALM — Retrieval-Driven Memory Reconsolidation — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/recap/2026-12-13-paper2project.md",
+      "title": "ReCAP — Persistent Context Graphs for Memory Compaction — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/recap/2026-12-13-paper2project.json",
+      "title": "ReCAP — Persistent Context Graphs for Memory Compaction — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/reva/2026-12-13-paper2project.md",
+      "title": "REVA — Reusable Evidence View Aggregation — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/reva/2026-12-13-paper2project.json",
+      "title": "REVA — Reusable Evidence View Aggregation — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/silent-cue-loss/2026-12-13-paper2project.md",
+      "title": "Silent Cue Loss — Formatting in Document Ingestion — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/silent-cue-loss/2026-12-13-paper2project.json",
+      "title": "Silent Cue Loss — Formatting in Document Ingestion — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/toolgrad/2026-12-13-paper2project.md",
+      "title": "ToolGrad — verified chain-first tool-use dataset generation — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/toolgrad/2026-12-13-paper2project.json",
+      "title": "ToolGrad — verified chain-first tool-use dataset generation — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/understand-anything/2026-12-13-paper2project.md",
+      "title": "Understand Anything — графы исходников и wiki — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/understand-anything/2026-12-13-paper2project.json",
+      "title": "Understand Anything — графы исходников и wiki — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/veriharness/2026-12-13-paper2project.md",
+      "title": "VeriHarness — Evidence-Grounded Agentic Verification — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/veriharness/2026-12-13-paper2project.json",
+      "title": "VeriHarness — Evidence-Grounded Agentic Verification — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/yahont-ce/2026-12-13-paper2project.md",
+      "title": "Yahont CE — поиск и корпоративный контекст — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/yahont-ce/2026-12-13-paper2project.json",
+      "title": "Yahont CE — поиск и корпоративный контекст — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/gpt6-astra-skills-prompts/2026-12-13-paper2project.md",
+      "title": "Rethinking skills and prompts for GPT-6 Astra — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/gpt6-astra-skills-prompts/2026-12-13-paper2project.json",
+      "title": "Rethinking skills and prompts for GPT-6 Astra — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/auto-ontology/2026-12-13-paper2project.md",
+      "title": "NVIDIA Auto Ontology — Semantic Model for Relational Data — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/auto-ontology/2026-12-13-paper2project.json",
+      "title": "NVIDIA Auto Ontology — Semantic Model for Relational Data — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/jetstream/2026-12-13-paper2project.md",
+      "title": "JetStream — Generating Verified Query Accelerators for Existing Database Systems — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/jetstream/2026-12-13-paper2project.json",
+      "title": "JetStream — Generating Verified Query Accelerators for Existing Database Systems — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/static-library-hallucinations/2026-12-13-paper2project.md",
+      "title": "Static Analysis Methods for Detection and Mitigation of Code Library Hallucinations — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/static-library-hallucinations/2026-12-13-paper2project.json",
+      "title": "Static Analysis Methods for Detection and Mitigation of Code Library Hallucinations — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/database-agent-observability/2026-12-13-paper2project.md",
+      "title": "Where LLM Agents Get Stuck Debugging Databases: Access More Than Reasoning — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/database-agent-observability/2026-12-13-paper2project.json",
+      "title": "Where LLM Agents Get Stuck Debugging Databases: Access More Than Reasoning — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/postgresql-2026-11-minor-releases/2026-12-13-paper2project.md",
+      "title": "PostgreSQL 2026-11-12 minor maintenance releases — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/postgresql-2026-11-minor-releases/2026-12-13-paper2project.json",
+      "title": "PostgreSQL 2026-11-12 minor maintenance releases — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/postgresql-19-ga-2026/2026-12-13-paper2project.md",
+      "title": "PostgreSQL 19 GA — 2026-11-19 — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/postgresql-19-ga-2026/2026-12-13-paper2project.json",
+      "title": "PostgreSQL 19 GA — 2026-11-19 — Paper2Project result (2026-12-13)",
+      "kind": "data",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "reviews/google-antigravity/2026-12-13-paper2project.md",
+      "title": "Google Antigravity — agent runtime and lifecycle control — Paper2Project (2026-12-13)",
+      "kind": "review",
+      "date": "2026-12-13"
+    },
+    {
+      "from": null,
+      "to": "data/results/google-antigravity/2026-12-13-paper2project.json",
+      "title": "Google Antigravity — agent runtime and lifecycle control — Paper2Project result (2026-12-13)",
       "kind": "data",
       "date": "2026-12-13"
     }

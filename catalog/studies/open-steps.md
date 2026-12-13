@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [open-steps-review](../../reviews/open-steps/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [4fa744ba8ea06ccf128a39853824c46ac391dd00](https://github.com/kharmanskyi/open-steps).
+- [open-steps-20261213-paper2project](../../reviews/open-steps/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [4fa744ba8ea06ccf128a39853824c46ac391dd00](https://github.com/kharmanskyi/open-steps).
 
 ## Применимость к проектам
 

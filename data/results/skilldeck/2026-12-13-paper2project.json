@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "study_id": "skilldeck",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-f8bad3aeed8d44a3",
+  "research_snapshot": "e269a65040325898f58ab0bdbd3819c0e70040cddc3f980161316dd05c1a79de",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "8378a73e2c26e94883f849c5776b4f0004760fa6ca123419f2ef20a3b436eee3",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT (GitHub repository metadata; license file and transitive dependencies not audited)",
+  "source_revision": "crossoverJie/SkillDeck@45a31373b0620a7c73f536f377271b9c6c82d235",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента касается только гипотетического архитектурного переноса в agent-skills (agent-config исключён как неприменимый) и разделён на две строгие фазы без запуска до снятия блокеров. Фаза 1 (подготовка и статический аудит): фиксация точных ревизий источника crossoverJie/SkillDeck@45a31373b0620a7c73f536f377271b9c6c82d235 и целевого каталога, полный аудит исходников, тестов, файла лицензии MIT и зависимостей SkillDeck, подтверждение кодовой точки интеграции и базового прогона в agent-skills, а также выделение переносимых платформонезависимых инвариантов установки, удаления, обработки коллизий и символьных ссылок при полном отказе от портирования SwiftUI GUI. Фаза 2 (автономный A/B-эксперимент в Podman): в изолированном контейнере без сети на замороженном наборе фикстур и временном домашнем каталоге сравниваются текущий рабочий процесс каталога (Baseline) и минимальный прототип выделенных инвариантов без GUI (Candidate) по чистым установкам, конфликтам имён, «битым» ссылкам, предсуществующим сторонним файлам и циклам полного удаления с детерминированной проверкой хешей деревьев и границ песочницы.",
+  "independent_reference": {
+    "summary_ru": "Независимая эталонная архитектура строится без заимствования SwiftUI-кода, macOS-зависимостей и авторских тестов как оракула, опираясь на формальный контракт файловой системы и декларативную модель состояния. Она включает три элемента: 1) декларативный реестр управляемых ссылок, чётко отделяющий исходники каталога, целевые каталоги агентов и внешние неуправляемые файлы; 2) детерминированные правила безопасности — запрет перезаписи обычных файлов и чужих ссылок, канонизацию путей для защиты от выхода за пределы песочницы, явное отклонение или разрешение коллизий имён и чистое удаление без остаточных битых ссылок; 3) внешний оракул верификации, сравнивающий снимки дерева каталогов, цели символьных ссылок, хеши SHA-256, коды завершения и аудит отсутствия записи за пределами песочницы до и после циклов установки и удаления.",
+    "acceptance_criteria_ru": "Условия приёмки для возможного переноса архитектурных инвариантов в agent-skills (для agent-config оценка неприменима): 1) Предварительный аудит — полная проверка исходного кода, тестов, файла лицензии MIT и транзитивных зависимостей зафиксированного коммита crossoverJie/SkillDeck@45a31373b0620a7c73f536f377271b9c6c82d235, фиксация ревизии и точки интеграции в целевом проекте, а также замер базового уровня. 2) Изоляция песочницы — 100% отсутствие создания, изменения или чтения файлов за пределами выделенного временного домашнего каталога в автономном контейнере Podman без доступа к сети. 3) Защита от коллизий и посторонних файлов — 0% перезаписей существующих неуправляемых файлов или сторонних символьных ссылок и 100% детерминированное обнаружение всех заложенных конфликтов имён и небезопасных путей. 4) Идемпотентность и обратимость — после цикла установки, проверки и удаления в чистых сценариях состояние тестового каталога побайтово и по хешам SHA-256 совпадает с исходным снимком без «битых» символьных ссылок, а существующие проверки целевого проекта проходят на 100%. 5) Накладные расходы — 0 внешних сетевых/API/LLM вызовов и затрат токенов, отсутствие зависимостей от SwiftUI/macOS, сохранение совместимости с Linux и тривиальный откат.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_PODMAN_OFFLINE_INPUTS: local_author_checkout is empty and no offline fixtures or independent oracle exist on disk for Podman; SkillDeck@45a31373b062 is an unaudited macOS 14+ SwiftUI GUI (PARTIAL_SOURCE_REVIEW, MACOS_SWIFTUI_PLATFORM_MISMATCH, MEASUREMENT_MISSING).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования skilldeck (crossoverJie/SkillDeck@45a31373b0620a7c73f536f377271b9c6c82d235) завершено с решением pass по обоим проектам. Все цитаты дословно соответствуют citation_context и подтверждают предложенные оценки релевантности; ограничения (PARTIAL_SOURCE_REVIEW / SCREENING_ONLY, отсутствие аудита лицензии/зависимостей, платформа macOS 14+ SwiftUI без совместимости с Linux, отсутствие подтверждённой кодовой точки интеграции, оффлайн-фикстур, оракула и базовых замеров) изложены честно; публичные поля (public_rationale_ru, limitations_ru, next_test_ru) не раскрывают закрытое содержимое PROJECT.md, секреты или локальные пути <local-path> Эксперименты в Podman не регистрировались и не выполнялись (experiment_executed=false, experiment_receipts=[]), поэтому verify_experiment=false. Для agent-config подтверждён статус NOT_APPLICABLE (add_backlink=false), для agent-skills — NEEDS_PROJECT_EVIDENCE (add_backlink=true как для отложенного кандидата). Итоговый статус исследования на шкале Paper2Project: NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Тематически agent-skills пересекается с предметной областью управления агентными навыками, поскольку использует версионируемый каталог и развёртывание навыков через символьные ссылки. Однако исследуемый репозиторий описан автором лишь как настольное приложение для macOS на SwiftUI, его исходный код, тесты и лицензия полностью не проверялись, а для целевого проекта не подтверждены конкретная точка вмешательства и базовые измерения. Поэтому возможная применимость ограничивается гипотезой об архитектурном референсе для жизненных циклов установки, коллизий и символьных ссылок при статусе нехватки доказательств.",
+      "limitations_ru": "Изучаемый проект представляет собой графическое приложение на SwiftUI под macOS 14+ и не совместим с Linux/Windows или автономным запуском в Podman; перенос GUI исключён. На данный момент выполнен лишь поверхностный разбор описания без аудита исходного кода, тестов, файла лицензии и транзитивных зависимостей. Для целевого проекта отсутствуют подтверждённая кодовая точка интеграции, замороженный набор тестовых фикстур, независимый оракул, локальная копия исходников автора и базовые измерения.",
+      "next_test_ru": "Провести статический аудит исходного кода и лицензии зафиксированной ревизии SkillDeck для выделения переносимых инвариантов установки, удаления, разрешения коллизий и работы с символьными ссылками; при подтверждении ценности концепции определить точную точку интеграции в agent-skills, зафиксировать базовые метрики и выполнить детерминированное A/B-сравнение в изолированном контейнере Podman на временном домашнем каталоге."
+    },
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Хотя проект agent-config упоминался в первичной гипотезе отбора, проверка его профиля показывает несоответствие предмету исследования: этот проект отвечает за шаблоны инструкций агентов, перехватчики событий и скрипты независимого ревью, а не за каталог навыков или их установку через символьные ссылки. В портфеле задача управления навыками отнесена к отдельному проекту, тогда как сам SkillDeck является настольным интерфейсом на SwiftUI для macOS и не решает задач проверки подсказок или ревью. По правилам отбора проект признан неприменимым.",
+      "limitations_ru": "По текущим описаниям присутствует прямое несовпадение архитектурных слоёв и платформы: проект ориентирован на шаблоны инструкций, перехватчики событий и инструменты ревью, тогда как SkillDeck позиционируется как нативный графический менеджер навыков для macOS 14+ на SwiftUI. Дополнительное ограничение — неполный просмотр исходного кода SkillDeck; если бы полный аудит выявил механизмы распространения общих файлов конфигурации помимо навыков, это выходило бы за рамки текущих сведений.",
+      "next_test_ru": "Отдельный эксперимент для agent-config не требуется и не планируется; при проведении общего статического аудита SkillDeck достаточно проверить, затрагивает ли его модель исключительно пакеты навыков или также файлы конфигурации и перехватчики, чтобы при необходимости пересмотреть исключение."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 5,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 6,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

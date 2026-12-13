@@ -1,0 +1,316 @@
+{
+  "schema": 1,
+  "study_id": "kvset",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-92bd58b67a7042d4",
+  "research_snapshot": "6a7220661b6b2de0be1ee3bde89bbf944c515470bd9034cae7bf4c21dbc7847a",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "4ac2e1e86a9a44c7843440a140a926f79d7ae88bd0f26d4adf50e9b06298c40a",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "BENEFIT_CRITERIA_MET",
+  "source_license": "MIT root LICENSE; Apache-2.0 source notices",
+  "source_revision": "fab8ac99017e4ca6f22c811ee874b72a2e1a7296",
+  "frozen_plan_summary_ru": "Замороженный план project_benefit для целевого проекта dsh-paper2agent предусматривает последовательный офлайн-запуск двух свежих несетевых rootless Podman-контейнеров (--network=none, --read-only, --cap-drop=ALL, образ localhost/dsh-paper2agent-kvset:pilot, лимиты 120 с / 1024 МБ ОЗУ / 2 CPU / 128 PIDs) над read-only снапшотом оригинального кода kv_cache_capacity_estimator на ревизии fab8ac99017e4ca6f22c811ee874b72a2e1a7296 и замороженными синтетическими JSONL-трассами. В рукаве Baseline запускается python3 src/token_ids_replay.py /input/baseline.jsonl --kv-bytes-per-token 10 --page-size 1 --capacities 60B --warm-up-percent 0 --out-format json > /output/result.json; в рукаве Candidate та же команда выполняется на /input/candidate.jsonl (перестановка стабильного префикса в начало запроса). Оба запуска выполняются до сравнения, а хост-компаратор проверяет запечатанный JSON-вывод вне контейнеров.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (SHA-256 d68f88917056f46868c0c492d8b0a06a5c70fabfd1d8f8b4da9e68121d85f762), вычисленный и привязанный к хэшам source_tree и input_tree до выполнения контейнеров, основан на точном ручном расчёте (hand calculation) для page-granular LRU prefix-кэша ёмкостью 60B (6 страниц по 10 Б на токен при page_size=1 и warm_up_percent=0). На входной трассе Baseline два запроса с несовпадающими начальными токенами порождают 6 различных префиксных цепочек страниц и дают 0 попаданий (page_hits=0) и 6 промахов (page_misses=6). На трассе Candidate вынесение общего двухтокенного префикса в начало обоих запросов позволяет второму запросу повторно использовать 2 закэшированные страницы в 6-страничном LRU-кэше, что даёт ровно 2 попадания (page_hits=2) и 4 промаха (page_misses=4).",
+    "acceptance_criteria_ru": "Оба контейнера (baseline и candidate) должны завершиться с exit_code=0, без таймаутов, ошибок лимитов вывода или нарушений изоляции, и записать валидный JSON-отчёт (/output/result.json). Извлекаемые значения должны точно (comparison=exact) совпасть с замороженным эталоном: prefix_page_hits (results.0.page_hits) == 0 в baseline и 2 в candidate; page_misses (results.0.page_misses) == 6 в baseline и 4 в candidate. Критерий пользы (benefit): рост prefix_page_hits не менее чем на min_delta=2 при обязательном защитном ограничении (guard) page_misses <= 4 в candidate. Обязательны подтверждение Git-ревизии fab8ac99017e4ca6f22c811ee874b72a2e1a7296 и сохранение запечатанных SHA-256 хэшей source_tree, input_tree, артефактов результата и эталона. Выполнение всех критериев подтверждает воспроизводимость и эффект исключительно на заявленных синтетических трассах перестановки префикса, а не пользу в production-инференсе.",
+    "sha256": "d68f88917056f46868c0c492d8b0a06a5c70fabfd1d8f8b4da9e68121d85f762"
+  },
+  "experiment_ran": true,
+  "experiments": [
+    {
+      "experiment_id": "exp-c42b4c2903214dbf",
+      "project_id": "dsh-paper2agent",
+      "kind": "project_benefit",
+      "plan_sha256": "9fb2cbeaed79ae68a2d325371ef823dc64f6d000b0a93a9a986bf13c51c8127a",
+      "image": "localhost/dsh-paper2agent-kvset:pilot",
+      "source_revision": "fab8ac99017e4ca6f22c811ee874b72a2e1a7296",
+      "source_license": "MIT root LICENSE; Apache-2.0 source notices",
+      "head_matches": true,
+      "source_tree": {
+        "bytes": 55117622,
+        "files": 89,
+        "sha256": "c538384dcf827d915056400530d8d6b2cc8bb0894c1f9e0ee2d19eae1769c220"
+      },
+      "input_tree": {
+        "bytes": 32,
+        "files": 2,
+        "sha256": "228b89c8534510a5d550c4d044297a157b297a64bca78cea4de29984b55367b9"
+      },
+      "reference_sha256": "d68f88917056f46868c0c492d8b0a06a5c70fabfd1d8f8b4da9e68121d85f762",
+      "current_analysis": true,
+      "runs": [
+        {
+          "run_id": "run-75cdde8aa1be4690",
+          "status": "PASS",
+          "reason": null,
+          "image_id": "e46c7c6548347b46a317b2e40d07a599e1f0d18e6497aad81b5f04f89115afec",
+          "started_at": "2026-12-12T23:56:04.594955+00:00",
+          "finished_at": "2026-12-12T23:56:05.413402+00:00",
+          "reproduced": true,
+          "benefit": {
+            "delta": 2,
+            "delta_exact": "2",
+            "guards": [
+              {
+                "actual": 4,
+                "metric": "page_misses",
+                "op": "le",
+                "passed": true,
+                "value": 4
+              }
+            ],
+            "met": true,
+            "metric": "prefix_page_hits",
+            "min_delta": 2
+          },
+          "checks": [
+            {
+              "actual": 0,
+              "arm": "baseline",
+              "expected": 0,
+              "metric": "prefix_page_hits",
+              "passed": true
+            },
+            {
+              "actual": 2,
+              "arm": "candidate",
+              "expected": 2,
+              "metric": "prefix_page_hits",
+              "passed": true
+            },
+            {
+              "actual": 6,
+              "arm": "baseline",
+              "expected": 6,
+              "metric": "page_misses",
+              "passed": true
+            },
+            {
+              "actual": 4,
+              "arm": "candidate",
+              "expected": 4,
+              "metric": "page_misses",
+              "passed": true
+            }
+          ],
+          "sealed_sha256": "02410e8f3203270ae0d7673ca5f55d12659fbd4cbe1236293d7d86f599925dcf",
+          "arms": {
+            "baseline": {
+              "exit_code": 0,
+              "timed_out": false,
+              "error": null,
+              "seconds": 0.333,
+              "result_json": {
+                "kv_bytes_per_token": 10.0,
+                "page_accesses": 6,
+                "page_bytes": 10,
+                "page_size_tokens": 1,
+                "request_capacity_stats": {
+                  "mean_capacity_bytes": 0.0,
+                  "p50_capacity_bytes": 0,
+                  "p90_capacity_bytes": 0,
+                  "p95_capacity_bytes": 0,
+                  "p999_capacity_bytes": 0,
+                  "p99_capacity_bytes": 0,
+                  "samples": 2,
+                  "target_hit_rate_ratio": 0.99
+                },
+                "requests": 2,
+                "results": [
+                  {
+                    "capacity_pages": 6,
+                    "effective_capacity_bytes": 60,
+                    "page_hit_rate": 0.0,
+                    "page_hits": 0,
+                    "page_misses": 6,
+                    "prefix_hit_pages": 0,
+                    "prefix_page_hit_rate": 0.0,
+                    "requested_capacity": "60B",
+                    "requested_capacity_bytes": 60,
+                    "reusable_page_hit_rate": 0,
+                    "reusable_page_hits": 0
+                  },
+                  {
+                    "capacity_pages": null,
+                    "effective_capacity_bytes": null,
+                    "page_hit_rate": 0.0,
+                    "page_hits": 0,
+                    "page_misses": 6,
+                    "prefix_hit_pages": 0,
+                    "prefix_page_hit_rate": 0.0,
+                    "requested_capacity": "infinite",
+                    "requested_capacity_bytes": null,
+                    "reusable_page_hit_rate": 0,
+                    "reusable_page_hits": 0
+                  }
+                ],
+                "timings": {
+                  "capacity_requirement_seconds": 3.3361007808707654e-05,
+                  "fixed_capacity_seconds": 1.2680997315328568e-05,
+                  "input_processing_seconds": 0.0001145020141848363,
+                  "page_build_seconds": 3.0091003281995654e-05,
+                  "reuse_distance_seconds": 1.5340003301389515e-05,
+                  "total_seconds": 0.00025065500085474923
+                },
+                "total_requests": 2,
+                "warm_up_requests": 0
+              },
+              "result_sha256": "fb58cb223ec93ead543a106a6ede0350523a7a5540bd7c1c8a69df9c34d2201f",
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e72735677c9eba6e812425af03f62d7799051c993df65000587aadaf3a92a98c",
+              "output_files": {
+                "result.json": "fb58cb223ec93ead543a106a6ede0350523a7a5540bd7c1c8a69df9c34d2201f"
+              }
+            },
+            "candidate": {
+              "exit_code": 0,
+              "timed_out": false,
+              "error": null,
+              "seconds": 0.331,
+              "result_json": {
+                "kv_bytes_per_token": 10.0,
+                "page_accesses": 6,
+                "page_bytes": 10,
+                "page_size_tokens": 1,
+                "request_capacity_stats": {
+                  "mean_capacity_bytes": 15.0,
+                  "p50_capacity_bytes": 0,
+                  "p90_capacity_bytes": 30,
+                  "p95_capacity_bytes": 30,
+                  "p999_capacity_bytes": 30,
+                  "p99_capacity_bytes": 30,
+                  "samples": 2,
+                  "target_hit_rate_ratio": 0.99
+                },
+                "requests": 2,
+                "results": [
+                  {
+                    "capacity_pages": 6,
+                    "effective_capacity_bytes": 60,
+                    "page_hit_rate": 0.3333333333333333,
+                    "page_hits": 2,
+                    "page_misses": 4,
+                    "prefix_hit_pages": 2,
+                    "prefix_page_hit_rate": 0.3333333333333333,
+                    "requested_capacity": "60B",
+                    "requested_capacity_bytes": 60,
+                    "reusable_page_hit_rate": 1.0,
+                    "reusable_page_hits": 2
+                  },
+                  {
+                    "capacity_pages": null,
+                    "effective_capacity_bytes": null,
+                    "page_hit_rate": 0.3333333333333333,
+                    "page_hits": 2,
+                    "page_misses": 4,
+                    "prefix_hit_pages": 2,
+                    "prefix_page_hit_rate": 0.3333333333333333,
+                    "requested_capacity": "infinite",
+                    "requested_capacity_bytes": null,
+                    "reusable_page_hit_rate": 1.0,
+                    "reusable_page_hits": 2
+                  }
+                ],
+                "timings": {
+                  "capacity_requirement_seconds": 3.346999437781051e-05,
+                  "fixed_capacity_seconds": 1.3361001037992537e-05,
+                  "input_processing_seconds": 0.00010278200352331623,
+                  "page_build_seconds": 2.9171002097427845e-05,
+                  "reuse_distance_seconds": 1.68999977177009e-05,
+                  "total_seconds": 0.0002459959941916168
+                },
+                "total_requests": 2,
+                "warm_up_requests": 0
+              },
+              "result_sha256": "a69abafe7152288bae4837ed811faddb04418465794dbb38c9a22d229c411121",
+              "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "stderr_sha256": "e3cdcf8c907d46244eb7c1e969f43a6bd647ae5abe5d0d200d5fc53fc25efe4a",
+              "output_files": {
+                "result.json": "a69abafe7152288bae4837ed811faddb04418465794dbb38c9a22d229c411121"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "blocker_reason": null,
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования kvset завершено со статусом BENEFIT_CRITERIA_MET (review_decision=\"pass\", verify_experiment=false, add_backlink=true для dsh-paper2agent). Анализ полностью опирается на дословные цитаты снапшотов исследования и проекта, честно фиксирует роль RESEARCH_TOOL_ONLY / NO_RUNTIME_FIT и соблюдает границу публичности без утечки локальных путей, секретов и закрытых деталей PROJECT.md. Офлайн-эксперимент project_benefit (exp-c42b4c2903214dbf, run-75cdde8aa1be4690) в rootless Podman корректно воспроизвёл ручной независимый эталон kvset-ref.json на пинованной ревизии fab8ac99017e4ca6f22c811ee874b72a2e1a7296 со всеми запечатанными SHA-256 хэшами и прошёл все проверки и guard-ограничения. Однако в аттестации пользы для проекта (verify_experiment=true / BENEFIT_DEMONSTRATED) отказано, поскольку использованы только 2-запросные синтетические трассы демонстрационного стенда kvset-demo, не представляющие реальные данные dsh-paper2agent, и не проверены ни сама обёртка experiments/kvset (с учётом отличия run.py от исторического архива), ни требуемое сравнение с независимым LRU-симулятором по ошибке ёмкости и затратам CPU/RAM/IO."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "candidate",
+      "paper2project_decision": "BENEFIT_CRITERIA_MET",
+      "explanation": "The measurements met the declared thresholds. A reviewer must verify each benefit experiment's method, target data and frozen independent reference to establish benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Проект dsh-paper2agent представляет собой исследовательский конвейер и уже включает принятый офлайн-инструмент анализа токенизированных трасс KVSET (experiments/kvset, kvset_analyze_token_trace и демонстрационный стенд examples/kvset-demo) в статусе read-only инструмента планирования KV-ёмкости, а не production-оптимизации runtime. Верифицированный офлайн-эксперимент project_benefit в rootless Podman проверяет оригинальный симулятор на пинованной ревизии fab8ac99017e4ca6f22c811ee874b72a2e1a7296 на синтетических трассах перестановки префикса, подтверждая воспроизводимое выполнение и ожидаемое увеличение prefix page hits по сравнению с baseline на этих объявленных входах.",
+      "limitations_ru": "Метод моделирует исключительно page-granular LRU и KV-кэш full-attention слоёв без учёта гибридных моделей (SWA/Mamba), скрытых облачных кэшей и реальной латентности или стоимости GPU. Исполняемый прогон project_benefit использует короткие синтетические трассы перестановки префикса при условной параметризации (10 Б/токен, page_size=1, ёмкость 60B), что не отражает реальный serving-трафик. Сам проект dsh-paper2agent является исследовательским инструментом и не представляет собой LLM inference runtime; кроме того, для реального применения отсутствуют обезличенные операционные token-ID трассы, калибровка KV bytes-per-token, независимые замеры CPU/RAM/IO и повторная приёмка текущего состояния пакета после расхождения run.py с историческим архивом.",
+      "next_test_ru": "После прогона синтетического контроля в Podman не переносить вывод на production-нагрузки; при появлении целевого serving-стека собрать 2–3 обезличенные token-ID трассы (плюс контрольные случайные префиксы) и сравнить kvset_analyze_token_trace с независимым LRU-симулятором по ошибке оценки ёмкости и затратам CPU/RAM/IO на >=3 повторах, а при обновлении пакета в dsh-paper2agent оформить новую приёмку архива под актуальным SHA-256."
+    }
+  ],
+  "citation_warnings": [],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

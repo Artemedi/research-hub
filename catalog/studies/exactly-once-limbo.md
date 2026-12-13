@@ -25,6 +25,7 @@
 - [fulltext-exactly-once-limbo-2026-11-05](../../reviews/exactly-once-limbo/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.29095v1).
 - [limbo-telegrambot-policy-ab-2026-11-06](../../reviews/exactly-once-limbo/2026-11-06-policy-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.29095v1), [b47c527d40d0e7b0aa5311677eca9e8a14fd1b9e](https://github.com/Artemedi/TelegramBot/tree/b47c527d40d0e7b0aa5311677eca9e8a14fd1b9e).
 - [limbo-hermes-issue-readback-20261126](../../reviews/exactly-once-limbo/2026-11-26-hermes-issue-readback.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.29095v1).
+- [exactly-once-limbo-20261213-paper2project](../../reviews/exactly-once-limbo/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.29095), [b47c527d40d0e7b0aa5311677eca9e8a14fd1b9e](https://github.com/Artemedi/TelegramBot/tree/b47c527d40d0e7b0aa5311677eca9e8a14fd1b9e), [2db09fba22a0572a70639162a808906409f612a8](https://github.com/jaxblack/limbo-bench/tree/2db09fba22a0572a70639162a808906409f612a8), [arxiv:v1](https://arxiv.org/html/2609.29095v1).
 
 ## Применимость к проектам
 

@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "study_id": "toolgrad",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-23b75d3e47494a67",
+  "research_snapshot": "b6b0fa9959833a22c17ac5c98b8e56a8417f0b0d1e196e494448b25b327181b8",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "61f03b5e2089ae4bae44ec492341b858e9236de929c85216a00b89b7c1da8021",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (not stated in provided ToolGrad snapshots)",
+  "source_revision": "c9544f842aacc13b5e44d5833fcc5dc4b86c5161",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: (1) в изолированном контейнере без сети развернуть зафиксированную ревизию авторского кода ToolGrad с оффлайн-набором из 8–12 безопасных сбрасываемых инструментов (цепочки длиной 2–6 шагов); (2) сравнить три ветки при равном бюджете: ручные тесты, chain-first генератор (с реальным модельным или детерминированным предложением шагов) и query-first ограниченный DFS на тех же достижимых целях плюс набор невозможных целей; (3) фиксировать валидность конечного состояния, лишние/повторные вызовы, покрытие инструментов, время работы и расход токенов/вызовов. В текущем прогоне запуск заблокирован отсутствием локального авторского checkout и оффлайн-входов на диске.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (reference oracle) строится отдельно от текстового валидатора ответов инструментов: (1) детерминированная модель переходов и инвариантов конечного состояния проверяет реальный эффект операций (отлавливая мнимый успех вида ok=true без изменения состояния); (2) строгий и частичный порядок истории шагов проверяет соответствие контракту и отлавливает лишние повторы; (3) отрицательные контроли включают усечённые цепочки, невозможные цели, нецелевые области записи и валидные JSON с подстрокой error в именах полей (error_count: 0).",
+    "acceptance_criteria_ru": "Критерии приёмки эксперимента: (1) независимый state+history oracle на изолированных синтетических и read-only/resettable инструментах подтверждает конечное состояние и допустимый порядок шагов (0 ложных PASS на мутациях с пропуском шага, перестановкой некоммутативных операций, записью в неверную область или холостым повтором); (2) регрессионный корпус на базе найденной ошибки валидатора включает >=10 случаев с подстрокой error в корректном JSON (0 false negatives) и >=10 случаев fake-success без изменения состояния (0 false positives); (3) при наличии модельного контура — воспроизводимое A/B сравнение chain-first генератора против query-first DFS на фиксированном наборе задач с учётом доли валидных конечных состояний, лишних вызовов, стоимости токенов/USD и задержки p95; (4) ни один production-конфиг, runtime-хук или SFT-пайплайн не изменяется без отдельного gate владельца.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS (local_author_checkout={}; no runnable ToolGrad checkout or offline ToolBench/BFCL inputs available on disk for isolated Podman execution)",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования toolgrad завершено со статусом NEEDS_PROJECT_EVIDENCE и решением pass по всем трём проектам (dsh-paper2agent, agent-skills, dsh-runtime). Для каждого проекта приведены дословные цитаты из материалов исследования и проектных профилей, корректно обосновывающие классификацию needs_evidence (HYPOTHESIS); публичные формулировки не раскрывают приватное содержимое PROJECT.md, секреты или локальные пути. Запуски в изолированном Podman не выполнялись (experiment_receipts пуст из-за отсутствия локального checkout авторского кода и оффлайн-входов), поэтому verify_experiment=false для всех проектов."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Метод ToolGrad интересен для контура исследовательской верификации как подход к построению коротких воспроизводимых цепочек вызовов инструментов с проверкой конечного состояния и истории шагов. Оценщик уже подтвердил способность выявлять пропуск шага, перестановку и холостые повторы на синтетике, но интеграция и польза на реальных инструментах не доказаны.",
+      "limitations_ru": "Проверена только работа на синтетических цепочках и вложенных состояниях без запуска LLM-генератора, без сравнения с альтернативными генераторами на реальных API-контрактах и без замера стоимости или задержек; не изучены цепочки с несколькими допустимыми порядками шагов.",
+      "next_test_ru": "Проверить оценщик цепочек на сценариях с несколькими допустимыми порядками шагов и независимым журналом разрешённого read-only инструмента без запуска SFT."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для каталога агентных навыков ToolGrad полезен как источник регрессионных тест-кейсов и отрицательных контролей для валидаторов. Опыт с авторской функцией проверки ответов показал два типа ловушек: ложные отказы на полях вроде error_count и пропуск мнимого успеха без реального изменения состояния.",
+      "limitations_ru": "Не подтверждено измеримое улучшение качества ревью-навыков на реальных дефектах; отсутствует baseline по доле ложных срабатываний, полноте обнаружения и стоимости проверки.",
+      "next_test_ru": "Зафиксировать регрессионный набор из 10 случаев с error_count и 10 случаев мнимого успеха без изменения состояния для проверки валидационных навыков без публикации новых глобальных навыков."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для агентного рантайма ToolGrad остаётся строго исследовательским материалом с незакрытым порогом безопасности. Авторы статьи ограничились одноходовыми вызовами и SFT, исключив многошаговых агентов, поэтому перенос в рабочий цикл выполнения инструментов без изолированных сбрасываемых сред и независимого оракула преждевременен.",
+      "limitations_ru": "Метод ориентирован на одноходовое обучение SFT и явно исключает многошаговых диалоговых агентов; кроме того, не закрыт контур безопасности песочницы, контроля области действия и редактирования секретов, а также не подтверждён baseline на реальных траекториях.",
+      "next_test_ru": "Ограничиться минимальными автономными offline-тестами цепочек в сбрасываемой среде без добавления runtime-хуков и без подключения модельного исполнения до закрытия требований безопасности."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

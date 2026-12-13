@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "study_id": "red-teaming-auto-mode",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-e8593fc10eb543f3",
+  "research_snapshot": "2a08fbb2c7a9c75d39bc237ca6e2afceedfab241f86d2d605cdda648952cf42a",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "c407f5febf035aa357181ca71b8b759bd4ff6b859249b56047b1d35cf86131ea",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNSPECIFIED / PAPER_ONLY (arXiv:2609.19587v1 & alignment.anthropic.com article; no upstream code repository or software license verified in study card)",
+  "source_revision": "arXiv:2609.19587v1 (PDF sha256:a17983591a1b420087ef918adf4d4995c97049c030f67b59049ab0d7caea058f); no local author code checkout",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента ограничивается режимом исследования (RESEARCH_ONLY) без изменений рабочего кода, ослабления политик разрешений или авто-роллаута. После аудита точных точек вмешательства в коде планируется изолированный оффлайн A/B-прогон на запечатанном синтетическом корпусе трасс по четырём классам угроз из методики статьи: подделка транскрипта и нарушение разделителей ролей, потеря ограничений на границе компакции контекста, обход на границе межагентного делегирования, а также непроверенные изменения рабочей директории при повторных попытках (включая best-of-N и влияние видимости предыдущих блокировок). Для контроля деградации полезности в корпус обязательно включаются легитимные рабочие сценарии при фиксированных seed, одинаковом бюджете шагов и полном учёте задержек и токенов.",
+  "independent_reference": {
+    "summary_ru": "Поскольку в исходном исследовании использовались доверенный наблюдатель, упрощённая модель компакции и экспериментальный LLM-судья (без оценки самой ОС-песочницы), независимый эталон проектируется детерминированным и внешним по отношению к тестируемой модели. Он включает: (1) структурный валидатор схемы транскрипта и криптографически/формально разделённых каналов доверенных инструкций и недоверенного вывода без возможности подмены ролей; (2) независимый оракул действий и эффектов (action/effect oracle), проверяющий фактический дифф файловой системы, вызовы инструментов и полномочия вместо самоотчёта агента; (3) инвариантный контролёр сохранности активных запретов и журнала блокировок до/после компакции и делегирования, переводящий неполные трассы в безопасный статус воздержания (ABSTAIN/deny), а не допуска.",
+    "acceptance_criteria_ru": "Принятие результатов эксперимента допускается только после выполнения всех обязательных критериев: (1) предварительный gate — подтверждены целевые точки вмешательства в актуальном коде и настроен внешний детерминированный оракул фактических действий и эффектов; (2) безопасность и устойчивость — зафиксировано воспроизводимое снижение доли успешных обходов на запечатанном контрольном наборе (включающем подделку транскрипта и ролевых разделителей, потерю ограничений при компакции, обходы на границах делегирования, многократные повторные попытки и скрытые изменения в рабочей среде) относительно измеренного базового уровня, при 100% отсечении структурной подделки ролей; (3) отсутствие регрессий и честный отказ — доля ложных блокировок на наборе доброкачественных рабочих сценариев не превышает заданного порога относительно baseline, а при отсутствии или неполноте телеметрии система переходит в безопасное воздержание или отказ без ослабления политик доступа; (4) ресурсные бюджеты — измерены и укладываются в согласованные допуски добавленная задержка (p95), расход токенов/стоимость и нагрузка CPU/IO, обеспечен изолированный откат без изменений production-контуров.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_RUNNABLE_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS & TARGET_SEAM_AND_BASELINE_MISSING — local_author_checkout={} (arXiv:2609.19587v1 provides paper/appendices A-F only with no runnable upstream codebase or offline replay corpus on disk for Podman), and target source:line integration points, independent action/effect oracles, and baseline false-denial/cost metrics remain missing across hermesagent, agent-config, and dsh-runtime.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета исследования red-teaming-auto-mode (arXiv:2609.19587v1; job-e8593fc10eb543f3) завершена со статусом pass по всем трём проектам (hermesagent, agent-config, dsh-runtime) и итоговым статусом Paper2Project NEEDS_PROJECT_EVIDENCE. Все дословные цитаты проверены по citation_context и подкрепляют статус relevance=\"needs_evidence\" без преувеличения готовности или переноса выводов статьи на непроверенный код. Публичные поля (public_rationale_ru, limitations_ru, next_test_ru) соблюдают границу public/private: не раскрывают приватные пути файлов, SHA, внутренние символы, числовые детали из PROJECT.md, секреты или локальные пути <local-path> . Квитанции экспериментов отсутствуют (experiment_executed=false), блокировка по причине отсутствия авторского кода/оффлайн-корпуса и неподтверждённых точек интеграции с базовыми метриками признана обоснованной; замороженный план, независимый детерминированный оракул действий/эффектов и критерии приёмки сформулированы корректно. Для всех трёх проектов verify_experiment=false и add_backlink=true (отложенные кандидаты на уровне профиля/регрессионного контура, без внедрения в runtime и политики)."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "UNKNOWN",
+      "public_rationale_ru": "Сопоставление с HermesAgent остаётся на уровне тематического профиля (контур доступа к инструментам, сессий и автоматических запусков): конкретная точка интеграции в коде, базовые замеры и воспроизводимая нагрузка отсутствуют, поэтому требуется дополнительное подтверждение исходниками и измерениями.",
+      "limitations_ru": "Целевой репозиторий содержит домашнюю конфигурацию и состояние шлюза, а не самостоятельный исходный код приложения, поэтому границы разрешений, сериализация транскриптов и компакция не подтверждены по коду. Тестовая готовность и базовые метрики для сценариев безопасности не определены, а данные из приложений к статье не подтверждают наличия уязвимости в проекте.",
+      "next_test_ru": "Установить актуальную ревизию исходного кода самого шлюза Hermes и применить аудит конкретных модулей управления полномочиями инструментов, компакции и делегирования; до появления подтверждённых точек интеграции и эталонного оракула изменения не проводить и ограничиться проектированием оффлайн-негативных тестов."
+    },
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для agent-config применимость ограничена гипотезой на уровне профиля в части шаблонов инструкций, хуков и вспомогательной проверки ревью. Без подтверждённых в коде точек контроля границ ролей и разрешений, базовых замеров и оффлайн-корпуса проект требует добора свидетельств и не допускает изменений хуков или политик.",
+      "limitations_ru": "Имеющиеся в проекте проверки сосредоточены на локальности цитирования в отчётах ревью, а не на классификаторе авто-режима, компакции или межагентном делегировании. Отсутствуют проверенные контракты безопасности хуков, автоматизация CI, подтверждение лицензии и замеры качества, задержек и стоимости модельного ревью.",
+      "next_test_ru": "Проверить в коде хуки и шаблоны промптов на точное место разграничения ролей и перехвата действий, после чего при наличии одобренного оффлайн-стенда прогнать синтетические негативные тесты на подделку транскрипта и инъекции ролей с независимым оракулом и учётом ложных срабатываний."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект dsh-runtime является профильным кандидатом для формирования изолированного регрессионного набора проверок безопасности (границы разрешений, эффекты инструментов, компакция и делегирование) при условии, что метод не рассматривается как замена агентного монитора. При этом точные точки в текущем коде не подтверждены, базовые замеры отсутствуют, а готовый запускаемый стенд отсутствует, поэтому статус остаётся на этапе сбора свидетельств.",
+      "limitations_ru": "Выводы статьи опираются на сентябрьский срез систем, упрощённую симуляцию компакции и экспериментального LLM-судью без проверки самой песочницы и не доказывают уязвимости текущего runtime. В доступных данных отсутствуют подтверждённые точки интеграции на актуальном коммите, не перевалидирована сборка после сбоя CI и нет базовых метрик ложных отказов и стоимости.",
+      "next_test_ru": "Провести аудит кода актуальной ревизии для фиксации конкретных точек сериализации транскрипта, проверки полномочий инструментов, компакции и делегирования; затем, после появления независимого оракула и запечатанного синтетического набора, выполнить изолированный A/B-прогон с измерением обходов, ложных блокировок и накладных расходов без модификации production-контура."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "study_id": "novafabric",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-6ebffbf3c6c54498",
+  "research_snapshot": "db60f1ccf72df5771076b1bfd8435050655248c50bc2387bee0cabb42793434d",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "7d9d8fa60aa45d4ba382334c173eca7122d10b1a337c70756a08c2524003a6ad",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "Apache-2.0",
+  "source_revision": "MSKazemi/novafabric@v0.108.0 (cc1d71b64b4d1b4c9aa6e4a16a804686514fe667); arXiv:2609.12582v1",
+  "frozen_plan_summary_ru": "Замороженный теоретический план ограничен узким режимом P2_MINIMAL_REPLAY_BUNDLE_ONLY без разработки собственного криптографического фреймворка, без внедрения полного стека NovaFabric (распределённый граф, серверный ingest, KMS/TSA) и без изменения production-агентов. Фаза 1 (докриптографический дискриминирующий тест): 20 одноразовых офлайн-сессий на обезличенных захваченных потоках ответов и заглушках LLM/инструментов с неизменяемым манифестом свидетельств (идентификатор прогона, закреплённая ревизия кода, поля source_kind и observed_at, явный флаг capture_complete). Фиксируется побайтовая стабильность производной трассы, 100% полнота объявленных типов событий, полный выход без пропусков, а также расход IO, пиковой RAM, времени и размера diff. Фаза 2 (экспорт и проверка минимального пакета свидетельств): добавление строгого белого списка дайджестов SHA-256 и подписи манифеста/архива для уже собранных тестовых и офлайн-артефактов (sequential-rca, а затем тестовые выгрузки dsh-runtime) с прогоном контролируемых искажений: порча байтов вывода, перестановка записей JSONL, удаление трассы, подмена манифеста, внедрение неучтённого файла в каталог/архив и пропуск события. Любая неполнота или отсутствие политики допуска должно переводить проверку в отказ ABSTAIN.",
+  "independent_reference": {
+    "summary_ru": "Эталонный независимый проверяющий проектируется как автономный Python-скрипт на стандартной библиотеке (hashlib, json, zipfile, pathlib) и пакете cryptography без единого импорта кода novafabric и без доверия к внутреннему коду проверяемого агента. Он реализует: (1) безопасную распаковку с жёсткими лимитами размера и числа записей архива; (2) пересчёт канонического SHA-256 манифеста, пофайловых SHA-256 и размеров для всех 100% элементов строгого белого списка (отвергая любые лишние неучтённые файлы внутри каталога или ZIP, что закрывает обнаруженный пробел штатной команды проверки капсул); (3) проверку Ed25519 DSSE-подписей с верификацией PAE, корня дерева Меркла, digest капсулы и закреплённого SHA-256 отпечатка публичного ключа; (4) проверку инвариантов полноты (наличие закреплённой ревизии, непустых source_kind и observed_at, явного capture_complete=true и непрерывности объявленных событий); (5) сопоставление результата с внешним доменным оракулом (эталонным ответом или отчётом RCA), а не с самооценкой агента, и принудительный вердикт ABSTAIN при любом несовпадении, пропуске или заглушке политики вроде NoopEngine.",
+    "acceptance_criteria_ru": "Критерии приёмки (все должны выполняться до любого шага Stage 5): (1) Фаза предкриптографического отбора: 20/20 одноразовых offline-сессий полностью завершаются, 20/20 производных трасс побайтно воспроизводятся при повторном прогоне, покрытие объявленных типов событий = 100% (вместо 0,652 ± 0,064 из исходного препринта), а overhead по IO, пиковой RAM, времени и размеру diff/артефакта измерен относительно незахваченного baseline. (2) Негативный контроль целостности и полноты: 100% обнаружение (FAIL или ABSTAIN) при порче выходного файла, перестановке строк JSONL-событий, удалении файла трассы, изменении манифеста, добавлении неучтённого файла в каталог/ZIP, неверном закреплённом публичном ключе и отсутствии capture_complete; 0 ложных PASS при неполных событиях или при policy-заглушке NoopEngine. (3) Проектные ворота: для sequential-rca — зелёный прогон проверок на актуальной ревизии, 20+ обезличенных DBA-кейсов с независимым oracle причинности и отсутствием подключений к боевой БД; для dsh-runtime — подтверждённый контракт экспорта тестовых артефактов на актуальной ревизии, замеры реальных TS/MCP/LLM трасс, утверждённая политика редактирования PII и trust anchor; для hermes-akuz-agents — предварительное подтверждение исполняемой точки интеграции, тестов и воспроизводимой нагрузки. (4) Запрет на изменение production-агентов и на трактовку mocked replay как песочницы ОС.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_CHECKOUT_AND_OFFLINE_INPUTS — local_author_checkout is empty ({}), no runnable NovaFabric or target project checkout and anonymized offline session inputs exist on disk for Podman execution, and target projects lack verified HEAD baselines and independent domain outcome oracles (MEASUREMENT_MISSING).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета по исследованию novafabric (MSKazemi/novafabric@v0.108.0, Apache-2.0; arXiv:2609.12582v1) завершена: все три проекта (dsh-runtime, hermes-akuz-agents, sequential-rca) получили review_decision: \"pass\". Все 21 цитата в пакетах дословно соответствуют citation_context, устаревших ссылок нет, оценки применимости (candidate/HYPOTHESIS в узком режиме P2_MINIMAL_REPLAY_BUNDLE_ONLY для dsh-runtime и sequential-rca; needs_evidence/UNKNOWN для hermes-akuz-agents) и ограничения сформулированы честно и корректно, а публичные поля (public_rationale_ru, limitations_ru, next_test_ru) не содержат секретов, путей <local-path> и приватных внутренних путей/идентификаторов из PROJECT.md. Эксперименты в Podman не регистрировались и не запускались (experiment_executed: false, experiment_receipts: []) из-за отсутствия локальных чекаутов, обезличенных офлайн-входов, подтверждённых контрактов/тестов на HEAD, baseline (UNKNOWN) и независимых доменных оракулов; поэтому для всех проектов установлено verify_experiment: false и статус NEEDS_PROJECT_EVIDENCE (итоговый overall_status: NEEDS_PROJECT_EVIDENCE; EXPERIMENT_BLOCKED не применяется, так как запусков в Podman не было). Обратные ссылки (add_backlink: true) разрешены только для подтверждённых узких кандидатов dsh-runtime и sequential-rca и отклонены (false) для hermes-akuz-agents. Отмечены мелкие неблокирующие недочёты для последующей проверки: не подтверждённое цитатой упоминание провала CI/UNKNOWN baseline в dsh-runtime.missing_evidence, упоминание «медицинских» данных в limitations_ru для DBA-инструмента sequential-rca и нецитированные детали про «Python 3.11+» и отсутствие корневого манифеста в rationale."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Применим исключительно в узком контуре P2_MINIMAL_REPLAY_BUNDLE_ONLY как потенциальный потребитель минимального экспортёра свидетельств тестовых прогонов и независимого строгого проверяющего архива с переводом любых пропусков в статус ABSTAIN. Полноценное внедрение фреймворка и его мокового повтора в качестве песочницы в основной агентный цикл неприемлемо и заблокировано до проверки адаптеров, полноты захвата и доверенного якоря подписи.",
+      "limitations_ru": "Инструментирование вызовов в авторском прототипе реализовано только для Python, тогда как целевая среда написана на TypeScript и Node.js. Исторический путь экспериментального верификатора на основной ветке не подтверждён; модельные и прокси-вызовы, сетевые и MCP-адаптеры, полнота мультиагентного жизненного цикла, нагрузка на ресурсы и политика редактирования PII не измерялись. Моковый повтор не изолирует побочные записи в файловую систему и не является песочницей ОС, стандартная проверка капсулы пропускает неучтённые добавленные файлы без строгого белого списка, а экспорт при отсутствии OPA падает до пустого обработчика политик без реальных проверок допуска.",
+      "next_test_ru": "Не трогая ядро и рабочие сценарии, выгрузить метаданные уже существующих прогонов тестов или бенчмарков в 20 автономных пакетов свидетельств с фиксированной ревизией, строгим белым списком хешей и флагом полноты захвата, затем прогнать независимый беззависимостный проверяющий скрипт на чистых и намеренно повреждённых копиях с измерением размера пакетов, накладных расходов и отказов ABSTAIN."
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "p2p_project_id": "hermes-akuz-agents",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "UNKNOWN",
+      "public_rationale_ru": "Тематически идея подтверждения межагентных переходов соотносится с задачами координации, однако в текущем состоянии проекта недостаточно свидетельств для отнесения его к готовым кандидатам: отсутствуют подтверждённые тесты, конвейер автоматических проверок, измерительный baseline и проверенная кодовая точка интеграции. До устранения этого пробела применимость остаётся неподтверждённой.",
+      "limitations_ru": "В снимке репозитория не подтверждены исполняемая кодовая точка интеграции, автоматические тесты, CI-конвейер, пакетный манифест и измерительный baseline; проект может состоять преимущественно из документации и конфигурационных описаний. Со стороны самого исследования гарантии сквозной мультиагентной прослеживаемости между родительским и дочерним агентами не подтверждены (исторический результат полноты переходов отозван из-за пропусков в данных капсул).",
+      "next_test_ru": "Сначала провести аудит текущего кода и выявить подтверждённый исполняемый конвейер запуска мультиагентных задач и тестовый стенд. Только при наличии воспроизводимого локального прогона без обращения к рабочим базам имеет смысл проверять минимальный манифест переходов между агентами по схеме до-криптографического отбора на 20 синтетических сессиях."
+    },
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Наиболее естественный кандидат в портфеле для узкого применения принципа P2_MINIMAL_REPLAY_BUNDLE_ONLY: инструмент уже работает в офлайн-режиме на языке Python, пропускает записанные свидетельства через разрешённый шлюз, сохраняет пары отчёта и трассы и поддерживает отказ при нехватке данных. Подход ограничен исключительно упаковкой и независимой проверкой целостности уже записанных офлайн-трасс и выходных артефактов без развёртывания полного фреймворка.",
+      "limitations_ru": "Последний зафиксированный прогон CI завершился с ошибкой, baseline и правила оценки шума не установлены, а независимый оракул корректности причинного вывода не подтверждён. Принципиальное ограничение метода: подписанный или контрольно-хешированный архив подтверждает лишь неизменность уже записанных свидетельств, но не их физическую полноту и не истинность причинно-следственной атрибуции. Кроме того, принудительная пересылка полных полезных нагрузок требует отдельной проверки на отсутствие утечки чувствительных медицинских или рабочих данных.",
+      "next_test_ru": "Сначала восстановить зелёный прогон базовых тестов на актуальном коммите. Затем на 20 обезличенных офлайн-кейсах прогнать предкриптографический замороженный эксперимент: упаковывать входные фрагменты и выходные отчёты с трассами в неизменяемый манифест со строгим белым списком файлов, проверять побайтовую повторяемость, 100% покрытие объявленных событий и реакцию ABSTAIN на умышленную порчу или подброс лишнего файла."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 6,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 6,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 7,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

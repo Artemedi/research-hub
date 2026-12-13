@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "study_id": "squidagent",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-d2d5e43186684757",
+  "research_snapshot": "19c916faae3ffbfbc8d41042be3207820e1347d1b22c4b7496b4eb57fa20b23c",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "ad98283581f40bbb6f2e7db04be390a5a1c39e5de64ac609767273e78a47800e",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (arXiv:2610.08647v1; no local author code checkout)",
+  "source_revision": "arXiv:2610.08647v1 (sha256:3f04d4cf352310429e5d509d1f89f46dfca738f31e1da5c909c70222b73346bd); no_author_code_checkout",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без изменения production-кода): сравнить три режима выполнения — (A) последовательный serial baseline, (B) фиксированный fan-out без оценки слоёв и (C) консервативный детерминированный layer-wise DAG-планировщик по схеме SquidAgent с предварительной фиксацией интерфейсных соглашений и запуском параллельного слоя только при ожидаемой экономии на критическом пути выше стоимости координации. Прогон выполняется на 15–25 офлайн-задачах с независимыми подзадачами при строго фиксированных модели, инструментах, лимитах бюджета и таймаутах. Раздельно измеряются выгода распараллеливания (wall time), стоимость согласования и forked-контекстов (полный расход токенов, память), задержки tool/SQL I/O и объективная корректность результата.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный дизайн строится без заимствования авторского фреймворка в виде легковесной детерминированной обёртки над существующим циклом оркестрации. На этапе планирования строится DAG подзадач и оценивается суммарная стоимость с учётом не только output tokens, но и ожидаемых задержек tool/SQL I/O и накладных расходов на наследование контекста. Параллельное исполнение слоя разрешается только при строгом превышении выигрыша на критическом пути над стоимостью координации; каждый worker получает зафиксированный интерфейсный контракт, а завершение проверяется детерминированным оракулом (сборка, автотесты, валидация контрактов) без использования LLM-judge.",
+    "acceptance_criteria_ru": "Критерии приёмки (acceptance criteria): 1) отсутствие деградации доли успешно завершённых задач по детерминированному оракулу (компиляция, автотесты, проверка интерфейсных контрактов) относительно последовательного baseline при равном бюджете; 2) воспроизводимое снижение p50/p95 wall time на наборе из 15–25 офлайн-задач с независимыми подзадачами (>=3 повторения); 3) полный расход токенов (с учётом planning call, наследования контекста и согласования), памяти и tool I/O укладывается в допустимый бюджет; 4) ошибка оценки стоимости задач планировщиком не приводит к деградации относительно простого fixed fan-out; 5) сохранён безопасный откат к последовательному режиму без изменений core runtime.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS: отсутствует локальный checkout авторской реализации SquidAgent и офлайн-набор задач для запуска в изолированном контейнере; требуются зафиксированный HEAD, подтверждённый seam и реальный/синтетический offline A/B/C стенд.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования `squidagent` (arXiv:2610.08647v1) завершено: для обоих проектов (`dsh-runtime` и `hermes-akuz-agents`) вынесено решение `pass` со статусом `NEEDS_PROJECT_EVIDENCE`. Все цитаты из карточки исследования и `PROJECT.md` проверены дословно по `citation_context`, ограничения метода и требования к офлайн A/B/C-проверке отражены честно, утечек приватных данных и локальных путей в публичных полях нет. Экспериментальные квитанции отсутствуют (`experiment_receipts: []`), подтверждение эксперимента не требуется (`verify_experiment: false`)."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Механизм детерминированного layer-wise планирования DAG и предварительного согласования интерфейсов тематически релевантен задачам оркестрации инструментов в агентном runtime. Однако перенос эффекта из статьи невозможен без проверки реального выигрыша распараллеливания относительно стоимости координации и клонирования контекстов, а также без подтверждения точки интеграции и базовых замеров в целевом проекте.",
+      "limitations_ru": "Авторские результаты (ускорение 2,6x) получены на малом наборе из 9 задач с одной моделью и оценкой LLM-judge и не переносятся на произвольный бэклог. Оценка стоимости по output tokens ошибается в 2–5 раз и плохо учитывает сетевые и инструментальные задержки, а клонирование контекстов повышает расход токенов и памяти. Для целевого runtime-проекта отсутствуют подтверждённая точка интеграции в актуальном коде и базовый замер на целевых траекториях.",
+      "next_test_ru": "На зафиксированной ревизии runtime выделить точку вмешательства в цикле оркестрации и провести офлайн A/B/C-эксперимент (serial, fixed fan-out, conservative layer-wise scheduling) на 15–25 задачах с детерминированной проверкой сборкой и тестами, раздельно замеряя wall time, полный расход токенов и задержки tool I/O."
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "p2p_project_id": "hermes-akuz-agents",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Идея консервативного layer-wise планирования потенциально применима к многоагентным сценариям и передаче задач между профилями агентов, но текущая применимость не доказана. У проекта отсутствуют подтверждённые тесты, CI и измеримый baseline, а его специфика (взаимодействие с БД и инструментами) делает простую оценку стоимости по output tokens недостаточной без отдельного учёта I/O и стоимости согласования.",
+      "limitations_ru": "Проект может представлять собой преимущественно конфигурационный и документационный слой без собственного исполняемого планировщика, тестов и CI. Кроме того, в рабочих сценариях с SQL и внешними инструментами оценка стоимости по output tokens из SquidAgent особенно неточна, а накладные расходы на согласование и клонирование контекстов могут превысить выгоду распараллеливания.",
+      "next_test_ru": "Проверить наличие исполняемого слоя оркестрации в актуальном репозитории; при наличии многоагентных задач с независимыми подзадачами сформировать обезличенный офлайн-набор и провести A/B/C-сравнение (serial, fixed fan-out, conservative layer-wise scheduling) с учётом SQL/tool-задержек и полного расхода токенов."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

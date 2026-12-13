@@ -23,6 +23,7 @@
 - [rea-boundaries](../../reviews/reverse-engineer-anything/2026-11-05-source-boundaries.md), 2026-11-05; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [970969cb53f788976e64eae387076fcea104b603](https://github.com/morluto/rea/tree/970969cb53f788976e64eae387076fcea104b603).
 - [rea-pe](../../reviews/reverse-engineer-anything/2026-11-05-pe-layout.md), 2026-11-05; PARTIAL_SOURCE_REVIEW; заменяет: rea-boundaries. Версии: [92f332652d352e60b550567adf2399d83d8ebe78](https://github.com/morluto/rea/tree/92f332652d352e60b550567adf2399d83d8ebe78).
 - [rea-managed-metadata-20261126](../../reviews/reverse-engineer-anything/2026-11-26-managed-metadata.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [92f332652d352e60b550567adf2399d83d8ebe78](https://github.com/morluto/rea/tree/92f332652d352e60b550567adf2399d83d8ebe78).
+- [rea-20261213-paper2project](../../reviews/rea/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [970969cb53f788976e64eae387076fcea104b603](https://github.com/morluto/rea/tree/970969cb53f788976e64eae387076fcea104b603), [92f332652d352e60b550567adf2399d83d8ebe78](https://github.com/morluto/rea/tree/92f332652d352e60b550567adf2399d83d8ebe78).
 
 ## Применимость к проектам
 

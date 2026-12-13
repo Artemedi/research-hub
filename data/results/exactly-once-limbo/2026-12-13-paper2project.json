@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "study_id": "exactly-once-limbo",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-ea4e7edc7339412c",
+  "research_snapshot": "5fa551c35c076ba511ffef44d0574b54a5a6e86aa83dd04d868443d8fea33fdb",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "a2ff152ebcc4d026187a01f5d1ffad74237ae3469f23c22a4002a5748b92b9b1",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (arXiv:2609.29095v1 / jaxblack/limbo-bench@2db09fb; license not specified in snapshots)",
+  "source_revision": "arXiv:2609.29095v1 (sha256:855594ae4fe17c9d80c289d2aba06b9041414971cff01b3d7583d8b2ee241d55); limbo-bench@2db09fba22a0572a70639162a808906409f612a8",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента для изолированного офлайн-стенда: использовать закреплённые версии целевых модулей без сетевых вызовов к боевым API. Смоделировать многопроцессное выполнение с аварийными остановками, потерей состояния, задержкой видимости, сбоями до и после фиксации эффекта, а также повторной доставкой. Сравнить базовую стратегию автоматического повтора при пустой сверке или ошибке со стратегией упреждающей фиксации состояния (compare-and-set outbox со статусами готовности, отправки, подтверждения и неопределённости) и переводом неизвестных исходов в очередь ручной сверки. Зафиксировать одинаковый набор и порядок сбоев на каждом сиде для всех сравниваемых веток.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон строится на разделении локального состояния клиента, видимого списка внешнего провайдера и скрытого журнала фактически применённых эффектов (effect ledger oracle), который выступает единственным источником истины при подсчёте дублей и пропусков. Дополнительно включаются отрицательный контроль в виде мок-сервиса с явной серверной идемпотентностью (верхняя теоретическая граница, недоступная при отсутствии поддержки со стороны внешнего API) и проверка целостности порядка сбоев по контрольным суммам между прогонами.",
+    "acceptance_criteria_ru": "Критерии приёмки эксперимента: 1) детерминированная воспроизводимость по сидам (совпадение контрольных сумм порядка сбоев и счётчиков эффектов в оракуле при повторных прогонах); 2) измерение полного профиля компромиссов — числа дублирующих эффектов (2+), пропущенных публикаций (0 эффектов) и размера очереди ручной сверки; 3) корректная работа отрицательного контроля (верхняя граница идемпотентности на стороне мок-сервиса) и отказ при несоответствии целевого коммита или подмене конечной точки; 4) отсутствие сетевых вызовов к боевым API. Переход к внедрению в рабочий код допустим только после отдельного согласования владельцем допустимого баланса между дублями и пропусками, а также регламента разбора очереди неопределённых исходов.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Проверка исследования exactly-once-limbo для проектов hermesagent и telegrambot пройдена (pass по обоим проектам). Все цитаты из профилей проектов и материалов исследования подтверждены дословно, выводы о применимости (candidate) и ограничения честно отражены, утечек приватных данных или локальных путей в публичных полях нет. Поскольку локальный checkout авторов и офлайн-входы для Podman-прогона отсутствуют (experiment_receipts пуст, experiment_executed=false), verify_experiment=false, итоговый статус — NEEDS_PROJECT_EVIDENCE; для обоих подтверждённых кандидатов требуется add_backlink=true."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Автоматизация публикаций в HermesAgent подвержена риску повторного создания записей при потере подтверждения внешней операции. Проведённый синтетический эксперимент на закреплённом коде показал, что обязательная фиксация идентификатора источника при сверке устраняет дубли для уже видимых записей, но не защищает от повторной публикации при задержке видимости или скрытом состоянии. Это полностью согласуется с выводами LIMBO о фундаментальных ограничениях клиентского read-back без серверного контракта идемпотентности.",
+      "limitations_ru": "Синтетический стенд использовал фиксированные данные вместо реальной генерации текста и подбора видео и не измерял реальную частоту сбоев, задержку видимости внешнего провайдера или поведение при конкурентном запуске нескольких процессов. Для контура планировщика и живого окружения на текущем HEAD отсутствуют подтверждённые точки интеграции с привязкой к конкретным строкам кода.",
+      "next_test_ru": "Провести изолированный стендовый тест с двумя процессами и временным хранилищем: сравнить автоматический повтор после пустой сверки с переводом неизвестного исхода в очередь ручной сверки, измеряя число дублей, пропусков и размер очереди без обращений к боевым API."
+    },
+    {
+      "project_id": "TelegramBot",
+      "p2p_project_id": "telegrambot",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Публикация дайджеста в TelegramBot выполняет внешний HTTP-запрос до сохранения локального состояния и без серверного ключа идемпотентности. Воспроизводимые офлайн-эксперименты на реальном коде отправки подтвердили риск дублирования при скрытом коммите, позднем выполнении или потере состояния, а также показали фундаментальный компромисс: запрет автоповтора при неопределённом исходе резко сокращает дубли, но превращает сбои до записи в пропуски, требующие ручной сверки.",
+      "limitations_ru": "Офлайн A/B использовал равномерно заданные синтетические классы сбоев и подменённый транспорт вместо реального Telegram API, поэтому не отражает фактическую частоту инцидентов в эксплуатации. Упрощённая политика блокировки повтора не включала атомарный долговременный outbox, межпроцессные гонки, длительный перезапуск с потерей состояния и стоимость ручного разбора очереди.",
+      "next_test_ru": "Провести одноразовый офлайн-эксперимент без сети с многопроцессным аварийным перезапуском и compare-and-set outbox, проверив обработку сбоев до и после коммита, потерю состояния и стоимость сопровождения очереди ручной сверки."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

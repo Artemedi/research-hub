@@ -22,6 +22,7 @@
 
 - [pgbot-review](../../reviews/pgbot/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [826531fefd7d13b4381327acd4cce5be98bd71eb](https://github.com/pgrundev/pgbot/tree/826531fefd7d13b4381327acd4cce5be98bd71eb).
 - [pgbot-wiki-pg-lock-evidence-20261125](../../reviews/pgbot/2026-11-25-wiki-pg-lock-evidence.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [826531fefd7d13b4381327acd4cce5be98bd71eb](https://github.com/pgrundev/pgbot/tree/826531fefd7d13b4381327acd4cce5be98bd71eb).
+- [pgbot-20261213-paper2project](../../reviews/pgbot/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [826531fefd7d13b4381327acd4cce5be98bd71eb](https://github.com/pgrundev/pgbot/tree/826531fefd7d13b4381327acd4cce5be98bd71eb).
 
 ## Применимость к проектам
 

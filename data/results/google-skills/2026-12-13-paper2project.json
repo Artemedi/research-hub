@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "study_id": "google-skills",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-62ace9a5ad064901",
+  "research_snapshot": "19bcc9b96667f00f3e8c88b896e212df53989d0283b86297a9d96c75b7bd2a10",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "d24267254dbcb2a48f5d6de1485119d99d2788034f5fe2e6e00605eb913f89ab",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN",
+  "source_revision": "10c799ee69bcdb10b82836403d1531bfcc3d9d24",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента включает два изолированных трека без изменения production-кода. 1) Для каталога навыков (agent-skills): сравнить текущий обход каталога и вариант с жёстким закреплением каталога и инструкций на одном SHA на фиксированном корпусе запросов; отдельно прогнать структурную валидацию и дифференциальные проверки вспомогательных скриптов с контролем сохранения нулевых значений. 2) Для базы расследований (akuz-issue): на фиксированном обезличенном наборе инцидентов сравнить базовую проверку и строгий цикл оценки (Eval Flywheel + Autorater) с проверкой совпадения наборов идентификаторов и метрик, сохранением границ ходов и разделением пропусков и нулей.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (reference) строится отдельно от оцениваемого генератора и судьи: 1) Для agent-skills — детерминированный снимок каталога на фиксированном SHA с эталонным маппингом запрос → ожидаемый набор навыков и эталонными выходами скриптов на граничных входных данных (включая нули и отрицательные значения). 2) Для akuz-issue — независимая таблица абсолютных человеческих меток (без относительных Agree/Disagree, привязанных к прошлому вердикту судьи), версионированная по идентификатору инцидента и редакции рубрики, с явной маркировкой пропусков (null/missing, не 0) и эталонной схемой нумерации ходов.",
+    "acceptance_criteria_ru": "1) Для agent-skills: 100% воспроизводимость разрешения каталога и инструкций при закреплении на одном SHA (0 расхождений в наборе разрешённых файлов между повторными прогонами), отсутствие регрессий в полноте подбора навыков на фиксированном корпусе запросов и прохождение дифференциальных проверок вспомогательных скриптов с явным сохранением нулевых значений. 2) Для akuz-issue: 100% совпадение идентификаторов кейсов, метрик и схемы нумерации ходов; явный учёт пропусков и нулей (без подмены пропуска кодом 0); неизменность абсолютных человеческих меток при обновлении вердикта судьи; измеренное согласие (κ и точность с указанием покрытия) на независимом обезличенном наборе не ниже установленного порога до допуска к интеграции.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_RUNNABLE_LOCAL_CHECKOUT: No runnable local author checkout and offline inputs exist on disk for Podman execution; baseline measurements and verified integration seams are also missing.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования google-skills (google/skills@10c799ee69bc) по проектам agent-skills и akuz-issue пройдена (pass для обоих проектов). Цитаты дословно совпадают с контекстами источников и проектов, ограничения и пробелы доказательности отражены честно, граница public/private соблюдена. Эксперименты в Podman не выполнялись из-за отсутствия локального запускаемого checkout, оффлайн-входов, baseline-метрик и подтверждённых точек интеграции. Итоговый статус портфеля и обоих проектов — NEEDS_PROJECT_EVIDENCE; оба проекта являются релевантными кандидатами и подлежат добавлению обратной ссылки (add_backlink=true)."
+  },
+  "projects": [
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Практики закрепления каталога и инструкций навыков на одном SHA, а также разделение структурных проверок и оценки качества подбора применимы к версионируемому набору навыков. Дифференциальные проверки вспомогательных скриптов помогают выявлять расхождения и потерю нулевых значений при переносе.",
+      "limitations_ru": "Структурная проверка каталога не измеряет качество маршрутного выбора модели по свободному запросу; отсутствует зафиксированный baseline, корпус запросов и подтверждённая точка интеграции в коде.",
+      "next_test_ru": "Сравнить закреплённый на одном SHA и текущий обход каталога на одном фиксированном корпусе запросов: сверить разрешённые файлы, полноту выбора, обработку нулевых метрик и время выполнения."
+    },
+    {
+      "project_id": "akuz-issue",
+      "p2p_project_id": "akuz-issue",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Принципы строгого цикла оценки и калибровки автоматического судьи применимы к проверке качества расследований инцидентов: фиксация абсолютных человеческих меток с версией кейса и рубрики, явная обработка нулей и пропусков, а также контроль границ ходов и покрытия.",
+      "limitations_ru": "Качество автоматической оценки технических разборов и переносимость критериев между разными типами инцидентов не измерены; отсутствуют тестовые скрипты, CI и зафиксированный обезличенный набор с независимой разметкой.",
+      "next_test_ru": "Сравнить текущую проверку и строгий цикл оценки на одном фиксированном обезличенном наборе инцидентов с независимыми абсолютными метками: измерить покрытие, долю пропусков, число ошибочных допусков, согласие κ и стоимость."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz-issue",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz-issue",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

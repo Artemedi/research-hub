@@ -22,6 +22,7 @@
 
 - [harnesssecurity-bench-review](../../studies/harnesssecurity-bench.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.07639vv1).
 - [harnesssecurity-bench-approval-effects-20261126](../../reviews/harnesssecurity-bench/2026-11-26-approval-effects.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arXiv:2610.07639v1](https://arxiv.org/html/2610.07639v1).
+- [harnesssecurity-bench-20261213-paper2project](../../reviews/harnesssecurity-bench/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.07639vv1), [arXiv:2610.07639v1](https://arxiv.org/html/2610.07639v1).
 
 ## Применимость к проектам
 

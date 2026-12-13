@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "drag",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-876f3b3c77f543aa",
+  "research_snapshot": "affdc2adf8e0878b15b3f1386aa75596b5d29fa70e98a131dd182de002d8087a",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "183f8cc6accb86c69f956cb26bdc6080c265f3d7ba9f186c822319ad6262e6e1",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (not specified in study snapshots; no local author checkout)",
+  "source_revision": "arXiv:2609.17709v1 (https://arxiv.org/abs/2609.17709)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: в изолированном безсетевом окружении зафиксировать единый индекс и набор из 30–50+ обезличенных многошаговых и одношаговых запросов (включая no-match и OOD-сдвиги формата/подмены). Сравнить четыре стратегии на одинаковых данных: (1) дешёвый одиночный поиск + минимальное усилие генерации, (2) всегда глубокий поиск (decomposition/rerank) + высокое усилие генерации, (3) случайная маршрутизация с тем же бюджетом, (4) training-free DRAG_QPP (маршрутизация по Avg-IDF и perplexity контекста) с проверкой достаточности свидетельств и механизмом отказа. Для каждой ветки фиксировать Recall@k, полноту multi-hop, долю корректных отказов, точность цитат/ответа, число вызовов поиска, токены генерации, p95 latency и CPU/RAM/IO без доступа функций поиска к эталонным ответам.",
+  "independent_reference": {
+    "summary_ru": "Независимый референс-дизайн строится на разделении трёх контуров: (1) read-only слой извлечения с поддержкой пакетного и декомпозированного поиска без чтения разметки; (2) детерминированный слой проверки происхождения и полноты свидетельств (provenance + tolerant schema normalization), возвращающий явный отказ при нехватке данных; (3) независимый oracle с эталонными ID документов и ответов, сформированный отдельно от генератора корпуса и алгоритмов маршрутизации. Контрольные ветки (always-deep, cost-matched random, negative wrong-link и format-shift/poisoning stress) обязательны для отделения реального эффекта маршрутизации от эффекта увеличенного лимита выдачи.",
+    "acceptance_criteria_ru": "1) Независимый обезличенный набор минимум из 30–50 многошаговых и одношаговых запросов (включая no-match и OOD-сдвиги формата/источника) с разметкой от независимого oracle, изолированной от функций поиска и маршрутизации.\n2) Статистически значимое снижение совокупной стоимости (вызовы поиска + токены генерации + p95 latency) не менее чем на 15% относительно always-deep baseline при сохранении или росте Recall@k и точности финального ответа (не ниже baseline в пределах доверительного интервала).\n3) Доля корректного отказа (abstention) на no-match запросах >= 95% при 0% принятых поддельных/неверифицированных цитат (provenance check).\n4) Полная воспроизводимость: детерминированные агрегаты по фиксированным seeds, отсутствие утечки gold IDs и проверка допустимого overhead по CPU/RAM/IO в изолированном контейнере без сети.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS — отсутствует локальный checkout авторского кода DRAG (DRAG_QPP/DRAG_SFT) и офлайн-входы (размеченный корпус, независимый oracle и конфигурация генератора) для изолированного запуска в Podman; также не подтверждены baseline и pinned code seams в целевых проектах.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования drag (arXiv:2609.17709v1) пройдено со статусом pass для всех трёх проектов-кандидатов (wiki-pg, dsh-team-context, sequential-rca). Все цитаты из PROJECT.md и исследовательских документов дословны, корректно поддерживают квалификацию needs_evidence и честно отражают ограничения (включая отсутствие экономии вызовов в узком FTS-тесте Wiki_PG и провалы синтетических прокси-проверок по OOD/spoofing/multi-hop/no-match). Граница public/private соблюдена. Изолированный эксперимент в Podman не регистрировался и не выполнялся (experiment_executed=false, experiment_receipts=[]), так как отсутствуют авторский checkout DRAG, офлайн-корпус с независимым oracle и подтверждённые code seams в целевых проектах; verify_experiment=false, итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект использует гибридный лексический и векторный поиск знаний для диагностики PostgreSQL, что тематически соответствует выбору глубины поиска и усилий генерации в DRAG. Однако проведённый на ограниченном синтетическом наборе эксперимент с адаптивным FTS-роутингом не подтвердил экономии вызовов, а оригинальные механизмы DRAG_QPP/DRAG_SFT и стоимость генерации пока не проверены.",
+      "limitations_ru": "Локальный тест адаптивного FTS-роутинга на малом искусственном корпусе не показал экономии вызовов, а оригинальные DRAG_QPP/DRAG_SFT, семантический поиск, произвольные запросы и стоимость генерации не измерялись. Отсутствует авторский checkout DRAG и размеченный held-out корпус DBA-запросов.",
+      "next_test_ru": "Провести офлайн A/B сравнение пакетного поиска с увеличенным лимитом, заранее разделённого поиска и DRAG_QPP-маршрутизации на новом обезличенном корпусе из 30–50 DBA-вопросов с независимым oracle и замером token cost и p95 latency."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для контура управляемых знаний и навыков задача балансировки глубины поиска и стоимости генерации потенциально полезна для снижения ложных извлечений и экономии бюджета. На текущем этапе применимость остаётся гипотезой профильного уровня: не подтверждены точка вмешательства в коде, held-out baseline и устойчивость к сдвигам схемы и недоверенным источникам.",
+      "limitations_ru": "В проекте не подтверждены конкретная точка интеграции (code seam), baseline-метрики и held-out корпус с независимым oracle. Синтетические проверки выявили уязвимость к сдвигу формата метаданных и подмене источников (source poisoning), а оригинальный DRAG не запускался.",
+      "next_test_ru": "Зафиксировать read-only точку измерения в контуре извлечения знаний и выполнить офлайн-абляцию DRAG_QPP (оценка достаточности запроса до/после первого шага) на независимом held-out наборе с проверкой provenance и измерением ложных извлечений."
+    },
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Инструмент последовательной офлайн-диагностики инцидентов решает задачу отбора свидетельств при ограниченном бюджете и требует строгого отказа при недостатке данных, что близко к целям DRAG. Тем не менее без подтверждённого интерфейса интеграции, независимого RCA-эталона и запуска оригинального метода DRAG выигрыш по стоимости и точности не доказан.",
+      "limitations_ru": "Применимость основана только на профильном сопоставлении; в репозитории не подтверждён интерфейс подключения DRAG и отсутствует независимый RCA-oracle. Синтетические прокси-эксперименты показали 0% полноты на multi-hop без явных графовых связей и 100% ложных ссылок при no-match без отдельного guard.",
+      "next_test_ru": "На наборе офлайн-кейсов диагностики с независимым RCA-oracle провести сравнение фиксированной глубокой стратегии, адаптивного выбора глубины/усилия генератора (DRAG_QPP) и строгого механизма отказа при неполных свидетельствах."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

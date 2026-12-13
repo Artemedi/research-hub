@@ -23,6 +23,7 @@
 - [paper2agent-review](../../archive/dsh/knowledge/research/2026-09-21-research-review-proposal.md), 2026-09-21; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [не установлена](https://www.nature.com/articles/s41586-026-11044-y).
 - [fulltext-paper2agent-2026-11-05](../../reviews/paper2agent/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [Nature version of record 2026-09-16](https://www.nature.com/articles/s41586-026-11044-y).
 - [paper2agent-qualified-handoff-20261125](../../reviews/paper2agent/2026-11-25-paper2project-qualified-handoff.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [не установлена](https://www.nature.com/articles/s41586-026-11044-y).
+- [paper2agent-20261213-paper2project](../../reviews/paper2agent/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://www.nature.com/articles/s41586-026-11044-y), [Nature version of record 2026-09-16](https://www.nature.com/articles/s41586-026-11044-y).
 
 ## Применимость к проектам
 

@@ -1,0 +1,171 @@
+{
+  "schema": 1,
+  "study_id": "recap",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-58f2be03d2fd4d31",
+  "research_snapshot": "040f817e0b24659d20fb42be9fc23447a42667817e31f4acb8f06bcdc8002cd0",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "444d5551d0a94ac8eaf2cb9a593a4a9747db889c93a48deefb0a2bbf7b1f4966",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN",
+  "source_revision": "arXiv:2609.40118v1 (HTML SHA-256: 21dbd99e40d8e6bdbb4b5407a5522a3d25647e87dc74eb6dae43c21913ccdcf6)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без запуска авторского кода из-за отсутствия локального чекаута): офлайн-воспроизведение на отложенных длинных траекториях и синтетических/обезличенных диалогах с критическими ранними фактами и негативными контролями (смена области/порта, устаревший хеш, отсутствие связи). Сравнить четыре режима при едином бюджете контекста: полная история, статическое резюме, лексический BM25-поиск и производный граф контекста с сохранением неизменного архива. В каждом режиме выполнить минимум 3 повтора с фиксацией успешности задач, доли восстановленных фактов, сохранности ограничений, стоимости токенов, задержки p95 и накладных расходов CPU/RAM/IO.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный контур проверяет неизменность исходного архива и достоверность восстановленных фрагментов вне тестируемого графового модуля: сопоставляет координаты и криптографические контрольные суммы (SHA-256) возвращённых блоков с эталонным хранилищем, контролирует изоляцию области/сессии и проверяет отсутствие ложных вставок на контрольных случаях без валидной связи. Оракул разделяет разметку связей и оценку итоговых ответов.",
+    "acceptance_criteria_ru": "Интеграция допускается только при выполнении всех критериев: (1) графовый отбор статистически превосходит простые базовые линии (полная история, сжатие-резюме и лексический BM25-поиск) по полноте восстановления фактов и успешности задач на отложенном наборе при сопоставимом или меньшем бюджете токенов и задержке p95; (2) 100% восстановленных фрагментов проходят независимую проверку неизменности исходного архива (совпадение координат и SHA-256) и 0% ложных подстановок на негативных контролях (чужая область, устаревший хеш, отсутствующая связь); (3) зафиксированы полные накладные расходы (токены, CPU, RAM, I/O, построение и обновление графа) на >=3 повторах; (4) обеспечен безопасный откат производного графа без затрагивания базовых подсистем памяти.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_RUNNABLE_AUTHOR_CHECKOUT: local_author_checkout is empty and no offline runnable inputs exist on disk for Podman execution; target code seams in dsh-runtime and dsh-team-context are unverified, and attention-proxy / real-trace benchmarks remain unmeasured.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета по исследованию `recap` (arXiv:2609.40118v1) пройдена по всем трём проектам (`wiki-pg`, `dsh-runtime`, `dsh-team-context`). Все оценки подкреплены дословными цитатами из обоих контуров, ограничения и недостающие доказательства изложены честно, приватные детали `PROJECT.md`, секреты и локальные пути в публичные поля не попали. Эксперименты в Podman не запускались из-за отсутствия локального запускаемого кода статьи (`experiment_executed: false`, `verify_experiment: false` для всех проектов). Для `wiki-pg` подтверждён статус `ANALYSIS_ONLY` (`candidate`, обратная ссылка разрешена), для `dsh-runtime` и `dsh-team-context` — `NEEDS_PROJECT_EVIDENCE`."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Кандидат для опционального восстановления ранних фрагментов контекста по ссылкам на неизменяемые источники: принцип сохранения координат и контрольных сумм уже прошёл синтетическую проверку на модели лексического поиска без изменения базового контура хранения.",
+      "limitations_ru": "Синтетический эксперимент подтвердил лишь механику восстановления координат по неизменному корпусу, но не проверял построение графа внимания, качество ответов LLM, экономию токенов, задержку p95 и работу на реальных обезличенных DBA-инцидентах. Автоматический код статьи отсутствует.",
+      "next_test_ru": "Провести офлайн-сравнение штатного гибридного поиска и производного графа связей на обезличенных длинных разборах DBA с раздельной разметкой связей, независимым оракулом и замером токенов и задержки в трёх повторах."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Соответствует по профилю задач длительного исполнения и сжатия контекста с сохранением исходного архива, однако практическая применимость требует подтверждения точек интеграции в коде и базовых измерений.",
+      "limitations_ru": "Не подтверждены конкретные интерфейсы в текущей ревизии кода, отсутствует базовый уровень метрик и локальный запускаемый код статьи; облачные модели не отдают веса внимания, а перенос прокси-модели на целевые задачи не доказан.",
+      "next_test_ru": "Определить точную точку интеграции в цикле исполнения агента и провести офлайн-воспроизведение на длинных траекториях, сравнив полную историю, ограниченное резюме, лексический поиск и графовый отбор при равном бюджете."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профильное совпадение для управляемого извлечения знаний и консолидации памяти с сохранением первоисточников, но без подтверждённого интерфейса в текущей кодовой базе и без измеренного базового уровня.",
+      "limitations_ru": "Границы интеграции и базовые показатели качества поиска на отложенной выборке не подтверждены, локальный код статьи отсутствует, а хранение производного графа требует проверки прав доступа, приватности происхождения и накладных расходов.",
+      "next_test_ru": "Зафиксировать интерфейс извлечения знаний в текущей ревизии и прогнать офлайн-оценку на отложенных наборах, сравнив BM25-поиск и графовый отбор по точности цитирования, ложным срабатываниям и стоимости."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

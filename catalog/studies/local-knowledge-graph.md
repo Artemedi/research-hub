@@ -22,6 +22,7 @@
 
 - [local-knowledge-graph-review](../../reviews/local-knowledge-graph/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [58fce402c7d15a3f5abcc8d0b1e920c1be5071b5](https://github.com/punnerud/Local_Knowledge_Graph/tree/58fce402c7d15a3f5abcc8d0b1e920c1be5071b5).
 - [local-knowledge-graph-rca-paths-20261127](../../reviews/local-knowledge-graph/2026-11-27-rca-paths.md), 2026-11-27; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [58fce402c7d15a3f5abcc8d0b1e920c1be5071b5](https://github.com/punnerud/Local_Knowledge_Graph/tree/58fce402c7d15a3f5abcc8d0b1e920c1be5071b5).
+- [local-knowledge-graph-20261213-paper2project](../../reviews/local-knowledge-graph/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [58fce402c7d15a3f5abcc8d0b1e920c1be5071b5](https://github.com/punnerud/Local_Knowledge_Graph/tree/58fce402c7d15a3f5abcc8d0b1e920c1be5071b5).
 
 ## Применимость к проектам
 

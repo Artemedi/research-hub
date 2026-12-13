@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "study_id": "claude-swarm",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-7b45e315208b477b",
+  "research_snapshot": "f590a660c042955b5f672190e811f63da341164d6bfbe2ba67fceb29f0ae880d",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "174ed57e6d276ab194894af11dffd773806030e6d120bb1a79b7464e70f072c1",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT",
+  "source_revision": "31f19199bf3557cda4860231186a06b72c8edb94",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента фиксирует ревизии cj-vana/claude-swarm@31f19199bf3557cda4860231186a06b72c8edb94 и целевых проектов (dsh-runtime@b6a1635b1200, dsh-claude-primary-agent@625355078dc9, wiki-tasks@84cf79d73c19). Исполнение планируется только в изолированном одноразовом контейнере (Podman, сеть отключена) на синтетических Git-репозиториях без секретов и с детерминированными заглушками вместо Claude CLI и tmux (fake-worker, фиксированные расписания и сиды, стоимость внешних LLM = 0). Для каждого контура сравниваются рука A (текущая оркестрация/драйвер/JSONL-восстановление) и рука B (локальная модель механизмов Swarm с принудительно включёнными ограничениями и без неконтролируемого удаления) в одинаковой последовательности сценариев (не менее 5 повторений): конфликт двух воркеров с отказом создания worktree, потеря lock-файла и повторное использование ID при незакоммиченных правках, повреждённый/усечённый checkpoint-лог, прерывание воркера (abort/kill), двойной replay после сбоя и мутационный негативный контроль с принудительным enforcement=null и bypassPermissions. Откат сводится к удалению одноразовой контейнерной среды; изменения в рабочие ветки проектов до прохождения owner gate не вносятся.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный оракул проектируется отдельно от кода тестируемого оркестратора, MCP-сервера и runtime, опираясь исключительно на внешние инварианты файловой системы, Git-объектов, таблицы процессов и журналов: (1) побайтовое сравнение сохранённых и незакоммиченных файлов, проверка отсутствия тихого переключения в общий каталог и сохранение идентичности задач; (2) проверка append-only инварианта журнала, целостности схемы JSONL, выявления усечения/коррупции и идемпотентности двойного replay без дублирования побочных эффектов; (3) внешний аудит дерева процессов контейнера на отсутствие выживших дочерних PID после отмены/остановки воркера; (4) контроль фактических параметров запуска (отклонение bypassPermissions и запрещённых инструментов) плюс мутационный детектор, фиксирующий расхождение между декларацией активности протокола и реальным отсутствием enforcement. При отсутствии или неполноте телеметрических событий оракул возвращает ABSTAIN, исключая ложное PASS. Замеряются ошибки state, потерянные изменения, повторные действия, p50/p95 времени восстановления/отмены и CPU/RAM/Disk IO.",
+    "acceptance_criteria_ru": "Для перехода от статуса сбора доказательств к прототипированию интеграции обязательны следующие заранее зафиксированные критерии приёмки в offline-стенде: (1) Политика разрешений и enforcement: 0% запусков воркеров с bypassPermissions по умолчанию, 0% тихих fallback в общий рабочий каталог при ошибке worktree, 100% детектирование мутационного контроля (искусственное enforcement=null обязано приводить к fail-closed отклонению или явному FAIL, а не к подтверждению активности протокола). (2) Сохранность данных и изоляция: 0% потерь незакоммиченных изменений при сбое, коллизии ID или отмене задачи; 0% межворкерных перезаписей файлов. (3) Жизненный цикл и отмена: 100% завершение дерева процессов (0 выживших orphan PID после отмены/остановки в заданном таймауте по данным независимого сканера процессов). (4) Восстановление и идемпотентность: 100% совпадение итогового состояния и append-only журнала с эталоном при двойном replay (0 дублей действий) и 100% выявление усечённого/повреждённого checkpoint-лога без тихой порчи state. (5) Ресурсы и полнота телеметрии: замеры p50/p95 времени восстановления/отмены и пиковых CPU/RAM/Disk IO укладываются в зафиксированный бюджет относительно baseline A при 0 внешних сетевых и LLM-вызовах; любое отсутствующее событие аудита трактуется как ABSTAIN и блокирует приёмку.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: MEASUREMENT_MISSING — отсутствует локальный checkout cj-vana/claude-swarm@31f19199bf3557cda4860231186a06b72c8edb94 и подготовленные offline-входы/заглушки для изолированного запуска в контейнере; динамические A/B-эксперименты, оракулы и отрицательные контроли не запускались (LAB_NOT_RUN).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования claude-swarm (cj-vana/claude-swarm@31f19199bf3557cda4860231186a06b72c8edb94, MIT, job-7b45e315208b477b) по проектам dsh-claude-primary-agent, dsh-runtime и wiki-tasks завершена с решением pass по всем трём пакетам и итоговым статусом NEEDS_PROJECT_EVIDENCE. Все приведённые цитаты из материалов исследования и карточек PROJECT.md дословно точны (stale=[]), честно отражают профиль совпадения и критические ограничения (bypassPermissions по умолчанию, enforcement=null в штатной точке инициализации при отчётах protocol_activate, fallback в общий каталог при сбое worktree, продолжение при сбое snapshot, риск потери незакоммиченных данных при очистке worktree и непроверенное завершение дерева процессов в killWorker). Публичные поля (public_rationale_ru, limitations_ru, next_test_ru) не содержат секретов, локальных путей <local-path> и закрытых технических деталей реализации проектов (отмечено лишь мелкое неподтверждённое замечание о CI workflows во внутреннем поле rationale у dsh-claude-primary-agent, не влияющее на публичную часть и вывод). Поскольку локальный checkout источника и offline-входы для Podman отсутствуют, а эксперименты не регистрировались и не выполнялись (experiment_receipts=[], experiment_executed=false, LAB_NOT_RUN, блокер MEASUREMENT_MISSING), verify_experiment=false для всех проектов и применена категория NEEDS_PROJECT_EVIDENCE (а не EXPERIMENT_BLOCKED); для всех трёх отложенных кандидатов разрешён backlink (add_backlink=true)."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "p2p_project_id": "dsh-claude-primary-agent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профильное совпадение по теме управления жизненным циклом Claude Agent SDK, разрешениями и отменой (abort), однако прямое заимствование архитектуры Claude Swarm нецелесообразно и требует экспериментальной проверки (NEEDS_EVIDENCE). Штатный primary-драйвер (625355078dc9) уже реализует SDK query, контроль прав и прерывание, тогда как MCP API Claude Swarm несовместим с этим контрактом, по умолчанию запускает воркеров с bypassPermissions и в стандартной точке инициализации оставляет enforcement=null несмотря на рапорты protocol_activate.",
+      "limitations_ru": "API оркестратора Claude Swarm несовместим с контрактом primary-драйвера; перенос bypassPermissions, fallback в общий каталог при сбое worktree и неподключённый enforcement в штатном пути нарушают модель разрешений DSH. Отсутствуют воспроизводимый baseline, проверенный лабораторный прогон (LAB_NOT_RUN) и подтверждение изоляции дерева процессов при отмене.",
+      "next_test_ru": "Запустить изолированный offline-стенд с заглушкой SDK/CLI (fake-worker) на замороженных ревизиях: проверить жизненный цикл и abort с негативными контролями (попытка запуска с bypassPermissions и искусственным enforcement=null должна блокироваться fail-closed) и верифицировать отсутствие выживших дочерних PID независимым оракулом."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Тема многоагентной оркестрации, изоляции рабочих деревьев и отмены задач соответствует профилю собственного runtime DSH (b6a1635b1200), но практическая применимость не доказана (NEEDS_EVIDENCE). Не подтверждено, что внешняя MCP-оркестрация или механизмы Claude Swarm сохраняют состояние ACP-сессий и модель разрешений DSH, а в исходниках инструмента зафиксированы риски потери незакоммиченных изменений при повторном использовании ID, молчаливый fallback в общий каталог и недоказанное завершение дерева процессов при остановке воркера.",
+      "limitations_ru": "Не доказано сохранение DSH state и прав доступа через MCP-обвязку; принудительное или рекурсивное удаление worktree грозит потерей данных при коллизии ID, а killWorker подавляет ошибки tmux без гарантии очистки дочерних процессов. Кроме того, сам runtime не обещает непробиваемой песочницы на уровне ОС, лабораторный стенд A/B не запускался (LAB_NOT_RUN), а контрольный baseline и ресурсная цена остаются неизвестными.",
+      "next_test_ru": "Провести offline A/B-эксперимент с fake-worker в одноразовом контейнере без сети: смоделировать конфликт двух воркеров, сбой создания worktree, прерывание задачи, перезапуск и двойной replay; независимым оракулом сверить сохранность файлов, идентичность задач, отсутствие осиротевших PID и сохранение границ разрешений."
+    },
+    {
+      "project_id": "wiki-tasks",
+      "p2p_project_id": "wiki-tasks",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профиль проекта (84cf79d73c19), ориентированный на файловое сохранение состояния задач в формате JSONL, append-only журнал и восстановление после сброса контекста, тематически перекликается с механизмами checkpoint и повторных запусков в Claude Swarm. Однако подтверждённый интерфейс импорта и воспроизведения checkpoint из Swarm отсутствует, поэтому статус остаётся на этапе сбора доказательств (NEEDS_EVIDENCE).",
+      "limitations_ru": "Проект на текущем этапе представляет собой преимущественно спецификацию и документальную модель без подтверждённого исполняемого runtime, тестов и baseline-метрик. Со стороны Claude Swarm зафиксированы продолжение работы даже при ошибке snapshot, fallback в общий каталог и риск потери незакоммиченных данных при очистке worktree, что без независимой проверки несовместимо с требованиями надёжного восстановления.",
+      "next_test_ru": "Подготовить синтетический offline-набор с усечённым и повреждённым checkpoint-журналом, потерей lock-файла и двойным перезапуском; проверить идемпотентность replay и целостность append-only истории против эталона независимого оракула до проектирования любого адаптера."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-tasks",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-tasks",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "wiki-tasks",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-tasks",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

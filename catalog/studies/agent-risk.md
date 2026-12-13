@@ -23,6 +23,7 @@
 - [agent-risk-review](../../studies/agent-risk.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.16280vv1).
 - [agent-risk-replay-assumptions-20261109](../../reviews/agent-risk/2026-11-09-replay-assumptions.md), 2026-11-09; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.16280vv1).
 - [agent-risk-snapshot-admission-20261126](../../reviews/agent-risk/2026-11-26-snapshot-admission.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b](https://github.com/yzhao062/agent-risk/tree/a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b).
+- [agent-risk-20261213-paper2project](../../reviews/agent-risk/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.16280vv1), [a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b](https://github.com/yzhao062/agent-risk/tree/a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b).
 
 ## Применимость к проектам
 

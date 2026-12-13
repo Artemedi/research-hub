@@ -23,6 +23,7 @@
 - [agent-mosaic-review](../../studies/agent-mosaic.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30418vv1).
 - [agent-mosaic-composite-gate-20261107](../../reviews/agent-mosaic/2026-11-07-composite-gate.md), 2026-11-07; FULL_TEXT_REVIEWED; заменяет: agent-mosaic-review. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30418vv1).
 - [agent-mosaic-wiki-pg-session-policy-20261125](../../reviews/agent-mosaic/2026-11-25-wiki-pg-session-policy.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30418vv1).
+- [agent-mosaic-20261213-paper2project](../../reviews/agent-mosaic/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30418vv1).
 
 ## Применимость к проектам
 

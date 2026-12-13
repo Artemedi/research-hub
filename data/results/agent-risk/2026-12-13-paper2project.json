@@ -1,0 +1,156 @@
+{
+  "schema": 1,
+  "study_id": "agent-risk",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-21507e43c7234050",
+  "research_snapshot": "d82c234187c53aae9fa5cc9dbae7dcd0be63f5d8afb69be5da51cbe93064061f",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "350bb9f6c00845c3fc10d0815088e445c41fbd2f02f1586308ad45b09ee90676",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "BSD-2-Clause",
+  "source_revision": "a1ab24aaf3c1e5bfbe47a24eaf4cf411bf0b3f1b",
+  "frozen_plan_summary_ru": "Замороженный теоретический план без запуска на диске: 1) Зафиксировать ревизию целевого контура, пошаговый журнал решений и критерии полноты снимка (состояние среды и инструментов, контекст агента, остаток бюджета). 2) Подготовить 20–40 изолированных синтетических или обезличенных оффлайн-траекторий с инъекцией изменений политики допуска или остановки. 3) Сравнить три режима оценки: анализ только по журналу (log-only с интервалом неопределённости), полный повторный прогон с нуля и целевое продолжение от точки первого отклонения. 4) Включить негативные контроли нарушения инвариантности среды (A1), преждевременного раскрытия политики агенту (A2) и неполноты снимка или остатка бюджета (T). 5) Измерить долю неопределённых исходов, число вызовов до/после отклонения, стоимость и частоту вреда до остановки; до подтверждения владельцем никаких изменений в рабочие агенты не вносить.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон строится как чистый оффлайн-симулятор полного прогона эпизода с нуля при новой политике и детерминированным оракулом вреда на каждом шаге (независимо от авторской реализации). Эталон формирует эталонную долю вреда и точный момент первого отклонения на каждой траектории, а также проверяет соблюдение границ неопределённости при преднамеренно повреждённых или неполных свидетельствах (неполное дерево файлов, отсутствующий или подменённый остаток бюджета, несовпадение версии политики).",
+    "acceptance_criteria_ru": "1) Полнота домена: 100% траекторий без полного снимка состояния, остатка бюджета и контекста классифицируются как неопределённые (ABSTAIN/uncertain interval), без ложного сужения границ риска. 2) Согласие с независимым эталоном: целевой повтор из полного снимка совпадает с эталонным полным прогоном по исходу и метрике вреда до точки первого отклонения на всех валидных траекториях (0 расхождений при соблюдении инвариантности среды и отсутствии преждевременного раскрытия политики). 3) Экономия вызовов: количество шагов повторного выполнения после точки первого отклонения строго ниже полного перезапуска при сохранении калиброванных границ. 4) Негативные контроли: при искусственном нарушении полноты снимка, остатка бюджета, инвариантности среды или условия неосведомлённости агента контур обязан фиксировать расхождение или переводить оценку в неопределённость.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования agent-risk завершено: оценки по всем трём проектам (agent-config, dsh-runtime, hermesagent) дословно подтверждены цитатами из исследования и карточек проектов, соответствуют предложенным уровням релевантности и не нарушают границу публичного/приватного контура. Эксперименты в Podman не регистрировались и не выполнялись из-за отсутствия локального checkout авторов и оффлайн-входов (experiment_receipts пуст, verify_experiment=false для всех проектов); итоговый статус — ANALYSIS_ONLY (NEEDS_PROJECT_EVIDENCE для hermesagent)."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Конфигурационный и проверочный слой управления агентами подходит для аналитического replay-анализа перед включением новых правил допуска и ревью: методика позволяет отделить подтверждённые исходы от интервалов неопределённости и зафиксировать причины, по которым изменение политики нельзя оценить без повторного запуска.",
+      "limitations_ru": "В проекте отсутствует подтверждённый воспроизводимый базовый набор реальных траекторий, не измерена стоимость LLM-проверок, а правила допуска в хуках не содержат полноценных снимков состояния внешней среды и остатка бюджета.",
+      "next_test_ru": "Сравнить старую и обновлённую конфигурацию правил ревью/хуков на 20–40 синтетических и обезличенных оффлайн-сценариях с явным учётом неопределённых исходов и негативными контролями при неполном контексте."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Основной агентный runtime тематически и архитектурно соответствует методике до-измененческого replay-анализа: в нём уже присутствуют событийный журнал и учёт ресурсов завершённых шагов, что создаёт опорную базу для оценки изменений ограничений и политик без полного повторного прогона всех эпизодов.",
+      "limitations_ru": "Песочница исполнения не является гарантированной границей безопасности; единая точка сохранения состояния внешних инструментов, остатка бюджета и полного контекста для точного продолжения не подтверждена; реальные траектории, стоимость токенов и задержки не измерялись.",
+      "next_test_ru": "После утверждения владельцем проверить наличие пошагового журнала и точки снимка на актуальной ревизии, затем выполнить оффлайн-сравнение log-only, полного перезапуска и целевого продолжения на 20–40 синтетических или обезличенных траекториях с контролем бюджета и негативными проверками."
+    },
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профиль проекта близок к задачам управления агентными сессиями, навыками и расписанием, однако сам репозиторий хранит пользовательскую конфигурацию и рабочее состояние шлюза без подтверждённого программного шва для детерминированного снимка, отката и повторного воспроизведения изменений политики.",
+      "limitations_ru": "Проект содержит конфигурацию и состояние живого шлюза, а не собираемый код движка; по снимку репозитория невозможно восстановить состояние системных сервисов, отсутствует подтверждённая граница снимка состояния и измерительный базовый уровень.",
+      "next_test_ru": "Установить связь с исходным кодом исполняющего шлюза и проверить наличие детерминированного пошагового журнала и восстанавливаемого снимка состояния перед постановкой какого-либо replay-эксперимента."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

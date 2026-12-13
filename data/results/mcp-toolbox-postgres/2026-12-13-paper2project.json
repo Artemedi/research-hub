@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "study_id": "mcp-toolbox-postgres",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-dad520b2d8a44282",
+  "research_snapshot": "523cbf617bef91d0fd57d2323335814530c724541cab88f0e42a2ff135568c7c",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "2eddf1eab130dfe4b6110573f4848e4a7324bbc3b3625e2fbd1ccff8532548c8",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (not stated in provided snapshots)",
+  "source_revision": "v1.15.0 (1.15.0+binary.linux.amd64.8e8e569) / main@3e536bb683c914b26bdf9046a65b805a160af8dc",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента предусматривает сравнение в изолированных контейнерах Podman (без внешней сети) для PostgreSQL 15 и 18 (primary + replica): (1) подключение MCP Toolbox v1.15.0 по stdio с единственным фиксированным параметризованным SELECT-инструментом под ограниченной ролью БД без прав записи; (2) параллельное выполнение запросов к историческим снимкам Wiki_PG и live-источнику Toolbox при контролируемом изменении параметров и моделировании расхождений; (3) прогон набора из 30+ размеченных DBA-инцидентов с замерами точности, задержки (p95), потребления CPU/IO и устойчивости при конкурентных запросах; (4) проверку негативных сценариев (отсутствие снимка, SQL-подобный ввод, попытка записи при отключённом сеансовом read-only).",
+  "independent_reference": {
+    "summary_ru": "Независимым эталоном выступает прямой SQL-запрос к системным каталогам и представлениям PostgreSQL (через psql под той же read-only ролью БД, а также контрольные проверки состояния таблиц/счётчиков до и после тестов), дополненный заранее зафиксированными детерминированными снимками с независимыми временными метками и контрольными суммами. Для проверки достоверности live-данных и снимков запрещается синтезировать эталонный снимок из того же прогона без фиксации расхождений.",
+    "acceptance_criteria_ru": "Критерии приёмки для перевода гипотезы к решению о внедрении: (1) 100% совпадение значений и единиц измерения GUC/метрик с независимым прямым SQL-эталоном (psql) на PostgreSQL 15 и 18; (2) строгое соблюдение temporal/source contract — диагностический отчёт сохраняет source_kind (live vs snapshot), observed_at/captured_at и версию сервера при одновременном запросе живого состояния и снимка; (3) нулевое число успешных write/DDL-операций под read-only ролью даже при снятии сеансового read-only GUC и подтверждение границ привилегий БД (независимо от MCP-аннотаций); (4) воспроизводимое сравнение на выборке >=30 размеченных DBA-инцидентов (включая реплику и конкурентную нагрузку) с измерением precision/recall, p95 задержки и накладных расходов CPU/IO без регрессий существующих инструментов.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_RUNNABLE_LOCAL_CHECKOUT_AND_OFFLINE_PODMAN_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования mcp-toolbox-postgres (Google MCP Toolbox for Databases v1.15.0) завершена: оценка для проекта wiki-pg принята (pass). Цитирования из исследования и PROJECT.md дословны и согласованы, граница публичных/приватных данных соблюдена, ограничения и план дальнейшей проверки корректны. Экспериментальные прогоны в рамках текущего задания не выполнялись (experiment_receipts пуст), поэтому verify_experiment=false, а итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Google MCP Toolbox for Databases применим для проекта Wiki_PG исключительно как опциональный дополнительный источник live read-only фактов о текущем состоянии PostgreSQL (например, актуальных значений GUC), но не как замена существующих инструментов исторических снимков, реестра кластеров, проверки бэкапов и RAG-поиска. Лабораторные эксперименты на PostgreSQL 15.20 и 18.3 подтвердили совместимость контракта при использовании фиксированного параметризованного SELECT и чётком разделении временных меток (live vs snapshot).",
+      "limitations_ru": "Текущие лабораторные проверки ограничены изолированными контейнерами без сети, одним фиксированным SELECT по pg_settings (включая work_mem) и микрозамерами на одном клиентском процессе. Не проверены: 30+ размеченных DBA-инцидентов, поведение на репликах, конкурентная нагрузка, p95/CPU/IO на реальном профиле нагрузки, HTTP-транспорт с ограничениями origins/hosts, а также сквозной сценарий с ответами LLM и обработкой расхождений между live-данными и снимками. Аннотации postgres-sql по умолчанию (readOnlyHint=false, destructiveHint=true) не обеспечивают защиту — безопасность зависит от фиксированного SQL, bind-параметров и прав роли БД.",
+      "next_test_ru": "После устранения блокера отсутствия локального стенда выполнить сквозной тест на изолированных контейнерах PostgreSQL 15 и 18 (включая реплику): проверить сохранение source_kind, времени наблюдения и версии СУБД в диагностическом отчёте при одновременном запросе live-значения и исторического снимка, а затем провести прогон на 30+ размеченных DBA-инцидентах с замером p95, CPU/IO и ошибок прав доступа."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

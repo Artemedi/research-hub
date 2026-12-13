@@ -24,6 +24,7 @@
 - [cursor-token-efficiency-primary-2026-11-05](../../reviews/cursor-token-efficiency/2026-11-05-primary.md), 2026-11-05; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [htmlsha256:b3acfeaf56c9f2100b212ad1b28c0cffc2340a1f915fd85dba0b7c222fc81466](https://cursor.com/blog/improved-token-efficiency).
 - [cursor-token-efficiency-zcode-council-20261107](../../reviews/cursor-token-efficiency/2026-11-07-council-vs-single.md), 2026-11-07; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: cursor-token-efficiency-primary-2026-11-05. Версии: [htmlsha256:b3acfeaf56c9f2100b212ad1b28c0cffc2340a1f915fd85dba0b7c222fc81466](https://cursor.com/blog/improved-token-efficiency).
 - [cursor-token-efficiency-token-budget-20261126](../../reviews/cursor-token-efficiency/2026-11-26-token-budget.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [htmlsha256:b3acfeaf56c9f2100b212ad1b28c0cffc2340a1f915fd85dba0b7c222fc81466](https://cursor.com/blog/improved-token-efficiency).
+- [cursor-token-efficiency-20261213-paper2project](../../reviews/cursor-token-efficiency/2026-12-13-paper2project.md), 2026-12-13; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [не установлена](https://cursor.com/blog/improved-token-efficiency), [htmlsha256:b3acfeaf56c9f2100b212ad1b28c0cffc2340a1f915fd85dba0b7c222fc81466](https://cursor.com/blog/improved-token-efficiency).
 
 ## Применимость к проектам
 

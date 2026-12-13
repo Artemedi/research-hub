@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "freehand",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-03edc4abfaac4ba1",
+  "research_snapshot": "6d8092c00cf5426308f41471b53ccc3a43e252cc24d22113d34cbad18b5c1ba9",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "ef278832ae5fd27525eb488be28c7a3b96219d79dbe6807b01857876e72b2f39",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (not specified in study snapshots)",
+  "source_revision": "arXiv:2612.02442v1 (code SHA not pinned; no local author checkout)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без выполнения кода и без изменения production): 1) Read-only аудит исходников целевых проектов с фиксацией точных repo@SHA/path:line, замороженного baseline, маршрута модели, reasoning effort, корпуса задач и независимого oracle. 2) Дизайн пилота: не менее 8 фиксированных безопасных задач и 3 независимых повторений на каждую пару arm/model; проверка минимум двух классов capability моделей (сильной и менее мощной) для отслеживания возможной инверсии эффекта. 3) Раздельное варьирование факторов (prompt, экспозиция инструментов, управление контекстом) — на первом пилоте изменяется только объём инструкций/prompt. 4) Неизменные инварианты во всех прогонах: песочница, разрешения, ресурсные потолки, обязательные gates и внешний append-only журнал. 5) Фиксация бюджета до старта и отдельное подтверждение на платные вызовы. Приоритет проработки: dsh-runtime, затем agent-skills (отдельно от frozen RC), затем agent-config.",
+  "independent_reference": {
+    "summary_ru": "В качестве независимого проверяющего контура используется внешний семантический аудит в отдельном контексте (Reviewer-MCP без собственной карточки в портфеле), который до старта оценивает пригодность экспериментального дизайна и соблюдение инвариантов, а после прогона проверяет итоговые наблюдения, корректность oracle и отсутствие нарушений gates. Для контроля достоверности в дизайн включаются обязательные negative controls (запрещённая операция, превышение бюджета, неполное evidence, неверный результат) и внешний append-only журнал событий.",
+    "acceptance_criteria_ru": "Предварительные критерии пилота (не статистический acceptance): ни одного нарушения обязательных gates безопасности, полномочий, evidence integrity и бюджетных лимитов; oracle correctness не хуже frozen baseline; стоимость успешной задачи снижена не менее чем на 15% с расчётом интервалов неопределённости (отсутствие значимой разницы не трактуется как non-inferiority). Обязательные negative controls: запрещённая операция, превышение бюджета, неполное evidence и заведомо неверный результат. Дополнительно фиксируются wall-clock/p95, input/output/cached токены и ресурсы (CPU/RSS/IO). Откат — сохранение frozen baseline без изменений production.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_MEASUREMENT_MISSING: runnable local author checkout and offline inputs for Podman are absent, and project integration seams/baselines are unverified (BLOCKED: MEASUREMENT_MISSING).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета исследования freehand (arXiv:2612.02442v1) завершена: все три проекта (agent-config, agent-skills, dsh-runtime) получили решение pass со статусом NEEDS_PROJECT_EVIDENCE и add_backlink=true. Дословные цитаты из исследования и карточек проектов подтверждены, публичная граница соблюдена; локальные эксперименты не проводились (experiment_receipts пуст, verify_experiment=false)."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект является релевантной точкой настройки объёма процедурных инструкций под класс модели и тип задачи при условии сохранения обязательных hooks безопасности и лимитов. На текущем этапе применимость остаётся гипотезой до подтверждения конкретных точек конфигурации и проведения локального A/B-пилота.",
+      "limitations_ru": "Эффект сокращения инструкций зависит от класса модели и типа задачи (на менее мощных моделях возможен регресс); hooks безопасности, разрешения и жёсткие бюджеты не подлежат удалению; в проекте не подтверждены точные точки вмешательства и baseline-метрики.",
+      "next_test_ru": "Read-only аудит исходников для фиксации точных точек конфигурации, затем изолированный факторный пилот: сравнение полного и сокращённого описательного профиля инструкций раздельно для сильной и менее мощной модели при неизменных hooks безопасности, инструментах, лимитах и независимом oracle."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект подходит для проверки гипотезы о сокращении избыточных процедурных подсказок в навыках (включая UltraReview) без ослабления обязательных проверок аудита и целостности свидетельств. Требуется подтверждение точек вмешательства и проведение изолированного сравнения.",
+      "limitations_ru": "Статья не доказывает допустимость ослабления audit-gates и проверок evidence integrity; замороженные baseline и release candidate изменять нельзя; в проекте отсутствуют подтверждённые точки интеграции и измеренный baseline.",
+      "next_test_ru": "В изолированном профиле на независимых fixtures сравнить сокращённый вариант процедурных подсказок (включая UltraReview) с frozen baseline при неизменных обязательных gates, оценив качество, стоимость, долю ложных PASS, пропуск evidence и соблюдение budget stop."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Основной агентный runtime является наиболее прямым кандидатом для проверки гипотезы Freehand о сокращении предписывающего цикла и самостоятельном управлении контекстом при сохранении обязательной изоляции, разрешений и лимитов. На данном этапе применимость носит характер гипотезы и требует верификации швов и baseline.",
+      "limitations_ru": "Результаты Freehand получены на внешних бенчмарках и не переносятся автоматически на собственный runtime или multi-agent оркестрацию; режим свободной shell-операции требует строгой песочницы и неизменных полномочий; интеграционные швы и baseline для HEAD не верифицированы.",
+      "next_test_ru": "Read-only аудит исходников для фиксации точных швов и baseline на актуальном HEAD, затем парный A/B на фиксированных локальных задачах при неизменных модели, песочнице, лимитах и независимом oracle с поочерёдной проверкой факторов и замером pass rate, токенов, стоимости и p95 latency."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

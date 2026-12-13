@@ -13,6 +13,7 @@
 ## Версии и история обзоров
 
 - [google-skills-20261128-audit](../../reviews/google-skills/2026-11-28.md), 2026-11-28; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [10c799ee69bcdb10b82836403d1531bfcc3d9d24](https://github.com/google/skills/tree/10c799ee69bcdb10b82836403d1531bfcc3d9d24).
+- [google-skills-20261213-paper2project](../../reviews/google-skills/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [10c799ee69bcdb10b82836403d1531bfcc3d9d24](https://github.com/google/skills/tree/10c799ee69bcdb10b82836403d1531bfcc3d9d24).
 
 ## Применимость к проектам
 

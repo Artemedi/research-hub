@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "study_id": "dsh-superagent-prototype",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-9c04d950e5af4c32",
+  "research_snapshot": "d4f73f3274ee659783461da421939673f6b5d8b8408eee9d7efd464f4f76dfb3",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "0d6c007e32b1520a2ab5714b16c7fe305890005dc90f70e163da57334e480ed5",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT",
+  "source_revision": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4",
+  "frozen_plan_summary_ru": "Зафиксировать базовую ревизию, синтетический набор трасс и независимый оракул до изменения кода. В одноразовой изолированной среде без доступа к сети, пользовательскому каталогу и секретам (ограничение: один рабочий процесс, до 60 с на сценарий, бюджет памяти 512 MiB) провести проверку для кандидатов: для драйвера основного агента — тесты отмены и перезапуска с подставным SDK и одноразовым подпроцессом; для инструмента анализа исследований — принудительную остановку тестового контейнера между ветками с проверкой очистки и истории; для DBA-контура — предварительную валидацию безопасного read-only контракта.",
+  "independent_reference": {
+    "summary_ru": "Эталонная схема оценки разделяет модель жизненного цикла задач (неизменяемый мандат, состояние назначения, очередь исходящих эффектов с защитой по поколению и ревалидацией при возобновлении) и уровень изоляции исполнения. Для верификации используется внешний детерминированный state-oracle с подставными политиками, исполнителем и outbox, а также обязательный мутационный контроль (отключение ревалидации мандата при пробуждении задачи). Для контура восстановления экспериментов дополнительно сверяются состояние блокировки, статус контейнера и неизменность истории решений.",
+    "acceptance_criteria_ru": "0 нарушений эскалации прав, 0 дублирующихся внешних эффектов и 0 зависших дочерних процессов или контейнеров после остановки/отмены; 100% совпадение переходов состояния с независимым state-oracle на всех повторных прогонах; выявление ошибки в негативном контроле (мутация без ревалидации мандата); укладывание в бюджет (до 60 с на сценарий, до 512 MiB, без сетевого доступа и реальных секретов).",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED_ENV: no runnable local author checkout and offline inputs on disk for Podman execution; upstream suite/typecheck/build not runnable offline.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования dsh-superagent-prototype пройдено со статусом NEEDS_PROJECT_EVIDENCE. Все три проектные оценки (wiki-pg, dsh-paper2agent, dsh-claude-primary-agent) опираются на дословные цитаты из материалов исследования и проектных карточек, честно отражают ограничения прототипа (PROTOTYPE_NOT_PRODUCTION, danger-full-access без изоляции ОС/сети) и соблюдают границу публичности. Эксперименты в Podman не выполнялись (BLOCKED_ENV: отсутствует локальный исполняемый checkout и офлайн-входы), поэтому verify_experiment=false и для всех кандидатов требуется дополнительное проектное подтверждение."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Для контура DBA-диагностики и работы со знаниями PostgreSQL возможна лишь концептуальная диспетчеризация задач, но прямое применение модели полномочий прототипа несовместимо с жёсткими ограничениями на неизменяемость базы знаний и неразглашение данных. Безопасный контракт преобразования задачи в допустимое действие не подтверждён.",
+      "limitations_ru": "Прототип не обеспечивает изоляцию пользователя ОС, файловой системы и сети, а выдаваемые ролям полномочия полного доступа конфликтуют с требованиями неизменяемости исходных данных и защиты чувствительных сведений. В текущем виде прототип ориентирован на задачи разработки, а не на безопасную read-only диагностику БД.",
+      "next_test_ru": "Определить и проверить в изолированной одноразовой среде безопасный read-only контракт диспетчеризации DBA-задач без доступа к оболочке и с жёстким запретом на передачу чувствительных данных модели."
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Контракт восстановления прерванной попытки уже частично подтверждён на синтетических сценариях: инструмент различает активную блокировку, прерывание и последующий успешный прогон. Однако жизненный цикл реальных контейнеров и внешние эффекты при остановке ещё не проверены.",
+      "limitations_ru": "Проведённая проверка восстановления опиралась на локальную блокировку и искусственные записи журнала решений; очистка контейнеров при аварийной остановке, возобновление прерванной команды, сетевые аспекты и внешние эффекты не измерялись. Выгода от полного переноса механик прототипа не доказана.",
+      "next_test_ru": "В одноразовой изолированной среде принудительно остановить тестовый контейнер между ветками исполнения и проверить очистку по точному идентификатору, сохранность результатов первой ветки и корректность истории решений."
+    },
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "p2p_project_id": "dsh-claude-primary-agent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Профиль проекта напрямую пересекается с механиками возобновления и отмены сессий, а также переноса политики разрешений, однако ядро прототипа проверялось отдельно от целевого драйвера. Требуется экспериментально подтвердить корректность управления жизненным циклом процессов и сохранения ограничений прав.",
+      "limitations_ru": "Контракт драйвера и пресетов отличается от модели прототипа; закрытие запроса на уровне SDK не гарантирует завершение всего дерева дочерних процессов ОС. Сквозная совместимость, сохранение политики прав при возобновлении сессии и отсутствие повторных эффектов не тестировались.",
+      "next_test_ru": "На стенде с подставным SDK и управляемым одноразовым подпроцессом проверить отмену и перезапуск задачи: отсутствие зависших процессов, дублирования вызовов инструментов и точное сохранение идентификатора сессии и режима прав."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-claude-primary-agent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

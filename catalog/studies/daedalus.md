@@ -22,6 +22,7 @@
 
 - [daedalus-review](../../studies/daedalus.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.08048vv1).
 - [daedalus-frozen-bank-20261126](../../reviews/daedalus/2026-11-26-frozen-bank.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [2f78c7f9343926e2088a88907d61571079ec411e](https://github.com/illuin-tech/daedalus/tree/2f78c7f9343926e2088a88907d61571079ec411e).
+- [daedalus-20261213-paper2project](../../reviews/daedalus/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2f78c7f9343926e2088a88907d61571079ec411e](https://github.com/illuin-tech/daedalus/tree/2f78c7f9343926e2088a88907d61571079ec411e), [arxiv:v1](https://arxiv.org/pdf/2610.08048vv1).
 
 ## Применимость к проектам
 

@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [remory-review](../../studies/remory.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.11287;v1).
+- [remory-20261213-paper2project](../../reviews/remory/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.11287;v1).
 
 ## Применимость к проектам
 

@@ -23,6 +23,7 @@
 - [toolgrad-review](../../portfolio/2026-09-03--2026-09-15/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [ACL-2026-Findings](https://aclanthology.org/2026.findings-acl.950/).
 - [toolgrad-bk005-source-proxy-20261106](../../reviews/toolgrad/2026-11-06-chain-validation-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [ACL-2026-Findings](https://aclanthology.org/2026.findings-acl.950/), [c9544f842aacc13b5e44d5833fcc5dc4b86c5161](https://github.com/zhongyi-zhou/toolgrad).
 - [toolgrad-paper2project-chain-evidence-20261126](../../reviews/toolgrad/2026-11-26-paper2project-chain-evidence.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [ACL-2026-Findings](https://aclanthology.org/2026.findings-acl.950/).
+- [toolgrad-20261213-paper2project](../../reviews/toolgrad/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [ACL-2026-Findings](https://aclanthology.org/2026.findings-acl.950/), [c9544f842aacc13b5e44d5833fcc5dc4b86c5161](https://github.com/zhongyi-zhou/toolgrad).
 
 ## Применимость к проектам
 

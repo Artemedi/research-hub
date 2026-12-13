@@ -23,6 +23,7 @@
 - [karpathy-autoresearch-review](../../reviews/karpathy-autoresearch/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [228791fb499afffb54b46200aca536f79142f117](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117).
 - [karpathy-autoresearch-loop-audit-20261106](../../reviews/karpathy-autoresearch/2026-11-06-loop-audit.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: karpathy-autoresearch-review. Версии: [228791fb499afffb54b46200aca536f79142f117](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117), [не установлена](https://www.youtube.com/watch?v=qLfSDQ5NGh0).
 - [karpathy-paper2project-holdout-20261125](../../reviews/karpathy-autoresearch/2026-11-25-paper2project-holdout.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [228791fb499afffb54b46200aca536f79142f117](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117).
+- [karpathy-autoresearch-20261213-paper2project](../../reviews/karpathy-autoresearch/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [228791fb499afffb54b46200aca536f79142f117](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117), [не установлена](https://www.youtube.com/watch?v=qLfSDQ5NGh0).
 
 ## Применимость к проектам
 

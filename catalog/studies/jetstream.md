@@ -14,6 +14,7 @@
 
 - [jetstream-fulltext-20261114](../../reviews/jetstream/2026-11-14.md), 2026-11-14; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2610.20527v3](https://arxiv.org/pdf/2610.20527v3).
 - [jetstream-twin-maintenance-20261125](../../reviews/jetstream/2026-11-25-twin-maintenance.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:2610.20527v3](https://arxiv.org/pdf/2610.20527v3).
+- [jetstream-20261213-paper2project](../../reviews/jetstream/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:2610.20527v3](https://arxiv.org/pdf/2610.20527v3).
 
 ## Применимость к проектам
 

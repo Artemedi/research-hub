@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "study_id": "static-library-hallucinations",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-42ee25f439ea4067",
+  "research_snapshot": "d6a98f5ddb70dcbf69bacd8086c72c7188ad4d6a42384d3e75321dbfd4804f5b",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "157bf140acde0e31948a462612c3667cccb1a4d610a7c861baeee4f5159cc039",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (arXiv:2604.07755v3 / TMLR 10/2026)",
+  "source_revision": "arXiv:2604.07755v3 (2026-11-06, sha256:e87497abdfc08f6aca58580a642d5c3188bc4a3bd2d5884f68c55032214996c6); local_author_checkout={}",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без генерации кода и запуска в отсутствие локального авторского кода):\n1. Контур A (baseline): текущая компиляция Python, модульные тесты и запуск адаптера в изолированном офлайн-контейнере.\n2. Контур B (candidate): аналогичный контур с добавлением предзапускового статического анализа (Pyright/Mypy) в режиме предупреждения (advisory-only).\n3. Фиксированный набор данных: 30–50 разрешённых Python-адаптеров с зафиксированной поверхностью API (gold API surface) и контролируемыми негативными мутациями (несуществующий метод, неизвестный именованный аргумент, динамически допустимый вызов через getattr).\n4. Повторения и метрики: 3 независимых прогона каждого контура; фиксация истинных предупреждений, ложных срабатываний, пропущенных динамических ошибок, времени до первого обнаружения и накладных расходов (латентность, CPU, RAM).",
+  "independent_reference": {
+    "summary_ru": "Независимым эталоном (oracle) выступают зафиксированные версии целевых библиотек и их реальная поверхность API, детерминированные модульные тесты и контролируемые запуски в изолированном приложении с проверкой точного класса исключения и имени ошибочного метода или аргумента. Статический анализатор не используется в качестве эталона корректности.",
+    "acceptance_criteria_ru": "1. Воспроизводимость и детерминизм: на замороженном корпусе (30–50 разрешённых Python-адаптеров с известной поверхностью API и явными негативными мутациями) минимум 3 прогона в изолированном офлайн-контуре (Podman без сети) дают стабильные счётчики обнаружения.\n2. Полезность предупреждений: pre-run статический анализ (Pyright/Mypy) выявляет прямые вымышленные вызовы API (несуществующие методы/атрибуты, неверные именованные аргументы) до запуска контейнера с долей истинных срабатываний не ниже порога, обосновывающего задержку запуска.\n3. Ограничение ложных срабатываний: доля ложных отклонений корректного кода (включая динамически допустимые конструкции) не превышает допустимого порога и не блокирует валидные адаптеры автоматически.\n4. Накладные расходы: медианное время анализа, пиковое потребление CPU/RAM и время до первого обнаружения ошибки измерены и оправданы относительно стоимости полного контейнерного прогона.\n5. Инженерный инвариант: ни один «зелёный» результат статического анализа не повышает статус допуска исходного кода (source admission) и не заменяет runtime-тесты, особенно для динамических вызовов (getattr и др.).",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS_MISSING — local_author_checkout is empty ({}); no runnable local author code or offline benchmark inputs exist on disk for Podman execution.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования static-library-hallucinations (arXiv:2604.07755v3) для dsh-paper2agent пройдена (pass): все цитаты дословны и актуальны, границы публичного/приватного соблюдены, ограничения (пропуск динамических вызовов getattr, накладные расходы Pyright, отсутствие замеров памяти и реального корпуса из 30–50 адаптеров) честно зафиксированы. Эксперимент в Podman не выполнялся из-за отсутствия локального чекаута авторского кода и офлайн-входов, поэтому итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Исследование применимо к конвейеру проверки научных адаптеров на Python как дополнительный предзапусковый детектор вымышленных вызовов API (несуществующие методы, неверные именованные аргументы). Синтетический скрининг на 8 методах текущего приложения подтвердил, что Pyright отсеивает 16 из 16 прямых ошибок API до запуска без ложных срабатываний на корректных вызовах, однако практическая выгода на реальных адаптерах пока не доказана. Статический анализ допустим только как раннее предупреждение и не заменяет исполнение тестов.",
+      "limitations_ru": "Проведённая ранее проверка охватывала 40 синтетических вызовов к 8 методам приложения и не включала реальные авторские адаптеры или контейнерный запуск. Pyright пропустил все 8 динамических ошибок (через getattr), а на коротком наборе запуск Pyright отдельным процессом оказался заметно дольше самого локального выполнения (1427 мс против 26 мс); потребление памяти не измерялось. Отсутствует локальный чекаут авторского кода и офлайн-входы бенчмарков для воспроизведения в Podman.",
+      "next_test_ru": "Сформировать разрешённый корпус из 30–50 Python-адаптеров с эталонной поверхностью API и явными мутациями, выполнить парный A/B (текущие проверки vs добавление pre-run Pyright/Mypy) в 3 повторениях и измерить долю полезных предупреждений, ложные срабатывания, CPU/RAM и время до первого обнаружения."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 3,
+      "code": "POSSIBLE_UNIT_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

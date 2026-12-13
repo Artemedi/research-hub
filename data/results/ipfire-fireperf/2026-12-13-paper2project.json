@@ -1,0 +1,128 @@
+{
+  "schema": 1,
+  "study_id": "ipfire-fireperf",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-113dda27c66941f4",
+  "research_snapshot": "83b1a56dc34db416b154c122ce93fb98b47839361153b8f778f8ceeacbe8b612",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "9b01d8d8eede5fe6b13bf73f7efa177ed358013133478894ce2b85706677e6f6",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "GPL-3.0-or-later",
+  "source_revision": "fireperf-0.3.0 (BLAKE2b-512: 5f21302765f34a3043fc5df984b13f21355742ad787af84fb5c5d89707bbda079e1a84de465053e59a7f3ac2bb25d72fe45ba0084132d3a4067582bac9962a85)",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента включает два изолированных этапа без модификации production-систем: (1) Двуххостовый неprod сетевой эксперимент между двумя выделенными тестовыми машинами (клиент и сервер `fireperf-0.3.0`) на согласованном тестовом сегменте с пошаговым ограничением `--rate`, `--connections`, `--parallel` и `--timeout`, фиксацией бэкендов `epoll` и `io_uring`, режимами `--close` и `--exchange`, а также отрицательным контролем (закрытый порт); (2) Офлайн-интеграция с `sequential-rca` путём импорта сформированных JSON-артефактов с проверкой схемы, области (`scope`), происхождения (`provenance`) и сохранения меток при объединении разнотипных измерений в единый отчёт.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон для сетевого этапа: парные прогоны `iperf3` на том же неprod-сегменте (пропускная способность и CPU/GiB) и независимые счётчики сетевого стека ОС (`ss`, `nstat`, `sar`, счётчики пакетов/ошибок интерфейса) для сверки числа соединений, байтов, потерь и отказов, а также отрицательный контроль на закрытый порт. Для этапа `sequential-rca`: детерминированный валидатор схемы/области и независимый оракул разметки инцидентов, проверяющий недопустимость ложной причинной атрибуции по неполным или локальным сетевым замерам.",
+    "acceptance_criteria_ru": "1) Для двуххостового неprod сетевого стенда: 0 неожиданных отказов/потерь при пошагово ограниченном `--rate`/`--connections`/`--parallel`/`--timeout`; точное совпадение счётчиков соединений и переданных/принятых байтов с независимыми счётчиками ОС (`ss`/`nstat`/`sar`); воспроизводимое обнаружение отрицательного контроля (закрытый порт); корректный выбор и фиксация бэкенда (`io_uring` vs `epoll`) и метрик `p50`/`p95`/`p99` RTT и CPU/GiB относительно парного `iperf3`; отсутствие деградации соседних сервисов и нулевое касание production SAN/AG/backup. 2) Для `sequential-rca`: 100% сохранение меток области (`scope`), происхождения (`provenance`) и временных границ при экспорте нескольких разнотипных измерений в единый отчёт; 100% отклонение некорректных/подменённых выводов о маршрутизируемой сети по локальным замерам; статус `INSUFFICIENT_EVIDENCE` при отсутствии реальных инцидентных данных.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS_AND_NO_TWO_HOST_NONPROD_LAB",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования `ipfire-fireperf` (fireperf 0.3.0) завершена со статусом `NEEDS_PROJECT_EVIDENCE`. Оба проектных разбора (`akuz` и `sequential-rca`) прошли ревью (`review_decision: pass`): цитаты дословно соответствуют предоставленным контекстам исследования и проектов, ограничения и риски активного генератора TCP-нагрузки отражены честно, а публичные формулировки не содержат секретов, закрытых сведений PROJECT.md или локальных путей `<local-path>`. Поскольку в данном задании оффлайн-эксперименты в Podman не выполнялись (`experiment_receipts` пуст, зафиксирован `blocker_reason: NO_LOCAL_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS_AND_NO_TWO_HOST_NONPROD_LAB`), `verify_experiment` установлен в `false` для обоих проектов. Для `sequential-rca` (`candidate`) разрешён `add_backlink: true`, для `akuz` (`needs_evidence`) — `add_backlink: false`."
+  },
+  "projects": [
+    {
+      "project_id": "AKUZ",
+      "p2p_project_id": "akuz",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Инструмент `fireperf` тематически подходит как внешнее средство активной проверки TCP-соединений, отказов, RTT handshake и коротких request-response обменов между двумя выделенными неprod-хостами при разборе сетевых симптомов репликации, резервного копирования или клиентских обрывов. Однако в рамках репозитория отсутствует подтверждённая точка встраивания, а существующая проверка ограничивается изолированным loopback-контейнером без реальной сети.",
+      "limitations_ru": "Локальный loopback-стенд (`127.0.0.1`) не проходит физический маршрутизатор, межсетевой экран, FC SAN или MPIO; автоматический выбор бэкенда остановился на `epoll`, поэтому преимущества `io_uring` и сравнение CPU/GiB с `iperf3` не измерены. Инструмент является активным генератором нагрузки и при агрессивных параметрах способен перегрузить conntrack, CPU и соседние сервисы; не объясняет внутренние ожидания БД или задержки СХД. В репозитории не подтверждены точка интеграции, тесты и базовый workload.",
+      "next_test_ru": "Согласовать и провести ограниченный двуххостовый неprod-тест на выделенном тестовом сегменте с пошаговым `--rate`, жёстким таймаутом, парным `iperf3` и независимым сбором `ss`/`nstat`/`sar`, не затрагивая общую инфраструктуру."
+    },
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "`sequential-rca` может использовать структурированный JSON-вывод `fireperf` исключительно как внешний офлайн-артефакт доказательств (без запуска нагрузочного тестирования из контура RCA). В ограниченном стенде уже подтверждено, что модель доказательств корректно принимает архивные сводки с указанием области и происхождения и отклоняет некорректные экстраполяции локальных замеров на маршрутизируемую сеть.",
+      "limitations_ru": "Совместимость подтверждена только на зафиксированном архиве loopback-прогонов и синтетических черновиках; время захвата оставалось неизвестным, а реальная сеть или БД не измерялись. Система RCA не должна сама запускать активный сетевой генератор; для реальных инцидентов одних loopback-артефактов недостаточно (`INSUFFICIENT_EVIDENCE`), а сохранение меток при объединении нескольких разнотипных источников в один отчёт ещё не проверено.",
+      "next_test_ru": "Проверить сохранение области (`scope`) и происхождения (`provenance`) при экспорте нескольких разнотипных измерений (сетевых и иных диагностических артефактов) в единый отчёт `sequential-rca` без запуска сетевой нагрузки из RCA."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "akuz",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

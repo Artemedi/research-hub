@@ -23,6 +23,7 @@
 - [recap-review](../../studies/recap.md), 2026-11-03; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.40118).
 - [fulltext-recap-2026-11-05](../../reviews/recap/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.40118v1).
 - [recap-wiki-pg-context-recovery-20261126](../../reviews/recap/2026-11-26-wiki-pg-context-recovery.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.40118).
+- [recap-20261213-paper2project](../../reviews/recap/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.40118), [arxiv:v1](https://arxiv.org/html/2609.40118v1).
 
 ## Применимость к проектам
 

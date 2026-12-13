@@ -22,6 +22,7 @@
 
 - [concordat-review](../../studies/concordat.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/pdf/2610.37461vv2).
 - [concordat-approval-binding-20261126](../../reviews/concordat/2026-11-26-approval-binding.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [26fd8b1c3a823a4c6be39eedbe370a241623a4cc](https://github.com/miladsikaroudi/concordat/tree/26fd8b1c3a823a4c6be39eedbe370a241623a4cc).
+- [concordat-20261213-paper2project](../../reviews/concordat/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/pdf/2610.37461vv2), [26fd8b1c3a823a4c6be39eedbe370a241623a4cc](https://github.com/miladsikaroudi/concordat/tree/26fd8b1c3a823a4c6be39eedbe370a241623a4cc).
 
 ## Применимость к проектам
 

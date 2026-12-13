@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "study_id": "decision-geometry-harness",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-a2266663a3c74749",
+  "research_snapshot": "ca09659a9853b6bdd7ecd448845222dceaa0e23d45bd06032ccaaa87dff1e18b",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "7eafefc2fef86f47ba8690c7fc173f4738ca748b054e41f336437f006ee6e3e8",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN",
+  "source_revision": "arXiv:2610.37255v2 (HTML SHA-256 5e37b2455cbe94cf1abbf932d28c96e5ee9f9bff18a547c76f1541387a58e4ce; PDF SHA-256 d678315eba5c30fd26966f6a33ea635b2889391b0d8eacc718f085063cea5319)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план: 1) не изменять продакшен-код и не вводить принудительную сортировку схем без доказанной регрессии; 2) зафиксировать набор из >=50 независимых read-only задач (включая явные NONE-сценарии и негативные контроли конфликта контекста); 3) разделить факторы вмешательства на отдельные ветви A/B: (а) порядок списка инструментов, (б) порядок полей properties внутри schema, (в) порядок полей observation/секций промпта при строго эквивалентной семантике; 4) выполнять парные прогоны с чередованием AB/BA в >=3 повторах через изолированный mock-исполнитель без побочных эффектов, фиксируя все попытки, таймауты и невалидные структуры ответа.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон состоит из двух контуров: 1) контрактного верификатора в отдельном процессе, который до запуска модели проверяет неизменность ревизии кода, каноническую семантическую эквивалентность JSON-запросов A и B (набор инструментов, типы, required-поля, описания) и наличие реальных байтовых различий только в порядке; 2) независимого ответного oracle с заранее размеченными эталонными tool_name, аргументами и NONE-метками (никогда не передаваемыми модели), который оценивает только завершённые пары с негативными мутационными тестами на подмену описания или пропуск обязательного аргумента.",
+    "acceptance_criteria_ru": "Регрессионный A/B считается пройденным при 100% сохранении семантической эквивалентности wire-представления (независимая проверка канонических схем, типов и required-полей), отсутствии статистически значимой деградации task success, tool-choice drift и частоты отказов (NONE/refusal) на >=50 независимых задачах в >=3 повторах (AB/BA), отсутствии несанкционированных side effects (0 cross-scope вызовов), а также при измеренных p50/p95 задержках, cache-read и token cost в пределах заданного бюджета. Любой неполный или структурно некорректный ответ провайдера учитывается в знаменателе попыток как INVALID_RESPONSE/TIMEOUT, а не исключается из отчёта.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования decision-geometry-harness (arXiv:2610.37255v2) завершена: все три оценки проектов (hermesagent, agent-config, dsh-runtime) опираются на точные дословные цитаты из материалов исследования и соответствующих PROJECT.md, не содержат устаревших ссылок и соблюдают границу публичного/приватного контекста. Для dsh-runtime подтверждён статус кандидата (ANALYSIS_ONLY, add_backlink=true) на базе верифицированной точки сериализации и детерминированной проверки изоляции порядка, тогда как hermesagent и agent-config корректно отнесены к NEEDS_PROJECT_EVIDENCE. Подтверждённых квитанций Podman-экспериментов нет (experiment_executed=false), поэтому verify_experiment=false для всех проектов."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Агентный контур использует MCP-инструменты, навыки и текстовые описания окружения, поэтому перестановка секций промпта или полей схем потенциально способна менять выбор инструментов. Однако на текущем этапе связь остаётся на уровне совпадения профиля без подтверждённой точки интеграции в коде.",
+      "limitations_ru": "Конфигурация представляет собой окружение живого шлюза с навыками и сценариями, а не самостоятельный пакет с зафиксированным model-facing сериализатором. Точка формирования JSON-схем инструментов и сообщений для модели на актуальном коммите не локализована, baseline-метрики отсутствуют.",
+      "next_test_ru": "Зафиксировать конкретный файл и ревизию формирования model-facing контекста и схем инструментов, затем провести изолированный A/B-тест перестановки разделов и полей на >=50 задачах с проверкой строгого формата tool_use и отказов."
+    },
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Проект задаёт текстовые инструкции, правила безопасности и шаблоны для агентных запусков, что соответствует гипотезе чувствительности к порядку секций промпта. Поверхность инструкций в репозитории зафиксирована, однако её чувствительность к перестановкам пока не измерена.",
+      "limitations_ru": "Репозиторий содержит шаблоны инструкций, хуки и вспомогательные скрипты ревью, но не сериализатор JSON-схем инструментов. Влияние перестановки разделов текстовых инструкций на соблюдение запретов и качество ревью экспериментально не измерялось.",
+      "next_test_ru": "Провести отдельный A/B-тест перестановки разделов инструкций при неизменной схеме инструментов на отложенном наборе негативных сценариев (запреты команд и доступа к файлам) в изолированной среде."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "В основном runtime подтверждена конкретная точка сериализации схем инструментов и сообщений в provider wire, где порядок ключей и инструментов передаётся без принудительной сортировки. Детерминированные проверки подтвердили воспроизводимость изменений на уровне сериализатора, что делает проект прямым кандидатом на регрессионный A/B-контроль без изменения продакшен-логики.",
+      "limitations_ru": "Существующие лабораторные проверки охватили wire-сериализацию (60/60 детерминированных прогонов) и суррогатный ZCode-стенд (без исполнения реальных инструментов и без штатного DeepSeek/OpenAI адаптера DSH). Влияние раздельной перестановки списка инструментов и свойств на реальном контуре DSH, а также задержки и кэширование при многошаговом выполнении не измерены.",
+      "next_test_ru": "Запустить изолированный A/B на реальном адаптере DSH с mock-исполнителем инструментов (>=50 задач, >=3 повтора, чередование AB/BA), раздельно варьируя порядок списка инструментов и порядок свойств схемы при строгом контроле семантической эквивалентности."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

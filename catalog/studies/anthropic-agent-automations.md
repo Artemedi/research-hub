@@ -22,6 +22,7 @@
 
 - [anthropic-agent-automations-review](../../reviews/anthropic-agent-automations/2026-11-04.md), 2026-11-04; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [не установлена](https://claude.dev/blog/building-effective-agent-automations/), [8ef47d719eba5379ff8f38133f5defcc499e856f](https://github.com/anthropics/claude-quickstarts/tree/8ef47d719eba5379ff8f38133f5defcc499e856f/managed-agents/daily-brief).
 - [anthropic-agent-automations-source-bookmarks-20261126](../../reviews/anthropic-agent-automations/2026-11-26-source-bookmarks.md), 2026-11-26; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [8ef47d719eba5379ff8f38133f5defcc499e856f](https://github.com/anthropics/claude-quickstarts/tree/8ef47d719eba5379ff8f38133f5defcc499e856f/managed-agents/daily-brief), [htmlsha256:968c4c5a26cd0056035a998aa2fec6586fe159cc55cb2dbf90cbe885307027ae](https://claude.dev/blog/building-effective-agent-automations/).
+- [anthropic-agent-automations-20261213-paper2project](../../reviews/anthropic-agent-automations/2026-12-13-paper2project.md), 2026-12-13; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [не установлена](https://claude.dev/blog/building-effective-agent-automations/), [8ef47d719eba5379ff8f38133f5defcc499e856f](https://github.com/anthropics/claude-quickstarts/tree/8ef47d719eba5379ff8f38133f5defcc499e856f/managed-agents/daily-brief), [htmlsha256:968c4c5a26cd0056035a998aa2fec6586fe159cc55cb2dbf90cbe885307027ae](https://claude.dev/blog/building-effective-agent-automations/).
 
 ## Применимость к проектам
 

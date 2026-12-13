@@ -23,6 +23,7 @@
 - [vercel-agent-desktop-source-gate](../../reviews/vercel-agent-desktop/2026-11-05-source-boundaries.md), 2026-11-05; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [b43ac4f6e892ef608f8851428613c4009f0e84c7](https://github.com/vercel-labs/agent-desktop/tree/b43ac4f6e892ef608f8851428613c4009f0e84c7).
 - [vercel-agent-desktop-wayland](../../reviews/vercel-agent-desktop/2026-11-05-wayland.md), 2026-11-05; PARTIAL_SOURCE_REVIEW; заменяет: vercel-agent-desktop-source-gate. Версии: [b43ac4f6e892ef608f8851428613c4009f0e84c7](https://github.com/vercel-labs/agent-desktop/tree/b43ac4f6e892ef608f8851428613c4009f0e84c7).
 - [vercel-agent-desktop-toolkit-observation-20261126](../../reviews/vercel-agent-desktop/2026-11-26-toolkit-observation.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [b43ac4f6e892ef608f8851428613c4009f0e84c7](https://github.com/vercel-labs/agent-desktop/tree/b43ac4f6e892ef608f8851428613c4009f0e84c7).
+- [vercel-agent-desktop-20261213-paper2project](../../reviews/vercel-agent-desktop/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [b43ac4f6e892ef608f8851428613c4009f0e84c7](https://github.com/vercel-labs/agent-desktop/tree/b43ac4f6e892ef608f8851428613c4009f0e84c7).
 
 ## Применимость к проектам
 

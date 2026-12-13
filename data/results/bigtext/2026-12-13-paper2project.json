@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "study_id": "bigtext",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-0bffac62b8914450",
+  "research_snapshot": "e5e4ed7a313f2bedbbf505192e1ad3e1e4efb87b6e58ff5345279d54fd50a897",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "1cc28d9ba0e3fefdd76e2aaaa9f66905a0f5c62b71e740bf5902abe1a92f1fe9",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT (GitHub repository metadata only; license file and transitive dependencies unverified)",
+  "source_revision": "afd30a7f8fd2e593bbd074981e46c8034dd0a2d2",
+  "frozen_plan_summary_ru": "Замороженный теоретический план (статус NOT_RUN до появления локального checkout и офлайн-фикстур): 1) Предварительный аудит исходного кода, Cargo-зависимостей и файла лицензии MIT в erkinbek/bigtext на ревизии afd30a7f8fd2e593bbd074981e46c8034dd0a2d2 с проверкой наличия headless/CLI/библиотечного интерфейса и исключением сетевого или записывающего поведения; параллельно — выявление конкретной точки подключения и снятие базовых метрик в akuzlogparser (для Wiki_PG прогон не планируется как неприменимый по слою). 2) Подготовка изолированного контейнера Podman без сети и с жёстким лимитом ОЗУ существенно ниже 50 GB (например, 1–2 GiB) и read-only монтированием синтетических данных. 3) Детерминированная генерация замороженных синтетических журналов объёмом 1 GB, 10 GB и 50 GB с проверкой граничных случаев: многобайтовый UTF-8 на границах страниц и чанков, смешанные окончания строк CRLF/LF, сверхдлинные строки (>100 KB–1 MB), отсутствие финального перевода строки и поисковые маркеры на стыках блоков. 4) Проведение контролируемого сравнения BigText против ripgrep (для поиска) и базового просмотрщика целевого проекта в двух режимах кэша ОС (холодный и прогретый) минимум по 3 повтора на каждую конфигурацию с фиксацией пикового RSS, времени до первого кадра, задержки и пропускной способности поиска, объёма дискового чтения и сверкой с независимым оракулом. 5) Никаких изменений кода целевых проектов до успешного завершения стендовых замеров и отдельного подтверждения этапа реализации.",
+  "independent_reference": {
+    "summary_ru": "Дизайн независимого эталона строится из трёх несвязанных с BigText контуров: 1) Детерминированный генератор-оракул по фиксированному seed создаёт файлы 1/10/50 GB и одновременно формирует компактный эталонный манифест с точным общим числом строк, байтовыми смещениями контрольных окон (начало, середина, конец, сверхдлинные строки), позициями заложенных маркеров на границах блоков 4 KiB / 64 KiB / 1 MiB и криптографическими хэшами контрольных срезов. 2) Потоковый независимый декодер-сверщик (чтение фиксированными чанками без memory mapping и без загрузки всего файла в память, с переносом неполных UTF-8 последовательностей и конца строки между чанками) проверяет точность границ строк, корректность декодирования UTF-8 и обработку CRLF/LF в выдаваемых окнах; для операций поиска эталоном выступает ripgrep в режиме вывода номеров строк и байтовых смещений, сверяемый с манифестом генератора. 3) Внешний ресурсный оракул уровня контейнера (cgroup memory.peak, io.stat и системный профайлер процесса) независимо от самоотчётов программы фиксирует реальное пиковое потребление ОЗУ, дисковый ввод-вывод и wall-clock время, исключая скрытое кэширование в памяти или пропуск данных.",
+    "acceptance_criteria_ru": "Критерии приёмки до любого решения об интеграции: 1) Предусловия: выполнен полный аудит исходников, Cargo-зависимостей и файла лицензии MIT в erkinbek/bigtext на зафиксированной ревизии afd30a7f8fd2e593bbd074981e46c8034dd0a2d2, подтверждён пригодный программный или CLI-интерфейс (без зависимости от интерактивного GUI для пайплайна разбора), а также определена точная точка подключения и снят воспроизводимый baseline в целевом проекте akuzlogparser. 2) Нулевая терпимость к ошибкам корректности: 100% совпадение с независимым оракулом на файлах 1, 10 и 50 GB по номерам строк, байтовым смещениям, контрольным хэшам срезов, декодированию многобайтового UTF-8 на границах страниц, обработке CRLF/LF и сверхдлинных строк без потери данных и аварийных сбоев. 3) Бюджет памяти: при открытии, навигации и поиске на 50 GB в холодном и прогретом режимах пиковый RSS остаётся ограниченным (целевой порог — существенно ниже 512 MiB и без линейного роста от 1 к 50 GB). 4) Производительность: на 3 и более повторах (медиана и разброс) время до первого готового экрана из прогретого кэша ОС подтверждает заявленный порядок десятков миллисекунд либо даёт воспроизводимое кратное ускорение p95 и пропускной способности относительно зафиксированного baseline целевого просмотрщика без проигрыша эталону ripgrep по поиску и дисковому I/O. 5) Изоляция и read-only гарантии: неизменность контрольных сумм входных файлов, отсутствие сетевых вызовов, корректное поведение при границах размера файла и приемлемая стоимость сопровождения связки Python и Rust для Windows portable сборки.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS: local_author_checkout={} — no runnable local checkout of erkinbek/bigtext@afd30a7f8fd2e593bbd074981e46c8034dd0a2d2, full source/license/dependency audit, target checkout, or frozen offline synthetic 1/10/50 GB log fixtures exist on disk for Podman execution (MEASUREMENT_MISSING / NOT_RUN).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета Paper2Project по исследованию bigtext (erkinbek/bigtext@afd30a7f8fd2e593bbd074981e46c8034dd0a2d2) завершена: оба проектных разбора (akuzlogparser и wiki-pg) получили review_decision=\"pass\". Все цитаты из материалов исследования и карточек проектов дословны и поддерживают заявленные оценки релевантности; утечек приватных фрагментов PROJECT.md, секретов и путей <local-path> в публичных полях (public_rationale_ru, limitations_ru, next_test_ru) не выявлено. Изолированный эксперимент в Podman не проводился из-за отсутствия локальных checkout, аудита исходников/лицензии/зависимостей и замороженных синтетических фикстур 1/10/50 GB (experiment_executed=false, experiment_receipts=[], verify_experiment=false для обоих проектов). Итоговые статусы Paper2Project: akuzlogparser — NEEDS_PROJECT_EVIDENCE (add_backlink=false до подтверждения исходников BigText и точки интеграции в akuzlogparser), wiki-pg — NOT_APPLICABLE (add_backlink=false), общий статус исследования — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "akuzlogparser",
+      "p2p_project_id": "akuzlogparser",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Имеется предметная гипотеза применимости к задачам чтения, индексации и поиска по очень крупным локальным файлам журналов в проекте akuzlogparser, где критичны пиковое потребление памяти, скорость отображения первого фрагмента и пропускная способность обработки. Однако переводить проект в подтверждённые кандидаты на интеграцию преждевременно: пока не доказаны ни конкретная точка сопряжения в коде Python-приложения, ни наличие пригодного переиспользуемого интерфейса в Rust-проекте BigText, ни преимущества над текущим контуром на контрольных замерах.",
+      "limitations_ru": "Оценка опирается только на скрининг описания BigText и метаданные портфельного реестра без чтения исходников обеих сторон. Не проверены: фактическое наличие библиотечного или CLI-интерфейса у BigText (кроме интерактивного просмотра), безопасность работы с memory mapping и сверхдлинными строками, реальный файл лицензии MIT и транзитивные Rust-зависимости, совместимость со сборкой под Windows portable на Python, а также применимость к удалённым источникам журналов по сети, где узким местом выступает транспорт, а не локальный кэш ОС. Локальные замеры и воспроизводимые входные наборы отсутствуют.",
+      "next_test_ru": "Провести аудит исходников и зависимостей erkinbek/bigtext на ревизии afd30a7f8fd2e593bbd074981e46c8034dd0a2d2 (подтвердить модель работы с памятью, границы блоков и наличие headless/CLI/API) и выделить точную подсистему чтения или просмотра крупных локальных логов в akuzlogparser с фиксацией текущего baseline. После появления локального checkout и замороженных синтетических логов на 1/10/50 GB выполнить изолированный офлайн-прогон в Podman против ripgrep и текущего просмотрщика с проверкой оракула и минимум тремя повторами."
+    },
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Система Wiki_PG предназначена для индексации знаний по PostgreSQL, гибридного поиска по документальным фрагментам и детерминированной диагностики состояния СУБД через локальный MCP-транспорт поверх небольших структурированных ответов и SQL-выборок. Движок для открытия и мгновенной отрисовки сырых текстовых файлов размером в десятки гигабайт относится к другому архитектурному слою и не решает задач векторного/лексического поиска или опроса состояния базы данных.",
+      "limitations_ru": "Вывод основан на зафиксированных описаниях архитектуры обоих проектов; полный аудит исходников BigText не выполнялся. Решение может быть пересмотрено только в случае, если в контуре DBA-автоматизации появится отдельная задача интерактивного анализа многогигабайтных сырых текстовых журналов СУБД вместо структурированных запросов и индексированной базы знаний.",
+      "next_test_ru": "Отдельный эксперимент для Wiki_PG не планируется; дальнейшую проверку следует сосредоточить на проектах работы с крупными файлами журналов, в первую очередь на аудите границ интеграции для akuzlogparser."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

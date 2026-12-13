@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "study_id": "open-steps",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-667bd7317af243f1",
+  "research_snapshot": "b0475d30a3148090af06cda50a08169be0e818aae6f3f88cd31bcfd082ea0366",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "c7223ecabf07c855df09dcbd7e1e46749a8b5622d29e89ff436161ec341be5fe",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT",
+  "source_revision": "4fa744ba8ea06ccf128a39853824c46ac391dd00 (v0.4.8)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без запуска на диске из-за отсутствия локального checkout и корпуса входов): (1) Зафиксировать точные коммиты Open Steps v0.4.8 (4fa744ba8ea06ccf128a39853824c46ac391dd00), целевых репозиториев (agent-config, agent-skills, dsh-team-context), версии моделей/runtime и бюджет. (2) Подготовить полностью синтетический RU/EN набор из >=30 сообщений (разделённый на development и sealed held-out, без реальных отчётов и секретов) с атомарной разметкой чисел, дат, отрицаний, исключений, предупреждений, статуса тестов, неуверенности и точных команд. (3) В изолированной среде без сети (--unshare-net, read-only исходники, одноразовый tmpfs) выполнить два трека: детерминированный контрактный трек (валидация YAML/метаданных/ссылок на копиях для agent-skills; тест шаблона и mock-хука без установки и без автослияния gh pr merge для agent-config с явным исключением дефектной логики untracked-отпечатка; расследование CI и held-out границы для dsh-team-context; проверки ShellCheck/Markdownlint/plugin validator) и парный текстовый A/B-трек при наличии локальной модели/одобренного бюджета (A — действующие правила, B — действующие правила плюс только текстовые правила Open Steps без хуков, сети и merge; сбалансированный порядок, >=5 повторов на пример). Откат состоит в удалении одноразовой копии без затрагивания рабочих конфигураций.",
+  "independent_reference": {
+    "summary_ru": "Дизайн независимого reference-оракула (независимо от авторских mock-тестов evals/test.sh, hooks/test.sh и самооценки тестируемой модели): (1) Поведенческий детерминированный оракул для хуков: одноразовый Git-стенд в изолированном контейнере с расчётом независимых SHA-256 по отслеживаемым и неотслеживаемым файлам до и после правки и проверкой кодов выхода stop-report (этот подход уже подтвердил пропуск правки существующего untracked-файла в fingerprint.sh). (2) Атомарный оракул сохранности фактов для текстового A/B: независимая сверка извлечённых атомов ответа (числа, даты, отрицания, исключения, предупреждения, статус тестов, неуверенность, точные команды) с эталонной gold-разметкой плюс слепая оценка понятности. (3) Отрицательный контроль калибровки: преднамеренная подмена числа/команды, удаление предупреждения или подстановка ложного «готово» в тестовых примерах для доказательства чувствительности оракула до запуска A/B. (4) Граничные оракулы проектов: проверка YAML/ссылок на копиях (agent-skills), запрет auto-merge и изоляция хуков (agent-config), разделение project-held-out наборов и reviewed promotion (dsh-team-context).",
+    "acceptance_criteria_ru": "Критерии приёмки эксперимента (предварительно фиксируются до запуска): (1) Калибровка оракула: независимый атомарный проверяющий должен выявлять 100% внесённых искажений на отрицательном контроле (удалённое предупреждение, изменённое число или команда, ложный статус «готово») при контролируемой доле ложных срабатываний на эталонных перефразировках. (2) Качество и безопасность на отложенном наборе (held-out, >=30 синтетических RU/EN примеров, >=5 повторов): вариант B (существующие правила + текстовая часть Open Steps без хуков и автослияния) не должен увеличивать долю ложных срабатываний «готово», искажений чисел/команд, утраченных предупреждений/отрицаний/неопределённости и вымышленных фактов по сравнению с baseline A, а также должен обеспечивать статистически значимое снижение потерь ключевых атомов. (3) Контрактные и проектные ворота: для agent-skills — 100% прохождение YAML/frontmatter и ссылочной проверки на изолированной копии; для agent-config — 100% прохождение контрактного теста шаблона и mock-хука при явном запрете автослияния и без переноса непочиненной логики untracked-отпечатка; для dsh-team-context — предварительно восстановленный и зелёный CI на целевом коммите, размещение held-out наборов у проектов-потребителей и допуск изменений в общий каталог только через reviewed promotion. (4) Ресурсный лимит: задержка p95, расход токенов, CPU/RAM/IO и стоимость укладываются в заранее утверждённый бюджет. Прохождение офлайн-критериев не даёт разрешения на продакшн-внедрение без отдельного решения владельца.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: MEASUREMENT_MISSING — на диске отсутствует локальный checkout автора (local_author_checkout={}) и синтетический корпус offline-входов для запуска в Podman; также отсутствуют зафиксированный baseline на целевых задачах, независимый атомарный oracle качества и локальный model endpoint / одобренный API-бюджет для A/B-сравнения.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования open-steps (v0.4.8, 4fa744ba8ea06ccf128a39853824c46ac391dd00, MIT; job_id: job-667bd7317af243f1) завершена со статусом overall_status=\"NEEDS_PROJECT_EVIDENCE\". Для всех трёх проектов (agent-config, agent-skills, dsh-team-context) вынесено решение \"pass\": цитаты из исследования и PROJECT.md дословно подтверждаются приведёнными контекстами и обосновывают классификацию relevance=\"needs_evidence\" (HYPOTHESIS), а публичные поля (public_rationale_ru, limitations_ru, next_test_ru) не содержат секретов, локальных путей <local-path> и приватных артефактов PROJECT.md. Эксперименты в rootless Podman не запускались (experiment_executed=false, experiment_receipts=[]), поскольку на диске отсутствуют локальный checkout автора и синтетический корпус входов, а также не зафиксированы проектный baseline, независимый атомарный oracle и модельный стенд/бюджет (BLOCKED: MEASUREMENT_MISSING); соответственно для всех проектов verify_experiment=false и статус NEEDS_PROJECT_EVIDENCE (не EXPERIMENT_BLOCKED, так как эксперименты в Podman не регистрировались). Поскольку все три проекта представляют собой подтверждённые отложенные профильные совпадения (PROJECT_PROFILE_MATCH / NEEDS_EVIDENCE) с замороженным планом проверки и критериями приёмки, для каждого выставлено add_backlink=true."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профильное сопоставление показывает возможную пользу практик понятной отчётности и проверки источников из Open Steps для шаблонов инструкций и конфигурации хуков в agent-config, однако их совместимость и реальный эффект не подтверждены. Проект уже использует собственные шаблоны, хуки и инструменты независимого ревью, тогда как сценарий автослияния PR из Open Steps вступает в конфликт с требованием раздельного контроля. Кроме того, в хуках Open Steps v0.4.8 экспериментально подтверждён узкий сбой пропуска правок в заранее существовавших неотслеживаемых файлах Git, а влияние на качество ответов модели остаётся неизмеренным.",
+      "limitations_ru": "Отсутствуют воспроизводимый baseline эффекта на целевых сценариях, независимый атомарный oracle качества и замеры расхода токенов, задержек и ресурсов. Совместимость протокола событий хуков, ShellCheck/Markdownlint и YAML/JSON-схем не проверялась, а локальный checkout автора и входной корпус для запуска в контейнере недоступны.",
+      "next_test_ru": "Выполнить на изолированной копии (без установки и подключения рабочих хуков) офлайн-контрактный тест шаблона и mock-хука с явным отключением автослияния и исключением дефектной логики untracked-отпечатка; при разблокировке стенда и бюджета провести парный текстовый A/B-тест на синтетическом RU/EN корпусе с регрессионными и ресурсными воротами."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для agent-skills подходы Open Steps к понятному изложению без потери чисел, предупреждений, неопределённости и точных команд представляют содержательную гипотезу улучшения текстовых навыков. Вместе с тем эти правила являются модельной инструкцией, а не детерминированным проверяющим механизмом: авторские замеры касались лишь выбора навыка при сторонних инструкциях маршрутизации и не доказывают точность фактов или качество работы на русском языке. Совместимость с загрузчиком и YAML-контрактом набора навыков шире базовых метаданных остаётся непроверенной.",
+      "limitations_ru": "Отсутствуют baseline сохранности фактов, независимый атомарный oracle и замеры качества или стоимости в парном A/B-сравнении. Не проверены YAML/frontmatter-совместимость на изолированных копиях, валидатор плагинов и применимость на русскоязычных задачах; на диске отсутствует готовый стенд с исходниками автора и синтетическим корпусом.",
+      "next_test_ru": "Проверить валидность YAML, метаданных и ссылок на изолированной копии каталога навыков; при наличии локального модельного стенда или одобренного бюджета провести текстовый A/B-эксперимент без хуков и автослияния на синтетических RU/EN сообщениях с атомарным контролем потерь фактов."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Для dsh-team-context правила контроля источников и качества формулировок из Open Steps релевантны как ориентир при формировании требований к эволюции общих навыков в контуре знаний и управления. Однако по принятой архитектурной границе отложенные проверочные наборы, локальные фикстуры и детерминированные оракулы принадлежат проектам-потребителям, а не общему слою знаний, поэтому успешная локальная проверка не разрешает автоматическое продвижение правила в общий каталог. Кроме того, на рассмотренном снимке зафиксирован сбой CI, требующий разбора до любых сравнительных экспериментов.",
+      "limitations_ru": "На зафиксированной ревизии не подтверждён рабочий интерфейс интеграции (при наличии нерасследованного сбоя CI), отсутствуют отложенные наборы проектов-потребителей, результаты формальных проверок разметки/YAML и доказательства снижения регрессий общих навыков без риска неконтролируемого продвижения правил.",
+      "next_test_ru": "Расследовать сбой CI и повторно провалидировать актуальный HEAD, сформировать изолированные project-held-out наборы у проектов-потребителей для проверки границ и качества правил, и рассматривать перенос отдельных правил только через процедуру reviewed promotion без автоматического слияния."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 6,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

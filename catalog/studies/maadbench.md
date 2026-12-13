@@ -23,6 +23,7 @@
 - [maadbench-review](../../archive/dsh/knowledge/research/2026-10-05-research-review-decisions.md), 2026-10-05; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.36556).
 - [fulltext-maadbench-2026-11-05](../../reviews/maadbench/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.36556v1).
 - [maadbench-trace-attribution-20261127](../../reviews/maadbench/2026-11-27-trace-attribution.md), 2026-11-27; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.36556v1).
+- [maadbench-20261213-paper2project](../../reviews/maadbench/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.36556), [arxiv:v1](https://arxiv.org/html/2609.36556v1).
 
 ## Применимость к проектам
 

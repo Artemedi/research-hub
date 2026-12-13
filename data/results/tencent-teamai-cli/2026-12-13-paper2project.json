@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "study_id": "tencent-teamai-cli",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-c5ac9f5765b14e12",
+  "research_snapshot": "a68a8047db9912e0250b043e845406b813d73da48209243e6b17519225376b16",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "6e1b0ba04945c37583076edb983a595fa1106e414c3f4f6106a7a86e74e8fcaf",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "MIT",
+  "source_revision": "Tencent/teamai-cli@7ed698998da8e446d8116c79ae58a9d5ff6ca016 (upstream); Artemedi/teamai-cli@5a3c371f692675b6e080a6554af5a3da0752fe5c (fork)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план предусматривает изолированный офлайн-эксперимент в rootless Podman (образ node:22, без сети, только временный каталог и фиктивный HOME без доступа к пользовательским ключам, хукам и токенам). Сравниваются две ветки на 5 детерминированных сидах по 8 этапов каждый (initial, update, delete, restore, invalid_schema, unknown_field, recover, idempotent): базовая линия A (скрипт Git pull + symlink для доставки навыка и удаления при tombstone) и кандидат B (скомпилированный TeamAI CLI на зафиксированном SHA с адаптером Team Context и явным узким профилем инструмента). Запуск в контейнере заблокирован до подготовки офлайн-пакета зависимостей и публикации проверяемого SHA форка.",
+  "independent_reference": {
+    "summary_ru": "В качестве независимого эталона используется внешний скрипт-проверщик на Python, вычисляющий SHA-256 всех материализованных файлов навыков и governance-блоков независимо от отчётов самого CLI, а также сканирующий весь временный HOME до и после каждой операции для фиксации любых записей за пределами разрешённого allowlist. Для проверки чувствительности оракула применяется негативный мутант с намеренно искажённым ожидаемым хешем. Базовая линия A выступает минимальным референсом доставки без валидации схемы, позволяя отделить стоимость самой доставки файлов от стоимости контрактных проверок и мультитуловых записей в B.",
+    "acceptance_criteria_ru": "1. Полнота и целостность доставки: 40/40 этапов (5 сидов × 8 сценариев: initial, update, delete, restore, invalid_schema, unknown_field, recover, idempotent) проходят проверку SHA-256 всех целевых файлов и манифестов без расхождений.\n2. Fail-closed на контракте: при некорректном schemaVersion или неизвестном поле в team-context.yaml обновление блокируется с ненулевым кодом возврата, а предыдущая локальная материализация остаётся побайтово неизменной.\n3. Строгий scope gate (zero unauthorized writes): 0 созданных или изменённых путей за пределами явно разрешённого allowlist для выбранного профиля инструмента (например, только .claude/ и .teamai/ при Claude-only профиле).\n4. Воспроизводимость и публикация пина: публичный воспроизводимый Git SHA форка и офлайн-набор зависимостей без подмены lock-файла; 0 новых конфликтов слияния в целевой ветке.\n5. Бюджет накладных расходов: отсутствие непредусмотренного сетевого трафика при локальном/кэшированном прогоне и приемлемое время выполнения относительно базового Git+symlink при сопоставимом наборе проверок.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED_NO_RUNNABLE_OFFLINE_PODMAN_FIXTURE: local_author_checkout.runnable=false (no pinned offline Podman baseline-vs-candidate fixture or bundled npm dependencies; previous local port e5a0bb5901f4b1c78d7b1e28a2ba43e1cbe86db4 is unpublished and failed the narrow-allowlist scope gate with 35 out-of-scope write paths).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью по исследованию tencent-teamai-cli (BK-002) завершено: все три проектные оценки (agent-skills, dsh-team-context, teamai-cli) подтверждены дословными цитатами из исследования и соответствующих PROJECT.md, граница public/private соблюдена, локальные пути и секреты отсутствуют. Так как воспроизводимый офлайн-стенд Podman с приложенными зависимостями и опубликованным SHA отсутствует и ни один контейнерный прогон не выполнялся (experiment_receipts пуст, experiment_executed=false), verify_experiment=false для всех проектов, а итоговый статус Paper2Project — NEEDS_PROJECT_EVIDENCE. Обратная ссылка (add_backlink=true) рекомендована только для прямого архитектурного кандидата dsh-team-context."
+  },
+  "projects": [
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Проект agent-skills использует простую схему распространения навыков через Git и симлинки. TeamAI CLI потенциально автоматизирует многомашинную доставку и добавляет централизованное управление версиями, но в изолированном A/B-тесте дефолтный мультитуловый охват CLI нарушил узкий allowlist (35 лишних путей), а практическое преимущество над текущим подходом не доказано.",
+      "limitations_ru": "В текущем одномашинном сценарии замена симлинков может быть избыточной (YAGNI); при дефолтной мультитуловой конфигурации CLI записывает файлы и хуки за пределами узкого профиля, а реальный выигрыш на многохостовом развёртывании не измерен.",
+      "next_test_ru": "Провести изолированный 2-хостовый эксперимент с явным opt-in на клиентские пути, проверив local-wins override, откат, отсутствие несанкционированных записей и операционную стоимость по сравнению с Git+symlink."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "dsh-team-context является каноническим поставщиком навыков и правил governance, а форк TeamAI CLI уже содержит специализированный read-only адаптер для чтения этого контракта. Локальный E2E-тест подтвердил валидацию schemaVersion, fail-closed поведение и перезапись governance, однако при минимальном профиле CLI создал 35 путей вне разрешённой области.",
+      "limitations_ru": "Публичный форк отстаёт от upstream на 732 коммита (6 конфликтов при сухом слиянии); протестированный локальный порт не опубликован, а дефолтная запись в профили других инструментов не прошла строгий scope gate.",
+      "next_test_ru": "Зафиксировать строгий allowlist клиентских путей в конфигурации адаптера и повторить 5-сидовый офлайн A/B-тест в изолированном контейнере с проверкой нулевых записей вне разрешённого профиля."
+    },
+    {
+      "project_id": "teamai-cli",
+      "p2p_project_id": "teamai-cli",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Репозиторий teamai-cli представляет собой форк upstream-проекта Tencent с собственным адаптером DSH Team Context. Статический анализ и прогон на локальном порте подтвердили работоспособность адаптера и E2E-контракта, но публичный форк отстаёт от upstream на 732 коммита с 6 конфликтами, а дефолтная мультитуловая запись нарушила узкий allowlist.",
+      "limitations_ru": "Является внешним форком-справочником и объектом сопровождения; сборка и тесты локального порта требовали переписывания 307 URL-адресов зеркала в lock-файле, а точный протестированный SHA не опубликован в репозитории.",
+      "next_test_ru": "После ревью и разрешения 6 конфликтов опубликовать проверяемый коммит форка, собрать офлайн-фикстуру зависимостей для Podman и выполнить полный прогон unit/E2E и scope-gate проверок."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "teamai-cli",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "teamai-cli",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

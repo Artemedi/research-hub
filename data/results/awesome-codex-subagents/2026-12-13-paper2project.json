@@ -1,0 +1,153 @@
+{
+  "schema": 1,
+  "study_id": "awesome-codex-subagents",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-f6fdaf88bab54ba4",
+  "research_snapshot": "8e626c78333b93328402b13980cbd139301bd74b81ae6437e8cfcc694de7fbe1",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "8dd270c7f6687e141d019abb369385c5ad7c412af57b53e1381d048871be44b9",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT (GitHub repository metadata only; LICENSE file and transitive dependencies unaudited)",
+  "source_revision": "VoltAgent/awesome-codex-subagents@9abe3279a0aa4ee518381af800ca1062398f5433",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: 1) Зафиксировать исходный снимок VoltAgent/awesome-codex-subagents на коммите 9abe3279a0aa4ee518381af800ca1062398f5433 и целевые ревизии agent-skills (8170c5fd92de212132bca7374bb050ac635a2c01) и agent-config (489e074ab0daaadb732673c193047172a3744862); массовая установка каталога из 176+ ролей и исполнение непроверенных инструкций запрещены. 2) Провести ручной аудит файла лицензии MIT, текстовых промптов и деклараций инструментов/прав доступа, отобрав не более 2–3 релевантных ролей ревью и проверки безопасности. 3) Подтвердить точные точки подключения и контракты потребителей в целевых проектах и подготовить оффлайн-корпус с заложенными дефектами и чистыми контролями, разделённый на калибровочную и закрытую holdout-выборки, для запуска в изолированном контейнере без сети и без расширения привилегий. 4) Провести контролируемый A/B-сравнительный прогон между текущим контуром ревью (baseline) и кандидатом с 2–3 аудированными ролями при строго равной модели, бюджете токенов/вызовов и числе повторений. 5) Оценить прирост полноты обнаружения, долю ложных срабатываний, расход токенов/времени и соблюдение границ прав доступа без модификации базовых конфигураций до прохождения всех ворот.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle) не должен опираться на самооценку субагентов или однотипный LLM-judge, поскольку смена ролевого промпта на одной модели не обеспечивает подлинной независимости рецензента. Эталонная проверка строится из трёх независимых слоёв: 1) Детерминированный оракул дефектов — заранее размеченный закрытый набор артефактов с воспроизводимыми сбоями тестов, нарушениями контрактов или статических правил, где факт присутствия и точные координаты дефекта фиксируются исполняемыми тестами и известной разметкой до запуска моделей. 2) Независимый структурный и локальный верификатор находок — детерминированный скрипт, проверяющий, что каждое замечание рецензента ссылается на существующий файл, корректный диапазон строк и дословный фрагмент текста в заявленной окрестности, а также отсутствие несанкционированных вызовов инструментов или расширения прав. 3) Равнобюджетный baseline-контроль — прогон неизменного существующего контура ревью проекта при том же лимите токенов и вызовов для отделения эффекта ролевой специализации от эффекта дополнительного расхода токенов.",
+    "acceptance_criteria_ru": "Принятие любого фрагмента внешнего каталога возможно только при выполнении всех критериев: 1) Жёсткий допуск по безопасности и лицензии — 100% ручной аудит выбранных 2–3 конфигураций, подтверждённый текст лицензии MIT без несовместимых зависимостей, 0 скрытых инструкций, сетевых вызовов или расширения прав доступа инструментов. 2) Качество на закрытом holdout — статистически воспроизводимый прирост (или не-деградация при упрощении профиля) полноты выявления заложенных дефектов/нарушений относительно текущего baseline при неувеличении доли ложных срабатываний и 100% детерминированной привязке принятых замечаний к реальным строкам и цитатам. 3) Равный ресурсный бюджет — удержание расхода токенов, латентности (p95) и стоимости ревью в заранее утверждённом лимите при одинаковых параметрах модели. 4) Неизменность обязательных ворот — 100% прохождение существующих контрактных/каталожных проверок и мгновенный откат к замороженному baseline без деградации независимости верификации.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT / OFFLINE_INPUTS_MISSING / PARTIAL_SOURCE_REVIEW / MEASUREMENT_MISSING: No local author checkout of VoltAgent/awesome-codex-subagents@9abe3279a0aa4ee518381af800ca1062398f5433 or offline defect fixtures/model endpoint exist on disk for Podman execution; upstream subagent configs, permissions, and LICENSE file are unaudited, and verified target extension points and LLM baselines in agent-skills and agent-config are missing.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования awesome-codex-subagents (VoltAgent/awesome-codex-subagents@9abe3279a0aa4ee518381af800ca1062398f5433) по целевым проектам agent-skills и agent-config завершено с решением pass по обоим пакетам и итоговым статусом NEEDS_PROJECT_EVIDENCE. По обоим проектам все цитаты из исследования и соответствующих PROJECT.md дословно сверены с citation_context (stale=[]), логически поддерживают relevance=\"needs_evidence\" и claim_class=\"HYPOTHESIS\", а ограничения, замороженный план эксперимента, трёхслойный независимый эталон (детерминированный оракул дефектов + структурный верификатор локальной привязки + равнобюджетный baseline) и критерии приёмки сформулированы корректно и честно. Публичные поля (public_rationale_ru, limitations_ru, next_test_ru) соблюдают границу public/private и свободны от секретов, локальных путей <local-path> и специфических приватных деталей PROJECT.md. Эксперименты в Podman не регистрировались и не проводились (experiment_receipts=[], verify_experiment=false) из-за отсутствия локального checkout внешнего репозитория, отсутствия ручного аудита конфигов/лицензии MIT, неподтверждённых точек интеграции в целевых репозиториях и отсутствия замороженного корпуса дефектов с измеренным LLM baseline. Для обоих проектов рекомендована обратная ссылка (add_backlink=true) как для обоснованных кандидатов P1 (deferred-candidate) до закрытия перечисленных пробелов доказательности."
+  },
+  "projects": [
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Профиль проекта соответствует задаче специализированного код-ревью и независимой проверки качества: репозиторий развивает версионируемый каталог навыков Codex, включая контур глубокого ревью, и уже рассматривает изолированные эксперименты по настройке инструкций ревью. Однако применимость ролевых конфигураций из внешнего каталога пока остаётся гипотезой: исходные файлы субагентов не прошли ручной аудит, точная точка подключения в коде целевого проекта не подтверждена по ревизии, а базовые замеры качества и стоимости отсутствуют.",
+      "limitations_ru": "Во внешнем исследовании просмотрено только описание и начало pinned README без аудита исходных конфигураций субагентов, ограничений инструментов и текста лицензии MIT. Смена ролевого промпта на той же модели не делает рецензента независимым, а массовое подключение более 176 ролей повышает риск раздувания контекста, роста стоимости и инъекции инструкций. Для целевого проекта отсутствует подтверждённый программный контракт интеграции внешних агентных конфигов и не измерен базовый уровень качества на независимом оракуле дефектов.",
+      "next_test_ru": "Провести ручной оффлайн-аудит 2–3 ревью-ролей из зафиксированной ревизии внешнего каталога и файла лицензии, подтвердить точку интеграции и контракт совместимости в целевой ревизии каталога навыков, после чего выполнить изолированный A/B-эксперимент против текущего контура глубокого ревью на замороженном корпусе известных дефектов при равном модельном бюджете и неизменных правах доступа."
+    },
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект объединяет шаблоны конфигураций для агентов, защитные хуки и вспомогательные инструменты внешнего ревью, что делает его профильным кандидатом для проверки применимости специализированных ролей Codex. Вместе с тем текущая оценка остаётся гипотезой: внешние конфигурации ролей не прошли аудит, точная точка интеграции в шаблонах или ревью-инструментах целевого проекта не подтверждена по исходникам, а реальный модельный контур в предыдущих оффлайн-испытаниях ещё не измерялся.",
+      "limitations_ru": "Внешний каталог не прошёл аудит исходных конфигураций и файла лицензии, а прежние оффлайн-проверки целевого проекта охватывали только детерминированную проверку привязки цитат на синтетических наборах без запуска языковой модели и без замера расхода токенов или задержки p95. Перенос внешних ролевых инструкций без аудита создаёт риск ослабления защитных хуков, расширения полномочий инструментов и ложного ощущения независимого ревью при запуске на той же модели.",
+      "next_test_ru": "Выполнить ручной аудит формата и границ разрешений 2–3 кандидатных ролей Codex из зафиксированного коммита, проверить их совместимость с интерфейсом шаблонов и контура внешнего ревью в целевом репозитории, а затем провести контролируемый оффлайн-эксперимент с замером выявления дефектов и нарушений, ложных срабатываний, токенов и задержки при равном модельном бюджете."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 5,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

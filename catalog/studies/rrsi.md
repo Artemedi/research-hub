@@ -24,6 +24,7 @@
 - [rrsi-full-text-2026-11-05](../../reviews/rrsi/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v3](https://arxiv.org/html/2609.24972v3).
 - [rrsi-harness2-selector-ab-2026-11-06](../../reviews/rrsi/2026-11-06-validation-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v3](https://arxiv.org/html/2609.24972v3), [arxiv:v1](https://arxiv.org/html/2610.14224v1), [be50316e1db05914068a973f322770ef08ed7ba1](https://github.com/google-research/rrsi/tree/be50316e1db05914068a973f322770ef08ed7ba1), [6868817518876de8fd170c6a8354daca273b6191](https://github.com/google-research/harness2/tree/6868817518876de8fd170c6a8354daca273b6191).
 - [rrsi-anchored-citations-20261126](../../reviews/rrsi/2026-11-26-anchored-citations.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [be50316e1db05914068a973f322770ef08ed7ba1](https://github.com/google-research/rrsi/tree/be50316e1db05914068a973f322770ef08ed7ba1).
+- [rrsi-20261213-paper2project](../../reviews/rrsi/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v3](https://arxiv.org/html/2609.24972v3), [be50316e1db05914068a973f322770ef08ed7ba1](https://github.com/google-research/rrsi/tree/be50316e1db05914068a973f322770ef08ed7ba1).
 
 ## Применимость к проектам
 

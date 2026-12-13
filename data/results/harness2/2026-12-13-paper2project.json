@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "study_id": "harness2",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-c89974f476894db9",
+  "research_snapshot": "30b7429bdd426807f64750a25a26964bfb4a28ee0c9b2454d9dd19068e25ba11",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "c604666b954311d6e13aa3b0b976ea3ba904aaf5ac5b61b145b508b16087fd0c",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "Apache-2.0",
+  "source_revision": "6868817518876de8fd170c6a8354daca273b6191",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без изменения рабочих проектов): (1) зафиксировать ревизию источника Harness² (68688175) в изолированной среде Python 3.12–3.13; (2) для контура ревью подготовить закрытый набор из 30–50 синтетических и обезличенных реальных отчетов с преднамеренным сдвигом частот дефектов (train/validation/sealed holdout) для проверки точечного исправления локальности цитат против неизменной базовой конфигурации; (3) для контура runtime сформировать замороженный offline-replay корпус из 30–50 реальных траекторий при равном бюджете вызовов и минимум трех повторах на сценарий, исключив сетевые и платные модельные вызовы без отдельного одобрения и запретив автоизменение правил и инструментов в рабочем контуре.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный дизайн строится вне пула выбора Harness², поскольку штатный селектор исключает исходный базовый вариант из пула финалов и при ошибке может принять неверный ответ или зафиксировать резервный вариант. Эталон включает: (1) неизменный базовый вариант (base) в качестве обязательной контрольной линии; (2) внешний детерминированный или экспертно размеченный оракл (проверка содержимого файлов, границ строк и отрицательных контролей), отделенный от LLM-оценщика; (3) явный учет статуса fallback и ошибок провайдера, чтобы сбои выбора не маскировались под успешное прохождение; (4) контроль утечки критериев оценки между выборками обучения, валидации и закрытого holdout.",
+    "acceptance_criteria_ru": "Критерии приемки: (1) для agent-config — устранение разрыва между проверкой локации и поиском цитаты подтверждается отрицательными тестами на дальние строки и многострочные фрагменты без регрессии на существующем наборе тестов и на закрытом holdout; (2) любой селектор или усовершенствованный harness превосходит или не уступает неизменному базовому варианту на независимом оракле при равном бюджете исполнений; (3) отсутствие выбора переобученных конфигураций (memorizer) и корректная фиксация fallback/ошибок без ложного статуса успеха; (4) измерены и уложены в бюджет токены, стоимость, задержка p95, CPU и I/O; (5) воспроизведение в поддерживаемом окружении Python 3.12–3.13 при наличии явного плана отката и ручного утверждения перед любыми изменениями кода.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS: отсутствует локальный author checkout google-research/harness2@68688175 и воспроизводимый offline replay-набор реальных агентных траекторий/задач для запуска в Podman; этапы Propose/Probe/Compose и executor не запускались.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка анализа исследования harness2 (arXiv:2610.14224v1, ревизия 68688175) завершена с решением pass для обоих проектов (agent-config и dsh-runtime). Все цитаты дословно подтверждены предоставленными контекстами, ограничения и пробелы в доказательствах изложены честно, а публичные формулировки не содержат приватных фрагментов PROJECT.md, секретов или локальных путей. Изолированные эксперименты в Podman не запускались из-за отсутствия локального checkout источника и offline-replay наборов, поэтому verify_experiment=false для обоих проектов; итоговые статусы — ANALYSIS_ONLY для agent-config и NEEDS_PROJECT_EVIDENCE для dsh-runtime."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Принципы Harness² применимы в части дисциплины отбора и независимой проверки на закрытом holdout (ADOPT_SELECTION_DISCIPLINE_NOT_AUTO_EVOLUTION), но без автономного самоизменения промптов и хуков. Для проекта целесообразно отдельно и точечно исправить проверку привязки цитаты к указанному диапазону строк после регрессионных тестов, сохраняя внешний контроль качества относительно неизменного базового варианта.",
+      "limitations_ru": "Автономные этапы Propose/Probe/Compose, модельные исполнители и реальные рабочие траектории не запускались; эффект улучшения локальности подтвержден только на синтетических сценариях; расход токенов, задержки p95 и стоимость не измерены.",
+      "next_test_ru": "Подготовить отдельный изолированный патч для связывания проверки цитаты с диапазоном строк и отрицательными тестами, прогнать его на замороженной ревизии и закрытом holdout из 30–50 сценариев с независимым ораклом и сравнением против неизменного базового варианта."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Идея накопления опыта исполнения тематически близка задачам среды выполнения, но прямое добавление механизма Harness² поверх действующего верификатора преждевременно. Без воспроизводимого offline-replay набора реальных траекторий, внешнего оракла, учета стоимости и изоляции самоизменения интеграция несет риск регрессий и непредсказуемых затрат.",
+      "limitations_ru": "Отсутствует кодовая и архитектурная совместимость между Python-прототипом Harness² и TypeScript/Cordis runtime; нет модели стоимости токенов, замеров latency p95/CPU/IO, а песочница runtime не гарантирует изоляцию при самомодификации правил.",
+      "next_test_ru": "Сформировать полностью автономный offline-план на замороженной базовой ревизии с 30–50 обезличенными траекториями, внешним ораклом, минимум тремя повторами, запретом сетевых и платных вызовов без отдельного одобрения и механизмом отката."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

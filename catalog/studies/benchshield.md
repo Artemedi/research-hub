@@ -22,6 +22,7 @@
 
 - [bench-review](../../portfolio/2026-09-03--2026-09-15/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.11028v1).
 - [benchshield-paper2project-report-replay-20261125](../../reviews/benchshield/2026-11-25-paper2project-report-replay.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.11028v1).
+- [benchshield-20261213-paper2project](../../reviews/benchshield/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.11028v1).
 - [BenchShield — целостность reward и provenance](../../reviews/benchshield/2026-11-04.md) — ссылка на материал вне структурированной истории.
 
 ## Применимость к проектам

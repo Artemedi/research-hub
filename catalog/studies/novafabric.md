@@ -22,6 +22,7 @@
 
 - [novafabric-paper-review](../../portfolio/2026-09-03--2026-09-15/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.12582v1).
 - [novafabric-review](../../reviews/novafabric/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [cc1d71b64b4d1b4c9aa6e4a16a804686514fe667](https://github.com/MSKazemi/novafabric/tree/v0.108.0).
+- [novafabric-20261213-paper2project](../../reviews/novafabric/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.12582v1), [cc1d71b64b4d1b4c9aa6e4a16a804686514fe667](https://github.com/MSKazemi/novafabric/tree/v0.108.0).
 
 ## Применимость к проектам
 

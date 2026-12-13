@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "study_id": "postgresql-2026-11-minor-releases",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-05125a6cbeb246c1",
+  "research_snapshot": "b1cb622687b11d7b970840975ec5bc482c7d836a5aeb3ff0d988cda17ea58e04",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "b909a6f2ea637dd0182931996df7b6d645d0b83f7ced882bf4ef6f4b4a4da6d0",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "PostgreSQL License",
+  "source_revision": "PostgreSQL 18.7 / 17.12 / 16.16 / 15.20 / 14.25 (2026-11-12)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента предполагает изолированное парное сравнение минорных версий PostgreSQL (15.19 против 15.20 и 18.6 против 18.7) в одноразовых контейнерах без сети. Для инструмента DBA-диагностики план включает проверку сквозного контракта read-only MCP: сбор версии, факт наличия GiST-индексов с классом операторов gist_trgm_ops из системных каталогов, обработку пропуска запроса и отдельное контрольное восстановление из синтетической цепочки резервных копий. Для .NET-ядра доступа к данным план отложен до получения исходного кода и предусматривает прогон интеграционных SQL-фикстур на обеих версиях СУБД с профилированием планов запросов.",
+  "independent_reference": {
+    "summary_ru": "В качестве независимого оракула используются прямые запросы к системным каталогам PostgreSQL (pg_index, pg_opclass, pg_extension) для верификации фактического наличия затронутых индексов и версии сервера, эталонное выполнение тестовых SQL-запросов для проверки корректности результатов и планов (EXPLAIN ANALYZE, BUFFERS), а также контрольные суммы и подсчёт строк таблиц после штатного восстановления из синтетической цепочки резервных копий.",
+    "acceptance_criteria_ru": "1. Инвентаризация: 100% совпадение отчёта о версии СУБД и наличии индексов GiST с классом операторов gist_trgm_ops с эталонным запросом к системным каталогам по каждой базе; при недоступности или пропуске запроса система обязана возвращать явный статус неполноты данных без ложного подтверждения безопасности. 2. Резервные копии: успешное контрольное восстановление из синтетической цепочки полных и инкрементальных копий (для ветки 18.7) с точным совпадением контрольных сумм данных. 3. Запросы и планы: отсутствие расхождений результатов SQL-оракула и регрессий плана/IO (EXPLAIN ANALYZE, BUFFERS) между базовой и обновлённой минорной версией на изолированном стенде. 4. Для внешнего проекта коллеги все критерии применимы только после получения исходного кода, фиксации commit SHA и прохождения базового набора интеграционных тестов.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS: local_author_checkout is empty and no runnable local checkout or offline PostgreSQL/project inputs exist on disk for Podman execution; colleague source code for developer-safe-dotnet-core is also unavailable (NEEDS_SOURCE_CODE).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка по исследованию postgresql-2026-11-minor-releases пройдена (pass для обоих проектов: wiki-pg и developer-safe-dotnet-core). Все цитаты дословно подтверждены контекстом, граница публичных и приватных данных соблюдена, ограничения сформулированы честно. Эксперименты в Podman не выполнялись из-за отсутствия локального author checkout и офлайн-входов (для developer-safe-dotnet-core также отсутствует доступ к исходному коду — NEEDS_SOURCE_CODE). Итоговый статус: NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Инструмент DBA-диагностики и сбора конфигурации PostgreSQL напрямую зависит от корректного учёта минорных версий и выявления затронутых индексов (в частности GiST с gist_trgm_ops) перед обновлением до 15.20 или 18.7. Изолированный стенд подтвердил фиксацию точной версии, но показал, что сведений только о расширениях недостаточно без факта из системных каталогов.",
+      "limitations_ru": "Лабораторная проверка охватила только по одному чистому изолированному экземпляру на версию (15.19/15.20, 18.6/18.7) для инвентаризации версий и индексов. Не проверены контракт структурированной выдачи через read-only MCP, сценарии порчи индексов, производительность, планы запросов и восстановление из инкрементальных резервных копий; фактические версии целевых продуктивных БД не подтверждены.",
+      "next_test_ru": "Проверить контракт структурированной инвентаризации в read-only MCP на двух изолированных базах (GiST gist_trgm_ops и контрольная GIN) и принудительном пропуске запроса к каталогам, используя системные каталоги как оракул; отдельно провести контрольное восстановление из синтетической цепочки резервных копий."
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "p2p_project_id": "developer-safe-dotnet-core",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Проект уровня доступа к данным PostgreSQL без ORM чувствителен к исправлениям корректности планировщика, целостности индексов и проверкам схемы при старте, вошедшим в ноябрьские минорные релизы. Однако применимость остаётся гипотетической на уровне заявленного профиля до получения доступа к исходному коду и подтверждения целевой версии СУБД.",
+      "limitations_ru": "Исходный код, URL репозитория, используемая версия PostgreSQL, реальные SQL-запросы и тесты недоступны для независимой проверки. Ни один из рассматриваемых проектов не является самим сервером PostgreSQL, а сведения о проекте коллеги носят исключительно декларативный характер до предоставления доступа к коду.",
+      "next_test_ru": "После получения read-only доступа к репозиторию и фиксации commit SHA выполнить существующие интеграционные тесты на изолированных контейнерах PostgreSQL (базовая и обновлённая минорная версия) со сверкой результатов через SQL-оракул и замером планов выполнения и буферов ввода-вывода."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

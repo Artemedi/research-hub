@@ -23,6 +23,7 @@
 - [htn-orchestrate-review](../../portfolio/2026-10-12--2026-10-19/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.22195v1).
 - [htn-orchestrate-paired-audit-followup-20261108](../../reviews/htn-orchestrate/2026-11-08-paired-audit-followup.md), 2026-11-08; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.22195v1).
 - [htn-orchestrate-deferred-expansion-20261126](../../reviews/htn-orchestrate/2026-11-26-deferred-expansion.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.22195v1).
+- [htn-orchestrate-20261213-paper2project](../../reviews/htn-orchestrate/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.22195v1).
 
 ## Применимость к проектам
 

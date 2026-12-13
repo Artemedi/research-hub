@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "study_id": "chartli",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-0b0357753ac14a9d",
+  "research_snapshot": "dccc073ce962dbaf6a223d238d29ec39cccb3834c5c74d4432708f3469658f9f",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "c5b80e350e8faffc2cc8c508f0197a0141cf02b44311810f7b9c81c883cdde7a",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "Apache-2.0 (declared in README and Cargo manifest; no separate LICENSE file in snapshot)",
+  "source_revision": "3b39b97aeb564646437b2b7501b60541994d7575",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без выполнения кода из-за отсутствия локального checkout и оффлайн-входов):\n1. Зафиксировать каноническую схему синтетических входных таблиц (одиночные и многорядные ряды, равномерные и неравномерные временные метки, субмиллисекундные значения, пропуски, NaN, Infinity, научная нотация и управляющие символы).\n2. Внедрить внешний слой предвалидации до передачи данных в парсер/рендерер: явный заголовок, проверка конечности всех чисел, запрет скрытой подстановки нулей при пропусках, санитизация управляющих символов XML 1.0 и приведение единиц измерения к масштабу без округления подписей в ноль.\n3. Провести парное сравнение (A/B) табличного baseline и SVG-вывода на синтетических наборах для сценариев одиночного ряда длительностей и многорядного сравнения агрегатов с фиксацией времени выполнения, CPU и RAM.\n4. При любом нарушении входного контракта (неравномерная шкала, несовместимые единицы, пропуски) обеспечивать детерминированный откат к исходной таблице без генерации искажённого графика.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон состоит из трёх уровней проверки без использования кода Chartli:\n1. Числовой эталон (Python): вычисляет ожидаемые минимальные/максимальные границы, общую линейную шкалу для нескольких рядов, пропорциональные координаты по времени и точные числовые подписи в заданных единицах измерения, а также детектирует NaN, Infinity, пропуски и потерю первой строки.\n2. Структурный XML-эталон: двойной независимый разбор сгенерированного SVG (xmllint и стандартный XML-парсер) для подтверждения well-formedness, отсутствия запрещённых управляющих символов и отсутствия неэкранированных script-элементов.\n3. Геометрический эталон: проверка конечности всех координат SVG-примитивов, совпадения количества точек/линий с входным рядом и соответствия экранных координат расчётным значениям числового эталона.",
+    "acceptance_criteria_ru": "1. Входной контракт: 100% отклонение некорректных значений (NaN, Infinity, пропуски, нечисловые токены, управляющие символы XML 1.0) без скрытой подстановки нулей и потери первой строки.\n2. Числовая и геометрическая корректность: 100% соответствие координат SVG-примитивов и числовых подписей независимому эталону в рамках допустимой погрешности; сохранение единой шкалы при сравнении рядов и пропорциональности временных интервалов.\n3. Системная валидность вывода: 100% well-formedness XML по двум независимым парсерам и отсутствие неэкранированных исполняемых элементов.\n4. Сохранение исходных данных: исходная таблица с точными значениями, единицами измерения и явными пропусками всегда сохраняется и не заменяется графиком при несоблюдении контракта.\n5. Накладные расходы и откат: измерены время выполнения, CPU и RAM; визуализация отключается без потери основной диагностической функциональности.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS (no runnable author checkout or offline inputs on disk for Podman; target projects also lack confirmed numeric export schemas and baseline measurements: MEASUREMENT_MISSING)",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования chartli (job-0b0357753ac14a9d) пройдена: по обоим проектам (akuz-schema-inventory, akuzlogparser) цитаты дословны и подтверждают relevance=needs_evidence (HYPOTHESIS), граница публичного/приватного контента соблюдена, ограничения и отсутствующие доказательства сформулированы честно. Эксперименты в Podman не регистрировались и не запускались (отсутствуют локальный checkout и оффлайн-входы, а также подтверждённые контракты числового экспорта и baseline в целевых проектах), поэтому verify_experiment=false, итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "akuz-schema-inventory",
+      "p2p_project_id": "akuz-schema-inventory",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Условное соответствие по профилю для визуализации численных агрегатов риска из аналитических снимков. Инструмент может выступать только как вспомогательное представление поверх таблиц при строгой валидации входа и общей шкале для нескольких рядов.",
+      "limitations_ru": "Отсутствует подтверждённая схема числового экспорта с единицами измерения; покалонковая нормализация Chartli искажает сравнение нескольких рядов на общей шкале, а пропуски заполняются нулями. При малых величинах подписи округляются до нуля, что недопустимо для точных агрегатов риска.",
+      "next_test_ru": "Зафиксировать синтетический экспорт агрегатов риска со схемой и единицами, проверить независимым числовым эталоном сохранение общей шкалы и обработку пропусков/NaN/разных масштабов, затем сравнить информативность с таблицей без замены SQL-семантики."
+    },
+    {
+      "project_id": "akuzlogparser",
+      "p2p_project_id": "akuzlogparser",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Узкое соответствие по профилю для отображения диагностических длительностей этапов разбора логов. Применимо только для одиночных рядов с равномерными отсчётами и при обязательном сохранении исходной таблицы.",
+      "limitations_ru": "Поддерживается только узкий режим: один ряд, равномерные временные отсчёты и явные единицы измерения. Нерегулярные интервалы времени искажаются на оси X, субмиллисекундные значения в секундах округляются до нуля в подписях, а совместимость с целевой Windows-сборкой не проверена.",
+      "next_test_ru": "Проверить на синтетических рядах длительностей в едином масштабе (например, миллисекунды или микросекунды) строгую отбраковку NaN/пропусков/неравномерного времени с fallback на таблицу, а также оценить совместимость с Windows-окружением и накладные расходы."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuzlogparser",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

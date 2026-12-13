@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "study_id": "socktop",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-364e2f89b7e94c26",
+  "research_snapshot": "11ec39634b9b333befa57e9f55d8cf5eb1ac2f48dbfcf2b356fa25fd74a658a0",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "b449a791a38d92417865492d99462f4f519d3350336c7cd45ede55f642ce540c",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT (GitHub repository metadata; LICENSE file and transitive dependencies not audited)",
+  "source_revision": "f17b60f269da099f1dede0361f4ee13a93cc27e8",
+  "frozen_plan_summary_ru": "1. Предусловие и аудит: зафиксировать ревизию jasonwitty/socktop@f17b60f269da099f1dede0361f4ee13a93cc27e8, проверить файл лицензии MIT, транзитивные зависимости, тесты, а также наличие структурированного неинтерактивного (non-TUI) протокола и реальную проверку токена и TLS в исходном коде. 2. Изолированный стенд: развернуть агент и клиент в сетево-изолированном контейнере/VM (Podman) со связью строго по loopback без открытых внешних портов. 3. Фиксированные профили и прогоны: задать детерминированные сценарии нагрузки (покой, синтетическая нагрузка CPU/памяти/дискового ввода-вывода) и серию управляемых обрывов WebSocket-соединения минимум по 5 повторений на профиль. 4. Измерения: снять RSS, CPU, дисковый I/O и сетевой трафик (network bytes) агента, задержку обновления p95, время и корректность reconnect, поведение при невалидном токене/TLS-сертификате и расхождение с эталоном. 5. Ограничение: без модификации рабочих проектов портфеля и без использования production-данных до завершения проверки.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон истинности (oracle): прямое чтение ядерных псевдофайлов Linux /proc (счётчики CPU, памяти, I/O и сети с явными временными метками) внутри того же изолированного стенда, полностью независимое от кода и кэшей socktop. Независимый baseline: лёгкий детерминированный локальный сбор системных метрик по запросу или фиксированному интервалу без постоянно запущенного внешнего WebSocket-демона (а для контура диагностики БД — штатные локальные/SQL-проверки без дополнительного сетевого агента), запускаемый при идентичной синтетической нагрузке и равной частоте выборки.",
+    "acceptance_criteria_ru": "1. Подтверждённый аудит лицензии MIT в исходниках и транзитивных зависимостей без критических уязвимостей и лицензионных конфликтов. 2. Детерминированный отказ при отсутствии или невалидности токена и TLS-сертификата, отсутствие открытых внешних портов и мутаций состояния хоста. 3. Согласованность метрик с независимым эталоном /proc в пределах шага выборки без потери начальных записей, нулевых подстановок или устаревших данных без явного статуса ошибки. 4. Измеренные на серии из >=5 повторений RSS, CPU, дисковый и сетевой трафик агента и задержка p95 укладываются в приемлемый бюджет относительно контрольного baseline, а переподключение после обрыва WebSocket проходит без утечек ресурсов. 5. Наличие задокументированного машинно-читаемого (не только TUI) контракта вывода; до подтверждения всех пунктов интеграция в контуры портфеля запрещена.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS: no runnable local checkout of jasonwitty/socktop@f17b60f269da099f1dede0361f4ee13a93cc27e8 or frozen offline fixtures/network-isolated Podman harness exist on disk; source coverage is PARTIAL_SOURCE_REVIEW (code, tests, LICENSE, transitive dependencies, and target integration contracts unaudited; MEASUREMENT_MISSING / NOT_RUN).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования socktop (jasonwitty/socktop@f17b60f269da099f1dede0361f4ee13a93cc27e8, job-364e2f89b7e94c26) пройдена по всем трём проектам шорт-листа (review_decision=pass для wiki-pg, akuz-schema-inventory и hermesagent). Все приведённые цитаты дословно совпадают с citation_context и подтверждают выставленные уровни релевантности; пакеты не содержат устаревших зависимостей (stale=[]); публичные формулировки не нарушают границу public/private и не содержат секретов или путей <local-path> Эксперименты в Podman не регистрировались и не запускались (experiment_receipts=[], experiment_executed=false, блокер NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS и PARTIAL_SOURCE_REVIEW), поэтому verify_experiment=false по всем проектам. Итоговый статус: akuz-schema-inventory и hermesagent — NOT_APPLICABLE (add_backlink=false); wiki-pg — NEEDS_PROJECT_EVIDENCE (гипотеза P2 требует аудита исходников socktop, подтверждения headless-протокола, проверки токена/TLS, изолированного прогона с эталоном /proc и подтверждения потребности/контракта на HEAD Wiki_PG; add_backlink=false). Общий статус исследования — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект представляет собой контур диагностики и базы знаний PostgreSQL для задач DBA. В материалах по socktop диагностика баз данных упомянута как предварительная гипотеза применения, а потоковая телеметрия ресурсов ОС потенциально могла бы дополнять диагностику состояния СУБД при разборе деградации хоста. Однако применимость пока не подтверждена: исходный код socktop не проаудирован, не доказано наличие структурированного протокола вне TUI и не подтверждена потребность целевого контура в удалённом WebSocket-агенте.",
+      "limitations_ru": "Охват socktop ограничен выборочным чтением README без аудита исходного кода, тестов, файла лицензии и транзитивных зависимостей; локальный checkout и офлайн-фикстуры отсутствуют. Добавление сетевого WebSocket-агента расширяет поверхность атаки и требует проверки реального принуждения токена и TLS, а диагностическая польза ОС-телеметрии сверх уже доступных проверок СУБД не измерена.",
+      "next_test_ru": "Получить зафиксированную ревизию socktop, проверить лицензию, зависимости и наличие структурированного неинтерактивного формата вывода, затем выполнить изолированный прогон в контейнере против эталона /proc и локального базового мониторинга с замером накладных расходов, задержки p95 и сценариев переподключения."
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "p2p_project_id": "akuz-schema-inventory",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Проект предназначен для автономной read-only инвентаризации структуры MS SQL Server и анализа графа структурных рисков на локальном снимке без изменений на рабочих серверах. Удалённый ОС-монитор с TUI и постоянным WebSocket-агентом не относится к задачам статического анализа схем БД и противоречит минимизации сетевого присутствия и поверхности атаки в строгом read-only контуре.",
+      "limitations_ru": "Прямое несоответствие предметной области и эксплуатационных ограничений: автономный анализ снимков метаданных СУБД не использует потоковую ОС-телеметрию через WebSocket, а исходники и безопасность самого socktop не проаудированы. Возврат к оценке оправдан только при появлении отдельной задачи непрерывного мониторинга серверов БД вне read-only контура анализа схем.",
+      "next_test_ru": "Интеграционный тест с данным проектом не планируется; любая дальнейшая работа по socktop требует прежде всего базового аудита исходников и изолированного измерения накладных расходов вне этого контура."
+    },
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Репозиторий представляет собой пользовательскую конфигурацию живого агентного шлюза (расписания, навыки, настройки и состояние), а не исходный код самостоятельного приложения. Интерактивный TUI-монитор ОС поверх WebSocket не решает задач планирования шлюза, обнаружения инструментов или надёжности сессий и не имеет подтверждённого структурированного формата для автоматизированного использования шлюзом.",
+      "limitations_ru": "Несовпадение роли репозитория (конфигурация живого шлюза, а не кодовая база прикладного продукта) и отсутствие у socktop подтверждённого структурированного неинтерактивного интерфейса для вызова агентом. Установка дополнительного WebSocket-агента на хосте шлюза расширяет поверхность атаки без доказанной пользы.",
+      "next_test_ru": "Отдельный эксперимент с конфигурационным репозиторием шлюза не планируется. Повторное рассмотрение возможно только как внешнего вспомогательного источника метрик, если аудит кода socktop подтвердит безопасный headless read-only интерфейс и возникнет подтверждённая потребность на уровне среды исполнения шлюза."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

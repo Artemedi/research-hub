@@ -22,6 +22,7 @@
 
 - [yahont-ce-review](../../reviews/yahont-ce/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [367b48da9de2d296f905aca4bf0eb384043bf643](https://github.com/pipedude/yahont-ce/tree/367b48da9de2d296f905aca4bf0eb384043bf643).
 - [yahont-wiki-pg-source-identity-20261126](../../reviews/yahont-ce/2026-11-26-wiki-pg-source-identity.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [367b48da9de2d296f905aca4bf0eb384043bf643](https://github.com/pipedude/yahont-ce/tree/367b48da9de2d296f905aca4bf0eb384043bf643).
+- [yahont-ce-20261213-paper2project](../../reviews/yahont-ce/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [367b48da9de2d296f905aca4bf0eb384043bf643](https://github.com/pipedude/yahont-ce/tree/367b48da9de2d296f905aca4bf0eb384043bf643).
 
 ## Применимость к проектам
 

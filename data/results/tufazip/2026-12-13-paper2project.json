@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "tufazip",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-2f5acea55e6e4d51",
+  "research_snapshot": "1b9681d97dbcdb6dff580e6373d889f9acda0fcba00b15694ba938007a322fd2",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "a91682ac5adb4f108aa90d95c2ae9aa74e5629179c40ecebdbf411285cdfa51c",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NOT_APPLICABLE",
+  "source_license": "MIT",
+  "source_revision": "b9d678db3a0f726e117c8cab51927975830395ac",
+  "frozen_plan_summary_ru": "Исполнение заморожено (DEFERRED / NO_FIT / BLOCKED: MEASUREMENT_MISSING): среди текущих проектов нет задачи многодневного холодного архивирования неизменяемых текстов. При появлении целевого корпуса эксперимент должен проводиться в изолированном контейнере на зафиксированной ревизии Tufalabs/tufazip@b9d678db3a0f726e117c8cab51927975830395ac с проверкой SHA-256 начальных весов (weights.bin) и словаря (enwik9.voc), строгим разделением online-only v1 и prior-based v2, без изменений production-проектов. Протокол замороженного A/B-теста: независимый неизменяемый текстовый корпус 1–10 МБ, 3 повторных прогона против базового уровня zstd, обязательный негативный тест с повреждённым битовым потоком и фиксация полного размера (payload + декодер + веса), wall-clock времени сжатия/распаковки, cold retrieval latency, расхода CPU/GPU/RAM/VRAM/IO и плана отката.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный стенд (clean-room reference) проектируется как минимальная детерминированная CPU-реализация ядра метода — обратимая токенизация, онлайн-обновляемый вероятностный предиктор и целочисленный арифметический кодер/декодер — с явным разграничением от TufaZip v2 (163M Transformer и артефакты для 2× B200). Независимый oracle в отдельных процессах кодирования и декодирования (без общей памяти) проверяет равенство длины и 100% совпадение SHA-256 исходного и восстановленного файлов, учитывает суммарный размер доставляемого пакета (сжатый поток + код декодера + словарь + веса), сверяет результат с независимым эталоном zstd на том же замороженном корпусе и гарантирует явный отказ при bit-flip или усечении потока.",
+    "acceptance_criteria_ru": "Жёсткие критерии приёмки (любой пропуск или сбой оставляет статус NO_FIT / BLOCKED: MEASUREMENT_MISSING): (1) Gate 0 — подтверждённая потребность целевого проекта в неизменяемом холодном архивировании текстов, где выигрыш плотности (~0,5% сверх v1 / zstd) важнее многочасовой или многодневной задержки декомпрессии и не требуется произвольный доступ к данным; (2) Gate 1 — 100% побайтное совпадение SHA-256 на 3 повторных прогонах чистого encode → decode на замороженном независимом корпусе 1–10 МБ и 100% отбраковка повреждённых/усечённых потоков на негативных тестах; (3) Gate 2 — итоговый размер комплекта (payload + декодер + словарь + квантованные начальные веса) строго ниже базового уровня zstd при соблюдении бюджета wall-clock времени сжатия/распаковки, cold retrieval latency, RAM/VRAM и GPU/CPU/IO; (4) Gate 3 — воспроизводимый CLI/pipeline для произвольного корпуса в изолированном контейнере без сети, соблюдение условий лицензии MIT/NOTICE и проверенный план отката на стандартное архивирование.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_CHECKOUT_AND_OFFLINE_INPUTS: local_author_checkout is empty and offline enwik9/enwik9-v2.bin inputs for Podman execution do not exist on disk; additionally upstream tufazip enforces 2x NVIDIA B200 GPUs (CUDA 13.0, cuDNN 9.20, Python 3.12.3, PyTorch 2.12.0+cu130) with ~7.3-7.5 day runtime per pass, and all shortlisted portfolio projects are NO_FIT (BLOCKED: MEASUREMENT_MISSING).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования `tufazip` (Tufalabs/tufazip@b9d678db3a0f726e117c8cab51927975830395ac, MIT, job-2f5acea55e6e4d51) подтверждает итоговый статус NOT_APPLICABLE по всем трём оценённым проектам (`dsh-runtime`, `tencentdb-agent-memory`, `wiki-pg`) с решением `pass` по каждому. Все цитаты из исследовательской карточки/обзора и карточек проектов дословно верифицированы по citation_context и адекватно обосновывают неприменимость (~7,31/7,47 суток кодирования/декодирования на 2× NVIDIA B200 для фиксированного артефакта enwik9 без произвольного доступа, селективного извлечения и прямого сокращения LLM token budget). Граница public/private соблюдена во всех публичных текстовых полях (нет секретов, локальных путей `<local-path>` и закрытых сведений `PROJECT.md`), класс утверждений честно ограничен AUTHOR_STATED. Эксперименты в Podman не регистрировались и не выполнялись (`experiment_executed: false`, `experiment_receipts: []`, `verify_experiment: false` везде), замороженный план и clean-room критерии приёмки сформулированы корректно. Обратные ссылки в project-registry (`add_backlink`) не создаются."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Не применимо: агентному runtime требуется низколатентная оркестрация и семантическое сокращение контекста под окно токенов LLM, тогда как TufaZip v2 выполняет сверхмедленное (~7,3–7,5 суток на 2× NVIDIA B200) битово-детерминированное сжатие статического текста enwik9 без потерь. Непрозрачный арифметически кодированный поток невозможно использовать в диалоговом контексте без полной дорогостоящей распаковки, а заявленная плотность байтов не даёт прироста по доле выполненных задач, расходу токенов или задержкам.",
+      "limitations_ru": "Исследование не прошло независимое воспроизведение: код upstream привязан к 2× NVIDIA B200 (CUDA 13.0, cuDNN 9.20, PyTorch 2.12.0+cu130), декодированию фиксированного артефакта enwik9 за ~7,5 суток и не подтверждён как универсальный архиватор произвольных наборов данных. Сжатый поток нельзя подавать в контекстное окно LLM без полной последовательной распаковки, поэтому выигрыш в плотности на 0,56% относительно v1 не улучшает ни token budget, ни латентность продолжения, ни надёжность вызова инструментов.",
+      "next_test_ru": "Тестирование внутри агентного runtime не планируется (статус not_applicable): многодневное битовое сжатие без произвольного доступа несовместимо с бюджетом задержек и токенов агента. Возврат к методу возможен лишь при появлении отдельного контура холодного архивирования неизменяемых текстов — в этом случае первым шагом должен быть изолированный CPU-прототип алгоритма (без притязаний на воспроизведение v2) в A/B-сравнении с zstd на корпусе 1–10 МБ со строгой проверкой SHA-256."
+    },
+    {
+      "project_id": "TencentDB-Agent-Memory",
+      "p2p_project_id": "tencentdb-agent-memory",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Не применимо по двум причинам: во-первых, данный репозиторий является внешним справочным форком, а не собственной целевой платформой внедрения; во-вторых, последовательный байтовый архив с онлайн-переобучением при декодировании не решает задачи агентной памяти — селективного извлечения фактов, произвольного доступа к записям и дешёвой компактизации контекста.",
+      "limitations_ru": "Оценка основана на первоисточнике и статическом разборе репозитория без запуска на GPU; поведение на ином оборудовании, устойчивость к повреждению битового потока и поддержка произвольных корпусов не проверены. Репозиторий памяти является внешним справочным форком и не служит целевой площадкой внедрения, а сама схема TufaZip лишена случайного доступа и механизмов селективного поиска фактов.",
+      "next_test_ru": "Эксперимент в рамках внешнего справочного форка сервиса памяти не планируется (статус not_applicable): проект не является целевой собственной площадкой внедрения, а последовательный битовый поток не поддерживает селективное извлечение памяти. Возврат возможен только при возникновении самостоятельной задачи долгосрочного холодного архивирования текстов — через изолированный стенд A/B против zstd и проверку 100% round-trip по SHA-256."
+    },
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Не применимо: контур базы знаний и DBA-диагностики зависит от быстрого гибридного поиска и детерминированных запросов к состоянию СУБД, тогда как TufaZip v2 нацелен исключительно на максимальную плотность битового архивирования enwik9 ценой многодневного прогона на двух NVIDIA B200. Последовательная нейросетевая архивация не даёт индексируемого поиска, не уменьшает время отклика инструментов диагностики и не сокращает token cost.",
+      "limitations_ru": "Аппаратные требования 2× NVIDIA B200 и время кодирования/декодирования ~7,3–7,5 суток делают метод неприменимым к интерактивной диагностике и поиску по базе знаний. В исходном виде upstream не предоставляет универсального архивационного интерфейса, а байтовое сжатие без потерь не влияет на полноту поиска (Recall@k), согласованность ответов и стоимость токенов при чтении документации или состояния БД.",
+      "next_test_ru": "Проверка внутри контура базы знаний и диагностики СУБД не планируется (статус not_applicable): системе требуется быстрый гибридный поиск и детерминированный read-only доступ, а не многодневная GPU-декомпрессия. Пересмотр возможен лишь при появлении отдельной задачи холодного архивирования статических текстовых дампов — через независимый A/B-тест с zstd по полному размеру архива (включая декодер и веса), времени сжатия/распаковки и SHA-256."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "tencentdb-agent-memory",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

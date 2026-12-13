@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "study_id": "database-agent-observability",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-6a1304ff460d48b2",
+  "research_snapshot": "a557aa196e06990d29008f75f695ca3ddebcf1b5d3fad400a7b59320b685c6a9",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "f08022640948d877897d058539ead4cc24e7343b26e2af05f5314ee5db06c7de",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "arXiv / unspecified (closed raw transcripts)",
+  "source_revision": "arXiv:2611.17304v1 (sha256:54a9e5744bcb6e801e60b0a647c3dee77fb28db40a48a15ed0603d32a8923dda)",
+  "frozen_plan_summary_ru": "Замороженный план теоретического эксперимента (без доступа к production и без запуска невоспроизводимого кода авторов):\n1. Контур и изоляция: полностью offline replay в изолированной среде (4 CPU / 4 GiB RAM), без подключения к живым БД и без выдачи SQL-прав агенту.\n2. Данные: 12 синтетических историй инцидентов конкурентного доступа (блокировки, взаимные блокировки, устаревшие и отсутствующие свидетельства) с привязкой к capture clock, host, port и database.\n3. Сравнение A/B при фиксированной модели гипотез:\n   - Группа A (baseline): только усечённые диагностические снимки (имитация observability gap).\n   - Группа B (treatment): те же снимки плюс заранее записанный lock/deadlock flight record с метаданными времени и области действия.\n4. Контролируемые искажения: имитация задержки чтения (stale snapshots), пропуска записей и расхождения часов.\n5. Измеряемые показатели: доля ложных причинных выводов (false causal claims), точность определения первопричины (correct root attribution), корректность флагов отсутствующих данных и abstention (INSUFFICIENT_EVIDENCE), p95 времени выполнения и стоимость (token/cost) на кейс.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (reference oracle) строится отдельно от исследуемых агентов и включает:\n1. Независимый DBA oracle: заранее размеченная эталонная таблица истинных первопричин для каждого синтетического инцидента и перечень ситуаций, где единственно допустимым выводом является отказ (abstention / INSUFFICIENT_EVIDENCE) из-за неполноты трасс.\n2. Детерминированный эталон сверки: независимый расчёт дельты/скорости счётчиков и строгий валидатор сопоставления записей событий по границам временного интервала (включая правую границу), хосту, порту и базе данных без опоры на выводы LLM.\n3. Разделение ролей: эталонный oracle не участвует в генерации гипотез и используется только для слепой оценки выходов групп A и B.",
+    "acceptance_criteria_ru": "1) Снижение доли ложных причинных выводов (false causal claims) и рост корректной атрибуции первопричины (correct root attribution) в группе B (snapshot + записанный lock/deadlock flight record с timestamp/scope) относительно группы A (усечённые снимки) при сохранении или улучшении корректности отказа (abstention / INSUFFICIENT_EVIDENCE) на неполных данных.\n2) 100% точность флагов отсутствующих свидетельств (missing evidence flags) при имитации устаревших (stale) или отсутствующих результатов, а также строгое совпадение корреляции по capture clock, host, port и database.\n3) Воспроизводимость в изолированном offline-контуре (4 CPU / 4 GiB RAM, без доступа к production БД и без передачи SQL-полномочий модели), фиксация p95 latency и стоимости (token/cost) на кейс.\n4) Запрет на статистические обобщения по малой синтетической выборке (12 кейсов) и обязательный раздельный аудит изменений перед любым переносом в рабочий контур.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_RUNNABLE_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS: closed raw transcripts and empty local_author_checkout prevent Podman reproduction",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования database-agent-observability (arXiv:2611.17304v1) завершена: оба проекта (wiki-pg и sequential-rca) получили решение pass со статусом NEEDS_PROJECT_EVIDENCE. Все цитаты дословно подтверждены контекстом, границы публичности соблюдены, необоснованных причинных утверждений нет. Изолированные Podman-эксперименты не запускались (исходные транскрипты авторов закрыты, локальный checkout и входные данные отсутствуют), поэтому verify_experiment=false для обоих проектов."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект соответствует профилю исследования на уровне детерминированных диагностических снимков и MCP-инструментов для PostgreSQL. Уже проведённая синтетическая проверка показала, что штатный расчёт динамики счётчиков согласуется с отдельной сверкой записей событий по времени, хосту, порту и базе данных. Однако влияние предзаписанных lock/deadlock-трасс на качество причинного диагноза модели и снижение ложных выводов пока не измерено.",
+      "limitations_ru": "Закрытые исходные транскрипты исследования; синтетический стенд проверял только согласованность счётчиков и записей событий по интервалу и области, но не оценивал качество диагноза LLM, полноту журналов, несколько записей в одном интервале или расхождение часов. В рабочем контуре сохраняется строгий запрет на прямой доступ модели к production и на изменение runtime без отдельного одобрения DBA.",
+      "next_test_ru": "На разрешённом офлайн-корпусе PostgreSQL проверить сопоставление нескольких записей событий на один интервал с учётом расхождения часов (clock skew) и независимой разметки первопричин, затем выполнить минимальный A/B-тест диагностики (усечённые снимки против снимков с предзаписанным flight record)."
+    },
+    {
+      "project_id": "sequential-rca",
+      "p2p_project_id": "sequential-rca",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Архитектура offline-инструмента для последовательного анализа инцидентов напрямую соответствует выводам статьи о необходимости аудируемого forensics-контура и корректного отказа (INSUFFICIENT_EVIDENCE) при неполных наблюдениях. При этом количественное влияние добавления предзаписанных lock/deadlock-трасс на снижение ложных причинных атрибуций ещё не проверено в контролируемом A/B-эксперименте.",
+      "limitations_ru": "Исследование представляет собой качественную ретроспективу одной команды без рандомизации и с закрытыми исходными транскриптами; валидность цитирования в offline RCA не доказывает причинность сама по себе. Базовый benchmark и независимый DBA oracle для оценки эффекта расширенного flight-record контекста в проекте пока не зафиксированы.",
+      "next_test_ru": "Провести контролируемый offline A/B-эксперимент на 12 синтетических историях блокировок и отсутствующих свидетельств с единой моделью гипотез, сравнивая усечённые снимки (A) и снимки с предзаписанным lock/deadlock flight record (B) по независимому DBA oracle."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "sequential-rca",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

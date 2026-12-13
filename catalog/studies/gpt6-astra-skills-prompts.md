@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [bk009-gpt6-astra-live-ab-20261106](../../reviews/gpt6-astra-skills-prompts/2026-11-06-live-astra-ab.md), 2026-11-06; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2026-09-11 official article; Markdown SHA-256 a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
+- [gpt6-astra-skills-prompts-20261213-paper2project](../../reviews/gpt6-astra-skills-prompts/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2026-09-11 official article; Markdown SHA-256 a1deee4c0b3ca16a20385c27f0692e22d5150fdec81710c04742dd5da29f0468](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra).
 
 ## Применимость к проектам
 

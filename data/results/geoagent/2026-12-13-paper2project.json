@@ -1,0 +1,146 @@
+{
+  "schema": 1,
+  "study_id": "geoagent",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-c2b90eabdaf9447d",
+  "research_snapshot": "b423a4577258066e00c3d7548a15fb78981ba16235760636c4f49cf575a343d5",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "ca6464ff7ea0f649b5c6a71f4506de794144807d600774ee281272dde4be1d22",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (arXiv:2610.31096v2 PDF inspected; no local author checkout or license file present)",
+  "source_revision": "arXiv:2610.31096v2 (PDF SHA-256: f40b351366e3edea41252e1808ee75d823d170b0816f7767ca2c3f300df0aa94)",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента: 30–50 изолированных пошаговых задач в трёх режимах (только промпт, только JSON-схема, контракт именованных артефактов с проверкой входов/выходов). Измеряются фактическая целостность входов и контрольная сумма итогового артефакта независимым оракулом, ложные завершения, ошибочные переходы между шагами, расход токенов, задержка и стоимость; для многоэтапных сценариев добавляется проверка явного назначения роли артефакта.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный дизайн: локальный детерминированный валидатор-оракул, проверяющий существование, криптографический хеш, привязку цитат/строк и соответствие роли каждого входного и выходного артефакта без вызова внешних моделей, в паре со специально сформированной контрольной группой структурных ошибок и семантически неподходящих валидных файлов.",
+    "acceptance_criteria_ru": "1) Детерминированный oracle подтверждает 100% отклонение структурных и ссылочных ошибок (неизвестный идентификатор, чужой хеш, несоответствие версии/строки) при 0% ложных отказов на корректных артефактах; 2) для передачи данных между этапами подтверждена проверка явной роли артефакта на паре одинаково оформленных файлов с разными ролями; 3) зафиксированы токенные и временные накладные расходы контрактного режима против prompt-only и schema-only бейзлайнов без деградации воспроизводимости.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS (Podman runnable author checkout and offline dataset/oracle inputs are absent on disk)",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования geoagent (job-c2b90eabdaf9447d) пройдена по всем трём проектам. Все цитаты дословно совпадают с контекстами, ограничения и классы утверждений указаны честно, приватные данные и локальные пути не раскрыты в публичных полях. Эксперименты в Podman не регистрировались и не выполнялись из-за отсутствия локального checkout авторов и оффлайн-входов (verify_experiment=false). Статусы: dsh-paper2agent — candidate / ANALYSIS_ONLY (с backlink), akuz-schema-inventory и developer-safe-dotnet-core — needs_evidence / NEEDS_PROJECT_EVIDENCE (без backlink)."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Механизм именованных артефактов и детерминированной валидации входов/выходов из GeoAgent напрямую соответствует многоэтапному исследовательскому конвейеру с воспроизводимыми научными свидетельствами. Для этого проекта уже подтверждена базовая техническая привязка цитат к имени и хешу вложения на синтетических кейсах, но межэтапная проверка ролей артефактов требует доработки.",
+      "limitations_ru": "Синтетическая проверка привязки вложений уже подтвердила отсев структурных ошибок, но не запускала модели, авторский код GeoAgent или многоэтапную передачу артефактов. Роль вложения в конвейере по-прежнему требует отдельной смысловой проверки, а стоимость и задержка не измерялись.",
+      "next_test_ru": "Провести контрольный тест явного назначения роли артефакта в плане при передаче данных между этапами на двух одинаково оформленных файлах с разными ролями, зафиксировав задержку и расход токенов."
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "p2p_project_id": "akuz-schema-inventory",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Контрактная модель именованных входов и выходов потенциально применима к конвейеру read-only инвентаризации схем БД, где критична целостность снимков метаданных и детерминированная проверка ссылок при вызовах аналитических инструментов. Однако переносимость метода на SQL-аналитику не доказана.",
+      "limitations_ru": "В исследовании отсутствует статистика переноса контрактного подхода на задачи анализа SQL и графов зависимостей. Для самого проекта не зафиксирован базовый уровень метрик на актуальном состоянии кода, а интерфейс read-only MCP-адаптера требует подтверждения перед интеграцией.",
+      "next_test_ru": "Зафиксировать бейзлайн на фикстурах снимков схемы и провести оффлайн-сравнение 30–50 типовых задач чтения метаданных в режимах без контракта, со схемой и с проверкой именованных идентификаторов артефактов."
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "p2p_project_id": "developer-safe-dotnet-core",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Идея контрактно-ограниченных взаимодействий и строгой типизации входов/выходов тематически близка к концепции API, устойчивых к неверному использованию, и проектируемому агентному аудиту. При этом подтвердить применимость без доступа к исходникам невозможно.",
+      "limitations_ru": "Исходный код, актуальный коммит, сборочный контур и тесты внешнего проекта недоступны для независимой проверки. Любые выводы о применимости основаны исключительно на авторском описании и не могут указывать на конкретные модули или интерфейсы.",
+      "next_test_ru": "Получить read-only доступ к исходному репозиторию с зафиксированным коммитом, проверить фактическую архитектуру типизированных контрактов и только затем определить минимальный A/B-тест на реальных сценариях."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

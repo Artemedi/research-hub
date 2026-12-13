@@ -1,0 +1,2288 @@
+{
+  "schema": 1,
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "total_processed": 111,
+  "status_counts": {
+    "ANALYSIS_ONLY": 33,
+    "ANALYSIS_REVIEW_REQUIRED": 1,
+    "BENEFIT_CRITERIA_MET": 1,
+    "NEEDS_PROJECT_EVIDENCE": 69,
+    "NOT_APPLICABLE": 7
+  },
+  "studies": [
+    {
+      "study_id": "9ns",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/9ns/2026-12-13-paper2project.md",
+      "result_path": "data/results/9ns/2026-12-13-paper2project.json",
+      "job_id": "job-439f165e4bad4c94",
+      "experiment_ran": false,
+      "target_projects": [
+        "free-router",
+        "agent-config"
+      ],
+      "project_decisions": {
+        "free-router": "NOT_APPLICABLE",
+        "agent-config": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "adaptive-prompt-injection-swarms",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/adaptive-prompt-injection-swarms/2026-12-13-paper2project.md",
+      "result_path": "data/results/adaptive-prompt-injection-swarms/2026-12-13-paper2project.json",
+      "job_id": "job-5a1d67194d884139",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "Harness",
+        "agent-skills"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "ANALYSIS_ONLY",
+        "Harness": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "agent-error-dataset",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/agent-error-dataset/2026-12-13-paper2project.md",
+      "result_path": "data/results/agent-error-dataset/2026-12-13-paper2project.json",
+      "job_id": "job-56ebeafe77c643d0",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-paper2agent",
+        "akuz-issue"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "akuz-issue": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "dsh-paper2agent",
+        "akuz-issue"
+      ]
+    },
+    {
+      "study_id": "agent-mosaic",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/agent-mosaic/2026-12-13-paper2project.md",
+      "result_path": "data/results/agent-mosaic/2026-12-13-paper2project.json",
+      "job_id": "job-1d760d9a997e41b8",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "TrinMedicalBot",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "TrinMedicalBot": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "TrinMedicalBot",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "agent-risk",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/agent-risk/2026-12-13-paper2project.md",
+      "result_path": "data/results/agent-risk/2026-12-13-paper2project.json",
+      "job_id": "job-21507e43c7234050",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "dsh-runtime",
+        "HermesAgent"
+      ],
+      "project_decisions": {
+        "agent-config": "ANALYSIS_ONLY",
+        "dsh-runtime": "ANALYSIS_ONLY",
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "dsh-runtime",
+        "HermesAgent"
+      ]
+    },
+    {
+      "study_id": "agent-transfer-protocol",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/agent-transfer-protocol/2026-12-13-paper2project.md",
+      "result_path": "data/results/agent-transfer-protocol/2026-12-13-paper2project.json",
+      "job_id": "job-90cbf7e8bc444aa6",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "hermes-akuz-agents"
+      ]
+    },
+    {
+      "study_id": "agentic-self-awareness",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/agentic-self-awareness/2026-12-13-paper2project.md",
+      "result_path": "data/results/agentic-self-awareness/2026-12-13-paper2project.json",
+      "job_id": "job-d83e8c27a59941ea",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "hermes-akuz-agents",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "alphaxiv-openresearch",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/alphaxiv-openresearch/2026-12-13-paper2project.md",
+      "result_path": "data/results/alphaxiv-openresearch/2026-12-13-paper2project.json",
+      "job_id": "job-3e15ce2502184f14",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent"
+      ]
+    },
+    {
+      "study_id": "anthropic-agent-automations",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/anthropic-agent-automations/2026-12-13-paper2project.md",
+      "result_path": "data/results/anthropic-agent-automations/2026-12-13-paper2project.json",
+      "job_id": "job-1337388ac30d4351",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "TelegramBot",
+        "wiki-tasks"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "TelegramBot": "NEEDS_PROJECT_EVIDENCE",
+        "wiki-tasks": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "TelegramBot",
+        "wiki-tasks"
+      ]
+    },
+    {
+      "study_id": "anthropic-unhobbling",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/anthropic-unhobbling/2026-12-13-paper2project.md",
+      "result_path": "data/results/anthropic-unhobbling/2026-12-13-paper2project.json",
+      "job_id": "job-8eeef43b85574d27",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "auto-ontology",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/auto-ontology/2026-12-13-paper2project.md",
+      "result_path": "data/results/auto-ontology/2026-12-13-paper2project.json",
+      "job_id": "job-3f1a2d71f1bb4742",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "akuz-schema-inventory",
+        "akuz-optimizer-twin"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "akuz-schema-inventory": "NEEDS_PROJECT_EVIDENCE",
+        "akuz-optimizer-twin": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "akuz-schema-inventory"
+      ]
+    },
+    {
+      "study_id": "avalanchebench",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/avalanchebench/2026-12-13-paper2project.md",
+      "result_path": "data/results/avalanchebench/2026-12-13-paper2project.json",
+      "job_id": "job-aec5b3e16ebf4354",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "sequential-rca",
+        "AKUZ"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE",
+        "AKUZ": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "awesome-codex-subagents",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/awesome-codex-subagents/2026-12-13-paper2project.md",
+      "result_path": "data/results/awesome-codex-subagents/2026-12-13-paper2project.json",
+      "job_id": "job-f6fdaf88bab54ba4",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "agent-config"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-skills",
+        "agent-config"
+      ]
+    },
+    {
+      "study_id": "behavior-beyond-text",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/behavior-beyond-text/2026-12-13-paper2project.md",
+      "result_path": "data/results/behavior-beyond-text/2026-12-13-paper2project.json",
+      "job_id": "job-520be021df0740d8",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "benchshield",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/benchshield/2026-12-13-paper2project.md",
+      "result_path": "data/results/benchshield/2026-12-13-paper2project.json",
+      "job_id": "job-d93fbf1a703c4680",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "bigtext",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/bigtext/2026-12-13-paper2project.md",
+      "result_path": "data/results/bigtext/2026-12-13-paper2project.json",
+      "job_id": "job-0bffac62b8914450",
+      "experiment_ran": false,
+      "target_projects": [
+        "akuzlogparser",
+        "Wiki_PG"
+      ],
+      "project_decisions": {
+        "akuzlogparser": "NEEDS_PROJECT_EVIDENCE",
+        "Wiki_PG": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "bird-rl",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/bird-rl/2026-12-13-paper2project.md",
+      "result_path": "data/results/bird-rl/2026-12-13-paper2project.json",
+      "job_id": "job-565d50cb410e4f69",
+      "experiment_ran": false,
+      "target_projects": [
+        "akuz-schema-inventory",
+        "dsh-runtime",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "akuz-schema-inventory": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "akuz-schema-inventory",
+        "dsh-runtime",
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "cera-moa",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/cera-moa/2026-12-13-paper2project.md",
+      "result_path": "data/results/cera-moa/2026-12-13-paper2project.json",
+      "job_id": "job-2b741c2f4bd34fd5",
+      "experiment_ran": false,
+      "target_projects": [
+        "developer-safe-dotnet-core"
+      ],
+      "project_decisions": {
+        "developer-safe-dotnet-core": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "chartli",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/chartli/2026-12-13-paper2project.md",
+      "result_path": "data/results/chartli/2026-12-13-paper2project.json",
+      "job_id": "job-0b0357753ac14a9d",
+      "experiment_ran": false,
+      "target_projects": [
+        "akuz-schema-inventory",
+        "akuzlogparser"
+      ],
+      "project_decisions": {
+        "akuz-schema-inventory": "NEEDS_PROJECT_EVIDENCE",
+        "akuzlogparser": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "akuz-schema-inventory",
+        "akuzlogparser"
+      ]
+    },
+    {
+      "study_id": "claude-swarm",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/claude-swarm/2026-12-13-paper2project.md",
+      "result_path": "data/results/claude-swarm/2026-12-13-paper2project.json",
+      "job_id": "job-7b45e315208b477b",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-claude-primary-agent",
+        "dsh-runtime",
+        "wiki-tasks"
+      ],
+      "project_decisions": {
+        "dsh-claude-primary-agent": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "wiki-tasks": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-claude-primary-agent",
+        "dsh-runtime",
+        "wiki-tasks"
+      ]
+    },
+    {
+      "study_id": "concordat",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/concordat/2026-12-13-paper2project.md",
+      "result_path": "data/results/concordat/2026-12-13-paper2project.json",
+      "job_id": "job-d5693d1aae234e10",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "developer-safe-dotnet-core",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "developer-safe-dotnet-core",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "covert-assistance",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/covert-assistance/2026-12-13-paper2project.md",
+      "result_path": "data/results/covert-assistance/2026-12-13-paper2project.json",
+      "job_id": "job-8a56652e869a4f76",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "agent-config",
+        "hermes-akuz-agents"
+      ]
+    },
+    {
+      "study_id": "cursor-token-efficiency",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/cursor-token-efficiency/2026-12-13-paper2project.md",
+      "result_path": "data/results/cursor-token-efficiency/2026-12-13-paper2project.json",
+      "job_id": "job-03027dba766b45ee",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "ANALYSIS_ONLY",
+        "dsh-runtime": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "cve-2026-82533-technical-disclosure",
+      "status": "ANALYSIS_REVIEW_REQUIRED",
+      "report_path": "reviews/cve-2026-82533-technical-disclosure/2026-12-13-paper2project.md",
+      "result_path": "data/results/cve-2026-82533-technical-disclosure/2026-12-13-paper2project.json",
+      "job_id": "job-902d6ec1465f4d38",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_REVIEW_REQUIRED"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "daedalus",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/daedalus/2026-12-13-paper2project.md",
+      "result_path": "data/results/daedalus/2026-12-13-paper2project.json",
+      "job_id": "job-e08accb5b38b4c97",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-skills",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "database-agent-observability",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/database-agent-observability/2026-12-13-paper2project.md",
+      "result_path": "data/results/database-agent-observability/2026-12-13-paper2project.json",
+      "job_id": "job-6a1304ff460d48b2",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "decision-geometry-harness",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/decision-geometry-harness/2026-12-13-paper2project.md",
+      "result_path": "data/results/decision-geometry-harness/2026-12-13-paper2project.json",
+      "job_id": "job-a2266663a3c74749",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "depthline",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/depthline/2026-12-13-paper2project.md",
+      "result_path": "data/results/depthline/2026-12-13-paper2project.json",
+      "job_id": "job-5118fd8ebee84238",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "Harness"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NOT_APPLICABLE",
+        "Harness": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "drag",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/drag/2026-12-13-paper2project.md",
+      "result_path": "data/results/drag/2026-12-13-paper2project.json",
+      "job_id": "job-876f3b3c77f543aa",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-team-context",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "dsh-team-context",
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "drift-inspector",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/drift-inspector/2026-12-13-paper2project.md",
+      "result_path": "data/results/drift-inspector/2026-12-13-paper2project.json",
+      "job_id": "job-60e4521490014047",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "Wiki_PG"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "dsh-creator-mode",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/dsh-creator-mode/2026-12-13-paper2project.md",
+      "result_path": "data/results/dsh-creator-mode/2026-12-13-paper2project.json",
+      "job_id": "job-c4b5b87eb3064a1f",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "dsh-superagent-prototype",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/dsh-superagent-prototype/2026-12-13-paper2project.md",
+      "result_path": "data/results/dsh-superagent-prototype/2026-12-13-paper2project.json",
+      "job_id": "job-9c04d950e5af4c32",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-paper2agent",
+        "dsh-claude-primary-agent"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-claude-primary-agent": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "dsh-paper2agent",
+        "dsh-claude-primary-agent"
+      ]
+    },
+    {
+      "study_id": "exactly-once-limbo",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/exactly-once-limbo/2026-12-13-paper2project.md",
+      "result_path": "data/results/exactly-once-limbo/2026-12-13-paper2project.json",
+      "job_id": "job-ea4e7edc7339412c",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "TelegramBot"
+      ],
+      "project_decisions": {
+        "HermesAgent": "ANALYSIS_ONLY",
+        "TelegramBot": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "TelegramBot"
+      ]
+    },
+    {
+      "study_id": "experienceindex",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/experienceindex/2026-12-13-paper2project.md",
+      "result_path": "data/results/experienceindex/2026-12-13-paper2project.json",
+      "job_id": "job-610fcaf31e5c476b",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-team-context",
+        "paper2agent-index"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "dsh-team-context": "ANALYSIS_ONLY",
+        "paper2agent-index": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "freehand",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/freehand/2026-12-13-paper2project.md",
+      "result_path": "data/results/freehand/2026-12-13-paper2project.json",
+      "job_id": "job-03edc4abfaac4ba1",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "geoagent",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/geoagent/2026-12-13-paper2project.md",
+      "result_path": "data/results/geoagent/2026-12-13-paper2project.json",
+      "job_id": "job-c2b90eabdaf9447d",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "akuz-schema-inventory",
+        "developer-safe-dotnet-core"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "ANALYSIS_ONLY",
+        "akuz-schema-inventory": "NEEDS_PROJECT_EVIDENCE",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent"
+      ]
+    },
+    {
+      "study_id": "github-actions-log-secret-scanning",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/github-actions-log-secret-scanning/2026-12-13-paper2project.md",
+      "result_path": "data/results/github-actions-log-secret-scanning/2026-12-13-paper2project.json",
+      "job_id": "job-9f3d19dc4d8b4497",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "dsh-paper2agent",
+        "TelegramBot"
+      ],
+      "project_decisions": {
+        "agent-config": "NOT_APPLICABLE",
+        "dsh-paper2agent": "NOT_APPLICABLE",
+        "TelegramBot": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "TelegramBot"
+      ]
+    },
+    {
+      "study_id": "goal-aware-dynamic-collaboration",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/goal-aware-dynamic-collaboration/2026-12-13-paper2project.md",
+      "result_path": "data/results/goal-aware-dynamic-collaboration/2026-12-13-paper2project.json",
+      "job_id": "job-f33dab1428864591",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-skills",
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ]
+    },
+    {
+      "study_id": "google-antigravity",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/google-antigravity/2026-12-13-paper2project.md",
+      "result_path": "data/results/google-antigravity/2026-12-13-paper2project.json",
+      "job_id": "job-45c8c560dcf54b02",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "google-skills",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/google-skills/2026-12-13-paper2project.md",
+      "result_path": "data/results/google-skills/2026-12-13-paper2project.json",
+      "job_id": "job-62ace9a5ad064901",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "akuz-issue"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "akuz-issue": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-skills",
+        "akuz-issue"
+      ]
+    },
+    {
+      "study_id": "gpt6-astra-skills-prompts",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/gpt6-astra-skills-prompts/2026-12-13-paper2project.md",
+      "result_path": "data/results/gpt6-astra-skills-prompts/2026-12-13-paper2project.json",
+      "job_id": "job-5ca3850620d64533",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-config": "ANALYSIS_ONLY",
+        "agent-skills": "ANALYSIS_ONLY",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "gshell",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/gshell/2026-12-13-paper2project.md",
+      "result_path": "data/results/gshell/2026-12-13-paper2project.json",
+      "job_id": "job-255d3cc1b50148fe",
+      "experiment_ran": true,
+      "target_projects": [
+        "HermesAgent",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "harness2",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/harness2/2026-12-13-paper2project.md",
+      "result_path": "data/results/harness2/2026-12-13-paper2project.json",
+      "job_id": "job-c89974f476894db9",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-config": "ANALYSIS_ONLY",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "harnesssecurity-bench",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/harnesssecurity-bench/2026-12-13-paper2project.md",
+      "result_path": "data/results/harnesssecurity-bench/2026-12-13-paper2project.json",
+      "job_id": "job-bcf3bd5a86e74056",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "htn-orchestrate",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/htn-orchestrate/2026-12-13-paper2project.md",
+      "result_path": "data/results/htn-orchestrate/2026-12-13-paper2project.json",
+      "job_id": "job-82f3758567d1407d",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ]
+    },
+    {
+      "study_id": "hyperresearch",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/hyperresearch/2026-12-13-paper2project.md",
+      "result_path": "data/results/hyperresearch/2026-12-13-paper2project.json",
+      "job_id": "job-4db1312ac5334bac",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "agent-skills"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "hyra-2",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/hyra-2/2026-12-13-paper2project.md",
+      "result_path": "data/results/hyra-2/2026-12-13-paper2project.json",
+      "job_id": "job-d216fad5860a48b7",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "Harness",
+        "HermesAgent"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "ANALYSIS_ONLY",
+        "Harness": "NEEDS_PROJECT_EVIDENCE",
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent"
+      ]
+    },
+    {
+      "study_id": "inspektor-gadget",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/inspektor-gadget/2026-12-13-paper2project.md",
+      "result_path": "data/results/inspektor-gadget/2026-12-13-paper2project.json",
+      "job_id": "job-91af10b7099948a8",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "AKUZ",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "AKUZ": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "ipfire-fireperf",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/ipfire-fireperf/2026-12-13-paper2project.md",
+      "result_path": "data/results/ipfire-fireperf/2026-12-13-paper2project.json",
+      "job_id": "job-113dda27c66941f4",
+      "experiment_ran": false,
+      "target_projects": [
+        "AKUZ",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "AKUZ": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "jetstream",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/jetstream/2026-12-13-paper2project.md",
+      "result_path": "data/results/jetstream/2026-12-13-paper2project.json",
+      "job_id": "job-802d89f2c1124396",
+      "experiment_ran": false,
+      "target_projects": [
+        "akuz-optimizer-twin"
+      ],
+      "project_decisions": {
+        "akuz-optimizer-twin": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "akuz-optimizer-twin"
+      ]
+    },
+    {
+      "study_id": "jevagentharness",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/jevagentharness/2026-12-13-paper2project.md",
+      "result_path": "data/results/jevagentharness/2026-12-13-paper2project.json",
+      "job_id": "job-e2439f3cfd484051",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "julia-1",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/julia-1/2026-12-13-paper2project.md",
+      "result_path": "data/results/julia-1/2026-12-13-paper2project.json",
+      "job_id": "job-236f73042f894c4e",
+      "experiment_ran": false,
+      "target_projects": [
+        "9router",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "9router": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "9router",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "karpathy-autoresearch",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/karpathy-autoresearch/2026-12-13-paper2project.md",
+      "result_path": "data/results/karpathy-autoresearch/2026-12-13-paper2project.json",
+      "job_id": "job-dce93e33703f4df5",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "Wiki_PG",
+        "agent-skills"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "Wiki_PG",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "kvset",
+      "status": "BENEFIT_CRITERIA_MET",
+      "report_path": "reviews/kvset/2026-12-13-paper2project.md",
+      "result_path": "data/results/kvset/2026-12-13-paper2project.json",
+      "job_id": "job-92bd58b67a7042d4",
+      "experiment_ran": true,
+      "target_projects": [
+        "dsh-paper2agent"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "BENEFIT_CRITERIA_MET"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent"
+      ]
+    },
+    {
+      "study_id": "kvtether",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/kvtether/2026-12-13-paper2project.md",
+      "result_path": "data/results/kvtether/2026-12-13-paper2project.json",
+      "job_id": "job-b9b915ab47934829",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "HermesAgent",
+        "Wiki_PG"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "Wiki_PG": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "lago",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/lago/2026-12-13-paper2project.md",
+      "result_path": "data/results/lago/2026-12-13-paper2project.json",
+      "job_id": "job-21a15740a8d14d73",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_ONLY",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "lemonsees",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/lemonsees/2026-12-13-paper2project.md",
+      "result_path": "data/results/lemonsees/2026-12-13-paper2project.json",
+      "job_id": "job-891d5a2853d146c3",
+      "experiment_ran": false,
+      "target_projects": [
+        "Harness",
+        "agent-config"
+      ],
+      "project_decisions": {
+        "Harness": "NOT_APPLICABLE",
+        "agent-config": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "local-knowledge-graph",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/local-knowledge-graph/2026-12-13-paper2project.md",
+      "result_path": "data/results/local-knowledge-graph/2026-12-13-paper2project.json",
+      "job_id": "job-b6b6d7d40f4e470e",
+      "experiment_ran": false,
+      "target_projects": [
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "maadbench",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/maadbench/2026-12-13-paper2project.md",
+      "result_path": "data/results/maadbench/2026-12-13-paper2project.json",
+      "job_id": "job-213ffc49ba454623",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_ONLY",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "matoi",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/matoi/2026-12-13-paper2project.md",
+      "result_path": "data/results/matoi/2026-12-13-paper2project.json",
+      "job_id": "job-c6e0b859f2d74c6f",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "developer-safe-dotnet-core",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "mcp-toolbox-postgres",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/mcp-toolbox-postgres/2026-12-13-paper2project.md",
+      "result_path": "data/results/mcp-toolbox-postgres/2026-12-13-paper2project.json",
+      "job_id": "job-dad520b2d8a44282",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "memcomposer",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/memcomposer/2026-12-13-paper2project.md",
+      "result_path": "data/results/memcomposer/2026-12-13-paper2project.json",
+      "job_id": "job-0ef23e46ab984a34",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "ANALYSIS_ONLY",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "memory-centric-continual-learning",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/memory-centric-continual-learning/2026-12-13-paper2project.md",
+      "result_path": "data/results/memory-centric-continual-learning/2026-12-13-paper2project.json",
+      "job_id": "job-0ea20d65629f495c",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "agent-skills",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "agent-skills",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "memscope",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/memscope/2026-12-13-paper2project.md",
+      "result_path": "data/results/memscope/2026-12-13-paper2project.json",
+      "job_id": "job-932598a84f254c57",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-skills",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "microsoft-skill-recorder",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/microsoft-skill-recorder/2026-12-13-paper2project.md",
+      "result_path": "data/results/microsoft-skill-recorder/2026-12-13-paper2project.json",
+      "job_id": "job-54dd5861d78946f0",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "mobileprobe",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/mobileprobe/2026-12-13-paper2project.md",
+      "result_path": "data/results/mobileprobe/2026-12-13-paper2project.json",
+      "job_id": "job-2bc7276f04ae400e",
+      "experiment_ran": false,
+      "target_projects": [
+        "Harness",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "Harness": "NOT_APPLICABLE",
+        "dsh-runtime": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "novafabric",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/novafabric/2026-12-13-paper2project.md",
+      "result_path": "data/results/novafabric/2026-12-13-paper2project.json",
+      "job_id": "job-6ebffbf3c6c54498",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "hermes-akuz-agents",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "ANALYSIS_ONLY",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-runtime",
+        "sequential-rca"
+      ]
+    },
+    {
+      "study_id": "open-steps",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/open-steps/2026-12-13-paper2project.md",
+      "result_path": "data/results/open-steps/2026-12-13-paper2project.json",
+      "job_id": "job-667bd7317af243f1",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "package-hallucination-rule-files",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/package-hallucination-rule-files/2026-12-13-paper2project.md",
+      "result_path": "data/results/package-hallucination-rule-files/2026-12-13-paper2project.json",
+      "job_id": "job-edebd97d17934abd",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "developer-safe-dotnet-core"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "paper2agent",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/paper2agent/2026-12-13-paper2project.md",
+      "result_path": "data/results/paper2agent/2026-12-13-paper2project.json",
+      "job_id": "job-a461bc8ec0f141d0",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "paper2agent-index"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "paper2agent-index": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent"
+      ]
+    },
+    {
+      "study_id": "pgbot",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/pgbot/2026-12-13-paper2project.md",
+      "result_path": "data/results/pgbot/2026-12-13-paper2project.json",
+      "job_id": "job-fec3d696765c412a",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "hermes-akuz-agents",
+        "sequential-rca"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE",
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "poisoned-skills",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/poisoned-skills/2026-12-13-paper2project.md",
+      "result_path": "data/results/poisoned-skills/2026-12-13-paper2project.json",
+      "job_id": "job-bc7c12d8c6f549c7",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "agent-skills"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "agent-config",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "polar",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/polar/2026-12-13-paper2project.md",
+      "result_path": "data/results/polar/2026-12-13-paper2project.json",
+      "job_id": "job-0ea30e190d334946",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "postgresql-19-ga-2026",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/postgresql-19-ga-2026/2026-12-13-paper2project.md",
+      "result_path": "data/results/postgresql-19-ga-2026/2026-12-13-paper2project.json",
+      "job_id": "job-9154e1deba004fd9",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "developer-safe-dotnet-core"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "postgresql-2026-11-minor-releases",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/postgresql-2026-11-minor-releases/2026-12-13-paper2project.md",
+      "result_path": "data/results/postgresql-2026-11-minor-releases/2026-12-13-paper2project.json",
+      "job_id": "job-05125a6cbeb246c1",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "developer-safe-dotnet-core"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "developer-safe-dotnet-core"
+      ]
+    },
+    {
+      "study_id": "random-attention",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/random-attention/2026-12-13-paper2project.md",
+      "result_path": "data/results/random-attention/2026-12-13-paper2project.json",
+      "job_id": "job-d46049bdd72943eb",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh",
+        "bitvec-dsh",
+        "deepseek-harness"
+      ],
+      "project_decisions": {
+        "dsh": "NOT_APPLICABLE",
+        "bitvec-dsh": "NOT_APPLICABLE",
+        "deepseek-harness": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "rea-bench",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/rea-bench/2026-12-13-paper2project.md",
+      "result_path": "data/results/rea-bench/2026-12-13-paper2project.json",
+      "job_id": "job-1b59914feeab4f2a",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "rea",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/rea/2026-12-13-paper2project.md",
+      "result_path": "data/results/rea/2026-12-13-paper2project.json",
+      "job_id": "job-810b684390414fa5",
+      "experiment_ran": false,
+      "target_projects": [
+        "developer-safe-dotnet-core",
+        "psqlqa",
+        "MyPartyIsGrinding"
+      ],
+      "project_decisions": {
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE",
+        "psqlqa": "NOT_APPLICABLE",
+        "MyPartyIsGrinding": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "developer-safe-dotnet-core",
+        "MyPartyIsGrinding"
+      ]
+    },
+    {
+      "study_id": "realm",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/realm/2026-12-13-paper2project.md",
+      "result_path": "data/results/realm/2026-12-13-paper2project.json",
+      "job_id": "job-4d9a261d72874bc2",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "recap",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/recap/2026-12-13-paper2project.md",
+      "result_path": "data/results/recap/2026-12-13-paper2project.json",
+      "job_id": "job-58f2be03d2fd4d31",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-runtime",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "ANALYSIS_ONLY",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "red-teaming-auto-mode",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/red-teaming-auto-mode/2026-12-13-paper2project.md",
+      "result_path": "data/results/red-teaming-auto-mode/2026-12-13-paper2project.json",
+      "job_id": "job-e8593fc10eb543f3",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "remory",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/remory/2026-12-13-paper2project.md",
+      "result_path": "data/results/remory/2026-12-13-paper2project.json",
+      "job_id": "job-43056acf2c4548fe",
+      "experiment_ran": false,
+      "target_projects": [
+        "bitvec-dsh"
+      ],
+      "project_decisions": {
+        "bitvec-dsh": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "bitvec-dsh"
+      ]
+    },
+    {
+      "study_id": "reva",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/reva/2026-12-13-paper2project.md",
+      "result_path": "data/results/reva/2026-12-13-paper2project.json",
+      "job_id": "job-9cd5b3486c854a2c",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "rrsi",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/rrsi/2026-12-13-paper2project.md",
+      "result_path": "data/results/rrsi/2026-12-13-paper2project.json",
+      "job_id": "job-e0403f812380438c",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-config": "ANALYSIS_ONLY",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "self-replicating-prompt-injections",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/self-replicating-prompt-injections/2026-12-13-paper2project.md",
+      "result_path": "data/results/self-replicating-prompt-injections/2026-12-13-paper2project.json",
+      "job_id": "job-ce4eeee44d2d4b6b",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "sentinel-x",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/sentinel-x/2026-12-13-paper2project.md",
+      "result_path": "data/results/sentinel-x/2026-12-13-paper2project.json",
+      "job_id": "job-68c143b5c4ce4adf",
+      "experiment_ran": false,
+      "target_projects": [
+        "sequential-rca",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "sequential-diagnosis-language-models",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/sequential-diagnosis-language-models/2026-12-13-paper2project.md",
+      "result_path": "data/results/sequential-diagnosis-language-models/2026-12-13-paper2project.json",
+      "job_id": "job-7b22e16154994e5d",
+      "experiment_ran": false,
+      "target_projects": [
+        "sequential-rca",
+        "TrinMedicalBot"
+      ],
+      "project_decisions": {
+        "sequential-rca": "NEEDS_PROJECT_EVIDENCE",
+        "TrinMedicalBot": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "sequential-rca",
+        "TrinMedicalBot"
+      ]
+    },
+    {
+      "study_id": "silent-cue-loss",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/silent-cue-loss/2026-12-13-paper2project.md",
+      "result_path": "data/results/silent-cue-loss/2026-12-13-paper2project.json",
+      "job_id": "job-d95d782d544746b3",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "Wiki_PG"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "Wiki_PG"
+      ]
+    },
+    {
+      "study_id": "simurg",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/simurg/2026-12-13-paper2project.md",
+      "result_path": "data/results/simurg/2026-12-13-paper2project.json",
+      "job_id": "job-503f7cfbd35b4035",
+      "experiment_ran": false,
+      "target_projects": [
+        "9router",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "9router": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "9router",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "skilldeck",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/skilldeck/2026-12-13-paper2project.md",
+      "result_path": "data/results/skilldeck/2026-12-13-paper2project.json",
+      "job_id": "job-f8bad3aeed8d44a3",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "agent-config"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": [
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "socktop",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/socktop/2026-12-13-paper2project.md",
+      "result_path": "data/results/socktop/2026-12-13-paper2project.json",
+      "job_id": "job-364e2f89b7e94c26",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "akuz-schema-inventory",
+        "HermesAgent"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "akuz-schema-inventory": "NOT_APPLICABLE",
+        "HermesAgent": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "spillway",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/spillway/2026-12-13-paper2project.md",
+      "result_path": "data/results/spillway/2026-12-13-paper2project.json",
+      "job_id": "job-acf2333c14a6412c",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "squidagent",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/squidagent/2026-12-13-paper2project.md",
+      "result_path": "data/results/squidagent/2026-12-13-paper2project.json",
+      "job_id": "job-d2d5e43186684757",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "hermes-akuz-agents": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime",
+        "hermes-akuz-agents"
+      ]
+    },
+    {
+      "study_id": "statecomp",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/statecomp/2026-12-13-paper2project.md",
+      "result_path": "data/results/statecomp/2026-12-13-paper2project.json",
+      "job_id": "job-e778dbbf199245db",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-runtime",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "static-library-hallucinations",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/static-library-hallucinations/2026-12-13-paper2project.md",
+      "result_path": "data/results/static-library-hallucinations/2026-12-13-paper2project.json",
+      "job_id": "job-42ee25f439ea4067",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent"
+      ]
+    },
+    {
+      "study_id": "swrouter",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/swrouter/2026-12-13-paper2project.md",
+      "result_path": "data/results/swrouter/2026-12-13-paper2project.json",
+      "job_id": "job-42eb715bf1d44755",
+      "experiment_ran": false,
+      "target_projects": [
+        "9router",
+        "HermesAgent",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "9router": "NEEDS_PROJECT_EVIDENCE",
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "9router",
+        "HermesAgent",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "tencent-teamai-cli",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/tencent-teamai-cli/2026-12-13-paper2project.md",
+      "result_path": "data/results/tencent-teamai-cli/2026-12-13-paper2project.json",
+      "job_id": "job-c5ac9f5765b14e12",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-skills",
+        "dsh-team-context",
+        "teamai-cli"
+      ],
+      "project_decisions": {
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "ANALYSIS_ONLY",
+        "teamai-cli": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "toolgrad",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/toolgrad/2026-12-13-paper2project.md",
+      "result_path": "data/results/toolgrad/2026-12-13-paper2project.json",
+      "job_id": "job-23b75d3e47494a67",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "transferable-tool-selection",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/transferable-tool-selection/2026-12-13-paper2project.md",
+      "result_path": "data/results/transferable-tool-selection/2026-12-13-paper2project.json",
+      "job_id": "job-1ce20df3d9df4eba",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "akuz-schema-inventory",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "akuz-schema-inventory": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "akuz-schema-inventory",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "trust-region-injection",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/trust-region-injection/2026-12-13-paper2project.md",
+      "result_path": "data/results/trust-region-injection/2026-12-13-paper2project.json",
+      "job_id": "job-bbcfc170b7634cf0",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "tufazip",
+      "status": "NOT_APPLICABLE",
+      "report_path": "reviews/tufazip/2026-12-13-paper2project.md",
+      "result_path": "data/results/tufazip/2026-12-13-paper2project.json",
+      "job_id": "job-2f5acea55e6e4d51",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-runtime",
+        "TencentDB-Agent-Memory",
+        "Wiki_PG"
+      ],
+      "project_decisions": {
+        "dsh-runtime": "NOT_APPLICABLE",
+        "TencentDB-Agent-Memory": "NOT_APPLICABLE",
+        "Wiki_PG": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "understand-anything",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/understand-anything/2026-12-13-paper2project.md",
+      "result_path": "data/results/understand-anything/2026-12-13-paper2project.json",
+      "job_id": "job-fdd008d8835b41ca",
+      "experiment_ran": false,
+      "target_projects": [
+        "Harness",
+        "MyWiki",
+        "akuz-schema-inventory"
+      ],
+      "project_decisions": {
+        "Harness": "NEEDS_PROJECT_EVIDENCE",
+        "MyWiki": "NEEDS_PROJECT_EVIDENCE",
+        "akuz-schema-inventory": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Harness",
+        "MyWiki",
+        "akuz-schema-inventory"
+      ]
+    },
+    {
+      "study_id": "unreal-agent",
+      "status": "ANALYSIS_ONLY",
+      "report_path": "reviews/unreal-agent/2026-12-13-paper2project.md",
+      "result_path": "data/results/unreal-agent/2026-12-13-paper2project.json",
+      "job_id": "job-625b9c5905df4bc0",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "agent-config",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "ANALYSIS_ONLY"
+      },
+      "backlinked_projects": [
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "unsloth-decision-model",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/unsloth-decision-model/2026-12-13-paper2project.md",
+      "result_path": "data/results/unsloth-decision-model/2026-12-13-paper2project.json",
+      "job_id": "job-877cffa1d5964fb4",
+      "experiment_ran": false,
+      "target_projects": [
+        "9router",
+        "dsh-runtime"
+      ],
+      "project_decisions": {
+        "9router": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "9router",
+        "dsh-runtime"
+      ]
+    },
+    {
+      "study_id": "vaultui",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/vaultui/2026-12-13-paper2project.md",
+      "result_path": "data/results/vaultui/2026-12-13-paper2project.json",
+      "job_id": "job-fd3ab4647718417a",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "Harness"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "Harness": "NOT_APPLICABLE"
+      },
+      "backlinked_projects": []
+    },
+    {
+      "study_id": "vercel-agent-desktop",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/vercel-agent-desktop/2026-12-13-paper2project.md",
+      "result_path": "data/results/vercel-agent-desktop/2026-12-13-paper2project.json",
+      "job_id": "job-ddec3384aa5a4934",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "concept-loom-desktop"
+      ],
+      "project_decisions": {
+        "agent-config": "NOT_APPLICABLE",
+        "agent-skills": "NOT_APPLICABLE",
+        "concept-loom-desktop": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "concept-loom-desktop"
+      ]
+    },
+    {
+      "study_id": "veriharness",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/veriharness/2026-12-13-paper2project.md",
+      "result_path": "data/results/veriharness/2026-12-13-paper2project.json",
+      "job_id": "job-aa3f85f5d6914dc6",
+      "experiment_ran": false,
+      "target_projects": [
+        "dsh-paper2agent",
+        "agent-skills",
+        "developer-safe-dotnet-core"
+      ],
+      "project_decisions": {
+        "dsh-paper2agent": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "developer-safe-dotnet-core": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "dsh-paper2agent",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "warp-skill-doctor",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/warp-skill-doctor/2026-12-13-paper2project.md",
+      "result_path": "data/results/warp-skill-doctor/2026-12-13-paper2project.json",
+      "job_id": "job-0e5f54b7096949d0",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "agent-skills",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "yahont-ce",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/yahont-ce/2026-12-13-paper2project.md",
+      "result_path": "data/results/yahont-ce/2026-12-13-paper2project.json",
+      "job_id": "job-a68239d1f6d54e49",
+      "experiment_ran": false,
+      "target_projects": [
+        "Wiki_PG",
+        "MyWiki",
+        "dsh-team-context"
+      ],
+      "project_decisions": {
+        "Wiki_PG": "NEEDS_PROJECT_EVIDENCE",
+        "MyWiki": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-team-context": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "Wiki_PG",
+        "MyWiki",
+        "dsh-team-context"
+      ]
+    },
+    {
+      "study_id": "youtube-skills",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/youtube-skills/2026-12-13-paper2project.md",
+      "result_path": "data/results/youtube-skills/2026-12-13-paper2project.json",
+      "job_id": "job-35fc632d3f114fb6",
+      "experiment_ran": false,
+      "target_projects": [
+        "HermesAgent",
+        "TelegramBot",
+        "agent-skills"
+      ],
+      "project_decisions": {
+        "HermesAgent": "NEEDS_PROJECT_EVIDENCE",
+        "TelegramBot": "NEEDS_PROJECT_EVIDENCE",
+        "agent-skills": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "HermesAgent",
+        "TelegramBot",
+        "agent-skills"
+      ]
+    },
+    {
+      "study_id": "zero-code",
+      "status": "NEEDS_PROJECT_EVIDENCE",
+      "report_path": "reviews/zero-code/2026-12-13-paper2project.md",
+      "result_path": "data/results/zero-code/2026-12-13-paper2project.json",
+      "job_id": "job-f2733aed8d234926",
+      "experiment_ran": false,
+      "target_projects": [
+        "agent-config",
+        "dsh-runtime",
+        "wiki-tasks"
+      ],
+      "project_decisions": {
+        "agent-config": "NEEDS_PROJECT_EVIDENCE",
+        "dsh-runtime": "NEEDS_PROJECT_EVIDENCE",
+        "wiki-tasks": "NEEDS_PROJECT_EVIDENCE"
+      },
+      "backlinked_projects": [
+        "agent-config",
+        "dsh-runtime",
+        "wiki-tasks"
+      ]
+    }
+  ]
+}

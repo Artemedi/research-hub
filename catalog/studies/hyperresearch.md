@@ -23,6 +23,7 @@
 - [hyperresearch-review](../../reviews/hyperresearch/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [aece65f9307197119629beacf8aeaf8cc80e999a](https://github.com/jordan-gibbs/hyperresearch/tree/aece65f9307197119629beacf8aeaf8cc80e999a).
 - [hyperresearch-citation-holdout-20261109](../../reviews/hyperresearch/2026-11-09-citation-adjudication.md), 2026-11-09; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [aece65f9307197119629beacf8aeaf8cc80e999a](https://github.com/jordan-gibbs/hyperresearch/tree/aece65f9307197119629beacf8aeaf8cc80e999a).
 - [hyperresearch-report-citation-routing-20261126](../../reviews/hyperresearch/2026-11-26-report-citation-routing.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c](https://github.com/jordan-gibbs/hyperresearch/tree/8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c).
+- [hyperresearch-20261213-paper2project](../../reviews/hyperresearch/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [aece65f9307197119629beacf8aeaf8cc80e999a](https://github.com/jordan-gibbs/hyperresearch/tree/aece65f9307197119629beacf8aeaf8cc80e999a), [8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c](https://github.com/jordan-gibbs/hyperresearch/tree/8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c).
 - [Pinned upstream Hyperresearch 54 test execution and existing citation limits](../../reviews/hyperresearch/2026-11-07-upstream-tests.md) — ссылка на материал вне структурированной истории.
 
 ## Применимость к проектам

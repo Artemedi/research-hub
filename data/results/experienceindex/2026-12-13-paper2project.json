@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "study_id": "experienceindex",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-610fcaf31e5c476b",
+  "research_snapshot": "0c74325ce82e6d038b1262425a603e7f19f5c532129b4fea7d68a4f13d6d1100",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "504477e9ac12ea396dc8284fd652f56a23704bdfa32fa0bf93486d24b0e1e8a7",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (arXiv:2610.10091v1; локальный author checkout и файл лицензии не проверялись)",
+  "source_revision": "arXiv:2610.10091v1 (HTML SHA-256 9d539dc4db6e33c4909a23291ec47e925f4aea23a2bff1dc7e5f2b9801988a35; PDF SHA-256 0f2fd384df577d142461bd06147fd649b5b9bf4d4c8b07d4e0b458fdf1880b7b)",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента (без создания нового runtime-сервиса памяти): сформировать 50–100 независимо размеченных пользовательских вопросов по разрешённому корпусу с эталонными привязками к версиям документов; сравнить базовый BM25/гибридный поиск, поиск с проверенным переходом по явным ссылкам и вариант с семантическим переранжированием опыта, дополнив стенд негативными контролями (устаревший хеш, истёкший срок, чужой namespace, нарушение ACL); фиксировать recall@K, ложные вставки, отклонение устаревших связей, стоимость индексации и токенов, задержку p50/p95 и ресурсы CPU/RAM/IO.",
+  "independent_reference": {
+    "summary_ru": "Независимая эталонная проверка опирается на два раздельных детерминированных оракула на Python и Node.js для сверки ссылок, путей и SHA-256 по зафиксированному Git-дереву (33/33 проверки provenance и 4/4 негативных контроля пройдены, однако выявлен контрпример: более старый обзор из того же раздела с верным SHA проходит структурную проверку), а также на синтетический стенд актуальности связей Wiki_PG (7/7 проблемных пар отклонены, но ошибочная ссылка на актуальный нерелевантный документ пропущена); модельный совет ZCode не дал вердикта из-за отказов провайдера (0/2).",
+    "acceptance_criteria_ru": "Для перехода к реализации требуется устойчивое улучшение полноты и точности ответов на 50–100 независимо размеченных реальных запросах к разрешённому корпусу относительно базового лексического/гибридного поиска, 100% отклонение устаревших, неподтверждённых и нарушающих ACL связей, приоритет актуального состояния источника над сохранённым опытом, а также приемлемые затраты на индексацию, токены и задержку p50/p95; при невыполнении условий — отказ от внедрения.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT: отсутствует локальный author checkout и офлайн-входы для изолированного запуска в Podman; оценка выполнена по зафиксированным снимкам и ранее проведённым независимым проверкам.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования experienceindex (arXiv:2610.10091v1) пройдена: все три проектные оценки (wiki-pg, dsh-team-context, paper2agent-index) дословно опираются на предоставленные цитаты из проектов и исследовательских обзоров, публично-приватные границы соблюдены, секреты и локальные пути отсутствуют. Изолированные эксперименты в Podman не выполнялись (experiment_receipts пуст из-за отсутствия локального author checkout), поэтому verify_experiment=false для всех проектов. Проекты wiki-pg и dsh-team-context получили статус NEEDS_PROJECT_EVIDENCE (с add_backlink=true), paper2agent-index — NOT_APPLICABLE (add_backlink=false); итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "Wiki_PG",
+      "p2p_project_id": "wiki-pg",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "В контуре поиска Wiki_PG подтверждена граница выбора источников на базе BM25+RRF, а синтетический стенд показал способность проверки актуальности связей отклонять устаревшие и неподтверждённые пары при сохранении риска ошибочных ссылок на актуальные, но нерелевантные документы.",
+      "limitations_ru": "Подтверждены точка интеграции в поиске и синтетический контроль актуальности связей, но не измерялись семантическая релевантность на реальных запросах DBA, разграничение доступа, задержка p50/p95, стоимость индексации и влияние на итоговые ответы; актуальное состояние БД всегда должно иметь приоритет над кэшированным опытом.",
+      "next_test_ru": "Провести A/B-тест без изменения основного runtime на 50–100 независимо размеченных DBA-вопросах к разрешённому корпусу (без заранее заданных терминов), сравнив BM25+RRF с переходом по ссылкам, проверкой актуальности и семантическим переранжированием по recall@5, ложным вставкам, задержке и стоимости."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "В dsh-team-context подтверждены точки вызова поиска и области видимости, где применимо read-only переранжирование опыта с привязкой к версиям артефактов и строгим сохранением изоляции пространств имён.",
+      "limitations_ru": "Отсутствуют измеренный baseline и размеченный набор задач для оценки качества recall и ложных срабатываний; требуется строгое сохранение границ namespace/scope и provenance, а последний CI-прогон на основной ветке завершился с ошибкой.",
+      "next_test_ru": "После стабилизации CI провести изолированный A/B-эксперимент read-only переранжирования опыта в рамках одного namespace на отдельно размеченных задачах с контролем provenance, устаревших ссылок и стоимости."
+    },
+    {
+      "project_id": "paper2agent-index",
+      "p2p_project_id": "paper2agent-index",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Проект является статическим производным индексом карточек без собственного исполняемого контура поиска, поэтому прямое внедрение механизма извлечения опыта сюда неприменимо и нарушило бы разделение между кэшем и источником истины.",
+      "limitations_ru": "Репозиторий представляет собой небольшой набор Markdown-карточек без runtime-сервиса, тестов и CI; добавление сюда слоя памяти смешало бы производный кэш с первичным источником истины.",
+      "next_test_ru": "Не добавлять runtime-компоненты в paper2agent-index; при необходимости оценивать методы отбора кандидатов непосредственно в основном конвейере отбора."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "wiki-pg",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "paper2agent-index",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "paper2agent-index",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "paper2agent-index",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "paper2agent-index",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

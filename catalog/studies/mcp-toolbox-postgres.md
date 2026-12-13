@@ -22,6 +22,7 @@
 
 - [mcp-toolbox-postgres-review](../../reviews/mcp-toolbox-postgres/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [3e536bb683c914b26bdf9046a65b805a160af8dc](https://github.com/googleapis/genai-toolbox/tree/3e536bb683c914b26bdf9046a65b805a160af8dc).
 - [mcp-toolbox-wiki-pg-temporal-20261125](../../reviews/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [3e536bb683c914b26bdf9046a65b805a160af8dc](https://github.com/googleapis/genai-toolbox/tree/3e536bb683c914b26bdf9046a65b805a160af8dc).
+- [mcp-toolbox-postgres-20261213-paper2project](../../reviews/mcp-toolbox-postgres/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [3e536bb683c914b26bdf9046a65b805a160af8dc](https://github.com/googleapis/genai-toolbox/tree/3e536bb683c914b26bdf9046a65b805a160af8dc).
 
 ## Применимость к проектам
 

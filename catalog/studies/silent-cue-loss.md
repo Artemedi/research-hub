@@ -24,6 +24,7 @@
 - [silent-cue-loss-paper2project-pdf-20261125](../../reviews/silent-cue-loss/2026-11-25-paper2project-pdf.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30026v1).
 - [silent-cue-loss-pdf-measurement-correction-20261125](../../reviews/silent-cue-loss/2026-11-25-pdf-measurement-correction.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: silent-cue-loss-paper2project-pdf-20261125. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30026v1).
 - [silent-cue-loss-wiki-pg-markdown-cues-20261126](../../reviews/silent-cue-loss/2026-11-26-wiki-pg-markdown-cues.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30026v1).
+- [silent-cue-loss-20261213-paper2project](../../reviews/silent-cue-loss/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.30026v1).
 
 ## Применимость к проектам
 

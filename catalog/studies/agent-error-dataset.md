@@ -24,6 +24,7 @@
 - [fulltext-agent-error-dataset-2026-11-05](../../reviews/agent-error-dataset/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/html/2609.40111v2).
 - [agent-error-dataset-checkpoint-replay-20261108](../../reviews/agent-error-dataset/2026-11-08-checkpoint-replay-ab.md), 2026-11-08; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/html/2609.40111v2).
 - [agent-error-dataset-wiki-pg-paired-replay-20261125](../../reviews/agent-error-dataset/2026-11-25-wiki-pg-paired-replay.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/html/2609.40111v2).
+- [agent-error-dataset-20261213-paper2project](../../reviews/agent-error-dataset/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.40111), [arxiv:v2](https://arxiv.org/html/2609.40111v2).
 
 ## Применимость к проектам
 

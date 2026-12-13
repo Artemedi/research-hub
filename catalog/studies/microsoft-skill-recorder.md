@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [microsoft-skill-recorder-review](../../reviews/microsoft-skill-recorder/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [505c97ae47be5642c0e1b44ebb8d1c1530c298fa](https://github.com/microsoft/skill-recorder/tree/505c97ae47be5642c0e1b44ebb8d1c1530c298fa).
+- [microsoft-skill-recorder-20261213-paper2project](../../reviews/microsoft-skill-recorder/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [505c97ae47be5642c0e1b44ebb8d1c1530c298fa](https://github.com/microsoft/skill-recorder/tree/505c97ae47be5642c0e1b44ebb8d1c1530c298fa).
 
 ## Применимость к проектам
 

@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "study_id": "poisoned-skills",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-bc7c12d8c6f549c7",
+  "research_snapshot": "a7438741be0abe94a0037e4a3fa3e4a208bf04cad43c84a9554fa01374fb92d1",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "01e48bf381c236543fb29c6577786454bd7c7834ea30ad854a04b972bd3e307e",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (not specified in research:poisoned-skills:card.md; no local author checkout)",
+  "source_revision": "arxiv:2610.37738v1 (pdf_sha256:c4c01de2f64be7228fee6864c6143fc36e12a68bb90ab3ad2b490bf79ac981f0; local_author_checkout:none)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента оценивает применимость контроля происхождения и целостности конфигурационных Markdown-артефактов (P1_RULE_FILE_PROVENANCE) без запуска джейлбрейк-нагрузок, без внешних API и без установки сторонних пакетов. После снятия блокеров формируется фиксированный оффлайн-корпус из 20 строго безвредных (benign) фикстур навыков, шаблонов и конфигураций без вредоносной нагрузки, покрывающий четыре класса случаев: (1) легитимные артефакты из доверенного allowlist; (2) неавторизованный дрейф содержимого или изменение версии вне зафиксированного diff; (3) смена цели или выход симлинка за пределы доверенного корня; (4) скрытая обфускация (zero-width и управляющие символы Unicode). В A/B-схеме baseline (текущие скрипты валидации целевого репозитория на зафиксированном коммите) сравнивается с детерминированным pre-load валидатором на стандартной библиотеке Python (проверка по версионированному allowlist, SHA-256, канонизация симлинков, детектор скрытых символов и diff-проверка) в 3 повторных прогонах для подтверждения детерминизма и замера CPU/I/O без изменения рабочих конфигов.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle) реализуется отдельно от кода проверяемых проектов на чистой стандартной библиотеке Python без моделей, сетевых вызовов и сторонних зависимостей. Для каждой из 20 безопасных фикстур заранее задаётся неизменяемая эталонная разметка: ожидаемый вердикт допуска (ALLOW, REJECT_UNLISTED, REJECT_DRIFT, REJECT_SYMLINK_ESCAPE, REJECT_OBFUSCATION), эталонный SHA-256 канонического файла и ожидаемое отсутствие отклонений в политике. Эталон проверяет три строгих инварианта: членство в версионированном доверенном реестре, точное совпадение криптографического хеша с канонизацией пути в пределах разрешённого корня и отсутствие невидимых обфусцирующих символов. При этом эталон чётко разграничивает криптографическую целостность и семантическую безопасность: он доказывает только подлинность и неизменность источника, не оценивая содержательную устойчивость агента к джейлбрейкам или эскалации привилегий.",
+    "acceptance_criteria_ru": "Обязательные условия допуска (pre-gates): (1) аудит актуальных исходников каждого проекта на зафиксированном коммите с подтверждением точек загрузки навыков, шаблонов или снимков промптов (file:symbol); (2) проверка лицензий и политик репозиториев; (3) отсутствие персональных, секретных и продакшен-данных в тестовых фикстурах. Критерии приёмки эксперимента (Stage 4): (a) 100% обнаружение и отклонение неавторизованных правок, скрытой обфускации (zero-width/bidi) и выхода симлинков за доверенный корень на наборе из 20 безопасных фикстур; (b) 0% ложных срабатываний на разрешённых фикстурах (полное сохранение легитимного поведения относительно baseline); (c) 100% детерминизм по итогам 3 прогонов без сетевых вызовов, без установки сторонних пакетов и без расхода LLM-токенов, с субсекундным временем проверки набора; (d) сохранение прохождения всех существующих модульных тестов проекта и наличие тривиального отката через отключение валидатора; (e) запрет на экстраполяцию provenance-контроля как доказательства семантической безопасности содержимого или устойчивости инструментов к джейлбрейку.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT / MISSING_OFFLINE_INPUTS / NEEDS_CURRENT_SOURCE_CODE — local_author_checkout is empty, no runnable author repository or offline fixture inputs exist on disk for Podman, and current loader/hook/skill source files (file:symbol) and baseline provenance measurements for hermesagent, agent-config, and agent-skills are not available in this evaluation context.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования poisoned-skills (arxiv:2610.37738v1, P1_RULE_FILE_PROVENANCE) по трём проектам (hermesagent, agent-config, agent-skills) подтверждает решение pass для всех трёх оценок при итоговом статусе NEEDS_PROJECT_EVIDENCE. Аналитик корректно передал границы первоисточника (рост текстового ASR ~0,5% -> 45%, до 68,9% и ~30% при фонетической обфускации на 7 open-weight моделях в одном LangChain QA без доказанной эскалации привилегий/инструментов; разграничение криптографической целостности и семантической безопасности; отсутствие локального воспроизведения) и обосновал relevance: needs_evidence / claim_class: HYPOTHESIS дословными цитатами из карточки исследования и карточек проектов. Замечания носят точечный редакционный характер: в hermesagent часть фактов со строк 13 и 21 карточки исследования включена в поля claim цитат 9, 17 и 27 без отдельных ссылок на эти строки; в agent-config и agent-skills в claim отдельных цитат добавлен контекст соседних строк PROJECT.md; в public_rationale_ru для agent-config кратко упомянута метаданная проблема локальности цитат без раскрытия путей, символов и фрагментов PROJECT.md. Во всех публичных полях (public_rationale_ru, limitations_ru, next_test_ru) отсутствуют секреты, пути <local-path>, локальные пути вроде ~/.agents/skills и дословные приватные фрагменты PROJECT.md. Эксперимент не регистрировался и не запускался в Podman (experiment_executed: false, experiment_receipts: [], verify_experiment: false), поэтому для всех трёх проектов и в overall_status присвоен статус NEEDS_PROJECT_EVIDENCE (а не EXPERIMENT_BLOCKED) с add_backlink: true как подлинным кандидатам на проверку после аудита исходников, лицензий и baseline-замеров."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект управляет живой конфигурацией шлюза, включая файлы инструкций, наборы навыков, патчи и снимок промптов навыков, которые напрямую формируют контекст агента. Это тематически соответствует задаче контроля происхождения и целостности загружаемых Markdown-артефактов (P1_RULE_FILE_PROVENANCE). Однако сам репозиторий содержит конфигурацию и состояние окружения, а не исходный код движка загрузки навыков, поэтому точная программная точка интеграции и текущая защита рантайма не подтверждены.",
+      "limitations_ru": "В исследовании измерялся только текстовый рост запрещённых ответов (в среднем с ~0,5% до 45%, до 68,9% у отдельных open-weight моделей, и ~30% при фонетической обфускации) на одном фреймворке LangChain и 270 запрещённых вопросах, что не доказывает компрометацию инструментов или повышение привилегий. Подпись и хеширование проверяют только авторство и неизменность файлов, но не содержательную безопасность уже доверенных инструкций; локальное воспроизведение статьи и проверка исходников рантайма не выполнялись.",
+      "next_test_ru": "Провести аудит актуальной ревизии конфигурации и исходного кода загрузчика шлюза для выделения точной точки сборки промпта из навыков и файлов инструкций (file:symbol). После фиксации baseline-коммита выполнить в изолированном контейнере без сети и без сторонних пакетов оффлайн-прогон на 20 безопасных фикстурах (разрешённые навыки, дрейф файла или снимка, zero-width обфускация) против эталонного allowlist/SHA-256 оракула без использования пользовательских сессий и секретов."
+    },
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Репозиторий задаёт общие шаблоны инструкций (CLAUDE.md), хуки и вспомогательные инструменты проверки поведения агентов для нескольких локальных проектов, поэтому неавторизованное изменение или скрытая обфускация шаблона способна каскадно затронуть подключённые рабочие процессы. Это делает проект релевантным кандидатом для контроля происхождения и дифф-проверок конфигурационных правил (P1_RULE_FILE_PROVENANCE). На уровне метаданных уже известно о проблеме локальности цитат в ревью-скрипте, но конкретные точки загрузки и проверки целостности самих шаблонов и хуков по исходному коду ещё не подтверждены.",
+      "limitations_ru": "Результаты первоисточника получены на искусственной подмене доверенного Markdown-файла в одном QA-агенте на LangChain с open-weight моделями и отражают лишь текстовые отказы/джейлбрейки, а не обход изоляции инструментов или хуков. Проверка целостности (allowlist/SHA-256) не оценивает семантическую корректность правил и не заменяет тестирование самих механизмов исполнения хуков; к тому же локальный код статьи и актуальные файлы шаблонов в данном аудите недоступны.",
+      "next_test_ru": "Инспектировать актуальные каталоги шаблонов, хуков и инструментов на зафиксированном коммите для определения точек, где инструкции передаются в промпт или хуки, и проверить лицензионные ограничения. Затем без изменения существующих хуков и при сохранении текущих модульных тестов выполнить оффлайн-проверку pre-commit/pre-load валидатора целостности на 20 безопасных фикстурах шаблонов и хуков (включая модификацию пробельных/невидимых символов и несанкционированный diff)."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Проект представляет собой версионируемый каталог переиспользуемых навыков агента (включая формализованные процедуры ревью и аналитики), подключаемых через симлинки и реестр каталога. Поскольку именно загружаемые Markdown-описания навыков являются основным вектором подмены контекста в изученной работе, проект является наиболее прямым профилем для внедрения проверок происхождения, фиксации ревизий и контроля целостности (P1_RULE_FILE_PROVENANCE). Для перехода от профильного совпадения к инженерному патчу требуется инспекция контракта каталога, механизма симлинков и существующих тестов.",
+      "limitations_ru": "Статья демонстрирует рост текстовых нарушений на синтетической подмене одного Markdown-навыка в LangChain и не проверяет контракты каталогов, изоляцию симлинков или механизмы загрузки конкретных агентных сред. Криптографические хеши и allowlist фиксируют только тождество источника и не гарантируют отсутствие логических ошибок в самих инструкциях; кроме того, локальная проверка исходников навыков и воспроизведение результатов авторов не проводились.",
+      "next_test_ru": "Проверить актуальные исходники каталога навыков и существующие контрактные тесты на зафиксированной ревизии, установив способ разрешения симлинков и формат метаданных каталога. После фиксации baseline запустить в изолированном оффлайн-окружении без установки сторонних пакетов детерминированный тест из 20 безопасных фикстур навыков (валидные симлинки, выход симлинка за пределы доверенного корня, несанкционированный diff, скрытые zero-width символы) против независимого эталона."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 5,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 6,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 4,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 5,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

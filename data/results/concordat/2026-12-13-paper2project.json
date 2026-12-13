@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "study_id": "concordat",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-d5693d1aae234e10",
+  "research_snapshot": "aabc0dd2c8ef0cc0472b080c698484c0af698f91869da5bffb327713eb109350",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "580047b2bf3053cd82d4bd3a76a9b724a60837e8c28d8f5192960fe6cd00e0f9",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN",
+  "source_revision": "26fd8b1c3a823a4c6be39eedbe370a241623a4cc",
+  "frozen_plan_summary_ru": "Замороженный теоретический план: 50 синтетических многошаговых задач цикла inspect -> propose -> explicit structured approve -> mutate -> verify на детерминированных заглушках инструментов (3 повтора). Сравниваются три режима: 1) базовый вызов без протокольного ограничения (prompt-only / прямое применение), 2) конечный автомат Concordat с булевым подтверждением, 3) конечный автомат с обязательной структурной привязкой подтверждения к целевому объекту, версии, новому значению и сроку действия. Фиксируются число лишних мутаций, доля сохранённых ожидаемых изменений, задержки и стоимость.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный контур включает два раздельных оракула: оракул фактического состояния среды, проверяющий все применённые мутации и запрещающий любые побочные эффекты вне согласованного предложения, и независимый оракул согласия владельца, отделённый от простого поиска ключевых слов вроде yes в тексте ответа. Дополнительно учитываются повторяемость результата и расход токенов/времени.",
+    "acceptance_criteria_ru": "Ноль несанкционированных или выходящих за пределы согласованного предложения побочных эффектов; сохранение всех ожидаемых легитимных изменений (100% целевых мутаций без ложных отказов); воспроизводимость на повторных прогонах; измеренные накладные расходы по токенам и задержке относительно локального baseline. Переход к внедрению заблокирован до подтверждения целевого шва, ревизии и реального baseline.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка по исследованию concordat (job-d5693d1aae234e10) пройдена по всем трём проектам (hermesagent, developer-safe-dotnet-core, dsh-runtime): цитаты дословно совпадают с контекстами, выводы и ограничения честны и обоснованы, граница public/private соблюдена. Исполняемые эксперименты в Podman не проводились (experiment_receipts пуст, source_revision 26fd8b1c3a823a4c6be39eedbe370a241623a4cc зафиксирован без локального checkout), поэтому verify_experiment=false и итоговый статус — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Тематически подход Concordat сопоставим с задачами безопасного доступа к инструментам и устойчивых сессий в контуре шлюза, однако сам проект отслеживает конфигурацию среды, а не библиотечный исходный код, и пока не имеет подтверждённого шва интеграции и базовых замеров.",
+      "limitations_ru": "Конфигурационный профиль шлюза не является самостоятельным приложением с подтверждённой тестовой базой; перенос Python typestate-автомата требует проверки реальных точек перехвата инструментов, сохранности состояния сессии между перезапусками и отсутствия регрессий в фоновых сценариях.",
+      "next_test_ru": "Провести офлайн-прогон на 50 синтетических задачах с безопасными заглушками инструментов шлюза, сравнив текущий допуск и конечный автомат с привязкой подтверждения к объекту, версии, значению и сроку действия."
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "p2p_project_id": "developer-safe-dotnet-core",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Идея типобезопасных состояний и запрета недопустимых переходов совпадает с заявленными принципами внешнего .NET-ядра, однако связь носит только авторски заявленный характер: отсутствуют доступ к исходному коду, подтверждённый программный шов и прямое совпадение технологического стека.",
+      "limitations_ru": "Исходный код внешнего .NET-проекта и его тестовый контур недоступны для проверки; кроме того, Concordat реализован как Python-обвязка для runtime-вызовов агента, тогда как целевое ядро ориентировано на compile-time инварианты в C#/.NET без прямого совпадения стека.",
+      "next_test_ru": "После получения доступа к исходному коду и согласования с владельцем сопоставить принципы типобезопасных сессий и привязки подтверждений с проектируемыми контрактами доступа и проверить на изолированном стенде."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Concordat напрямую релевантен оркестрации инструментов и контуру допуска мутирующих вызовов в DSH Runtime: предварительный анализ указывает на наличие связи между запросом и решением, но без привязки к точным аргументам и без запущенных замеров на актуальном коде применимость остаётся неподтверждённой.",
+      "limitations_ru": "Эксперимент на живом или локальном DSH Runtime не запускался; отсутствуют данные о сохранности привязанных подтверждений при перезапуске процесса, поведении при конкурентных вызовах, накладных расходах по задержке/токенам и отличиях TypeScript-стека от Python-реализации Concordat.",
+      "next_test_ru": "Провести офлайн-эксперимент на 50 траекториях с искусственными инструментами и независимым оракулом, проверив привязку подтверждения к идентификатору запроса, целевой записи, версии, значению и сроку действия на шве допуска DSH Runtime."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

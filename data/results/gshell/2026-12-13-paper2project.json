@@ -1,0 +1,314 @@
+{
+  "schema": 1,
+  "study_id": "gshell",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-255d3cc1b50148fe",
+  "research_snapshot": "50ab1eab01ad0bdedf0233e7ce48ac6289bcb638d2f67b1be94b4e06381e9321",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "658fe703c25b0496677998f4235e86ba528fbf0ef5fdc3aa3ffb2c88a974f00f",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT",
+  "source_revision": "4b5ca398a37af94fd36993a59dad4b4e99f8ea7c",
+  "frozen_plan_summary_ru": "Замороженный план воспроизведения (kind=reproduction, привязанный в контуре запуска к целевому слоту hermesagent) предусматривает изолированный офлайн-запуск в rootless Podman (образ docker.io/library/debian:latest, --network=none, неизменяемые монтирования) над зафиксированной ревизией Spectra010s/gshell@4b5ca398a37af94fd36993a59dad4b4e99f8ea7c (MIT) и замороженными входными артефактами (предкомпилированный бинарник /input/audit.test на базе исходного пакета gshell и обёртка /input/run-arm.sh). В раздельных контейнерах выполняются два рукава на детерминированном синтетическом файле 1 МиБ (1048576 байт) по 3 повторения: Baseline запускает «sh /input/run-arm.sh download» (метод Download), а Candidate запускает «sh /input/run-arm.sh sync-unchanged» (метод SyncDown на идентичном файле) с последующей автоматической проверкой отчёта /output/result.json вне контейнера.",
+  "independent_reference": {
+    "summary_ru": "Независимый детерминированный эталон (SHA-256 1310740352701b5875f5707f3d8bd458c092365d53cc8fa44198aa4ba2cd576d) построен на детерминированной синтетической фикстуре SFTP-передачи размером 1 МиБ (1048576 байт) в 3 повторениях с внешним побайтовым оракулом (bytes.Equal) и счётчиком байтов на уровне SFTP-соединения (countedConn поверх локального loopback-сокета). В рукаве Baseline (download) операция переносит и рапортует ровно 1048576 байт при 0 пропусков (skipped=0) и суммарном чтении >= 3*1048576 байт по протоколу SFTP (full_payload_reads=1). В рукаве Candidate (sync-unchanged) операция рапортует 0 перенесённых байт и 1 пропуск (skipped=1), но всё равно читает по SFTP >= 3*1048576 байт (full_payload_reads=1), поскольку расчёт MD5-хэша удалённого файла выполняется на клиенте по полному чтению содержимого.",
+    "acceptance_criteria_ru": "Оба независимых офлайн-контейнера Podman (рукава baseline и candidate) на образе docker.io/library/debian:latest должны завершиться с exit_code=0 без таймаутов, ошибок изоляции и модификации исходных деревьев и сформировать валидный JSON-отчёт /output/result.json. Все 4 измеряемые метрики в обоих рукавах (8 точных проверок, comparison=exact) должны полностью совпасть с замороженным независимым эталоном (SHA-256 1310740352701b5875f5707f3d8bd458c092365d53cc8fa44198aa4ba2cd576d): repeats == 3 в baseline и 3 в candidate; reported_bytes == 1048576 в baseline и 0 в candidate; skipped == 0 в baseline и 1 в candidate; full_payload_reads == 1 в baseline и 1 в candidate (подтверждающий, что суммарное чтение по SFTP составляет не менее 3*1048576 байт в обоих рукавах). Успешное прохождение всех 8 проверок подтверждает исключительно воспроизведение поведения SFTP-синхронизации зафиксированной ревизии gshell 4b5ca398a37af94fd36993a59dad4b4e99f8ea7c и опровергает экономию сетевого трафика при неизменном файле, но не доказывает пользу для проектов hermesagent, agent-skills или dsh-runtime и не допускает внедрение в production без устранения дефектов безопасности и проведения целевых экспериментов.",
+    "sha256": "1310740352701b5875f5707f3d8bd458c092365d53cc8fa44198aa4ba2cd576d"
+  },
+  "experiment_ran": true,
+  "experiments": [
+    {
+      "experiment_id": "exp-222eab74d2924f5a",
+      "project_id": "HermesAgent",
+      "kind": "reproduction",
+      "plan_sha256": "d11238828b28ccad1985593b57fb6478b0151716d4860f251a804a5fda6e99d0",
+      "image": "docker.io/library/debian:latest",
+      "source_revision": "4b5ca398a37af94fd36993a59dad4b4e99f8ea7c",
+      "source_license": "MIT",
+      "head_matches": true,
+      "source_tree": {
+        "bytes": 200343,
+        "files": 87,
+        "sha256": "85ed0f4b9bc325a80b901ed78f3acd6630e574337344a041b1083e5614a699c4"
+      },
+      "input_tree": {
+        "bytes": 7982699,
+        "files": 2,
+        "sha256": "2a4acf2d0a2e6a95bad3a80b6b66d739226e4b0d693bcc4a277ed070f27830bc"
+      },
+      "reference_sha256": null,
+      "current_analysis": true,
+      "runs": [
+        {
+          "run_id": "run-c6d9742aa5c14901",
+          "status": "PASS",
+          "reason": null,
+          "image_id": "826a5616954ee645ca5c165d4c8c960d4d8d444347838cf7bdc1ac555385358b",
+          "started_at": "2026-12-13T00:01:42.214194+00:00",
+          "finished_at": "2026-12-13T00:01:42.771431+00:00",
+          "reproduced": true,
+          "benefit": null,
+          "checks": [
+            {
+              "actual": 3,
+              "arm": "baseline",
+              "expected": 3,
+              "metric": "repeats",
+              "passed": true
+            },
+            {
+              "actual": 3,
+              "arm": "candidate",
+              "expected": 3,
+              "metric": "repeats",
+              "passed": true
+            },
+            {
+              "actual": 1048576,
+              "arm": "baseline",
+              "expected": 1048576,
+              "metric": "reported_bytes",
+              "passed": true
+            },
+            {
+              "actual": 0,
+              "arm": "candidate",
+              "expected": 0,
+              "metric": "reported_bytes",
+              "passed": true
+            },
+            {
+              "actual": 0,
+              "arm": "baseline",
+              "expected": 0,
+              "metric": "skipped",
+              "passed": true
+            },
+            {
+              "actual": 1,
+              "arm": "candidate",
+              "expected": 1,
+              "metric": "skipped",
+              "passed": true
+            },
+            {
+              "actual": 1,
+              "arm": "baseline",
+              "expected": 1,
+              "metric": "full_payload_reads",
+              "passed": true
+            },
+            {
+              "actual": 1,
+              "arm": "candidate",
+              "expected": 1,
+              "metric": "full_payload_reads",
+              "passed": true
+            }
+          ],
+          "sealed_sha256": "bd4c7bc8d44293238c39b0e6caead73ed3d79b28066b8edb6f7f5fac8eda08d9",
+          "arms": {
+            "baseline": {
+              "exit_code": 0,
+              "timed_out": false,
+              "error": null,
+              "seconds": 0.229,
+              "result_json": {
+                "full_payload_reads": 1,
+                "repeats": 3,
+                "reported_bytes": 1048576,
+                "sftp_rx_total": 3149367,
+                "sftp_tx_total": 5303,
+                "skipped": 0
+              },
+              "result_sha256": "63588afd5c89ceb1629445848455ff8017559ede3674116e7ec2bfa08b6f1cc4",
+              "stdout_sha256": "15fe58d9dd22046fd907119a5bd25a785358d43734e68d8bdf0c9c094128ea26",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "output_files": {
+                "result.json": "63588afd5c89ceb1629445848455ff8017559ede3674116e7ec2bfa08b6f1cc4",
+                "test.log": "15fe58d9dd22046fd907119a5bd25a785358d43734e68d8bdf0c9c094128ea26"
+              }
+            },
+            "candidate": {
+              "exit_code": 0,
+              "timed_out": false,
+              "error": null,
+              "seconds": 0.228,
+              "result_json": {
+                "full_payload_reads": 1,
+                "repeats": 3,
+                "reported_bytes": 0,
+                "sftp_rx_total": 3149487,
+                "sftp_tx_total": 5433,
+                "skipped": 1
+              },
+              "result_sha256": "6909093ca02600fc9acbe789da847563a5aa1badc5cc390c24959d73a09a2e7e",
+              "stdout_sha256": "043e3052499342976626604eb9174a3d8a2450b3ef5eab7b4e94f53daf5dad31",
+              "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "output_files": {
+                "result.json": "6909093ca02600fc9acbe789da847563a5aa1badc5cc390c24959d73a09a2e7e",
+                "test.log": "043e3052499342976626604eb9174a3d8a2450b3ef5eab7b4e94f53daf5dad31"
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "blocker_reason": null,
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимое ревью исследования gshell (Spectra010s/gshell@4b5ca398a37af94fd36993a59dad4b4e99f8ea7c, MIT; job-255d3cc1b50148fe) завершено с решением pass по всем трём проектам шортлиста (hermesagent, agent-skills, dsh-runtime). Все 17 цитат (из research:gshell:card.md, research:gshell:review-2026-11-27.md и карточек PROJECT.md) дословно совпадают со снапшотами (stale=[]), обосновывают класс HYPOTHESIS и оценку relevance=\"needs_evidence\", а публичные поля (public_rationale_ru, limitations_ru, next_test_ru) свободны от приватных деталей PROJECT.md, секретов и локальных путей. Офлайн-эксперимент воспроизведения exp-222eab74d2924f5a (run-c6d9742aa5c14901, kind=\"reproduction\", формально размещённый в слоте hermesagent) выполнен в двух раздельных несетевых rootless Podman-контейнерах на образе docker.io/library/debian:latest с различными командами рукавов (download vs sync-unchanged), предзафиксированным эталоном SHA-256 1310740352701b5875f5707f3d8bd458c092365d53cc8fa44198aa4ba2cd576d и полным набором запечатанных хэшей (source_tree, input_tree, result_sha256, sealed_sha256; использован предкомпилированный тестовый бинарник исходного пакета gshell, что честно раскрыто в протоколе). Все 8/8 точных проверок пройдены (exit_code=0, sftp_rx_total >= 3*1048576 и full_payload_reads=1 в обоих рукавах), воспроизводя клиентское MD5-хэширование с полным чтением файла по SFTP и опровергая экономию сетевого трафика при неизменном файле. При этом verify_experiment=false (experiment_receipts.reference_sha256=null, benefit=null, целевые проекты не тестировались), итоговый статус воспроизведения исследования — REPRODUCED_BENEFIT_UNPROVEN, статус каждого из трёх проектов на шкале Paper2Project — NEEDS_PROJECT_EVIDENCE, а add_backlink=true для всех трёх как для подтверждённых отложенных кандидатов (DEFERRED / NEEDS_EVIDENCE)."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Концептуально gshell может служить лишь справочным примером жизненного цикла удалённой сессии и доступа к инструментам, однако статус применимости остаётся требующим доказательств (DEFERRED / NEEDS_EVIDENCE). Целевой контур представляет собой конфигурационную среду развёрнутого шлюза без подтверждённой точки интеграции под удалённую облачную оболочку или SFTP-транспорт, а доступный офлайн-эксперимент воспроизведения относится только к синтетической SFTP-логике самого gshell и не измеряет эффект для HermesAgent.",
+      "limitations_ru": "Исполняемый офлайн-стенд воспроизводит только SFTP-синхронизацию внутри исходного кода gshell и не тестирует сам шлюз HermesAgent. Для целевого проекта не подтверждена точка интеграции, не доказана потребность в постоянной облачной среде выполнения, отсутствуют базовые метрики и живые тесты с Google Cloud Shell. Прямое заимствование gshell заблокировано нерешёнными проблемами безопасности и надёжности (отключённая проверка ключей SSH-хоста, неатомарная запись файлов и токенов, деградация кодов возврата, пересылка OAuth-токена в удалённую сессию и полное чтение файла по сети при хэшировании).",
+      "next_test_ru": "Выделить конкретную точку вызова удалённого выполнения в актуальном контуре HermesAgent и провести изолированное сравнение штатного SSH/инструментального доступа с ограниченной непроизводственной обёрткой на повторяемых эфемерных задачах без привилегированных учётных данных, проверяя сохранность кодов возврата, целостность данных и отказ при подмене ключа хоста."
+    },
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Сценарий воспроизводимого анализа в удалённой рабочей среде тематически пересекается с профилем репозитория навыков agent-skills, однако решение остаётся отложенным и требующим подтверждения (DEFERRED / NEEDS_EVIDENCE). У проекта не подтверждены ни точка расширения для удалённого выполнения, ни контракт такого навыка, ни базовая измерительная нагрузка, а прямое перенесение подходов gshell несёт риски подстановки недоверенных команд и утечки учётных данных.",
+      "limitations_ru": "В репозитории навыков отсутствует утверждённый контракт для работы с удалённой рабочей средой, нет зафиксированного baseline и целевых замеров воспроизводимости. Кроме того, модель gshell с прямым соединением аргументов оболочки, отключённой проверкой ключей хоста, потенциальным выполнением выражений при раскрытии путей и передачей OAuth-токенов в удалённую сессию неприемлема для шаблонов навыков без жёсткого белого списка команд и изоляции секретов.",
+      "next_test_ru": "Проверить актуальную структуру навыков на наличие контракта удалённого рабочего пространства и сравнить узкий read-only сценарий с жёстким белым списком команд против обычного SSH на 10 безопасных синтетических задачах и негативных проверках (запрещённые пути, недоверенный ключ хоста, отсутствие секретов)."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Исследование gshell рассматривается применительно к dsh-runtime лишь как выборочный архитектурный ориентир по жизненному циклу удалённого транспорта (DEFERRED / NEEDS_EVIDENCE). В актуальном снимке платформы не подтверждена конкретная точка интеграции и нет сопоставимого базового бенчмарка для удалённого SFTP/Cloud Shell адаптера, при этом воспроизведение на синтетическом стенде уже опровергло экономию сетевого трафика при синхронизации неизменных файлов, а ряд гарантий надёжности и изоляции не прошёл проверку.",
+      "limitations_ru": "В текущем снимке dsh-runtime отсутствует подтверждённый стык кода и контракт потребителя для внешнего SSH/SFTP/Cloud Shell адаптера, а имеющиеся проверки покрывают продолжение сеансов, а не удалённый файловый транспорт. Одновременно аудит и воспроизведение gshell выявили провал гипотезы экономии сетевого трафика (полное чтение при синхронизации неизменного файла и двойное чтение при изменении), потерю точных кодов возврата, игнорирование ошибок обхода и закрытия файлов, отсутствие сквозного таймаута и отмену без гарантий безопасности песочницы.",
+      "next_test_ru": "Провести аудит актуальной ветки dsh-runtime для подтверждения точного интерфейса транспортного бэкенда и выполнить сопоставление действующего исполнителя с минимальным изолированным адаптером на 30 синтетических задачах, измеряя побайтовую целостность, точные коды завершения, корректную отмену, p95 задержку и затраты CPU/IO без скрытых потерь."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "hermesagent",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 4,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

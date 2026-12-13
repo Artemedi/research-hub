@@ -22,6 +22,7 @@
 
 - [goal-aware-dynamic-collaboration-review](../../studies/goal-aware-dynamic-collaboration.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.39193vv1).
 - [gad-dependency-acceptance-20261126](../../reviews/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arXiv:2610.39193v1](https://arxiv.org/html/2610.39193v1).
+- [goal-aware-dynamic-collaboration-20261213-paper2project](../../reviews/goal-aware-dynamic-collaboration/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.39193vv1), [arXiv:2610.39193v1](https://arxiv.org/html/2610.39193v1).
 - [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](../../reviews/goal-aware-dynamic-collaboration/2026-11-07.md) — ссылка на материал вне структурированной истории.
 
 ## Применимость к проектам

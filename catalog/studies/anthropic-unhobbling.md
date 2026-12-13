@@ -13,6 +13,7 @@
 ## Версии и история обзоров
 
 - [model-adaptive-harness-engineering-20261209](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md), 2026-12-09; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2612.02442v1](https://arxiv.org/abs/2612.02442v1), [2026-12-08](https://claude.dev/blog/unhobbling-agent-harnesses/).
+- [anthropic-unhobbling-20261213-paper2project](../../reviews/anthropic-unhobbling/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2026-12-08](https://claude.dev/blog/unhobbling-agent-harnesses/).
 
 ## Применимость к проектам
 

@@ -22,6 +22,7 @@
 
 - [dsh-superagent-prototype-review](../../reviews/dsh-superagent-prototype/2026-11-05.md), 2026-11-05; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [8c32a9dc5d72c033816c6a8110b37f40cf94fba4](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/8c32a9dc5d72c033816c6a8110b37f40cf94fba4).
 - [dsh-superagent-paper2project-interruption-20261125](../../reviews/dsh-superagent-prototype/2026-11-25-paper2project-interruption.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [8c32a9dc5d72c033816c6a8110b37f40cf94fba4](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/8c32a9dc5d72c033816c6a8110b37f40cf94fba4).
+- [dsh-superagent-prototype-20261213-paper2project](../../reviews/dsh-superagent-prototype/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [8c32a9dc5d72c033816c6a8110b37f40cf94fba4](https://github.com/deepseek-ai/dsh-superagent-prototype/tree/8c32a9dc5d72c033816c6a8110b37f40cf94fba4).
 
 ## Применимость к проектам
 

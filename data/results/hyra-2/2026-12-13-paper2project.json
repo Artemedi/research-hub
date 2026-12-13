@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "hyra-2",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-d216fad5860a48b7",
+  "research_snapshot": "95395a1f739ce3ef4d064a7fccc22dfa33795462aa4468b541f00b519e6be03f",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "fe492d09ce2c57e5c03e3562cabf72641a985a02a88ecd9dc509f82f273eb032",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN (article content license != orchestrator/model artifact license; source implementation unavailable)",
+  "source_revision": "content snapshot SHA-256 03c939a9f924c2026e5d4b47da591fe1f223a6a50e71dc3dfbe3d4b96b645688 (hy.tencent.com/research/hyra2, data.detail id=100127; not a git SHA of orchestrator)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план без запуска авторского кода: 1) Сформировать фиксированный набор искусственных досье и трасс состояний (подтверждённая/опровергнутая предпосылка, отсутствующее наблюдение, подложная цитата, повторная запись, устаревание профиля, попытка обхода human gate). 2) Выполнить детерминированный офлайн-прогон в изолированном контуре (без сети и внешних моделей, 1 воркер, лимит <=60 с и <=512 MiB на прогон, 3 повтора) для сравнения базовых правил и evidence-first режима с разделением наблюдения, верификации и утверждения. 3) Для Harness и HermesAgent предварительно заморозить контракты точек интеграции и синтетические трассы восстановления до начала A/B.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle): заранее размеченные эталонные переходы состояний и экспертные вердикты для каждого досье (корректное отклонение ложных цитат, удержание открытого статуса при неполных данных, запрет несанкционированного promotion и сохранение provenance при рестарте), заданные до запуска сравниваемых режимов.",
+    "acceptance_criteria_ru": "1) Детерминированный прогон на замороженном наборе искусственных досье и трасс (не менее 3 повторов, без сетевых вызовов и внешних моделей): 0 ложных подтверждений (false promotions) при подложных цитатах, отсутствующих доказательствах или неавторизованных изменениях статуса; 0 потерь provenance при повторном открытии/рестарте. 2) Для сравнения обычной и слепой рецензии на dsh-paper2agent: заранее замороженные независимые метки оракула, статистически или явно зафиксированное снижение доли ложных подтверждений без потери обоснованных отсрочек. 3) Для Harness и HermesAgent: предъявлен конкретный контракт точки интеграции (файл, символ, интерфейс) и воспроизводимый базовый прогон до любого эксперимента с кодом.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "SOURCE_IMPLEMENTATION_UNAVAILABLE / NO_LOCAL_AUTHOR_CHECKOUT / MEASUREMENT_MISSING",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка досье hyra-2 завершена: все три оценки (dsh-paper2agent, harness, hermesagent) прошли проверку обоснованности (pass). Все цитаты из материалов исследования и профилей проектов дословно совпадают с контекстами, публичные формулировки (public_rationale_ru, limitations_ru, next_test_ru) не содержат секретов, локальных путей или утечек приватного содержимого PROJECT.md. Эксперименты в контуре Podman не запускались (experiment_receipts пуст, verify_experiment=false). Для dsh-paper2agent присвоен статус ANALYSIS_ONLY с установкой обратной ссылки (add_backlink=true) как для подтверждённого кандидата с недоказанной пользой; для harness и hermesagent — NEEDS_PROJECT_EVIDENCE без обратной ссылки."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Подход Hyra 2.0 к evidence-first рецензированию и разделению статуса наблюдения и права на утверждение соответствует задачам конвейера проверки применимости; механический жизненный цикл слепой рецензии уже воспроизведён на интерфейсах инструмента, но эффект на качество решений не измерен.",
+      "limitations_ru": "Исходный код и replay оркестратора Hyra 2.0 не опубликованы; синтетический тест интерфейса слепой рецензии подтвердил только сохранение статусов и скрытие предложения автора, но не независимость рецензента и не реальную пользу по качеству решений.",
+      "next_test_ru": "Сравнить обычную и слепую рецензии на одинаковых досье с заранее замороженными независимыми метками оракула, измерив долю ложных подтверждений и обоснованных отсрочек."
+    },
+    {
+      "project_id": "Harness",
+      "p2p_project_id": "harness",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "UNKNOWN",
+      "public_rationale_ru": "Применимость идей Hyra 2.0 к интеграционной рабочей области остаётся неподтверждённой: низкоуровневые контракты оркестратора не раскрыты в публикации, а конкретная точка вмешательства и базовые метрики в целевом проекте не подтверждены.",
+      "limitations_ru": "В статье Hyra 2.0 не опубликованы низкоуровневые контракты планировщика и политик, а в профиле целевой области отсутствуют подтверждённые точки интеграции и базовые измерения.",
+      "next_test_ru": "Выделить в исходниках конкретную точку интеграции и зафиксировать базовые метрики прохождения проб и восстановления до проектирования любого адаптера."
+    },
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "UNKNOWN",
+      "public_rationale_ru": "Хотя концепция устойчивой очереди задач и контроля полномочий тематически близка к задачам шлюза и расписаний, целевой репозиторий является конфигурацией среды, а не собираемым приложением, и не имеет подтверждённых точек интеграции и базовых измерений.",
+      "limitations_ru": "Целевой проект представляет собой пользовательскую конфигурацию и состояние шлюза без подтверждённых программных точек расширения и baseline, а статья Hyra 2.0 не раскрывает код планировщика и механизмы восстановления.",
+      "next_test_ru": "Подтвердить контракт шлюза и планировщика на синтетических трассах без производственных данных, затем сопоставить базовые показатели успешности и восстановления после сбоев."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "harness",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "harness",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "harness",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "hermesagent",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

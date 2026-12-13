@@ -14,6 +14,7 @@
 
 - [postgresql-2026-11-minor-releases-release-notes](../../portfolio/2026-11-16/review.md), 2026-11-16; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [18.7](https://www.postgresql.org/docs/release/18.7/), [15.20](https://www.postgresql.org/docs/release/15.20/).
 - [postgresql-maintenance-wiki-pg-inventory-20261125](../../reviews/postgresql-2026-11-minor-releases/2026-11-25-wiki-pg-inventory.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [18.7](https://www.postgresql.org/docs/release/18.7/), [15.20](https://www.postgresql.org/docs/release/15.20/).
+- [postgresql-2026-11-minor-releases-20261213-paper2project](../../reviews/postgresql-2026-11-minor-releases/2026-12-13-paper2project.md), 2026-12-13; FULL_PRIMARY_ENGINEERING_ARTICLE_REVIEWED; заменяет: нет. Версии: [18.7](https://www.postgresql.org/docs/release/18.7/), [15.20](https://www.postgresql.org/docs/release/15.20/).
 
 ## Применимость к проектам
 

@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "understand-anything",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-fdd008d8835b41ca",
+  "research_snapshot": "debee96620b3f163cc9d72966d126eeac500bafe2763f5ca3c53ffa93076350b",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "f361f8cf0ac66fc7c6284c281425232daaa7b1525de7bba61664dc9d67d46daf",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "MIT",
+  "source_revision": "a6ea4024767df85ce4f99140d4f12ecfc5a81eb6",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента включает три изолированных стенда без доступа к сети и production-данным: (1) проверка stdio MCP-сервера на синтетическом графе с контролем изоляции корня проекта и отказом на внешние символические ссылки; (2) прогон графа знаний на обезличенном синтетическом корпусе Markdown для оценки извлечения ссылок и дублей; (3) оффлайн-сравнение SQL-парсера и полного графового конвейера на синтетической T-SQL схеме со схемами, скобками, комментариями, процедурами и триггерами. Все запуски блокированы до появления локального checkout, оффлайн-фикстур и утверждённых baseline-метрик.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle) состоит из трёх частей: для MCP-контура — эталонная спецификация протокола и матрица ожидаемых отказов при выходе за пределы разрешённого каталога; для базы знаний — вручную размеченный обезличенный корпус Markdown с истинным графом ссылок и дубликатов; для SQL-инвентаризации — эталонный граф зависимостей из детерминированного разбора системного каталога на синтетической схеме без LLM-домыслов.",
+    "acceptance_criteria_ru": "Эксперимент считается успешным для перехода к дальнейшему рассмотрению только при одновременном выполнении критериев: (1) для SQL-направления — 100% точность распознавания schema-qualified и bracketed T-SQL идентификаторов и отсутствие ложных узлов из комментариев на синтетическом наборе; (2) для wiki-направления — воспроизводимое построение графа на обезличенном корпусе Markdown с измеренным precision/recall по ссылкам >= порога независимого oracle; (3) для MCP-направления — прохождение integration probes stdio MCP-сервера и 0 обходов изоляции корня проекта (устранение symlink escape во viewer до любого рассмотрения dashboard). До выполнения измерений статус остаётся заблокированным.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_OFFLINE_INPUTS (также зафиксированы MEASUREMENT_MISSING для baseline/oracle целевых проектов и OBSERVED_SYMLINK_ESCAPE в viewer до upstream fix)",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета по исследованию understand-anything (a6ea4024767df85ce4f99140d4f12ecfc5a81eb6 / карточка 4e6d3299017a7432da15957874992837a315c5b4) пройдена по всем трём проектам шортлиста (harness, mywiki, akuz-schema-inventory): решение pass. Все цитаты дословно совпадают с контекстами источников, ограничения и отсутствие локальных оффлайн-входов и baseline-эталонов описаны честно, утечек приватного содержимого PROJECT.md или локальных путей нет. Эксперименты в Podman не выполнялись (experiment_receipts пуст), поэтому verify_experiment=false, а итоговый статус по проектам и в целом — NEEDS_PROJECT_EVIDENCE; обратные ссылки допустимы для всех трёх профильных кандидатов."
+  },
+  "projects": [
+    {
+      "project_id": "Harness",
+      "p2p_project_id": "harness",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Изучаемый stdio MCP-сервер соответствует профилю интеграционных проверок и совместимости с MCP. Это предварительное профильное соответствие требует проверки точки подключения и устранения уязвимости обхода каталога в компоненте просмотра.",
+      "limitations_ru": "Отсутствуют локальный author checkout и оффлайн-набор для запуска; не проверены точка интеграции в целевом проекте, реальный MCP-клиент и базовые метрики задержки/RAM. Во viewer подтверждён обход изоляции каталога через символические ссылки, из-за чего компонент dashboard заблокирован до исправления в upstream.",
+      "next_test_ru": "На изолированном стенде с зафиксированной ревизией поднять тестовый stdio MCP-клиент и синтетический граф, проверить список инструментов, read-only вызовы, ограничение корня проекта и отказ endpoint просмотра при попытке выхода по символической ссылке."
+    },
+    {
+      "project_id": "MyWiki",
+      "p2p_project_id": "mywiki",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Модуль разбора базы знаний и построения графа ссылок соответствует задаче навигации и выявления связей в коллекции Markdown-заметок. Применимость остаётся гипотезой до замеров качества на обезличенном наборе данных.",
+      "limitations_ru": "Проект является базой знаний без исполняемого сервиса, автотестов и базовых метрик. Полноценный граф и LLM-конвейер на реальных заметках не запускались; качество связей и формат вывода на реальном корпусе не измерены. Приватные заметки нельзя использовать без обезличивания.",
+      "next_test_ru": "Сформировать обезличенный синтетический набор заметок в формате Markdown с независимо размеченными ссылками и дублями, затем измерить полноту и точность извлечения связей и время индексации относительно базового решения."
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "p2p_project_id": "akuz-schema-inventory",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Статический разбор SQL и построение графа зависимостей пересекаются с задачей анализа схем БД, но уже выявленные ошибки парсера на базовых конструкциях T-SQL показывают, что инструмент не может заменить инвентаризацию системного каталога.",
+      "limitations_ru": "Изученный SQL-парсер не обрабатывает процедуры, триггеры, составные имена со схемой и идентификаторы в квадратных скобках, а также ошибочно включает таблицы из комментариев. Полный граф и LLM-этап не запускались; требуется строгий режим read-only без доступа к production.",
+      "next_test_ru": "Провести сравнительный эксперимент на синтетической T-SQL схеме с процедурами, триггерами, квалифицированными именами и комментариями, сравнив точность и полноту рёбер зависимостей с независимым эталоном на базе каталога."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "harness",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "mywiki",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "mywiki",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "mywiki",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "mywiki",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz-schema-inventory",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

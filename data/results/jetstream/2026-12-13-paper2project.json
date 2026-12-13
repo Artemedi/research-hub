@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "study_id": "jetstream",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-802d89f2c1124396",
+  "research_snapshot": "08cd474033c397a5ac2d4e204d7ca483c6dc2ebac19a56f6dfe90ed7956dcfc6",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "d232f6a5dd8ccecedf97bbdcf1acb3dbec51ebec8f1bec7a84e5046b19053d74",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN",
+  "source_revision": "5331cd8bfa34ff5285b24a66b79eb8b53050fcd5",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (Gate A): развернуть изолированный стенд в Podman с PostgreSQL 17, заполненной синтетической базой (без production-данных) и собранным авторским бэкендом JetStream. Прогнать фиксированный корпус из 8–12 аналитических SELECT-запросов в двух режимах: базовый штатный SQL PostgreSQL и сгенерированный ускоритель (с явным fallback). Покрыть сценарии холодного и тёплого кэша, потоковых вставок/обновлений, конкурирующих транзакций на разных снимках чтения, сброса таблицы (TRUNCATE) и отрицательных контрпримеров с нарушением порядка коммитов. Замерить p50/p95 задержки, пропускную способность при записи, расход RAM/CPU/IO, размер вспомогательного состояния и время кодогенерации.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон (oracle): для каждой пары «запрос и состояние/снимок данных» результат ускорителя сверяется по полному мультимножеству строк (с учётом NULL и агрегатов) одновременно с двумя независимыми источниками — штатным исполнением того же SQL в PostgreSQL и эталонным движком DuckDB (1.5.4) на идентичном синтетическом срезе данных. Для проверки транзакционного контракта параллельно запускаются конкурирующие сеансы чтения на старом и новом снимках, а также контрольные тесты на принудительное чтение устаревшего агрегата и инъекцию неверного порядка коммитов.",
+    "acceptance_criteria_ru": "1. Корректность (100%): результаты (мультимножества строк, NULL, агрегаты) сгенерированного ускорителя совпадают с независимым эталоном (plain SQL PostgreSQL и DuckDB 1.5.4) на всех 8–12 запросах и всех состояниях данных, включая конкурентные коммиты и изолированные снимки чтения.\n2. Отказоустойчивость и fallback: при сбросе/инвалидации состояния (TRUNCATE/DDL/неподдерживаемый паттерн) или нарушении порядка коммитов ускоритель корректно переходит на штатный SQL либо детерминированно отклоняет устаревшее чтение без тихого расхождения с эталоном.\n3. Производительность и накладные расходы: зафиксированы и воспроизведены warm/cold p50/p95 задержка, throughput при записи (не ниже заданного порога деградации относительно plain SQL), потребление памяти вспомогательным состоянием, CPU/IO и время кодогенерации/сборки.\n4. Изоляция и воспроизводимость: весь прогон выполнен в автономном контейнере Podman на синтетических данных без доступа к production-схемам и данным, с зафиксированными SHA-ревизиями исходников и образов.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_CHECKOUT_AND_UNPINNED_DEPENDENCY — отсутствует локальный checkout авторского артефакта akhileshvb/accelerator-codegen@5331cd8bfa34ff5285b24a66b79eb8b53050fcd5 и offline-входы для изолированного запуска в Podman, а также не зафиксирована точная ревизия зависимости DuckDB capture fork (ветка skeleton/db-capture) для воспроизводимой сборки PostgreSQL-бэкенда.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования `jetstream` (arXiv:2610.20527v3, ревизия `5331cd8bfa34ff5285b24a66b79eb8b53050fcd5`) пройдена: оценка по `akuz-optimizer-twin` (`needs_evidence`) подтверждена дословными цитатами из исследования и проекта, граница публичности соблюдена, план эксперимента Gate A и независимый эталон корректны. Эксперимент в Podman не запускался из-за отсутствия локального checkout/offline-входов и незафиксированной ревизии DuckDB capture fork (`skeleton/db-capture`). Итоговый статус: `NEEDS_PROJECT_EVIDENCE`."
+  },
+  "projects": [
+    {
+      "project_id": "akuz-optimizer-twin",
+      "p2p_project_id": "akuz-optimizer-twin",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Метод JetStream тематически релевантен задаче понимания пределов специализированных ускорителей запросов для PostgreSQL-направления проекта, однако прямая точка интеграции отсутствует. Существующий двойник предназначен для оценки планов EXPLAIN на пустой схеме и не подходит для измерения реального исполнения и стоимости инкрементального поддержания состояния. Предварительный синтетический тест транзакционного контракта на триггерах PostgreSQL подтвердил изоляцию снимков, но не проверяет нативный бэкенд авторов, формальные доказательства Verus и накладные расходы при записи.",
+      "limitations_ru": "Текущий PostgreSQL-двойник работает только на пустых таблицах со статистикой для анализа EXPLAIN и не исполняет запросы на реальных данных; для проверки ускорителей требуется отдельный наполненный синтетический стенд. Авторский артефакт не поддерживает SQL Server, не имеет локального checkout для запуска в Podman, а точная ревизия зависимости DuckDB capture fork для сборки PostgreSQL-бэкенда не зафиксирована. Кроме того, ускорение на узком наборе аналитических запросов в статье не гарантирует выигрыш при высокой нагрузке записи и не доказывается оценкой стоимости EXPLAIN.",
+      "next_test_ru": "Зафиксировать точную ревизию DuckDB capture fork, развернуть локальный checkout авторского артефакта в изолированном контейнере Podman с PostgreSQL 17 и выполнить замороженный эксперимент на 8–12 синтетических SELECT-запросах с конкурирующими коммитами, независимым эталоном (plain SQL + DuckDB) и замером накладных расходов на запись и память."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "akuz-optimizer-twin",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz-optimizer-twin",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

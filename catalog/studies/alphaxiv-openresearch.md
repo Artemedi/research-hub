@@ -23,6 +23,7 @@
 - [alphaxiv-openresearch-review](../../reviews/alphaxiv-openresearch/2026-11-04.md), 2026-11-04; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d](https://github.com/alphaXiv/OpenResearch/tree/23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d).
 - [alphaxiv-openresearch-provenance-ab-20261106](../../reviews/alphaxiv-openresearch/2026-11-06-provenance-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: alphaxiv-openresearch-review. Версии: [23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d](https://github.com/alphaXiv/OpenResearch/tree/23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d).
 - [alphaxiv-openresearch-snapshot-portability-20261125](../../reviews/alphaxiv-openresearch/2026-11-25-snapshot-portability.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d](https://github.com/alphaXiv/OpenResearch/tree/23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d).
+- [alphaxiv-openresearch-20261213-paper2project](../../reviews/alphaxiv-openresearch/2026-12-13-paper2project.md), 2026-12-13; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d](https://github.com/alphaXiv/OpenResearch/tree/23a4d67bb5ce3cf9051f8d62b2cd52e93116e16d).
 
 ## Применимость к проектам
 

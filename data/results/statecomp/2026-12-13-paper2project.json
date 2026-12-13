@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "study_id": "statecomp",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-e778dbbf199245db",
+  "research_snapshot": "62ca5c6d299f7b5c4cda6814d4498f33b97defba4c78ee89d44c0ed6a91bb6f4",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "ec130df5009ba2abe26100dd9bc404c2b03cf88738b02a2278c2b055f82f224e",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (arXiv:2609.27298v1 paper only; no author code checkout)",
+  "source_revision": "arXiv:2609.27298v1 (HTML SHA-256: 7caead064c722dbb4859b6e5077e37f780c27fc7da32cac524d45d2742dfb1c6)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента (без выполнения кода и без изменения production): 1) На закреплённой ревизии целевых компонентов выделить точку построения производного контекста поверх неизменяемого журнала событий/знаний; 2) Подготовить 30 обезличенных офлайн-траекторий длинного горизонта с замаскированными критичными фактами и независимым answer oracle; 3) Сравнить 4 режима в 3 повторах: без сжатия (baseline), фиксированный порог по длине/токенам, эвристическая детерминированная свёртка по типам шагов (без hidden states) и условный gate с отложенной группировкой; 4) Замерить task completion / held-out recall, долю потерянных фактов (mutation controls), расход токенов, p95 latency, CPU/RAM/IO и корректность rollback.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный дизайн (без проприетарного обученного роутера на скрытых состояниях): двухуровневая архитектура, где исходный журнал событий, результаты инструментов и записи provenance остаются строго неизменными (append-only). Над ним работает чистый детерминированный построитель производного контекста (derived view): защищённые сегменты (authority-метки, активные ограничения, недавние tool-выводы) маркируются как KEEP, а завершённые вспомогательные фрагменты сворачиваются только при превышении порога длины сегмента и общего бюджета токенов, с обязательным указателем на исходные ID событий для обратимого восстановления (rollback).",
+    "acceptance_criteria_ru": "1) Сохранение качества решения задач (task completion / held-out recall) не ниже baseline без сжатия (допустимое отклонение ≤ 1 п.п., отсутствие регрессии на security/critical-fact поднаборе); 2) 100% сохранение неизменности исходного журнала событий, tool-результатов и authority/provenance-меток (0 утечек или перезаписей immutable events); 3) Снижение числа активных токенов контекста не менее чем на 25% относительно режима без сжатия при отсутствии роста p95 latency и стоимости (API + CPU/RAM/IO) на 30+ обезличенных офлайн-траекториях в 3 повторах; 4) Детерминированный rollback к полному derived-состоянию из исходного журнала при провале контрольных проверок.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_AUTHOR_CHECKOUT_AND_MISSING_TARGET_EVIDENCE: local_author_checkout is empty (no runnable author implementation or offline inputs on disk for Podman), hidden-state representation model access is unavailable for closed APIs, and target repo@SHA integration seams and baselines are unverified (BLOCKED: MEASUREMENT_MISSING).",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования statecomp (arXiv:2609.27298v1) по проектам dsh-runtime и dsh-team-context пройдена (review_decision: pass для обоих проектов). Все цитаты дословно подтверждены, выводы о статусе needs_evidence обоснованы отсутствием кода авторов, недоступностью hidden states в закрытых API, неподтверждёнными точками интеграции и отсутствием зафиксированных baseline. Публичные формулировки не нарушают границу public/private. Так как эксперименты в Podman не регистрировались и не запускались (experiment_receipts пуст), verify_experiment установлен в false, итоговый статус — NEEDS_PROJECT_EVIDENCE, обратная ссылка (add_backlink: true) разрешена для обоих кандидатов."
+  },
+  "projects": [
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Тематическое соответствие по управлению длинным контекстом и латентностью продолжения: StateComp предлагает условное сжатие истории, но требует скрытых состояний модели и не доказывает стабильного роста качества. Для runtime допустима только проверка консервативной свёртки производного контекста поверх неизменяемого журнала событий, при этом конкретная точка интеграции и baseline ещё не подтверждены.",
+      "limitations_ru": "Отсутствует локальный исполняемый код авторов и доступ к hidden-state признакам закрытых LLM API; в статье селективная точность 72.22% достигнута лишь при полноте 0.111%, а на категории Security зафиксировано лёгкое снижение reward. В целевом проекте не подтверждён конкретный extension point в коде, отсутствует зафиксированный baseline для сжатия контекста и не проверена стоимость вычислений и задержки.",
+      "next_test_ru": "Зафиксировать целевой seam в актуальной ревизии runtime, прогнать 30 обезличенных офлайн-траекторий длинного горизонта в 3 повторах с независимым oracle и сравнить режимы: без сжатия, статический порог и консервативная свёртка derived-истории при неизменном исходном журнале событий."
+    },
+    {
+      "project_id": "dsh-team-context",
+      "p2p_project_id": "dsh-team-context",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Тематическое соответствие по управляемой консолидации памяти и retrieval: идеи StateComp могут рассматриваться только для производных представлений контекста без изменения канонических записей и метаданных происхождения. Точка подключения и измерительный baseline на целевой ревизии не подтверждены.",
+      "limitations_ru": "Контур знаний отделён от исполнения агентов и не должен автоматически перезаписывать канонические знания или provenance. Отсутствуют локальный код авторов, доступ к hidden states моделей, подтверждённый интерфейс интеграции на актуальном HEAD, а также проект-специфичные held-out наборы и детерминированный oracle для оценки качества retrieval после свёртки.",
+      "next_test_ru": "Подтвердить границу между неизменяемым хранилищем знаний и производным контекстом на фиксированной ревизии, затем выполнить офлайн-оценку на 30 обезличенных сценариях retrieval с независимым oracle, mutation-проверками на потерю критичных фактов и замером held-out recall, false retrievals и задержек."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-team-context",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

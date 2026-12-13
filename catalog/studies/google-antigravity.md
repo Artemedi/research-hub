@@ -13,6 +13,7 @@
 ## Версии и история обзоров
 
 - [google-antigravity-20261126-lifecycle](../../reviews/google-antigravity/2026-11-26.md), 2026-11-26; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [CLI 1.5.11](https://antigravity.google/docs/cli/headless/).
+- [google-antigravity-20261213-paper2project](../../reviews/google-antigravity/2026-12-13-paper2project.md), 2026-12-13; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [CLI 1.5.11](https://antigravity.google/docs/cli/headless/).
 
 ## Применимость к проектам
 

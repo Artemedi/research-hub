@@ -22,6 +22,7 @@
 
 - [sequential-diagnosis-language-models-challenger](../../reviews/sequential-diagnosis-language-models/2026-11-05-challenger.md), 2026-11-05; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [не установлена](https://erichorvitz.com/sequential_diagnosis_LM.pdf).
 - [sequential-diagnosis-language-models-initial-review](../../reviews/sequential-diagnosis-language-models/2026-11-05-project-fit.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://erichorvitz.com/sequential_diagnosis_LM.pdf).
+- [sequential-diagnosis-language-models-20261213-paper2project](../../reviews/sequential-diagnosis-language-models/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://erichorvitz.com/sequential_diagnosis_LM.pdf), [author-pdf-sha256:92b8989852d2bb4218f7e9d208cb6c29fd74d139803623f98b50feaa569135fa](https://erichorvitz.com/sequential_diagnosis_LM.pdf).
 
 ## Применимость к проектам
 

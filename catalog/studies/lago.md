@@ -22,6 +22,7 @@
 
 - [lago-review](../../portfolio/2026-10-12--2026-10-19/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.19843v1).
 - [lago-option-admission-20261127](../../reviews/lago/2026-11-27-option-admission.md), 2026-11-27; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.19843v1).
+- [lago-20261213-paper2project](../../reviews/lago/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.19843v1).
 
 ## Применимость к проектам
 

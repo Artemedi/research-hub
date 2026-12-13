@@ -1,0 +1,151 @@
+{
+  "schema": 1,
+  "study_id": "rea",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-810b684390414fa5",
+  "research_snapshot": "3d2433b55d7aa08727a8f9a8b49fcbdabec74ae0895e93044bed7665dd2a0349",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "91a7195f1e16585c805df362a89916e39ffeac38d3bf98eecf6a2e5ff126c907",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN",
+  "source_revision": "92f332652d352e60b550567adf2399d83d8ebe78",
+  "frozen_plan_summary_ru": "Замороженный план эксперимента: 1) Подготовить изолированный оффлайн-стенд (Podman) с зафиксированной ревизией REA и контрольным набором управляемых .NET-сборок и повреждённых PE-фикстур. 2) Запустить полный цикл package tests/lint/build и проверить конвейер извлечения метаданных, таблиц типов и CIL-инструкций (а не только заголовков PE32/PE32+). 3) Сопоставить результаты разбора с независимым эталоном по точности, полноте, обработке граничных случаев и времени выполнения.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон для сравнения: детерминированный разбор тех же управляемых PE/CIL-сборок с помощью стандартного парсера метаданных .NET (например, System.Reflection.Metadata / ILSpy / monodis) для формирования эталонного списка секций, типов, методов и сигнатур, а также контроль корректного отклонения намеренно повреждённых заголовков.",
+    "acceptance_criteria_ru": "1. Валидация парсера метаданных и CIL: 100% совпадение извлечённых таблиц метаданных, сигнатур методов и типов с независимым эталоном на контрольном наборе управляемых сборок (включая negative-кейсы с повреждёнными заголовками и перекрывающимися секциями).\n2. Воспроизводимость и изоляция: успешный прогон тестов и сборки в offline-контейнере без сетевых вызовов, с детерминированным JSON/текстовым выводом.\n3. Измеримая польза для целевого проекта: подтверждённое сокращение времени инспекции или выявление реальных несоответствий API/типов на целевых сборках без регрессий по сравнению с базовым инструментом.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета анализа для исследования rea (job-810b684390414fa5) пройдена: все три оценки (developer-safe-dotnet-core, psqlqa, mypartyisgrinding) опираются на точные дословные цитаты из карточки исследования и соответствующих PROJECT.md, соблюдают границу публичности (без приватного содержимого и путей <local-path>) и честно отражают ограничения (проверка REA только на уровне PE32/PE32+ header/layout при неверифицированном конвейере metadata/CIL). Эксперименты в Podman не регистрировались и не запускались из-за отсутствия локального чекаута и оффлайн-фикстур (verify_experiment=false). Итоговый статус: NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "p2p_project_id": "developer-safe-dotnet-core",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Теоретически скомпилированные .NET-сборки имеют формат PE/CIL, однако у проекта отсутствуют доступные исходники или артефакты, а его приоритеты лежат в области анализаторов времени компиляции и работы с PostgreSQL, а не инспекции бинарников. При этом в REA пока проверен только разбор заголовков PE без проверки конвейера метаданных и CIL.",
+      "limitations_ru": "Исходный код и бинарные артефакты проекта недоступны для проверки; исследовательский профиль проекта сосредоточен на compile-time инвариантах Roslyn и PostgreSQL без подтверждённой задачи реверс-инжиниринга бинарников; в самом REA не проверены конвейеры анализа метаданных и CIL.",
+      "next_test_ru": "После получения доступа к исходникам или сборкам проекта и локальному чекауту REA проверить применимость анализа метаданных/CIL к скомпилированным сборкам ядра в сравнении со стандартными .NET-инструментами инспекции."
+    },
+    {
+      "project_id": "psqlqa",
+      "p2p_project_id": "psqlqa",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Проект представляет собой настольный анализатор планов запросов PostgreSQL на Python и PyQt5 и используется как справочный форк. Задача статического реверс-инжиниринга PE-файлов и управляемых сборок в нём отсутствует.",
+      "limitations_ru": "Стек проекта (Python, PyQt5, PostgreSQL) и его назначение (анализ планов запросов EXPLAIN) не связаны с задачей инспекции бинарных или управляемых PE/CIL-артефактов.",
+      "next_test_ru": "Тестирование не требуется: инструмент не соответствует предметной области и технологическому стеку проекта."
+    },
+    {
+      "project_id": "MyPartyIsGrinding",
+      "p2p_project_id": "mypartyisgrinding",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Тематически проект разработки игровых модификаций на C# наиболее близок к анализу управляемых сборок, однако текущая проверка REA ограничена разбором заголовков PE на синтетических примерах и не доказывает работоспособность конвейера метаданных/CIL или практическую пользу для моддинга. В самом проекте также отсутствуют подтверждённые тесты и базовые метрики.",
+      "limitations_ru": "В проекте не подтверждены тестовый контур, CI и базовый измеримый сценарий; в REA проверен только разбор структуры PE-заголовков, тогда как анализ метаданных и CIL-кода, необходимый для моддинга C#-игр, не верифицирован.",
+      "next_test_ru": "При наличии локального чекаута REA и оффлайн-фикстур управляемых сборок выполнить сравнительный разбор метаданных и сигнатур классов с эталонным декомпилятором/инспектором на предмет полноты и отсутствия ошибок парсинга."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "developer-safe-dotnet-core",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "psqlqa",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "psqlqa",
+      "citation_index": 0,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "psqlqa",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "mypartyisgrinding",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

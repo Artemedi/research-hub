@@ -25,6 +25,7 @@
 - [drag-offline-retrieval-ab-2026-11-06](../../reviews/drag/2026-11-06-retrieval-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.17709v1).
 - [drag-evidence-guard-ab-2026-11-06](../../reviews/drag/2026-11-06-evidence-gate-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.17709v1).
 - [drag-wiki-pg-fts-routing-20261125](../../reviews/drag/2026-11-25-wiki-pg-fts-routing.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.17709v1).
+- [drag-20261213-paper2project](../../reviews/drag/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.17709), [arxiv:v1](https://arxiv.org/html/2609.17709v1).
 
 ## Применимость к проектам
 

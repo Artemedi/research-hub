@@ -1,0 +1,161 @@
+{
+  "schema": 1,
+  "study_id": "goal-aware-dynamic-collaboration",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-f33dab1428864591",
+  "research_snapshot": "1f4700bd8377ba86221fd2a8cec219bb00b3ed5e6d993eabf9f22931fe4ab977",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "9a5162838a42219cdb5e81b964eb097c83120191990283064925d06805c79db9",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (arXiv:2610.39193v1; license not specified in snapshots)",
+  "source_revision": "arXiv:2610.39193v1 (HTML SHA-256: ad645b18bc07875c15fadece1002d012f7eae4d3d2fecb3119a715eb99ff2b4f; PDF SHA-256: 5338392c1e65f133e460c8d33adf826872fb5fd45abdfb6240ee021762cfac93)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: прогон 30–50 реальных обезличенных задач с зависимостями (DAG) в трёх режимах при равном бюджете моделей, вызовов и таймаутов с несколькими повторами: (A) базовый текущий поток команды/канбана; (B) явное сохранение исходной корневой цели и критериев приёмки в каждом узле; (C) передача исполнителям только проверенных результатов завершённых зависимостей с контролем принадлежности и версии вместо общей смешанной истории. Фиксировать итоговую успешность, долю ложных принятий, повторные чтения, расход токенов, p95-время, повторы и восстановление после сбоя.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталон: детерминированный тестовый/сборочный оракул и внешний декларативный проверяющий модуль (отделённый от LLM и исполнителей), который независимо проверяет корректность структуры DAG (отсутствие циклов, дублей, самоссылок и отсутствующих блокеров), наличие, содержимое, принадлежность и актуальность версии результата каждого родителя перед разблокировкой дочерней задачи, а также выполнение исходного корневого критерия приёмки перед завершением всего графа.",
+    "acceptance_criteria_ru": "Критерии приёмки для возможного перехода от лабораторной проверки к интеграции: (1) 0% ложных принятий при отсутствии, подмене, устаревании версии или несоответствии результата родительской задачи; (2) 100% обязательная проверка исходной корневой цели независимым детерминированным оракулом (тесты/сборка/схема) перед финализацией задачи; (3) отсутствие регрессии итоговой успешности на 30–50 реальных многошаговых задачах при сопоставимом бюджете вызовов и токенов; (4) измеренный и приемлемый overhead по токенам, p95-задержке, повторным чтениям, IO и восстановлению состояния после перезапуска.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_RUNNABLE_LOCAL_AUTHOR_CHECKOUT: local_author_checkout is empty and no offline runnable inputs exist on disk for Podman execution; additionally end-to-end real-task baselines and independent root-goal oracles are missing for the shortlisted projects.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования goal-aware-dynamic-collaboration (arXiv:2610.39193v1) завершена: все три оценки проектов (agent-skills, dsh-runtime, hermes-akuz-agents) подтверждены дословными цитатами из карточек проектов и исследовательских обзоров, соблюдают границу публичных и приватных данных и честно отражают недостающие доказательства. Воспроизведение и проектный эксперимент в Podman не запускались (отсутствует локальный исполняемый checkout авторов и сквозные baseline/оракулы на реальных графах задач), поэтому для всех трёх проектов и в целом присвоен статус NEEDS_PROJECT_EVIDENCE (review_decision: pass, verify_experiment: false)."
+  },
+  "projects": [
+    {
+      "project_id": "agent-skills",
+      "p2p_project_id": "agent-skills",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Принципы GAD по сохранению исходной цели, условий приёмки и передаче только проверенных результатов зависимостей соответствуют задачам многошаговых навыков и проверок, однако практический эффект на уровне навыков пока не измерен.",
+      "limitations_ru": "Навык оркестрации уже содержит контрактные требования к зависимостям и передаче задач, однако отсутствуют CI-прогоны, зафиксированный baseline и количественные замеры потери исходной цели или стоимости передачи контекста на реальных цепочках задач.",
+      "next_test_ru": "Провести контролируемый A/B-эксперимент на наборе многошаговых задач для проверки сохранности исходной цели и критериев приёмки в инструкциях навыков без добавления нового оркестратора, измерив долю успешных передач, ложные приёмки и расход токенов."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "В среде исполнения уже существует валидатор графа задач, а лабораторные прогоны на закреплённом коде подтвердили риск запуска дочерних узлов по устаревшим или некорректным результатам родителей без внешней проверки; при этом сквозная польза и приёмка корневой цели на реальных сессиях ещё не доказаны.",
+      "limitations_ru": "Структурная валидация графа и лабораторная проверка перехода по зависимостям выполнены на синтетических данных в памяти; не проверены реальные агентные сессии с моделями, персистентное хранение, восстановление после перезапуска, независимый оракул корневой цели и реальные затраты токенов/времени.",
+      "next_test_ru": "Проверить сквозное хранение исходной цели, условий приёмки и версий результатов в постоянном хранилище, а также работу независимого оракула корневой цели и восстановление после перезапуска на 30–50 реальных графах задач при фиксированном бюджете."
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "p2p_project_id": "hermes-akuz-agents",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Тематика координации Hermes-агентов, канбан-задач и восстановления оркестрации совпадает с моделью графа зависимостей и проверки передачи результатов в GAD, но без подтверждённого исполняемого шва и тестового оракула проект остаётся на стадии сбора доказательств.",
+      "limitations_ru": "Отсутствуют подтверждённая точка интеграции в актуальном исполняемом коде, автоматические тесты, CI и детерминированный оракул приёмки на обезличенных задачах; профили и документация сами по себе не подтверждают готовность к эксперименту.",
+      "next_test_ru": "Зафиксировать актуальную ревизию и точку вмешательства в исполняемом коде оркестрации и подготовить детерминированный оракул приёмки на наборе обезличенных зависимых задач до начала любых изменений."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "agent-skills",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-runtime",
+      "citation_index": 3,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "hermes-akuz-agents",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

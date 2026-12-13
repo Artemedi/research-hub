@@ -21,6 +21,7 @@
 ## Версии и история обзоров
 
 - [polar-review](../../portfolio/2026-10-06--2026-10-12/review.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.08082v1).
+- [polar-20261213-paper2project](../../reviews/polar/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.08082v1).
 
 ## Применимость к проектам
 

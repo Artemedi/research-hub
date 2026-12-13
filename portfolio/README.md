@@ -9,6 +9,7 @@
 | Материал | Дата записи |
 | --- | --- |
 | [Исторические исследования — соответствие проектам](historical/project-fit.md) | 2026-11-03 |
+| [Paper2Project — локальный проход по каталогу (2026-12-13)](2026-12-13/paper2project-hub-pass.md) | 2026-12-13 |
 | [Freehand — ручной портфельный intake](2026-12-09/review.md) | 2026-12-09 |
 | [Model-Adaptive Harness Engineering — общий обзор Freehand и Anthropic](2026-12-09/model-adaptive-harness-engineering.md) | 2026-12-09 |
 | [MAHE — квалификация компонентов и дизайн H2](2026-12-09/model-adaptive-harness-engineering-qualification.md) | 2026-12-09 |

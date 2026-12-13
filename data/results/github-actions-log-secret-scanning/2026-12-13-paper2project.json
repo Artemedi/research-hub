@@ -1,0 +1,191 @@
+{
+  "schema": 1,
+  "study_id": "github-actions-log-secret-scanning",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-9f3d19dc4d8b4497",
+  "research_snapshot": "a447e9fa560fd5fe611bb4998be167db5fa09c67f8700cc970b03a28661e206f",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "ac885b033bd0975d568d108e82ffc03e81f19450e55470d511691c1161f5e0d0",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "NEEDS_PROJECT_EVIDENCE",
+  "source_license": "UNKNOWN (proprietary GitHub Enterprise Cloud service; no open-source author repository or license specified in snapshot)",
+  "source_revision": "GitHub Changelog 2026-11-09 + GitHub Enterprise Cloud docs (enterprise-cloud@latest; no local author checkout)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента: 1) Предварительная проверка (Gate 0): подтвердить наличие GitHub Enterprise Cloud с Secret Protection или GitHub Advanced Security для целевого контура; без подтверждения entitlement эксперимент остаётся в статусе BLOCKED, а подмена локальным поиском по регулярным выражениям запрещена. 2) Изолированный стенд: создать отдельный одноразовый репозиторий без доступа к боевым секретам и production-запускам; использовать только безопасный документированный фиктивный токен поддерживаемого провайдера. 3) Схема A/B: A (baseline) — сканер логов workflow выключен (по умолчанию), фиксируется исходное число secret scanning alerts; B (candidate) — включён public preview сканер логов GitHub Actions. 4) Контрольная матрица запусков: незамаскированный тестовый provider-токен (positive control), автоматически замаскированный Actions-секрет (проверка границы preview), строка вне provider-формата и чистый лог (negative controls), а также последующее удаление лога workflow с проверкой сохранности alert. 5) Измеряемые показатели: доля обнаружений (recall) на поддерживаемых незамаскированных токенах, число ложных срабатываний, задержка появления alert после завершения run и сохранение alert после удаления лога.",
+  "independent_reference": {
+    "summary_ru": "Дизайн независимого эталона (oracle): поскольку изучаемый сканер является облачным сервисом GitHub, независимый эталон не дублирует детектор локальными эвристиками, а фиксирует эталонную разметку (ground truth) и верификацию наблюдаемых платформенных эффектов. Эталон включает: 1) Фиксированный по хешу манифест синтетических тестовых полезных нагрузок четырёх классов (незамаскированный поддерживаемый provider-токен, замаскированный Actions-секрет, generic/custom-строка вне поддерживаемых паттернов, чистый лог) с ожидаемым нормативным исходом согласно спецификации функции. 2) Внешнюю проверку состояния через API/UI одноразового репозитория: сравнение списка secret scanning alerts до запуска, сразу после завершения run, после принудительного удаления лога запуска и проверку отсутствия ретроспективного сканирования (backfill) по более ранним запускам. 3) Независимую фиксацию временных меток завершения run и появления alert для расчёта задержки; опциональная инспекция архива лога допустима лишь для подтверждения факта незамаскированного присутствия тестовой строки на входе, но не для оценки качества детектора.",
+    "acceptance_criteria_ru": "Критерии приёмки эксперимента и применимости: 1) Gate 0 (допуск): документально подтверждён entitlement GitHub Enterprise Cloud с GitHub Secret Protection или GitHub Advanced Security — при его отсутствии работа остаётся BLOCKED, а замена на локальный regex-тест запрещена. 2) Gate 1 (безопасность): 0 действующих секретов, 0 обращений к боевым сервисам/каналам, все запуски выполнены строго в изолированном одноразовом репозитории. 3) Обнаружение (recall): при включённом сканере (B) 100% незамаскированных тестовых фиктивных токенов поддерживаемых провайдеров формируют secret scanning alert после завершения workflow run (против 0% в baseline A) и сохраняются в алертах после удаления лога запуска. 4) Контроль ложных срабатываний и границ: 0 ложных срабатываний на чистых логах и произвольных строках вне поддерживаемых паттернов; подтверждены и задокументированы ограничения preview (отсутствие backfill по старым запускам, игнорирование замаскированных секретов и generic/custom/AI-паттернов, отсутствие уведомлений в preview). 5) Наблюдаемость: измерена задержка появления alert после завершения run; для проектов без GitHub Actions workflow (agent-config, dsh-paper2agent) приёмка не требуется (not_applicable).",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "BLOCKED: NO_LOCAL_AUTHOR_CHECKOUT_AND_GHEC_ENTITLEMENT_UNKNOWN — GitHub Actions workflow-log secret scanning is a hosted GitHub Enterprise Cloud capability (requires Secret Protection or GitHub Advanced Security entitlement, currently UNKNOWN) with no runnable local author code or offline inputs for Podman; local regex emulation is explicitly disallowed as a substitute.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка пакета анализа study github-actions-log-secret-scanning (job-9f3d19dc4d8b4497) завершена: для всех трёх проектов вынесено решение pass. Все цитаты в пакетах agent-config, dsh-paper2agent и telegrambot дословно совпадают с контекстами карточки исследования и соответствующих PROJECT.md, а также корректно подтверждают заявленную релевантность (not_applicable для первых двух при нуле workflows/запусков Actions и needs_evidence в ранге HYPOTHESIS для telegrambot как exposure surface). Публично-приватная граница во всех полях public_rationale_ru, limitations_ru и next_test_ru соблюдена: отсутствуют секреты, локальные пути <local-path> и несанкционированные фрагменты приватных PROJECT.md. Экспериментальные квитанции отсутствуют (experiment_receipts=[], experiment_executed=false), поэтому verify_experiment=false; статус EXPERIMENT_BLOCKED не применяется, так как ни один эксперимент не был зарегистрирован и заблокирован в Podman. Итоговые статусы: agent-config — NOT_APPLICABLE (add_backlink=false), dsh-paper2agent — NOT_APPLICABLE (add_backlink=false), telegrambot — NEEDS_PROJECT_EVIDENCE (add_backlink=true); общий статус исследования — NEEDS_PROJECT_EVIDENCE."
+  },
+  "projects": [
+    {
+      "project_id": "agent-config",
+      "p2p_project_id": "agent-config",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Неприменимо: репозиторий содержит шаблоны и локальные инструменты/хуки настройки ИИ-агентов и не использует GitHub Actions. Изучаемая функция анализирует логи завершённых облачных запусков GitHub Actions и не имеет точки интеграции в данном проекте.",
+      "limitations_ru": "Отсутствует контур GitHub Actions (нуль workflow и запусков); локальная эмуляция регулярными выражениями не эквивалентна облачному сканеру GitHub и прямо исключена условиями исследования. Дополнительно, функция доступна только на тарифе GitHub Enterprise Cloud с Secret Protection или Advanced Security и не имеет независимых бенчмарков.",
+      "next_test_ru": "Тестирование не требуется (not_applicable). Возврат к оценке возможен только в случае добавления в репозиторий CI-сценариев GitHub Actions, использующих секреты, при наличии корпоративного entitlement."
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "p2p_project_id": "dsh-paper2agent",
+      "relevance": "not_applicable",
+      "paper2project_decision": "NOT_APPLICABLE",
+      "explanation": "The recorded project-specific review accepted the applicability rejection.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "VERIFIED",
+      "public_rationale_ru": "Неприменимо: инструмент ориентирован на анализ научных публикаций и воспроизведение экспериментов в изолированных локальных контейнерах без использования GitHub Actions. Пост-обработка логов облачных запусков Actions не относится к его архитектурному слою и задачам; кроме того, для самой функции отсутствуют авторский код и локальные входные данные для воспроизведения.",
+      "limitations_ru": "В проекте отсутствуют GitHub Actions workflow и их запуски, а собственный контур допуска требует полного текста, воспроизводимого авторского кода и локальной контейнерной проверки, тогда как изучаемая возможность является закрытой облачной функцией GitHub Enterprise Cloud без опубликованного кода и без независимых метрик.",
+      "next_test_ru": "Тестирование в рамках данного проекта не требуется (not_applicable). Пересмотр возможен только при появлении собственных пайплайнов GitHub Actions с секретами и подтверждённом корпоративном entitlement."
+    },
+    {
+      "project_id": "TelegramBot",
+      "p2p_project_id": "telegrambot",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Требуются дополнительные свидетельства: в проекте действует автоматизация на базе GitHub Actions с использованием секретов, что формирует потенциальную поверхность риска утечки в логах при сбоях или ошибочном выводе. Однако практическая применимость остаётся гипотезой: неизвестно наличие необходимой подписки GitHub Enterprise Cloud с Secret Protection или Advanced Security, не подтверждена поддержка форматов используемых токенов и не проведены замеры в изолированном тестовом репозитории.",
+      "limitations_ru": "Функция требует GitHub Enterprise Cloud с Secret Protection или Advanced Security, выключена по умолчанию, не выполняет ретроспективный backfill, не ищет generic/custom/AI-шаблоны и автоматически замаскированные секреты Actions, а в режиме preview не формирует уведомления. Независимые бенчмарки и исполняемый авторский код для локального контейнера отсутствуют; эксперименты с боевыми ключами или публикациями в рабочий канал запрещены.",
+      "next_test_ru": "Сначала проверить наличие entitlement GitHub Enterprise Cloud (Secret Protection или Advanced Security) для репозитория. При подтверждении — провести минимальный A/B в отдельном одноразовом репозитории с безопасным документированным тестовым токеном поддерживаемого провайдера, нулём реальных секретов и нулём боевых запусков; при отсутствии entitlement — оставить задачу в статусе BLOCKED без подмены локальным regex-сканером."
+    }
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "agent-config",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "agent-config",
+      "citation_index": 1,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 1,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 2,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "dsh-paper2agent",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 0,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 0,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 2,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 2,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 3,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    },
+    {
+      "project_id": "telegrambot",
+      "citation_index": 5,
+      "code": "CHECK_QUALIFIER_NEAR_QUOTE"
+    }
+  ],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

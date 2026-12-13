@@ -23,6 +23,7 @@
 - [kvset-review](../../archive/dsh/knowledge/research/2026-09-28-research-review-proposal.md), 2026-09-28; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.27746).
 - [fulltext-kvset-2026-11-05](../../reviews/kvset/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2609.27746v1).
 - [kvset-pilot-archive-rebuild-20261125](../../reviews/kvset/2026-11-25-pilot-archive-rebuild.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.27746).
+- [kvset-20261213-paper2project](../../reviews/kvset/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.27746), [arxiv:v1](https://arxiv.org/pdf/2609.27746v1).
 
 ## Применимость к проектам
 
@@ -33,6 +34,7 @@
 ## Эксперименты
 
 - kvset-pilot-archive-rebuild-20261125-lab: ISOLATED_INTEGRATION / OBSERVED. Two repeatable compressor configurations matched all 36 historical file hashes. Neither matched the complete ZIP hash. Archive reconstruction only. No execution of the KVSET package or recommissioning of its historical delivery. [Артефакт](../../experiments/kvset/2026-11-25-pilot-archive-rebuild-protocol.md) · [Артефакт](../../experiments/kvset/rebuild-pilot-archive.py) · [Артефакт](../../data/results/kvset/2026-11-25-pilot-archive-rebuild.json)
+- kvset-20261213-paper2project-lab: ISOLATED_INTEGRATION / PASS. Offline rootless Podman (network=none) Baseline vs Candidate execution via Paper2Project; overall status BENEFIT_CRITERIA_MET. Независимое ревью исследования kvset завершено со статусом BENEFIT_CRITERIA_MET (review_decision="pass", verify_experiment=false, add_backlink=true для dsh-paper2agent). Анализ полностью опирается на дословные цитаты снапшотов исследования и проекта, честно фиксирует роль RESEARCH_TOOL_ONLY / NO_RUNTIME_FIT и соблюдает границу публичности без утечки локальных путей, секретов и закрытых деталей PROJECT.md. Офлайн-эксперимент project_benefit (exp-c42b4c2903214dbf, run-75cdde8aa1be4690) в rootless Podman корректно воспроизвёл ручной независимый эталон kvset-ref.json на пинованной ревизии fab8ac99017e4ca6f22c811ee874b72a2e1a7296 со всеми запечатанными SHA-256 хэшами и прошёл все проверки и guard-ограничения. Однако в аттестации пользы для проекта (verify_experiment=true / BENEFIT_DEMONSTRATED) отказано, поскольку использованы только 2-запросные синтетические трассы демонстрационного стенда kvset-demo, не представляющие реальные данные dsh-paper2agent, и не проверены ни сама обёртка experiments/kvset (с учётом отличия run.py от исторического архива), ни требуемое сравнение с независимым LRU-симулятором по ошибке ёмкости и затратам CPU/RAM/IO. [Артефакт](../../data/results/kvset/2026-12-13-paper2project.json)
 
 ## Ссылки из исходной карточки
 

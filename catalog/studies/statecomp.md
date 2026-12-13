@@ -22,6 +22,7 @@
 
 - [statecomp-review](../../studies/statecomp.md), 2026-11-03; HISTORICAL_REVIEW_RECORDED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.27298).
 - [fulltext-statecomp-2026-11-05](../../reviews/statecomp/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2609.27298v1).
+- [statecomp-20261213-paper2project](../../reviews/statecomp/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2609.27298), [arxiv:v1](https://arxiv.org/html/2609.27298v1).
 
 ## Применимость к проектам
 

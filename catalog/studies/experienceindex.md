@@ -22,6 +22,7 @@
 
 - [experienceindex-review](../../studies/experienceindex.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.10091vv1).
 - [experienceindex-wiki-pg-linked-validity-20261125](../../reviews/experienceindex/2026-11-25-wiki-pg-linked-validity.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.10091vv1).
+- [experienceindex-20261213-paper2project](../../reviews/experienceindex/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/pdf/2610.10091vv1).
 - [ExperienceIndex full-source method recheck and explicit-link retrieval A/B](../../reviews/experienceindex/2026-11-07.md) — ссылка на материал вне структурированной истории.
 
 ## Применимость к проектам

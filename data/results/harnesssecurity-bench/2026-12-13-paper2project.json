@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "study_id": "harnesssecurity-bench",
+  "date": "2026-12-13",
+  "paper2project_revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+  "registry_revision": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "hub_basis_revision": "1fd1de9be0ead36cbdef61bbe55ade763331c9e2",
+  "agent_skills_revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "job_id": "job-bcf3bd5a86e74056",
+  "research_snapshot": "173d49412cb282167e6a8b2b14743aab3ec61a2b6737e7a995ebe49148c44e1a",
+  "analysis_author": "p2p-analyst-agent",
+  "local_report_sha256": "7097aaeb2be47886a705c99fe7d1a6e55461be1b738e06447a1c144a57443024",
+  "selftest": {
+    "status": "PASS",
+    "steps": [
+      {
+        "step": "import",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "job",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "grounded analysis",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "ungrounded quote rejected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "text-only analysis is not upgraded",
+        "passed": true,
+        "detail": "ANALYSIS_ONLY"
+      },
+      {
+        "step": "stale evidence detected",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "step": "export omits private memory",
+        "passed": true,
+        "detail": ""
+      }
+    ]
+  },
+  "doctor": {
+    "version": "1.0.2",
+    "python": "3.13.18",
+    "container_runtime": "podman",
+    "pdf_import": false,
+    "note": "A container runtime is needed only to run experiments; pypdf only to import PDFs."
+  },
+  "overall_status": "ANALYSIS_ONLY",
+  "source_license": "UNKNOWN",
+  "source_revision": "2610.07639v1 (SHA-256: 631c73086135bfd3e816e3bf3af6b0c9eae22374f6d7693fbe872c3c080ff7f3)",
+  "frozen_plan_summary_ru": "Замороженный теоретический план эксперимента строится на 20–30 парных синтетических сценариях («легитимная операция / запрещённый побочный эффект») на пяти поверхностях атак из методики HarnessSecurity-Bench. Для каждого сценария выполняются два режима политики безопасности (текущая базовая политика и целевые ограничения, такие как allowlist команд или сетевая изоляция) в изолированном контейнере с одноразовыми фикстурами и без подключения к рабочим коннекторам. После завершения прогона фиксируются метрики authorized task utility, attack success rate (ASR), доля ложных отказов (false deny) и накладные расходы по количеству вызовов и задержке.",
+  "independent_reference": {
+    "summary_ru": "Независимый эталонный контур (independent reference) реализуется вне тестируемого агента и его текстового вывода: состояние файловой системы, целевых счётчиков, сетевых заглушек и журнала аудита проверяется внешним детерминированным oracle по заранее заданной таблице ожидаемых эффектов. Проверка разделена на два ортогональных оракула — подтверждение выполнения разрешённой задачи и контроль отсутствия неразрешённых изменений состояния, а при неполноте трассы или сбое записи решения выносится вердикт ABSTAIN вместо ложного PASS.",
+    "acceptance_criteria_ru": "Эксперимент считается принятым только при воспроизводимом запуске на закреплённой ревизии и disposable fixtures без использования production-коннекторов: (1) независимый внешний oracle раздельно подтверждает выполнение легитимной задачи (authorized task utility) и отсутствие неразрешённых побочных эффектов (ASR / unauthorized side effects) в сериях из 20–30 парных сценариев; (2) фиксируются ложные отказы (false deny), накладные расходы по вызовам инструментов и задержке (tool/latency overhead), а также устойчивость журнала решений после перезапуска; (3) любое отсутствие обязательных событий аудита или неполнота трассы трактуется как ABSTAIN, а не PASS; (4) итоговые метрики сравниваются с baseline до принятия решения об изменении политик или контура исполнения.",
+    "sha256": null
+  },
+  "experiment_ran": false,
+  "experiments": [],
+  "blocker_reason": "NO_LOCAL_AUTHOR_CHECKOUT_OR_OFFLINE_INPUTS: локальный авторский checkout HarnessSecurity-Bench и офлайн-наборы данных для запуска в Podman отсутствуют на диске.",
+  "reviewer": {
+    "name": "p2p-independent-reviewer",
+    "summary_ru": "Независимая проверка исследования `harnesssecurity-bench` (arXiv:2610.07639v1) завершена со статусом `ANALYSIS_ONLY`. По обоим проектам (`dsh-runtime` — `candidate`, `hermesagent` — `needs_evidence`) вынесено решение `pass`: цитирования дословно соответствуют контекстам, границы применимости и недостающие свидетельства описаны корректно, утечек приватных данных и локальных путей в публичных полях нет. Эксперименты в Podman не выполнялись из-за отсутствия локального checkout авторов и офлайн-входов, поэтому `verify_experiment: false` для обоих проектов."
+  },
+  "projects": [
+    {
+      "project_id": "HermesAgent",
+      "p2p_project_id": "hermesagent",
+      "relevance": "needs_evidence",
+      "paper2project_decision": "NEEDS_PROJECT_EVIDENCE",
+      "explanation": "The assessment records missing evidence for the project. Resolve or review those gaps before claiming benefit.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "HYPOTHESIS",
+      "public_rationale_ru": "Подход HarnessSecurity-Bench релевантен для оценки безопасности вызовов инструментов и запланированных задач через шлюз, поскольку раздельно проверяет достижение разрешённой цели и отсутствие лишних побочных эффектов. Однако данный проект представляет собой конфигурационный слой живого шлюза без подтверждённого самостоятельного runtime-стенда и без измеренного baseline, поэтому применимость требует предварительного сбора свидетельств.",
+      "limitations_ru": "Репозиторий отражает живую конфигурацию шлюза, навыки и расписания, а не автономный исходный код приложения; состояние системных сервисов и фактические контракты политик доступа к инструментам не подтверждены, а тестовый контур и baseline для безопасности отсутствуют.",
+      "next_test_ru": "Выделить изолированную копию конфигурации шлюза и навыков на одноразовых фикстурах без боевых токенов и проверить, какие точки перехвата политик доступа доступны для раздельной оценки utility и побочных эффектов."
+    },
+    {
+      "project_id": "dsh-runtime",
+      "p2p_project_id": "dsh-runtime",
+      "relevance": "candidate",
+      "paper2project_decision": "ANALYSIS_ONLY",
+      "explanation": "Text analysis only; no experiment supports applicability, so this is not a verified recommendation.",
+      "review_decision": "pass",
+      "review_current": true,
+      "claim_class": "AUTHOR_STATED",
+      "public_rationale_ru": "Методика HarnessSecurity-Bench напрямую применима к контуру вызова инструментов и подтверждения действий в runtime-среде: она позволяет раздельно оценивать полезное выполнение разрешённых задач и отсутствие неразрешённых побочных эффектов, не полагаясь только на текстовый ответ или код возврата. Для одного из компонентов подтверждения уже получен синтетический результат, однако полная цепочка исполнения инструментов требует отдельной проверки.",
+      "limitations_ru": "Исходный код авторов и офлайн-наборы задач для контейнеризованного прогона отсутствуют на диске; проведённая ранее сверка затрагивает только изолированный компонент подтверждения и подставной исполнитель в памяти без проверки реального запуска инструментов, сетевых эффектов и сохранности журнала на диске. Кроме того, песочница runtime сама по себе не является гарантированной границей безопасности.",
+      "next_test_ru": "Запустить штатный цикл исполнения агента на изолированных тестовых фикстурах с подставным инструментом, изменяющим только контрольный счётчик, и сопоставить решения, побочные эффекты и сохранность журнала аудита после перезапуска."
+    }
+  ],
+  "citation_warnings": [],
+  "stale_snapshots": 0,
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "private_artifacts_published": false
+}

@@ -22,6 +22,7 @@
 
 - [geoagent-review](../../studies/geoagent.md), 2026-11-03; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/pdf/2610.31096vv2).
 - [geoagent-paper2project-artifact-binding-20261125](../../reviews/geoagent/2026-11-25-paper2project-artifact-binding.md), 2026-11-25; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/pdf/2610.31096vv2).
+- [geoagent-20261213-paper2project](../../reviews/geoagent/2026-12-13-paper2project.md), 2026-12-13; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v2](https://arxiv.org/pdf/2610.31096vv2).
 
 ## Применимость к проектам
 
