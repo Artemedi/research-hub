@@ -5480,6 +5480,20 @@
       "source_coverage": "FULL_TEXT_REVIEWED",
       "limitations": "Full article text; mixed preprint and engineering playbook, no pooled effect, source code, independent replication, current project seam or measured benefit.",
       "supersedes": null
+    },
+    {
+      "id": "cve-2026-82533-technical-disclosure-20261213-paper2project",
+      "study_ids": [
+        "cve-2026-82533-technical-disclosure"
+      ],
+      "version_ids": [
+        "cve-2026-82533-technical-disclosure-version"
+      ],
+      "date": "2026-12-13",
+      "document": "reviews/cve-2026-82533-technical-disclosure/2026-12-13-paper2project.md",
+      "source_coverage": "FULL_PRIMARY_TECHNICAL_DISCLOSURE_READ",
+      "limitations": "HermesAgent — исходное решение pass. Для dsh-runtime сохраняется revise. Требуется повторная независимая проверка обоснования и границ публикации. Эксперимент не проводился. Blocker: NO_RUNNABLE_LOCAL_CHECKOUT_OR_OFFLINE_INPUTS: PRIMARY_TECHNICAL_DISCLOSURE_ONLY / NEEDS_CURRENT_SOURCE_AUDIT (local_author_checkout is empty; no runnable Podman code or offline control-API test harness exists on disk; active exploitation and production control-plane probing prohibited)..",
+      "supersedes": null
     }
   ],
   "experiments": [
