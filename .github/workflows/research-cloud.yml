@@ -1,0 +1,29 @@
+name: Research cloud qualification
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate dated catalog and offline suite
+        run: |
+          set -eu
+          node scripts/build-catalog.mjs
+          node scripts/check.mjs
+          git diff --exit-code
+          git diff --check HEAD^ HEAD
+          node --test scripts/check.test.mjs scripts/entity-model.test.mjs scripts/document-assessment.test.mjs scripts/private-tmux.test.mjs
+      - name: Qualify rootless isolation using a synthetic probe only
+        run: bash scripts/qualify-research-runner.sh
