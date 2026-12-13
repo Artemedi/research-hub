@@ -22,6 +22,8 @@ jobs:
           set -eu
           node scripts/build-catalog.mjs
           node scripts/check.mjs
+          python3 scripts/check-paper2project-20261213.py
+          python3 scripts/test-paper2project-20261213.py
           git diff --exit-code
           git diff --check HEAD^ HEAD
           node --test scripts/check.test.mjs scripts/entity-model.test.mjs scripts/document-assessment.test.mjs scripts/private-tmux.test.mjs
