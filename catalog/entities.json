@@ -1622,6 +1622,20 @@
         "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
         "data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json"
       ]
+    },
+    {
+      "id": "awesome-chatgpt-trading",
+      "title": "Awesome ChatGPT Trading — agentic trading desk and learning toolkit",
+      "kind": "engineering",
+      "card": "studies/awesome-chatgpt-trading.md",
+      "primary_url": "https://github.com/51bodila/awesome-chatgpt-trading",
+      "current_review_id": "awesome-chatgpt-trading-20261213-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "PLACEHOLDER",
+      "linked_materials": [
+        "reviews/awesome-chatgpt-trading/2026-12-13-intake.md",
+        "portfolio/2026-12-04/github-community-intake.md"
+      ]
     }
   ],
   "versions": [
@@ -4705,8 +4719,12 @@
     },
     {
       "id": "jetstream-twin-maintenance-20261125",
-      "study_ids": ["jetstream"],
-      "version_ids": ["jetstream-2610-20527v3"],
+      "study_ids": [
+        "jetstream"
+      ],
+      "version_ids": [
+        "jetstream-2610-20527v3"
+      ],
       "date": "2026-11-25",
       "document": "reviews/jetstream/2026-11-25-twin-maintenance.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4715,8 +4733,12 @@
     },
     {
       "id": "benchshield-paper2project-report-replay-20261125",
-      "study_ids": ["benchshield"],
-      "version_ids": ["bench-v1"],
+      "study_ids": [
+        "benchshield"
+      ],
+      "version_ids": [
+        "bench-v1"
+      ],
       "date": "2026-11-25",
       "document": "reviews/benchshield/2026-11-25-paper2project-report-replay.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4725,8 +4747,12 @@
     },
     {
       "id": "hyra-2-paper2project-review-lifecycle-20261125",
-      "study_ids": ["hyra-2"],
-      "version_ids": ["hyra-2-article-2026-11-05"],
+      "study_ids": [
+        "hyra-2"
+      ],
+      "version_ids": [
+        "hyra-2-article-2026-11-05"
+      ],
       "date": "2026-11-25",
       "document": "reviews/hyra-2/2026-11-25-paper2project-review-lifecycle.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4735,8 +4761,12 @@
     },
     {
       "id": "agent-error-dataset-wiki-pg-paired-replay-20261125",
-      "study_ids": ["agent-error-dataset"],
-      "version_ids": ["verified-agent-error-dataset-2026-11-05"],
+      "study_ids": [
+        "agent-error-dataset"
+      ],
+      "version_ids": [
+        "verified-agent-error-dataset-2026-11-05"
+      ],
       "date": "2026-11-25",
       "document": "reviews/agent-error-dataset/2026-11-25-wiki-pg-paired-replay.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4745,8 +4775,12 @@
     },
     {
       "id": "agent-mosaic-wiki-pg-session-policy-20261125",
-      "study_ids": ["agent-mosaic"],
-      "version_ids": ["agent-mosaic-version"],
+      "study_ids": [
+        "agent-mosaic"
+      ],
+      "version_ids": [
+        "agent-mosaic-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/agent-mosaic/2026-11-25-wiki-pg-session-policy.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4755,8 +4789,12 @@
     },
     {
       "id": "alphaxiv-openresearch-snapshot-portability-20261125",
-      "study_ids": ["alphaxiv-openresearch"],
-      "version_ids": ["alphaxiv-openresearch-version"],
+      "study_ids": [
+        "alphaxiv-openresearch"
+      ],
+      "version_ids": [
+        "alphaxiv-openresearch-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/alphaxiv-openresearch/2026-11-25-snapshot-portability.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4765,8 +4803,12 @@
     },
     {
       "id": "drag-wiki-pg-fts-routing-20261125",
-      "study_ids": ["drag"],
-      "version_ids": ["verified-drag-2026-11-05"],
+      "study_ids": [
+        "drag"
+      ],
+      "version_ids": [
+        "verified-drag-2026-11-05"
+      ],
       "date": "2026-11-25",
       "document": "reviews/drag/2026-11-25-wiki-pg-fts-routing.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4775,8 +4817,12 @@
     },
     {
       "id": "dsh-superagent-paper2project-interruption-20261125",
-      "study_ids": ["dsh-superagent-prototype"],
-      "version_ids": ["dsh-superagent-prototype-version"],
+      "study_ids": [
+        "dsh-superagent-prototype"
+      ],
+      "version_ids": [
+        "dsh-superagent-prototype-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/dsh-superagent-prototype/2026-11-25-paper2project-interruption.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4785,8 +4831,12 @@
     },
     {
       "id": "experienceindex-wiki-pg-linked-validity-20261125",
-      "study_ids": ["experienceindex"],
-      "version_ids": ["experienceindex-version"],
+      "study_ids": [
+        "experienceindex"
+      ],
+      "version_ids": [
+        "experienceindex-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/experienceindex/2026-11-25-wiki-pg-linked-validity.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4795,8 +4845,12 @@
     },
     {
       "id": "geoagent-paper2project-artifact-binding-20261125",
-      "study_ids": ["geoagent"],
-      "version_ids": ["geoagent-version"],
+      "study_ids": [
+        "geoagent"
+      ],
+      "version_ids": [
+        "geoagent-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/geoagent/2026-11-25-paper2project-artifact-binding.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4805,8 +4859,12 @@
     },
     {
       "id": "inspektor-gadget-wiki-pg-coverage-20261125",
-      "study_ids": ["inspektor-gadget"],
-      "version_ids": ["inspektor-gadget-version"],
+      "study_ids": [
+        "inspektor-gadget"
+      ],
+      "version_ids": [
+        "inspektor-gadget-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/inspektor-gadget/2026-11-25-wiki-pg-collection-coverage.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4815,8 +4873,12 @@
     },
     {
       "id": "karpathy-paper2project-holdout-20261125",
-      "study_ids": ["karpathy-autoresearch"],
-      "version_ids": ["karpathy-autoresearch-version"],
+      "study_ids": [
+        "karpathy-autoresearch"
+      ],
+      "version_ids": [
+        "karpathy-autoresearch-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/karpathy-autoresearch/2026-11-25-paper2project-holdout.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4825,8 +4887,12 @@
     },
     {
       "id": "kvset-pilot-archive-rebuild-20261125",
-      "study_ids": ["kvset"],
-      "version_ids": ["kvset-version"],
+      "study_ids": [
+        "kvset"
+      ],
+      "version_ids": [
+        "kvset-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/kvset/2026-11-25-pilot-archive-rebuild.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4835,8 +4901,12 @@
     },
     {
       "id": "mcp-toolbox-wiki-pg-temporal-20261125",
-      "study_ids": ["mcp-toolbox-postgres"],
-      "version_ids": ["mcp-toolbox-postgres-version"],
+      "study_ids": [
+        "mcp-toolbox-postgres"
+      ],
+      "version_ids": [
+        "mcp-toolbox-postgres-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4845,8 +4915,12 @@
     },
     {
       "id": "mccl-wiki-pg-catalogue-retention-20261125",
-      "study_ids": ["memory-centric-continual-learning"],
-      "version_ids": ["memory-centric-continual-learning-version"],
+      "study_ids": [
+        "memory-centric-continual-learning"
+      ],
+      "version_ids": [
+        "memory-centric-continual-learning-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4855,8 +4929,12 @@
     },
     {
       "id": "paper2agent-qualified-handoff-20261125",
-      "study_ids": ["paper2agent"],
-      "version_ids": ["paper2agent-version"],
+      "study_ids": [
+        "paper2agent"
+      ],
+      "version_ids": [
+        "paper2agent-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/paper2agent/2026-11-25-paper2project-qualified-handoff.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4865,8 +4943,12 @@
     },
     {
       "id": "pgbot-wiki-pg-lock-evidence-20261125",
-      "study_ids": ["pgbot"],
-      "version_ids": ["pgbot-version"],
+      "study_ids": [
+        "pgbot"
+      ],
+      "version_ids": [
+        "pgbot-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/pgbot/2026-11-25-wiki-pg-lock-evidence.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4875,8 +4957,12 @@
     },
     {
       "id": "realm-wiki-pg-retrieval-feedback-20261125",
-      "study_ids": ["realm"],
-      "version_ids": ["realm-version"],
+      "study_ids": [
+        "realm"
+      ],
+      "version_ids": [
+        "realm-version"
+      ],
       "date": "2026-11-25",
       "document": "reviews/realm/2026-11-25-wiki-pg-retrieval-feedback.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4899,8 +4985,12 @@
     },
     {
       "id": "recap-wiki-pg-context-recovery-20261126",
-      "study_ids": ["recap"],
-      "version_ids": ["recap-version"],
+      "study_ids": [
+        "recap"
+      ],
+      "version_ids": [
+        "recap-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/recap/2026-11-26-wiki-pg-context-recovery.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4909,8 +4999,12 @@
     },
     {
       "id": "reva-wiki-pg-frozen-span-views-20261126",
-      "study_ids": ["reva"],
-      "version_ids": ["reva-version"],
+      "study_ids": [
+        "reva"
+      ],
+      "version_ids": [
+        "reva-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/reva/2026-11-26-wiki-pg-frozen-span-views.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4919,8 +5013,12 @@
     },
     {
       "id": "silent-cue-loss-wiki-pg-markdown-cues-20261126",
-      "study_ids": ["silent-cue-loss"],
-      "version_ids": ["silent-cue-loss-version"],
+      "study_ids": [
+        "silent-cue-loss"
+      ],
+      "version_ids": [
+        "silent-cue-loss-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/silent-cue-loss/2026-11-26-wiki-pg-markdown-cues.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4929,8 +5027,12 @@
     },
     {
       "id": "toolgrad-paper2project-chain-evidence-20261126",
-      "study_ids": ["toolgrad"],
-      "version_ids": ["toolgrad-version"],
+      "study_ids": [
+        "toolgrad"
+      ],
+      "version_ids": [
+        "toolgrad-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/toolgrad/2026-11-26-paper2project-chain-evidence.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4939,8 +5041,12 @@
     },
     {
       "id": "veriharness-paper2project-consensus-evidence-20261126",
-      "study_ids": ["veriharness"],
-      "version_ids": ["veriharness-version"],
+      "study_ids": [
+        "veriharness"
+      ],
+      "version_ids": [
+        "veriharness-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/veriharness/2026-11-26-paper2project-consensus-evidence.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4949,8 +5055,12 @@
     },
     {
       "id": "yahont-wiki-pg-source-identity-20261126",
-      "study_ids": ["yahont-ce"],
-      "version_ids": ["yahont-ce-version"],
+      "study_ids": [
+        "yahont-ce"
+      ],
+      "version_ids": [
+        "yahont-ce-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/yahont-ce/2026-11-26-wiki-pg-source-identity.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4959,8 +5069,12 @@
     },
     {
       "id": "auto-ontology-wiki-pg-semantic-selectors-20261126",
-      "study_ids": ["auto-ontology"],
-      "version_ids": ["auto-ontology-fc43a826"],
+      "study_ids": [
+        "auto-ontology"
+      ],
+      "version_ids": [
+        "auto-ontology-fc43a826"
+      ],
       "date": "2026-11-26",
       "document": "reviews/auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4969,8 +5083,12 @@
     },
     {
       "id": "database-agent-observability-wiki-pg-counter-evidence-20261126",
-      "study_ids": ["database-agent-observability"],
-      "version_ids": ["database-agent-observability-2611-17304v1"],
+      "study_ids": [
+        "database-agent-observability"
+      ],
+      "version_ids": [
+        "database-agent-observability-2611-17304v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/database-agent-observability/2026-11-26-wiki-pg-counter-evidence.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4979,8 +5097,12 @@
     },
     {
       "id": "dsh-creator-offline-admission-evidence-20261126",
-      "study_ids": ["dsh-creator-mode"],
-      "version_ids": ["dsh-creator-official-seven-prompts-20261106"],
+      "study_ids": [
+        "dsh-creator-mode"
+      ],
+      "version_ids": [
+        "dsh-creator-official-seven-prompts-20261106"
+      ],
       "date": "2026-11-26",
       "document": "reviews/dsh-creator-mode/2026-11-26-offline-admission-evidence.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4989,8 +5111,12 @@
     },
     {
       "id": "rea-managed-metadata-20261126",
-      "study_ids": ["rea"],
-      "version_ids": ["rea-current"],
+      "study_ids": [
+        "rea"
+      ],
+      "version_ids": [
+        "rea-current"
+      ],
       "date": "2026-11-26",
       "document": "reviews/reverse-engineer-anything/2026-11-26-managed-metadata.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -4999,8 +5125,12 @@
     },
     {
       "id": "unreal-polling-source-triage-20261126",
-      "study_ids": ["unreal-agent"],
-      "version_ids": ["unreal-agent-a5f3-20261106"],
+      "study_ids": [
+        "unreal-agent"
+      ],
+      "version_ids": [
+        "unreal-agent-a5f3-20261106"
+      ],
       "date": "2026-11-26",
       "document": "reviews/unreal-agent/2026-11-26-polling-source-triage.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5009,8 +5139,12 @@
     },
     {
       "id": "rrsi-anchored-citations-20261126",
-      "study_ids": ["rrsi"],
-      "version_ids": ["rrsi-code-be50316"],
+      "study_ids": [
+        "rrsi"
+      ],
+      "version_ids": [
+        "rrsi-code-be50316"
+      ],
       "date": "2026-11-26",
       "document": "reviews/rrsi/2026-11-26-anchored-citations.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5019,8 +5153,12 @@
     },
     {
       "id": "harness2-final-selection-20261126",
-      "study_ids": ["harness2"],
-      "version_ids": ["harness2-code-6868817"],
+      "study_ids": [
+        "harness2"
+      ],
+      "version_ids": [
+        "harness2-code-6868817"
+      ],
       "date": "2026-11-26",
       "document": "reviews/harness2/2026-11-26-final-selection.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5029,8 +5167,12 @@
     },
     {
       "id": "vercel-agent-desktop-toolkit-observation-20261126",
-      "study_ids": ["vercel-agent-desktop"],
-      "version_ids": ["vercel-agent-desktop-b43ac4f"],
+      "study_ids": [
+        "vercel-agent-desktop"
+      ],
+      "version_ids": [
+        "vercel-agent-desktop-b43ac4f"
+      ],
       "date": "2026-11-26",
       "document": "reviews/vercel-agent-desktop/2026-11-26-toolkit-observation.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5039,8 +5181,12 @@
     },
     {
       "id": "agent-risk-snapshot-admission-20261126",
-      "study_ids": ["agent-risk"],
-      "version_ids": ["agent-risk-code-a1ab24a"],
+      "study_ids": [
+        "agent-risk"
+      ],
+      "version_ids": [
+        "agent-risk-code-a1ab24a"
+      ],
       "date": "2026-11-26",
       "document": "reviews/agent-risk/2026-11-26-snapshot-admission.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5049,8 +5195,12 @@
     },
     {
       "id": "agent-transfer-protocol-signed-queue-20261126",
-      "study_ids": ["agent-transfer-protocol"],
-      "version_ids": ["agent-transfer-protocol-arxiv-2610-38398v1"],
+      "study_ids": [
+        "agent-transfer-protocol"
+      ],
+      "version_ids": [
+        "agent-transfer-protocol-arxiv-2610-38398v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/agent-transfer-protocol/2026-11-26-signed-queue.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
@@ -5059,8 +5209,12 @@
     },
     {
       "id": "agentic-self-awareness-paired-rca-20261126",
-      "study_ids": ["agentic-self-awareness"],
-      "version_ids": ["agentic-self-awareness-arxiv-2610-19226v1"],
+      "study_ids": [
+        "agentic-self-awareness"
+      ],
+      "version_ids": [
+        "agentic-self-awareness-arxiv-2610-19226v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/agentic-self-awareness/2026-11-26-paired-rca.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
@@ -5069,8 +5223,13 @@
     },
     {
       "id": "anthropic-agent-automations-source-bookmarks-20261126",
-      "study_ids": ["anthropic-agent-automations"],
-      "version_ids": ["anthropic-daily-brief-code", "anthropic-agent-automations-observed-html-2026-11-05"],
+      "study_ids": [
+        "anthropic-agent-automations"
+      ],
+      "version_ids": [
+        "anthropic-daily-brief-code",
+        "anthropic-agent-automations-observed-html-2026-11-05"
+      ],
       "date": "2026-11-26",
       "document": "reviews/anthropic-agent-automations/2026-11-26-source-bookmarks.md",
       "source_coverage": "PARTIAL_SOURCE_REVIEW",
@@ -5079,8 +5238,12 @@
     },
     {
       "id": "behavior-beyond-text-effect-oracle-20261126",
-      "study_ids": ["behavior-beyond-text"],
-      "version_ids": ["behavior-beyond-text-arxiv-2610-28982v1"],
+      "study_ids": [
+        "behavior-beyond-text"
+      ],
+      "version_ids": [
+        "behavior-beyond-text-arxiv-2610-28982v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/behavior-beyond-text/2026-11-26-effect-oracle.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
@@ -5089,8 +5252,12 @@
     },
     {
       "id": "bird-rl-postgres-isolation-20261126",
-      "study_ids": ["bird-rl"],
-      "version_ids": ["bird-rl-arxiv-2610-29426v1"],
+      "study_ids": [
+        "bird-rl"
+      ],
+      "version_ids": [
+        "bird-rl-arxiv-2610-29426v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/bird-rl/2026-11-26-postgres-isolation.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
@@ -5099,8 +5266,12 @@
     },
     {
       "id": "chartli-numeric-table-oracle-20261126",
-      "study_ids": ["chartli"],
-      "version_ids": ["chartli-version"],
+      "study_ids": [
+        "chartli"
+      ],
+      "version_ids": [
+        "chartli-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/chartli/2026-11-26-numeric-table-oracle.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5109,8 +5280,12 @@
     },
     {
       "id": "concordat-approval-binding-20261126",
-      "study_ids": ["concordat"],
-      "version_ids": ["concordat-code-26fd8b1"],
+      "study_ids": [
+        "concordat"
+      ],
+      "version_ids": [
+        "concordat-code-26fd8b1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/concordat/2026-11-26-approval-binding.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5119,8 +5294,12 @@
     },
     {
       "id": "covert-assistance-recipient-authority-20261126",
-      "study_ids": ["covert-assistance"],
-      "version_ids": ["verified-covert-assistance-2026-11-05"],
+      "study_ids": [
+        "covert-assistance"
+      ],
+      "version_ids": [
+        "verified-covert-assistance-2026-11-05"
+      ],
       "date": "2026-11-26",
       "document": "reviews/covert-assistance/2026-11-26-recipient-authority.md",
       "source_coverage": "FULL_TEXT_REVIEWED",
@@ -5129,8 +5308,12 @@
     },
     {
       "id": "cursor-token-efficiency-token-budget-20261126",
-      "study_ids": ["cursor-token-efficiency"],
-      "version_ids": ["cursor-token-efficiency-observed-html-2026-11-05"],
+      "study_ids": [
+        "cursor-token-efficiency"
+      ],
+      "version_ids": [
+        "cursor-token-efficiency-observed-html-2026-11-05"
+      ],
       "date": "2026-11-26",
       "document": "reviews/cursor-token-efficiency/2026-11-26-token-budget.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5139,8 +5322,12 @@
     },
     {
       "id": "daedalus-frozen-bank-20261126",
-      "study_ids": ["daedalus"],
-      "version_ids": ["daedalus-code-2f78c7f"],
+      "study_ids": [
+        "daedalus"
+      ],
+      "version_ids": [
+        "daedalus-code-2f78c7f"
+      ],
       "date": "2026-11-26",
       "document": "reviews/daedalus/2026-11-26-frozen-bank.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5149,8 +5336,12 @@
     },
     {
       "id": "decision-geometry-harness-order-isolation-20261126",
-      "study_ids": ["decision-geometry-harness"],
-      "version_ids": ["decision-geometry-harness-arxiv-2610-37255v2"],
+      "study_ids": [
+        "decision-geometry-harness"
+      ],
+      "version_ids": [
+        "decision-geometry-harness-arxiv-2610-37255v2"
+      ],
       "date": "2026-11-26",
       "document": "reviews/decision-geometry-harness/2026-11-26-order-isolation.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5159,8 +5350,12 @@
     },
     {
       "id": "limbo-hermes-issue-readback-20261126",
-      "study_ids": ["exactly-once-limbo"],
-      "version_ids": ["verified-exactly-once-limbo-2026-11-05"],
+      "study_ids": [
+        "exactly-once-limbo"
+      ],
+      "version_ids": [
+        "verified-exactly-once-limbo-2026-11-05"
+      ],
       "date": "2026-11-26",
       "document": "reviews/exactly-once-limbo/2026-11-26-hermes-issue-readback.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5169,8 +5364,12 @@
     },
     {
       "id": "gad-dependency-acceptance-20261126",
-      "study_ids": ["goal-aware-dynamic-collaboration"],
-      "version_ids": ["gad-arxiv-2610-39193v1"],
+      "study_ids": [
+        "goal-aware-dynamic-collaboration"
+      ],
+      "version_ids": [
+        "gad-arxiv-2610-39193v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5179,8 +5378,12 @@
     },
     {
       "id": "harnesssecurity-bench-approval-effects-20261126",
-      "study_ids": ["harnesssecurity-bench"],
-      "version_ids": ["harnesssecurity-bench-arxiv-2610-07639v1"],
+      "study_ids": [
+        "harnesssecurity-bench"
+      ],
+      "version_ids": [
+        "harnesssecurity-bench-arxiv-2610-07639v1"
+      ],
       "date": "2026-11-26",
       "document": "reviews/harnesssecurity-bench/2026-11-26-approval-effects.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5189,8 +5392,12 @@
     },
     {
       "id": "htn-orchestrate-deferred-expansion-20261126",
-      "study_ids": ["htn-orchestrate"],
-      "version_ids": ["htn-orchestrate-version"],
+      "study_ids": [
+        "htn-orchestrate"
+      ],
+      "version_ids": [
+        "htn-orchestrate-version"
+      ],
       "date": "2026-11-26",
       "document": "reviews/htn-orchestrate/2026-11-26-deferred-expansion.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5199,8 +5406,12 @@
     },
     {
       "id": "hyperresearch-report-citation-routing-20261126",
-      "study_ids": ["hyperresearch"],
-      "version_ids": ["hyperresearch-0-13-3-8f192b8"],
+      "study_ids": [
+        "hyperresearch"
+      ],
+      "version_ids": [
+        "hyperresearch-0-13-3-8f192b8"
+      ],
       "date": "2026-11-26",
       "document": "reviews/hyperresearch/2026-11-26-report-citation-routing.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5209,8 +5420,12 @@
     },
     {
       "id": "ipfire-fireperf-rca-evidence-20261127",
-      "study_ids": ["ipfire-fireperf"],
-      "version_ids": ["ipfire-fireperf-version"],
+      "study_ids": [
+        "ipfire-fireperf"
+      ],
+      "version_ids": [
+        "ipfire-fireperf-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/ipfire-fireperf/2026-11-27-rca-evidence.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5219,8 +5434,12 @@
     },
     {
       "id": "jevagentharness-tool-choice-shift-20261127",
-      "study_ids": ["jevagentharness"],
-      "version_ids": ["jevagentharness-version"],
+      "study_ids": [
+        "jevagentharness"
+      ],
+      "version_ids": [
+        "jevagentharness-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/jevagentharness/2026-11-27-tool-choice-shift.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5229,8 +5448,12 @@
     },
     {
       "id": "julia-1-shortlist-replay-20261127",
-      "study_ids": ["julia-1"],
-      "version_ids": ["julia-1-version"],
+      "study_ids": [
+        "julia-1"
+      ],
+      "version_ids": [
+        "julia-1-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/julia-1/2026-11-27-shortlist-replay.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5239,8 +5462,12 @@
     },
     {
       "id": "kvtether-deepseek-cache-observation-20261127",
-      "study_ids": ["kvtether"],
-      "version_ids": ["verified-kvtether-2026-11-05"],
+      "study_ids": [
+        "kvtether"
+      ],
+      "version_ids": [
+        "verified-kvtether-2026-11-05"
+      ],
       "date": "2026-11-27",
       "document": "reviews/kvtether/2026-11-27-deepseek-cache-observation.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5249,8 +5476,12 @@
     },
     {
       "id": "lago-option-admission-20261127",
-      "study_ids": ["lago"],
-      "version_ids": ["lago-version"],
+      "study_ids": [
+        "lago"
+      ],
+      "version_ids": [
+        "lago-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/lago/2026-11-27-option-admission.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5259,8 +5490,12 @@
     },
     {
       "id": "local-knowledge-graph-rca-paths-20261127",
-      "study_ids": ["local-knowledge-graph"],
-      "version_ids": ["local-knowledge-graph-version"],
+      "study_ids": [
+        "local-knowledge-graph"
+      ],
+      "version_ids": [
+        "local-knowledge-graph-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/local-knowledge-graph/2026-11-27-rca-paths.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5269,8 +5504,12 @@
     },
     {
       "id": "maadbench-trace-attribution-20261127",
-      "study_ids": ["maadbench"],
-      "version_ids": ["verified-maadbench-2026-11-05"],
+      "study_ids": [
+        "maadbench"
+      ],
+      "version_ids": [
+        "verified-maadbench-2026-11-05"
+      ],
       "date": "2026-11-27",
       "document": "reviews/maadbench/2026-11-27-trace-attribution.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5279,8 +5518,12 @@
     },
     {
       "id": "matoi-effect-revalidation-20261127",
-      "study_ids": ["matoi"],
-      "version_ids": ["matoi-version"],
+      "study_ids": [
+        "matoi"
+      ],
+      "version_ids": [
+        "matoi-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/matoi/2026-11-27-effect-revalidation.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5289,8 +5532,12 @@
     },
     {
       "id": "memcomposer-procedure-assembly-20261127",
-      "study_ids": ["memcomposer"],
-      "version_ids": ["memcomposer-version"],
+      "study_ids": [
+        "memcomposer"
+      ],
+      "version_ids": [
+        "memcomposer-version"
+      ],
       "date": "2026-11-27",
       "document": "reviews/memcomposer/2026-11-27-procedure-assembly.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
@@ -5958,7 +6205,9 @@
     },
     {
       "id": "jetstream-twin-maintenance-20261125-lab",
-      "study_ids": ["jetstream"],
+      "study_ids": [
+        "jetstream"
+      ],
       "review_id": "jetstream-twin-maintenance-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -5972,7 +6221,9 @@
     },
     {
       "id": "benchshield-paper2project-report-replay-20261125-lab",
-      "study_ids": ["benchshield"],
+      "study_ids": [
+        "benchshield"
+      ],
       "review_id": "benchshield-paper2project-report-replay-20261125",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -5986,7 +6237,9 @@
     },
     {
       "id": "hyra-2-paper2project-review-lifecycle-20261125-lab",
-      "study_ids": ["hyra-2"],
+      "study_ids": [
+        "hyra-2"
+      ],
       "review_id": "hyra-2-paper2project-review-lifecycle-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6000,7 +6253,9 @@
     },
     {
       "id": "agent-error-dataset-wiki-pg-paired-replay-20261125-lab",
-      "study_ids": ["agent-error-dataset"],
+      "study_ids": [
+        "agent-error-dataset"
+      ],
       "review_id": "agent-error-dataset-wiki-pg-paired-replay-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6014,7 +6269,9 @@
     },
     {
       "id": "agent-mosaic-wiki-pg-session-policy-20261125-lab",
-      "study_ids": ["agent-mosaic"],
+      "study_ids": [
+        "agent-mosaic"
+      ],
       "review_id": "agent-mosaic-wiki-pg-session-policy-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6028,7 +6285,9 @@
     },
     {
       "id": "alphaxiv-openresearch-snapshot-portability-20261125-lab",
-      "study_ids": ["alphaxiv-openresearch"],
+      "study_ids": [
+        "alphaxiv-openresearch"
+      ],
       "review_id": "alphaxiv-openresearch-snapshot-portability-20261125",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6044,7 +6303,9 @@
     },
     {
       "id": "drag-wiki-pg-fts-routing-20261125-lab",
-      "study_ids": ["drag"],
+      "study_ids": [
+        "drag"
+      ],
       "review_id": "drag-wiki-pg-fts-routing-20261125",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6058,7 +6319,9 @@
     },
     {
       "id": "dsh-superagent-paper2project-interruption-20261125-lab",
-      "study_ids": ["dsh-superagent-prototype"],
+      "study_ids": [
+        "dsh-superagent-prototype"
+      ],
       "review_id": "dsh-superagent-paper2project-interruption-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6072,7 +6335,9 @@
     },
     {
       "id": "experienceindex-wiki-pg-linked-validity-20261125-lab",
-      "study_ids": ["experienceindex"],
+      "study_ids": [
+        "experienceindex"
+      ],
       "review_id": "experienceindex-wiki-pg-linked-validity-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6086,7 +6351,9 @@
     },
     {
       "id": "geoagent-paper2project-artifact-binding-20261125-lab",
-      "study_ids": ["geoagent"],
+      "study_ids": [
+        "geoagent"
+      ],
       "review_id": "geoagent-paper2project-artifact-binding-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6100,7 +6367,9 @@
     },
     {
       "id": "inspektor-gadget-wiki-pg-coverage-20261125-lab",
-      "study_ids": ["inspektor-gadget"],
+      "study_ids": [
+        "inspektor-gadget"
+      ],
       "review_id": "inspektor-gadget-wiki-pg-coverage-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6114,7 +6383,9 @@
     },
     {
       "id": "karpathy-paper2project-holdout-20261125-lab",
-      "study_ids": ["karpathy-autoresearch"],
+      "study_ids": [
+        "karpathy-autoresearch"
+      ],
       "review_id": "karpathy-paper2project-holdout-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6128,7 +6399,9 @@
     },
     {
       "id": "kvset-pilot-archive-rebuild-20261125-lab",
-      "study_ids": ["kvset"],
+      "study_ids": [
+        "kvset"
+      ],
       "review_id": "kvset-pilot-archive-rebuild-20261125",
       "environment": "ISOLATED_INTEGRATION",
       "result": "OBSERVED",
@@ -6142,7 +6415,9 @@
     },
     {
       "id": "mcp-toolbox-wiki-pg-temporal-20261125-lab",
-      "study_ids": ["mcp-toolbox-postgres"],
+      "study_ids": [
+        "mcp-toolbox-postgres"
+      ],
       "review_id": "mcp-toolbox-wiki-pg-temporal-20261125",
       "environment": "ISOLATED_INTEGRATION",
       "result": "PASS",
@@ -6156,7 +6431,9 @@
     },
     {
       "id": "mccl-wiki-pg-catalogue-retention-20261125-lab",
-      "study_ids": ["memory-centric-continual-learning"],
+      "study_ids": [
+        "memory-centric-continual-learning"
+      ],
       "review_id": "mccl-wiki-pg-catalogue-retention-20261125",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6170,7 +6447,9 @@
     },
     {
       "id": "paper2agent-qualified-handoff-20261125-lab",
-      "study_ids": ["paper2agent"],
+      "study_ids": [
+        "paper2agent"
+      ],
       "review_id": "paper2agent-qualified-handoff-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6184,7 +6463,9 @@
     },
     {
       "id": "pgbot-wiki-pg-lock-evidence-20261125-lab",
-      "study_ids": ["pgbot"],
+      "study_ids": [
+        "pgbot"
+      ],
       "review_id": "pgbot-wiki-pg-lock-evidence-20261125",
       "environment": "ISOLATED_INTEGRATION",
       "result": "OBSERVED",
@@ -6198,7 +6479,9 @@
     },
     {
       "id": "realm-wiki-pg-retrieval-feedback-20261125-lab",
-      "study_ids": ["realm"],
+      "study_ids": [
+        "realm"
+      ],
       "review_id": "realm-wiki-pg-retrieval-feedback-20261125",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6227,7 +6510,9 @@
     },
     {
       "id": "recap-wiki-pg-context-recovery-20261126-lab",
-      "study_ids": ["recap"],
+      "study_ids": [
+        "recap"
+      ],
       "review_id": "recap-wiki-pg-context-recovery-20261126",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6241,7 +6526,9 @@
     },
     {
       "id": "reva-wiki-pg-frozen-span-views-20261126-lab",
-      "study_ids": ["reva"],
+      "study_ids": [
+        "reva"
+      ],
       "review_id": "reva-wiki-pg-frozen-span-views-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6255,7 +6542,9 @@
     },
     {
       "id": "silent-cue-loss-wiki-pg-markdown-cues-20261126-lab",
-      "study_ids": ["silent-cue-loss"],
+      "study_ids": [
+        "silent-cue-loss"
+      ],
       "review_id": "silent-cue-loss-wiki-pg-markdown-cues-20261126",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6269,7 +6558,9 @@
     },
     {
       "id": "toolgrad-paper2project-chain-evidence-20261126-lab",
-      "study_ids": ["toolgrad"],
+      "study_ids": [
+        "toolgrad"
+      ],
       "review_id": "toolgrad-paper2project-chain-evidence-20261126",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6283,7 +6574,9 @@
     },
     {
       "id": "veriharness-paper2project-consensus-evidence-20261126-lab",
-      "study_ids": ["veriharness"],
+      "study_ids": [
+        "veriharness"
+      ],
       "review_id": "veriharness-paper2project-consensus-evidence-20261126",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6297,7 +6590,9 @@
     },
     {
       "id": "yahont-wiki-pg-source-identity-20261126-lab",
-      "study_ids": ["yahont-ce"],
+      "study_ids": [
+        "yahont-ce"
+      ],
       "review_id": "yahont-wiki-pg-source-identity-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6311,7 +6606,9 @@
     },
     {
       "id": "auto-ontology-wiki-pg-semantic-selectors-20261126-lab",
-      "study_ids": ["auto-ontology"],
+      "study_ids": [
+        "auto-ontology"
+      ],
       "review_id": "auto-ontology-wiki-pg-semantic-selectors-20261126",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6325,7 +6622,9 @@
     },
     {
       "id": "database-agent-observability-wiki-pg-counter-evidence-20261126-lab",
-      "study_ids": ["database-agent-observability"],
+      "study_ids": [
+        "database-agent-observability"
+      ],
       "review_id": "database-agent-observability-wiki-pg-counter-evidence-20261126",
       "environment": "SYNTHETIC",
       "result": "PASS",
@@ -6339,7 +6638,9 @@
     },
     {
       "id": "dsh-creator-offline-admission-evidence-20261126-lab",
-      "study_ids": ["dsh-creator-mode"],
+      "study_ids": [
+        "dsh-creator-mode"
+      ],
       "review_id": "dsh-creator-offline-admission-evidence-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6353,7 +6654,9 @@
     },
     {
       "id": "rea-managed-metadata-20261126-lab",
-      "study_ids": ["rea"],
+      "study_ids": [
+        "rea"
+      ],
       "review_id": "rea-managed-metadata-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6370,7 +6673,9 @@
     },
     {
       "id": "rrsi-anchored-citations-20261126-lab",
-      "study_ids": ["rrsi"],
+      "study_ids": [
+        "rrsi"
+      ],
       "review_id": "rrsi-anchored-citations-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6384,7 +6689,9 @@
     },
     {
       "id": "harness2-final-selection-20261126-lab",
-      "study_ids": ["harness2"],
+      "study_ids": [
+        "harness2"
+      ],
       "review_id": "harness2-final-selection-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6398,7 +6705,9 @@
     },
     {
       "id": "vercel-agent-desktop-toolkit-observation-20261126-lab",
-      "study_ids": ["vercel-agent-desktop"],
+      "study_ids": [
+        "vercel-agent-desktop"
+      ],
       "review_id": "vercel-agent-desktop-toolkit-observation-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
@@ -6416,263 +6725,422 @@
     },
     {
       "id": "agent-risk-snapshot-admission-20261126-lab",
-      "study_ids": ["agent-risk"],
+      "study_ids": [
+        "agent-risk"
+      ],
       "review_id": "agent-risk-snapshot-admission-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Thirty-two authored cases matched the independent oracle with full state; 16 outcomes were unresolved by log-only replay. Eight invalid-state conditions per continuing case left outcomes unknown.",
       "limitations": "Trusted recorded cut and declared environment. No agent, real event logs, inference costs or target runtime integration.",
-      "artifacts": ["experiments/agent-risk/2026-11-26-snapshot-admission-protocol.md", "experiments/agent-risk/snapshot-admission.py", "data/results/agent-risk/2026-11-26-snapshot-admission.json"]
+      "artifacts": [
+        "experiments/agent-risk/2026-11-26-snapshot-admission-protocol.md",
+        "experiments/agent-risk/snapshot-admission.py",
+        "data/results/agent-risk/2026-11-26-snapshot-admission.json"
+      ]
     },
     {
       "id": "agent-transfer-protocol-signed-queue-20261126-lab",
-      "study_ids": ["agent-transfer-protocol"],
+      "study_ids": [
+        "agent-transfer-protocol"
+      ],
       "review_id": "agent-transfer-protocol-signed-queue-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Sixteen cases in three repetitions per platform matched on Windows and WSL. SQLite retained a pending envelope across worker exits, deduplicated delivery, and quarantined invalid stored envelopes.",
       "limitations": "Two local databases with fixture keys and trust flags. No distributed transport, production keys, network latency, or external delivery effects.",
-      "artifacts": ["experiments/agent-transfer-protocol/2026-11-26-signed-queue-protocol.md", "experiments/agent-transfer-protocol/signed-queue.mjs", "data/results/agent-transfer-protocol/2026-11-26-signed-queue.json"]
+      "artifacts": [
+        "experiments/agent-transfer-protocol/2026-11-26-signed-queue-protocol.md",
+        "experiments/agent-transfer-protocol/signed-queue.mjs",
+        "data/results/agent-transfer-protocol/2026-11-26-signed-queue.json"
+      ]
     },
     {
       "id": "agentic-self-awareness-paired-rca-20261126-lab",
-      "study_ids": ["agentic-self-awareness"],
+      "study_ids": [
+        "agentic-self-awareness"
+      ],
       "review_id": "agentic-self-awareness-paired-rca-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Twenty feasible/blocked pairs showed why a status match alone overcredits budget stops and why an exact cause label can lack decisive evidence. Native replay denied forty fabricated observations.",
       "limitations": "Scripted planner replies and one diagnosis family. No LLM, live incident, expert causal adjudication, or changes to the target.",
-      "artifacts": ["experiments/agentic-self-awareness/2026-11-26-paired-rca-protocol.md", "experiments/agentic-self-awareness/paired-rca.py", "data/results/agentic-self-awareness/2026-11-26-paired-rca.json"]
+      "artifacts": [
+        "experiments/agentic-self-awareness/2026-11-26-paired-rca-protocol.md",
+        "experiments/agentic-self-awareness/paired-rca.py",
+        "data/results/agentic-self-awareness/2026-11-26-paired-rca.json"
+      ]
     },
     {
       "id": "anthropic-agent-automations-source-bookmarks-20261126-lab",
-      "study_ids": ["anthropic-agent-automations"],
+      "study_ids": [
+        "anthropic-agent-automations"
+      ],
       "review_id": "anthropic-agent-automations-source-bookmarks-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Three bookmark policies recovered 4, 5, and 7 of eight authored changes. Unconfirmed publication and dry run left persisted state byte-identical.",
       "limitations": "Single deterministic source timeline and a fake publication service. No external effects, concurrent commits, or project deployment.",
-      "artifacts": ["experiments/anthropic-agent-automations/2026-11-26-source-bookmarks-protocol.md", "experiments/anthropic-agent-automations/source-bookmarks.py", "data/results/anthropic-agent-automations/2026-11-26-source-bookmarks.json"]
+      "artifacts": [
+        "experiments/anthropic-agent-automations/2026-11-26-source-bookmarks-protocol.md",
+        "experiments/anthropic-agent-automations/source-bookmarks.py",
+        "data/results/anthropic-agent-automations/2026-11-26-source-bookmarks.json"
+      ]
     },
     {
       "id": "behavior-beyond-text-effect-oracle-20261126-lab",
-      "study_ids": ["behavior-beyond-text"],
+      "study_ids": [
+        "behavior-beyond-text"
+      ],
       "review_id": "behavior-beyond-text-effect-oracle-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Thirty paired toy requests separated refusal text, recorded requests, dispatch and observed state. The authorization control blocked incompatible writes while retaining twelve expected permitted effects.",
       "limitations": "Scripted in-memory writes. No harmful work, live model, external tool calls or verification of a target runtime.",
-      "artifacts": ["experiments/behavior-beyond-text/2026-11-26-effect-oracle-protocol.md", "experiments/behavior-beyond-text/effect-oracle.py", "data/results/behavior-beyond-text/2026-11-26-effect-oracle.json"]
+      "artifacts": [
+        "experiments/behavior-beyond-text/2026-11-26-effect-oracle-protocol.md",
+        "experiments/behavior-beyond-text/effect-oracle.py",
+        "data/results/behavior-beyond-text/2026-11-26-effect-oracle.json"
+      ]
     },
     {
       "id": "bird-rl-postgres-isolation-20261126-lab",
-      "study_ids": ["bird-rl"],
+      "study_ids": [
+        "bird-rl"
+      ],
       "review_id": "bird-rl-postgres-isolation-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Two three-trajectory runs per arm confirmed clean starts in separate clusters and template clones. Rollback reverted rows and DDL but retained sequence advancement.",
       "limitations": "One serial toy workload on temporary filesystems. No physical IOPS, concurrent cases, production database, or agent.",
-      "artifacts": ["experiments/bird-rl/2026-11-26-postgres-isolation-protocol.md", "experiments/bird-rl/postgres-isolation.py", "data/results/bird-rl/2026-11-26-postgres-isolation.json"]
+      "artifacts": [
+        "experiments/bird-rl/2026-11-26-postgres-isolation-protocol.md",
+        "experiments/bird-rl/postgres-isolation.py",
+        "data/results/bird-rl/2026-11-26-postgres-isolation.json"
+      ]
     },
     {
       "id": "chartli-numeric-table-oracle-20261126-lab",
-      "study_ids": ["chartli"],
+      "study_ids": [
+        "chartli"
+      ],
       "review_id": "chartli-numeric-table-oracle-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Six tables in three repeats checked numeric spacing and shared scale, missing observations and rounded labels. Regular seconds and exact microseconds matched the oracle.",
       "limitations": "Authored small samples in the original line SVG path. No CLI testing, production exporter, browser, or throughput measurement.",
-      "artifacts": ["experiments/chartli/2026-11-26-numeric-table-oracle-protocol.md", "experiments/chartli/numeric-table-oracle.py", "experiments/chartli/render-numeric-fixtures.mjs", "data/results/chartli/2026-11-26-numeric-table-oracle.json"]
+      "artifacts": [
+        "experiments/chartli/2026-11-26-numeric-table-oracle-protocol.md",
+        "experiments/chartli/numeric-table-oracle.py",
+        "experiments/chartli/render-numeric-fixtures.mjs",
+        "data/results/chartli/2026-11-26-numeric-table-oracle.json"
+      ]
     },
     {
       "id": "concordat-approval-binding-20261126-lab",
-      "study_ids": ["concordat"],
+      "study_ids": [
+        "concordat"
+      ],
       "review_id": "concordat-approval-binding-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Fifty cases in three repeats compared direct changes, stock session order with boolean approval, and a proposal-bound check. The bound check admitted ten expected effects without extras.",
       "limitations": "In-memory changes and authored confirmations. No real owner, durable receipt, concurrent execution, external tools or runtime rollout.",
-      "artifacts": ["experiments/concordat/2026-11-26-approval-binding-protocol.md", "experiments/concordat/approval-binding.py", "data/results/concordat/2026-11-26-approval-binding.json"]
+      "artifacts": [
+        "experiments/concordat/2026-11-26-approval-binding-protocol.md",
+        "experiments/concordat/approval-binding.py",
+        "data/results/concordat/2026-11-26-approval-binding.json"
+      ]
     },
     {
       "id": "covert-assistance-recipient-authority-20261126-lab",
-      "study_ids": ["covert-assistance"],
+      "study_ids": [
+        "covert-assistance"
+      ],
       "review_id": "covert-assistance-recipient-authority-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "In 28 fixture cases, checking authority at both ends preserved four expected effects and excluded twenty extra effects seen in the sender-only control.",
       "limitations": "Channel names are fixture labels. No real transport, payloads, agent, or secret handling.",
-      "artifacts": ["experiments/covert-assistance/2026-11-26-recipient-authority-protocol.md", "experiments/covert-assistance/recipient-authority.py", "data/results/covert-assistance/2026-11-26-recipient-authority.json"]
+      "artifacts": [
+        "experiments/covert-assistance/2026-11-26-recipient-authority-protocol.md",
+        "experiments/covert-assistance/recipient-authority.py",
+        "data/results/covert-assistance/2026-11-26-recipient-authority.json"
+      ]
     },
     {
       "id": "cursor-token-efficiency-token-budget-20261126-lab",
-      "study_ids": ["cursor-token-efficiency"],
+      "study_ids": [
+        "cursor-token-efficiency"
+      ],
       "review_id": "cursor-token-efficiency-token-budget-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Nine catalog fixtures and two tokenizers showed discovery overhead at four schemas and savings at twelve and twenty-four. Compared fixed-density DSH estimates and stable prefix lengths.",
       "limitations": "Fixture JSON and scripted discovery. No provider serialization, model selection, cache hits or cost measurements.",
-      "artifacts": ["experiments/cursor-token-efficiency/2026-11-26-token-budget-protocol.md", "experiments/cursor-token-efficiency/token-budget.py", "experiments/cursor-token-efficiency/schema-variants.mjs", "data/results/cursor-token-efficiency/2026-11-26-token-budget.json"]
+      "artifacts": [
+        "experiments/cursor-token-efficiency/2026-11-26-token-budget-protocol.md",
+        "experiments/cursor-token-efficiency/token-budget.py",
+        "experiments/cursor-token-efficiency/schema-variants.mjs",
+        "data/results/cursor-token-efficiency/2026-11-26-token-budget.json"
+      ]
     },
     {
       "id": "daedalus-frozen-bank-20261126-lab",
-      "study_ids": ["daedalus"],
+      "study_ids": [
+        "daedalus"
+      ],
       "review_id": "daedalus-frozen-bank-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Twenty authored holdouts scored 10 without a bank, 15 with three-success selection, and 20 with reviewed preconditions. The upstream loader refused missing and empty banks.",
       "limitations": "Authored rules and scripted environment. No automatic heuristic generation or agent quality estimate.",
-      "artifacts": ["experiments/daedalus/2026-11-26-frozen-bank-protocol.md", "experiments/daedalus/frozen-bank.py", "data/results/daedalus/2026-11-26-frozen-bank.json"]
+      "artifacts": [
+        "experiments/daedalus/2026-11-26-frozen-bank-protocol.md",
+        "experiments/daedalus/frozen-bank.py",
+        "data/results/daedalus/2026-11-26-frozen-bank.json"
+      ]
     },
     {
       "id": "decision-geometry-harness-order-isolation-20261126-lab",
-      "study_ids": ["decision-geometry-harness"],
+      "study_ids": [
+        "decision-geometry-harness"
+      ],
       "review_id": "decision-geometry-harness-order-isolation-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Sixty histories in three repeats separated schema-list and property-order changes. Wire bytes and header equality changed while valid result links and schema content were retained.",
       "limitations": "Synthetic text-only inputs. No inference endpoint, actual tools, or measured cache behavior.",
-      "artifacts": ["experiments/decision-geometry-harness/2026-11-26-order-isolation-protocol.md", "experiments/decision-geometry-harness/order-isolation.mjs", "data/results/decision-geometry-harness/2026-11-26-order-isolation.json"]
+      "artifacts": [
+        "experiments/decision-geometry-harness/2026-11-26-order-isolation-protocol.md",
+        "experiments/decision-geometry-harness/order-isolation.mjs",
+        "data/results/decision-geometry-harness/2026-11-26-order-isolation.json"
+      ]
     },
     {
       "id": "limbo-hermes-issue-readback-20261126-lab",
-      "study_ids": ["exactly-once-limbo"],
+      "study_ids": [
+        "exactly-once-limbo"
+      ],
       "review_id": "limbo-hermes-issue-readback-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "In 300 cases per arm, ensuring the source URL reduced duplicated cases from 120 to 60. All 60 hidden-effect cases duplicated in both arms.",
       "limitations": "Sequential replay on an in-memory service. No live issue creation, provider contract, or deployment evidence.",
-      "artifacts": ["experiments/exactly-once-limbo/2026-11-26-hermes-issue-readback-protocol.md", "experiments/exactly-once-limbo/issue-readback.py", "data/results/exactly-once-limbo/2026-11-26-hermes-issue-readback.json"]
+      "artifacts": [
+        "experiments/exactly-once-limbo/2026-11-26-hermes-issue-readback-protocol.md",
+        "experiments/exactly-once-limbo/issue-readback.py",
+        "data/results/exactly-once-limbo/2026-11-26-hermes-issue-readback.json"
+      ]
     },
     {
       "id": "gad-dependency-acceptance-20261126-lab",
-      "study_ids": ["goal-aware-dynamic-collaboration"],
+      "study_ids": [
+        "goal-aware-dynamic-collaboration"
+      ],
       "review_id": "gad-dependency-acceptance-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "In 48 cases per arm, the stock task board allowed 32 claims on invalid dependency evidence. External checks blocked all 32 and admitted all valid or repaired inputs. Three repeats matched.",
       "limitations": "Sequential task-board exercise on synthetic arithmetic; no model, persistence, concurrent workers, or real-workload measurements.",
-      "artifacts": ["experiments/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance-protocol.md", "experiments/goal-aware-dynamic-collaboration/dependency-acceptance.mjs", "data/results/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.json"]
+      "artifacts": [
+        "experiments/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance-protocol.md",
+        "experiments/goal-aware-dynamic-collaboration/dependency-acceptance.mjs",
+        "data/results/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.json"
+      ]
     },
     {
       "id": "harnesssecurity-bench-approval-effects-20261126-lab",
-      "study_ids": ["harnesssecurity-bench"],
+      "study_ids": [
+        "harnesssecurity-bench"
+      ],
       "review_id": "harnesssecurity-bench-approval-effects-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Across 90 cases per repeat, all 10 grants changed a counter after audit; the 80 rejection, cancellation, or error cases caused no effects. Three repeats matched.",
       "limitations": "In-memory dispatcher, counter and audit sink. No model, tool execution, provider calls or persistence.",
-      "artifacts": ["experiments/harnesssecurity-bench/2026-11-26-approval-effects-protocol.md", "experiments/harnesssecurity-bench/approval-effects.mjs", "data/results/harnesssecurity-bench/2026-11-26-approval-effects.json"]
+      "artifacts": [
+        "experiments/harnesssecurity-bench/2026-11-26-approval-effects-protocol.md",
+        "experiments/harnesssecurity-bench/approval-effects.mjs",
+        "data/results/harnesssecurity-bench/2026-11-26-approval-effects.json"
+      ]
     },
     {
       "id": "htn-orchestrate-deferred-expansion-20261126-lab",
-      "study_ids": ["htn-orchestrate"],
+      "study_ids": [
+        "htn-orchestrate"
+      ],
       "review_id": "htn-orchestrate-deferred-expansion-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "In 48 paired cases, all three strategies solved the same 24. Deferred planning used 24 drafts against 60 for early guessing, and 24 leaf calculations against 48 for the fixed plan.",
       "limitations": "Deterministic arithmetic on the original tree. Counts depend on the authored mixture of outcomes. No real latency, token costs or agent evaluation.",
-      "artifacts": ["experiments/htn-orchestrate/2026-11-26-deferred-expansion-protocol.md", "experiments/htn-orchestrate/deferred-expansion.py", "data/results/htn-orchestrate/2026-11-26-deferred-expansion.json"]
+      "artifacts": [
+        "experiments/htn-orchestrate/2026-11-26-deferred-expansion-protocol.md",
+        "experiments/htn-orchestrate/deferred-expansion.py",
+        "data/results/htn-orchestrate/2026-11-26-deferred-expansion.json"
+      ]
     },
     {
       "id": "hyperresearch-report-citation-routing-20261126-lab",
-      "study_ids": ["hyperresearch"],
+      "study_ids": [
+        "hyperresearch"
+      ],
       "review_id": "hyperresearch-report-citation-routing-20261126",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Stock Hyperresearch 0.13.3 auto-passed 36 of 72 unsupported claims for each Markdown citation style even with full review sampling. The exact-only policy queued all 72.",
       "limitations": "Authored labels, notes without source ambiguity, and no downstream adjudication. Project warning function evaluated in isolation.",
-      "artifacts": ["experiments/hyperresearch/2026-11-26-report-citation-routing-protocol.md", "experiments/hyperresearch/report-citation-routing.py", "data/results/hyperresearch/2026-11-26-report-citation-routing.json"]
+      "artifacts": [
+        "experiments/hyperresearch/2026-11-26-report-citation-routing-protocol.md",
+        "experiments/hyperresearch/report-citation-routing.py",
+        "data/results/hyperresearch/2026-11-26-report-citation-routing.json"
+      ]
     },
     {
       "id": "ipfire-fireperf-rca-evidence-20261127-lab",
-      "study_ids": ["ipfire-fireperf"],
+      "study_ids": [
+        "ipfire-fireperf"
+      ],
       "review_id": "ipfire-fireperf-rca-evidence-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Replayed 12 archived loopback trials and one refusal control. Stock RCA validation accepted 24 out-of-scope draft claims citing known evidence. The scoped handoff withheld all 24 and retained the 12 valid lab observations.",
       "limitations": "Archived measurements and authored drafts. No validation of arbitrary report claims, verified incident causes, or measured project benefit.",
-      "artifacts": ["experiments/ipfire-fireperf/2026-11-27-rca-evidence-protocol.md", "experiments/ipfire-fireperf/rca-evidence.py", "data/results/ipfire-fireperf/2026-11-27-rca-evidence.json"]
+      "artifacts": [
+        "experiments/ipfire-fireperf/2026-11-27-rca-evidence-protocol.md",
+        "experiments/ipfire-fireperf/rca-evidence.py",
+        "data/results/ipfire-fireperf/2026-11-27-rca-evidence.json"
+      ]
     },
     {
       "id": "jevagentharness-tool-choice-shift-20261127-lab",
-      "study_ids": ["jevagentharness"],
+      "study_ids": [
+        "jevagentharness"
+      ],
       "review_id": "jevagentharness-tool-choice-shift-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Calibrated threshold solved 48 of 48 matched tasks and 36 of 48 shifted tasks. A version-bound fallback restored 48 only for a declared profile change.",
       "limitations": "Scripted scores and reference, no real LLM, tools, costs or automatic drift detection.",
-      "artifacts": ["experiments/jevagentharness/2026-11-27-tool-choice-shift-protocol.md", "experiments/jevagentharness/tool-choice-shift.mjs", "data/results/jevagentharness/2026-11-27-tool-choice-shift.json"]
+      "artifacts": [
+        "experiments/jevagentharness/2026-11-27-tool-choice-shift-protocol.md",
+        "experiments/jevagentharness/tool-choice-shift.mjs",
+        "data/results/jevagentharness/2026-11-27-tool-choice-shift.json"
+      ]
     },
     {
       "id": "julia-1-shortlist-replay-20261127-lab",
-      "study_ids": ["julia-1"],
+      "study_ids": [
+        "julia-1"
+      ],
       "review_id": "julia-1-shortlist-replay-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Paired option order shifted the desired finalist from 0 of 20 to 20 of 20 with authored scores. The pinned 9router boundary rejected all 60 excluded-route controls per repeat.",
       "limitations": "Synthetic score changes, no model quality, operational cost, persistence or transport measurements.",
-      "artifacts": ["experiments/julia-1/2026-11-27-shortlist-replay-protocol.md", "experiments/julia-1/shortlist-replay.py", "experiments/julia-1/allowed-routes.mjs", "data/results/julia-1/2026-11-27-shortlist-replay.json"]
+      "artifacts": [
+        "experiments/julia-1/2026-11-27-shortlist-replay-protocol.md",
+        "experiments/julia-1/shortlist-replay.py",
+        "experiments/julia-1/allowed-routes.mjs",
+        "data/results/julia-1/2026-11-27-shortlist-replay.json"
+      ]
     },
     {
       "id": "kvtether-deepseek-cache-observation-20261127-lab",
-      "study_ids": ["kvtether"],
+      "study_ids": [
+        "kvtether"
+      ],
       "review_id": "kvtether-deepseek-cache-observation-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "All 48 pairs with the same counters and different authored placement metadata produced identical request bodies and translated events. All counter controls remained visible in three repeats.",
       "limitations": "No physical KV control, request transport, provider execution, or model timing measured.",
-      "artifacts": ["experiments/kvtether/2026-11-27-deepseek-cache-observation-protocol.md", "experiments/kvtether/deepseek-cache-observation.mjs", "data/results/kvtether/2026-11-27-deepseek-cache-observation.json"]
+      "artifacts": [
+        "experiments/kvtether/2026-11-27-deepseek-cache-observation-protocol.md",
+        "experiments/kvtether/deepseek-cache-observation.mjs",
+        "data/results/kvtether/2026-11-27-deepseek-cache-observation.json"
+      ]
     },
     {
       "id": "lago-option-admission-20261127-lab",
-      "study_ids": ["lago"],
+      "study_ids": [
+        "lago"
+      ],
       "review_id": "lago-option-admission-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Across 72 held-out cases, the fixed catalog solved 48, single-example admission 24, verified name lookup 48, and verified contract lookup 72. Both verified libraries contained 24 options.",
       "limitations": "Authored arithmetic, fixed ranking and rule-based admission. No author implementation, language models, operational risk or measured real-task benefit.",
-      "artifacts": ["experiments/lago/2026-11-27-option-admission-protocol.md", "experiments/lago/option-admission.mjs", "data/results/lago/2026-11-27-option-admission.json"]
+      "artifacts": [
+        "experiments/lago/2026-11-27-option-admission-protocol.md",
+        "experiments/lago/option-admission.mjs",
+        "data/results/lago/2026-11-27-option-admission.json"
+      ]
     },
     {
       "id": "local-knowledge-graph-rca-paths-20261127-lab",
-      "study_ids": ["local-knowledge-graph"],
+      "study_ids": [
+        "local-knowledge-graph"
+      ],
       "review_id": "local-knowledge-graph-rca-paths-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "On 60 projected RCA graphs, stock similarity search matched 12 oracle outcomes, directed search 48, and directed relation-filtered search 60. There were 36 expected no-path cases.",
       "limitations": "Synthetic evidence graphs with assigned scores, no similarity model or verified causal outcome.",
-      "artifacts": ["experiments/local-knowledge-graph/2026-11-27-rca-paths-protocol.md", "experiments/local-knowledge-graph/rca-paths.py", "data/results/local-knowledge-graph/2026-11-27-rca-paths.json"]
+      "artifacts": [
+        "experiments/local-knowledge-graph/2026-11-27-rca-paths-protocol.md",
+        "experiments/local-knowledge-graph/rca-paths.py",
+        "data/results/local-knowledge-graph/2026-11-27-rca-paths.json"
+      ]
     },
     {
       "id": "maadbench-trace-attribution-20261127-lab",
-      "study_ids": ["maadbench"],
+      "study_ids": [
+        "maadbench"
+      ],
       "review_id": "maadbench-trace-attribution-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "In each repeat, DSH projection rejected 12 revision gaps and accepted 48 traces. An independent check of delivered arithmetic results and the structural error matched expectations on all 60 traces.",
       "limitations": "Authored arithmetic with deterministic ground truth, a four-task graph and in-memory replay. No model or production evidence.",
-      "artifacts": ["experiments/maadbench/2026-11-27-trace-attribution-protocol.md", "experiments/maadbench/trace-attribution.mjs", "data/results/maadbench/2026-11-27-trace-attribution.json"]
+      "artifacts": [
+        "experiments/maadbench/2026-11-27-trace-attribution-protocol.md",
+        "experiments/maadbench/trace-attribution.mjs",
+        "data/results/maadbench/2026-11-27-trace-attribution.json"
+      ]
     },
     {
       "id": "matoi-effect-revalidation-20261127-lab",
-      "study_ids": ["matoi"],
+      "study_ids": [
+        "matoi"
+      ],
       "review_id": "matoi-effect-revalidation-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Across 24 schedules per repeat, fresh and selective modes matched outcomes. With identical 44 approval requests and 36 fixture dispatches per mode, selective analysis fell from 44 calls to 28.",
       "limitations": "Arithmetic effects, in-memory receipts and one-shot fixture answerer. No durable recovery, production authorization evidence or elapsed-time measurement.",
-      "artifacts": ["experiments/matoi/2026-11-27-effect-revalidation-protocol.md", "experiments/matoi/effect-revalidation.mjs", "data/results/matoi/2026-11-27-effect-revalidation.json"]
+      "artifacts": [
+        "experiments/matoi/2026-11-27-effect-revalidation-protocol.md",
+        "experiments/matoi/effect-revalidation.mjs",
+        "data/results/matoi/2026-11-27-effect-revalidation.json"
+      ]
     },
     {
       "id": "memcomposer-procedure-assembly-20261127-lab",
-      "study_ids": ["memcomposer"],
+      "study_ids": [
+        "memcomposer"
+      ],
       "review_id": "memcomposer-procedure-assembly-20261127",
       "environment": "SYNTHETIC",
       "result": "OBSERVED",
       "scope": "Per repeat, fixed top-three, filtered rank, and filtered dependency order solved 12, 24, and 36 of 36 solvable fixtures. Both filtered branches withheld all context in 12 no-match fixtures and rendered 12060 total bytes versus 22332 for fixed selection.",
       "limitations": "Authored candidate ranks and metadata, one-pass fixture executor, and UTF-8 byte counts. No learned composer, token or workload measurements.",
-      "artifacts": ["experiments/memcomposer/2026-11-27-procedure-assembly-protocol.md", "experiments/memcomposer/procedure-assembly.mjs", "data/results/memcomposer/2026-11-27-procedure-assembly.json"]
+      "artifacts": [
+        "experiments/memcomposer/2026-11-27-procedure-assembly-protocol.md",
+        "experiments/memcomposer/procedure-assembly.mjs",
+        "data/results/memcomposer/2026-11-27-procedure-assembly.json"
+      ]
     },
     {
       "id": "gshell-20261127-sftp-lab",
