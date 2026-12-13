@@ -78,3 +78,22 @@ jobs:
               -e PYTHONHASHSEED="$seed" -e OPENBLAS_NUM_THREADS=1 -v "$lab/src:/lab:ro" \
               "$image" python3 -B /lab/check.py
           done
+      - name: Auto Ontology synthetic catalog normalization
+        run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          git init -q "$lab"
+          git -C "$lab" fetch --no-tags --depth=1 https://github.com/NVIDIA/auto-ontology.git fc43a82600e18b19d159c52023f54f5572f537ac
+          test "$(git -C "$lab" rev-parse FETCH_HEAD:auto_ontology)" = 342a8b105c379f0b20ca7bf551eb37884ed82495
+          git -C "$lab" checkout FETCH_HEAD -- auto_ontology
+          build=$(mktemp -d)
+          cp experiments/auto-ontology/2026-12-13-wheels.txt "$build/wheels.txt"
+          printf '%s\n' 'FROM docker.io/library/python:3.12-slim' 'COPY wheels.txt /wheels.txt' 'RUN pip install --no-cache-dir --require-hashes --only-binary=:all: -r /wheels.txt' > "$build/Containerfile"
+          podman build -t localhost/ontology-test "$build"
+          image=$(podman image inspect --format '{{.Id}}' localhost/ontology-test)
+          echo "Ontology image $image"
+          cp experiments/auto-ontology/2026-12-13-catalog.py "$lab/check.py"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=768m --cpus=1 --timeout=60 \
+            -e OPENBLAS_NUM_THREADS=1 -v "$lab/auto_ontology:/lab/auto_ontology:ro" \
+            -v "$lab/check.py:/lab/check.py:ro" "$image" python3 -B /lab/check.py
