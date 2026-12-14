@@ -286,6 +286,7 @@
 - [research-portfolio/cloud-20261213/coverage.md](research-portfolio/cloud-20261213/coverage.md)
 - [research-portfolio/cloud-20261213/github-blobs.json](research-portfolio/cloud-20261213/github-blobs.json)
 - [research-portfolio/cloud-20261213/observations.json](research-portfolio/cloud-20261213/observations.json)
+- [research-portfolio/cloud-20261213/queue-2026-12-14.md](research-portfolio/cloud-20261213/queue-2026-12-14.md)
 - [research-portfolio/cluster-critics.py](research-portfolio/cluster-critics.py)
 - [research-portfolio/controller.py](research-portfolio/controller.py)
 - [research-portfolio/coverage.py](research-portfolio/coverage.py)
