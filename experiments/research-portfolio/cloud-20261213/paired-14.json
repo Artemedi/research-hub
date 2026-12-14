@@ -1,0 +1,18 @@
+{
+  "sha": "1733ebce3bf7204f92594e822055e62f7261b6e6",
+  "run": 49247062968,
+  "scope": "original labels and synthetic histories only",
+  "checks": [
+    {
+      "job": "compare",
+      "result": "success",
+      "log": [
+        "COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "EVIDENCE STATE 0 [0, 30, 0] [37011, 5330, 3625]",
+        "EVIDENCE STATE 1 [0, 30, 0] [37011, 5330, 3625]",
+        "EVIDENCE STATE 2 [0, 30, 0] [37011, 5330, 3625]",
+        "EVIDENCE DRIFT cells=480 duplicate=rejected permutation=equal"
+      ]
+    }
+  ]
+}
