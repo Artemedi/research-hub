@@ -1,0 +1,21 @@
+{
+  "scope": "isolated regression only",
+  "project": "9router",
+  "revision": "d15f5bf3289e50bddda8263cddd239d7078e4ef0",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "08178547be365df44b6008ea78ba3d7ab6184131",
+  "run": 49243894600,
+  "images": [
+    "19b5f57e814ec1a20799ea1a6c887fadf1efe1014efda5d2d1520b517ab41b08"
+  ],
+  "upstream": "a85b127321d580d65176c89ced8273f305745d85",
+  "checks": [
+    {
+      "study": "julia-1",
+      "script": "experiments/julia-1/shortlist-replay.py",
+      "reference": "data/results/julia-1/2026-11-27-shortlist-replay.json",
+      "canonical_json_sha256": "e1a3d750be947855ced6c5cc96c1266f09f03dd33c408e3c5c5d7d1c00e26373",
+      "script_sha256": "dbd906551aa7d5aa89e06eab839913b6bc1943eb61169e68c8db387a148d257b"
+    }
+  ]
+}
