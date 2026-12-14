@@ -1,0 +1,74 @@
+{
+  "scope": "component checks, no production changes",
+  "wiki": {
+    "project": "Wiki_PG",
+    "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+    "harness": "eeb80f18ad3831cc04f64c9976a62b1546e1de59",
+    "workflow_commit": "55914de019b18b93c0caabaa47f94c70bbc20904",
+    "run": 49243192346,
+    "settings_synthetic": {
+      "python": [
+        "3.12.16",
+        "3.11.9"
+      ],
+      "timings_ms": [
+        {
+          "parse_store_read": 7.743,
+          "classify": 0.093
+        },
+        {
+          "parse_store_read": 7.777,
+          "classify": 0.092
+        },
+        {
+          "parse_store_read": 7.73,
+          "classify": 0.09
+        }
+      ],
+      "sha256_without_timing_and_python": "65a5e6400766dbe8abe139ef3f8783a537ce5517fe45326b522dca533b9e6f9f"
+    },
+    "read_guard": [
+      {
+        "stale": 36,
+        "read_bytes": 5616,
+        "held": 36,
+        "correct": 24
+      },
+      {
+        "stale": 36,
+        "read_bytes": 5616,
+        "held": 36,
+        "correct": 24
+      },
+      {
+        "stale": 36,
+        "read_bytes": 5616,
+        "held": 36,
+        "correct": 24
+      }
+    ],
+    "inventory": {
+      "workflow_commit": "25036aca860d3862a570073e613db39e5e54077e",
+      "run": 49243476788,
+      "canonical_sha256": "dc4bdd684af6605f649328f6be403d2d61700bd12db192e74f80afb4a362c02d",
+      "images": {
+        "150019": "2aa8e6c2d279713a396ca9eecd4ad359d05234531e845e17726a82d1986e66bb",
+        "150020": "2661e9007279cfcbff11ab5eeca3f89a0fd9ce27bb02ad54c37e0ec373fa0d47",
+        "180006": "78d6ecad0f582a5e80e1da83f481a6b68a021f86db8ec65d4048ac05cb25a6d9",
+        "180007": "a003c1d54e3008123e02f3788676bdcd7e0fd620566a111b6b8fe017f2534d13"
+      }
+    }
+  },
+  "rrsi": {
+    "project": "agent-config",
+    "revision": "489e074ab0daaadb732673c193047172a3744862",
+    "harness": "823b9de88c69f2756180add581fd676519be59aa",
+    "workflow_commit": "5b294e06bb546985f27c33ae7fb360787d7260c1",
+    "run": 49243335069,
+    "python": [
+      "3.11.18",
+      "3.11.9"
+    ],
+    "sha256_without_python": "8c43859995afc393f5f34d7418aa8d08b63902d6a9972229a3d7649f3aa6120f"
+  }
+}

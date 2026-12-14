@@ -2,6 +2,8 @@
 
 [Очередь и блокировки по проектам](queue-2026-12-14.md)
 
+[Матрица 111 × 45](pairs.csv) · [Дополнительная очередь](recheck.csv)
+
 Столбец «Проверка» описывает только текущий облачный проход. «Документы» означает сверку записей и цитат. Ссылка на проектную оценку ведёт к исходным решениям, ограничениям и плану тестов. Перечислены все рассмотренные проекты, включая отклонённые.
 
 | Исследование | Проекты | Срез Paper2Project | Проверка |
@@ -68,7 +70,7 @@
 | [matoi](https://arxiv.org/abs/2610.21394) | HermesAgent, developer-safe-dotnet-core, dsh-runtime | [ANALYSIS_ONLY](../../../reviews/matoi/2026-12-13-paper2project.md) | [Повтор · dsh-runtime](runtime-14.json) |
 | [mcp-toolbox-postgres](https://github.com/googleapis/mcp-toolbox) | Wiki_PG | [ANALYSIS_ONLY](../../../reviews/mcp-toolbox-postgres/2026-12-13-paper2project.md) | [README](https://github.com/googleapis/mcp-toolbox/blob/3e536bb683c914b26bdf9046a65b805a160af8dc/README.md) и LICENSE |
 | [memcomposer](https://arxiv.org/abs/2610.21091) | dsh-runtime, dsh-team-context | [ANALYSIS_ONLY](../../../reviews/memcomposer/2026-12-13-paper2project.md) | [Повтор · dsh-runtime](runtime-14.json) |
-| [memory-centric-continual-learning](https://arxiv.org/abs/2610.29357) | Wiki_PG, agent-skills, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/memory-centric-continual-learning/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
+| [memory-centric-continual-learning](https://arxiv.org/abs/2610.29357) | Wiki_PG, agent-skills, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/memory-centric-continual-learning/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) [Сверка](inventory-14.json) |
 | [memscope](https://arxiv.org/abs/2610.21170) | agent-skills, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/memscope/2026-12-13-paper2project.md) | Документы |
 | [microsoft-skill-recorder](https://github.com/microsoft/skill-recorder/tree/505c97ae47be5642c0e1b44ebb8d1c1530c298fa) | agent-config, agent-skills, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/microsoft-skill-recorder/2026-12-13-paper2project.md) | [README](https://github.com/microsoft/skill-recorder/blob/505c97ae47be5642c0e1b44ebb8d1c1530c298fa/README.md) и LICENSE |
 | [mobileprobe](https://arxiv.org/abs/2611.16693) | Harness, dsh-runtime | [NOT_APPLICABLE](../../../reviews/mobileprobe/2026-12-13-paper2project.md) | Документы |
@@ -79,8 +81,8 @@
 | [pgbot](https://github.com/pgrundev/pgbot/tree/826531fefd7d13b4381327acd4cce5be98bd71eb) | Wiki_PG, hermes-akuz-agents, sequential-rca | [ANALYSIS_ONLY](../../../reviews/pgbot/2026-12-13-paper2project.md) | [Поток JSON и граница переполнения](https://github.com/Artemedi/research-hub/actions/runs/49143591739) |
 | [poisoned-skills](https://arxiv.org/abs/2610.37738) | HermesAgent, agent-config, agent-skills | [NEEDS_PROJECT_EVIDENCE](../../../reviews/poisoned-skills/2026-12-13-paper2project.md) | Документы |
 | [polar](https://arxiv.org/abs/2610.08082) | HermesAgent, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/polar/2026-12-13-paper2project.md) | Документы |
-| [postgresql-19-ga-2026](https://www.postgresql.org/docs/19/release-19.html) | Wiki_PG, developer-safe-dotnet-core | [ANALYSIS_ONLY](../../../reviews/postgresql-19-ga-2026/2026-12-13-paper2project.md) | Документы |
-| [postgresql-2026-11-minor-releases](https://www.postgresql.org/docs/release/18.7/) | Wiki_PG, developer-safe-dotnet-core | [NEEDS_PROJECT_EVIDENCE](../../../reviews/postgresql-2026-11-minor-releases/2026-12-13-paper2project.md) | Документы |
+| [postgresql-19-ga-2026](https://www.postgresql.org/docs/19/release-19.html) | Wiki_PG, developer-safe-dotnet-core | [ANALYSIS_ONLY](../../../reviews/postgresql-19-ga-2026/2026-12-13-paper2project.md) | [Сверка](inventory-14.json) |
+| [postgresql-2026-11-minor-releases](https://www.postgresql.org/docs/release/18.7/) | Wiki_PG, developer-safe-dotnet-core | [NEEDS_PROJECT_EVIDENCE](../../../reviews/postgresql-2026-11-minor-releases/2026-12-13-paper2project.md) | [Сверка](inventory-14.json) |
 | [random-attention](https://arxiv.org/abs/2609.03430) | dsh, bitvec-dsh, deepseek-harness | [NOT_APPLICABLE](../../../reviews/random-attention/2026-12-13-paper2project.md) | Документы |
 | [rea-bench](https://arxiv.org/abs/2611.16493) | dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/rea-bench/2026-12-13-paper2project.md) | Документы |
 | [rea](https://github.com/morluto/rea) | developer-safe-dotnet-core, psqlqa, MyPartyIsGrinding | [NEEDS_PROJECT_EVIDENCE](../../../reviews/rea/2026-12-13-paper2project.md) | [README](https://github.com/morluto/rea/blob/92f332652d352e60b550567adf2399d83d8ebe78/README.md) и LICENSE |
@@ -89,7 +91,7 @@
 | [red-teaming-auto-mode](https://arxiv.org/abs/2609.19587) | HermesAgent, agent-config, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/red-teaming-auto-mode/2026-12-13-paper2project.md) | Документы |
 | [remory](https://arxiv.org/abs/2610.11287) | bitvec-dsh | [NEEDS_PROJECT_EVIDENCE](../../../reviews/remory/2026-12-13-paper2project.md) | Документы |
 | [reva](https://arxiv.org/abs/2609.11209) | Wiki_PG, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/reva/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
-| [rrsi](https://arxiv.org/abs/2609.24972) | agent-config, dsh-runtime | [ANALYSIS_ONLY](../../../reviews/rrsi/2026-12-13-paper2project.md) | Документы |
+| [rrsi](https://arxiv.org/abs/2609.24972) | agent-config, dsh-runtime | [ANALYSIS_ONLY](../../../reviews/rrsi/2026-12-13-paper2project.md) | [Сверка](inventory-14.json) |
 | [self-replicating-prompt-injections](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist) | HermesAgent, agent-config, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/self-replicating-prompt-injections/2026-12-13-paper2project.md) | Документы |
 | [sentinel-x](https://github.com/peloyl/SENTINEL-X) | sequential-rca, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/sentinel-x/2026-12-13-paper2project.md) | [README](https://github.com/peloyl/SENTINEL-X/blob/90e42fecd1560f8d59214f6fe3ba889dc2531134/README.md) и LICENSE |
 | [sequential-diagnosis-language-models](https://doi.org/10.1126/science.aeh7930) | sequential-rca, TrinMedicalBot | [ANALYSIS_ONLY](../../../reviews/sequential-diagnosis-language-models/2026-12-13-paper2project.md) | [CPU, 40 синтетических случаев](https://github.com/Artemedi/research-hub/actions/runs/49153756316) и [24 проверки полноты и контрпримеры](2026-12-13-f018029.json), [доступность и стоимость](2026-12-13-a2f3536.json), [смена Top-N](2026-12-13-8618091.json), [повторное вычисление и выдача](2026-12-14-7c90f17.json) |
