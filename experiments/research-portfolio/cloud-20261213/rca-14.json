@@ -1,0 +1,20 @@
+{
+  "scope": "isolated regression only",
+  "project": "sequential-rca",
+  "revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "e8c0dac0e449e793ae974a4da7c0a7bf5fa5c8d8",
+  "run": 49238707228,
+  "images": [
+    "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1"
+  ],
+  "checks": [
+    {
+      "study": "ipfire-fireperf",
+      "script": "experiments/ipfire-fireperf/rca-evidence.py",
+      "reference": "data/results/ipfire-fireperf/2026-11-27-rca-evidence.json",
+      "canonical_json_sha256": "1e45638f64597a9fc7f75c4ec0993fe82520436db2af8ea80587356edc4eee56",
+      "script_sha256": "32595085e12cf10608ad5871b9d710d7014a23273d1adeade36a650baf82df22"
+    }
+  ]
+}

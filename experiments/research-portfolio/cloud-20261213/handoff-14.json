@@ -1,0 +1,80 @@
+{
+  "scope": "isolated regression only",
+  "project": "dsh-paper2agent",
+  "revision": "c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "c980fe78eafd7cc853071b0f954322373d33d7c1",
+  "run": 49238938198,
+  "images": [
+    "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1"
+  ],
+  "red_commit": "972df057e12b7b7e7ae633c05f1bcbcf2b670964",
+  "red_run": 49238726787,
+  "red_cause": "tools omitted from sparse checkout, import p2a failed",
+  "fix": "include tools, rerun all nine unchanged scripts",
+  "checks": [
+    {
+      "study": "benchshield",
+      "script": "experiments/benchshield/paper2project-report-replay.py",
+      "reference": "data/results/benchshield/2026-11-25-paper2project-report-replay.json",
+      "canonical_json_sha256": "babf6667abffc67fd7f706dd9c156ffbcd374d116561fb05e10fff2578444612",
+      "script_sha256": "1540dbd9d84169e1c01dd8042014e5d16d7ec45b7df778faca7fd61285eb62e8"
+    },
+    {
+      "study": "geoagent",
+      "script": "experiments/geoagent/paper2project-artifact-binding.py",
+      "reference": "data/results/geoagent/2026-11-25-paper2project-artifact-binding.json",
+      "canonical_json_sha256": "5d46fb9f3b7bc051967a9f6dd2f04b4cc7e4383b231a09440abf2f2431845f9f",
+      "script_sha256": "6249a931d1523a9e9267b135391fee25f9b576ed12f6b85a1f7f3ed15a2ce3a6"
+    },
+    {
+      "study": "hyra-2",
+      "script": "experiments/hyra-2/paper2project-review-lifecycle.py",
+      "reference": "data/results/hyra-2/2026-11-25-paper2project-review-lifecycle.json",
+      "canonical_json_sha256": "46b347a0d67988e900e23d03a7d215b81c90575336ad3be179731f4c52432e5d",
+      "script_sha256": "83c66b00ddae07b318266cd2652796d61d677ca76991911709870bbecb8970a3"
+    },
+    {
+      "study": "paper2agent",
+      "script": "experiments/paper2agent/paper2project-qualified-handoff.py",
+      "reference": "data/results/paper2agent/2026-11-25-paper2project-qualified-handoff.json",
+      "canonical_json_sha256": "f0971234feba3603299a42ad17f0f4a7fa1e982871353eacd04b9b523c40c554",
+      "script_sha256": "2ecef4064f7c048a558c850834ead532eed8803acc0e03e74b371c6a20ec9880"
+    },
+    {
+      "study": "veriharness",
+      "script": "experiments/veriharness/paper2project-consensus-evidence.py",
+      "reference": "data/results/veriharness/2026-11-26-paper2project-consensus-evidence.json",
+      "canonical_json_sha256": "581dd5402221ba06cced1bfc69e8f819ce3c8335111d3cee54d1f54563493149",
+      "script_sha256": "cb9cc610c0c1cfb13b39dfc5dc55f7f230efbcaf2398886b1dc74a782dcd0b53"
+    },
+    {
+      "study": "toolgrad",
+      "script": "experiments/toolgrad/paper2project-chain-evidence.py",
+      "reference": "data/results/toolgrad/2026-11-26-paper2project-chain-evidence.json",
+      "canonical_json_sha256": "106f34eaa79937ea3dbf23d3cfef036b03aa7703bfd6b1be3a51d82b919e7164",
+      "script_sha256": "70c27af985ea8d667c748324bd101ba2ba454a57a553a8a1d3032c253e518f7f"
+    },
+    {
+      "study": "alphaxiv-openresearch",
+      "script": "experiments/alphaxiv-openresearch/paper2project-snapshot-portability.py",
+      "reference": "data/results/alphaxiv-openresearch/2026-11-25-paper2project-snapshot-portability.json",
+      "canonical_json_sha256": "b5db98070dd081eefb4fdee18e9fd8ce5eed50c1f6e598f7e7da63ab2497604b",
+      "script_sha256": "5fac5c4ab417096cb19d8b34f51be499848adab3628fe605bc85e1557d14fb44"
+    },
+    {
+      "study": "karpathy-autoresearch",
+      "script": "experiments/karpathy-autoresearch/paper2project-holdout.py",
+      "reference": "data/results/karpathy-autoresearch/2026-11-25-paper2project-holdout.json",
+      "canonical_json_sha256": "2246530445701cf4dad9c0a0f2d32afb50fd0c6c5d28beae6c1c2f977dff4cc9",
+      "script_sha256": "7a6f3fb890311eb2f6bde16c8aefcc0c793eb8ec3ed5c863f40b8dbb470d24b8"
+    },
+    {
+      "study": "dsh-superagent-prototype",
+      "script": "experiments/dsh-superagent-prototype/paper2project-interruption.py",
+      "reference": "data/results/dsh-superagent-prototype/2026-11-25-paper2project-interruption.json",
+      "canonical_json_sha256": "be71293c5a34501304d312e6b6e0e664477913f4218b7139fe72b4adcd45f3ac",
+      "script_sha256": "dec4fb275f02047ff3513d2ba6668e23153b5172d0432dabe0a0bccd38f6ba74"
+    }
+  ]
+}
