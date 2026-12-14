@@ -1,0 +1,39 @@
+name: Isolated snapshot clock controls
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+    paths:
+      - .github/workflows/research-rates.yml
+      - experiments/research-portfolio/cloud-20261213/rates.rs
+permissions:
+  contents: read
+jobs:
+  rates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          pin=f17b60f269da099f1dede0361f4ee13a93cc27e8
+          curl -fsSL "https://raw.githubusercontent.com/jasonwitty/socktop/$pin/socktop/src/app.rs" -o "$lab/input"
+          sed -n '1799,1829p' "$lab/input" > "$lab/rates"
+          echo "677c032459e3bd4a1020d273056c622ca39b811b1c632b85c3e147d9444d8018  $lab/rates" | sha256sum -c -
+          grep -q 'let now = Instant::now();' "$lab/rates"
+          sed -i '/let now = Instant::now();/d' "$lab/rates"
+          sed "/TIME_AND_RATES/r $lab/rates" experiments/research-portfolio/cloud-20261213/rates.rs > "$lab/main.rs"
+          podman pull docker.io/library/rust:1.88-bookworm
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/rust:1.88-bookworm)
+          echo "COMPONENT_IMAGE $image"
+          cmd=(podman run --rm --pull=never --network=none --read-only --cap-drop=ALL
+            --security-opt=no-new-privileges --pids-limit=64 --memory=768m --cpus=1 --timeout=90
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777 -e HOME=/tmp -w /tmp)
+          "${cmd[@]}" -v "$lab/main.rs:/main.rs:ro" "$image" sh -ec \
+            'rustc --edition 2021 /main.rs -o /tmp/test && cat /tmp/test' > "$lab/test"
+          chmod 555 "$lab/test"
+          sha256sum "$lab/test"
+          "${cmd[@]}" -v "$lab/test:/probe:ro" "$image" /probe

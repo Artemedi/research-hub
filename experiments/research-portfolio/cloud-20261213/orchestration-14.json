@@ -1,0 +1,25 @@
+{
+  "sha": "70c30249251676846f7f158b543cdfd3944f85e1",
+  "run": 49248714443,
+  "scope": "synthetic analogues only",
+  "log": [
+    "Z COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+    "Z EVIDENCE STATE 0 [0, 30, 0] [37011, 5330, 3625]",
+    "Z EVIDENCE STATE 1 [0, 30, 0] [37011, 5330, 3625]",
+    "Z EVIDENCE STATE 2 [0, 30, 0] [37011, 5330, 3625]",
+    "Z EVIDENCE GRAPH 0 serial [0, 0, 0, 0] 167.29",
+    "Z EVIDENCE GRAPH 0 all [0, 5, 5, 5] 42.29",
+    "Z EVIDENCE GRAPH 0 layers [0, 0, 0, 0] 115.42",
+    "Z EVIDENCE GRAPH 1 serial [0, 0, 0, 0] 167.36",
+    "Z EVIDENCE GRAPH 1 all [0, 5, 5, 5] 42.28",
+    "Z EVIDENCE GRAPH 1 layers [0, 0, 0, 0] 115.34",
+    "Z EVIDENCE GRAPH 2 serial [0, 0, 0, 0] 167.66",
+    "Z EVIDENCE GRAPH 2 all [0, 5, 5, 5] 42.49",
+    "Z EVIDENCE GRAPH 2 layers [0, 0, 0, 0] 115.32",
+    "Z EVIDENCE ROUTE strong [0, 32, 12, 0] [[0, 0, 4, 0], [0, 16, 0, 0], [0, 16, 0, 0], [0, 0, 4, 0], [0, 0, 4, 0]]",
+    "Z EVIDENCE ROUTE last [32, 0, 12, 0] [[16, 0, 4, 0], [0, 0, 0, 0], [0, 0, 0, 0], [16, 0, 4, 0], [0, 0, 4, 0]]",
+    "Z EVIDENCE ROUTE bm25 [16, 0, 12, 0] [[0, 0, 4, 0], [0, 0, 0, 0], [0, 0, 0, 0], [16, 0, 4, 0], [0, 0, 4, 0]]",
+    "Z EVIDENCE ROUTE cos [16, 0, 12, 0] [[0, 0, 4, 0], [0, 0, 0, 0], [0, 0, 0, 0], [16, 0, 4, 0], [0, 0, 4, 0]]",
+    "Z EVIDENCE DRIFT cells=480 duplicate=rejected permutation=equal"
+  ]
+}
