@@ -304,6 +304,7 @@
 - [research-portfolio/cloud-20261213/handoff-14.json](research-portfolio/cloud-20261213/handoff-14.json)
 - [research-portfolio/cloud-20261213/identity-14.json](research-portfolio/cloud-20261213/identity-14.json)
 - [research-portfolio/cloud-20261213/inventory-14.json](research-portfolio/cloud-20261213/inventory-14.json)
+- [research-portfolio/cloud-20261213/manifest-14.json](research-portfolio/cloud-20261213/manifest-14.json)
 - [research-portfolio/cloud-20261213/observations.json](research-portfolio/cloud-20261213/observations.json)
 - [research-portfolio/cloud-20261213/offline-14.json](research-portfolio/cloud-20261213/offline-14.json)
 - [research-portfolio/cloud-20261213/orchestration-14.json](research-portfolio/cloud-20261213/orchestration-14.json)

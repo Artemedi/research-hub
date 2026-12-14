@@ -1,0 +1,49 @@
+{
+  "scope": "static documentation counts and independent synthetic control only",
+  "harness": "662b8ab916080c5710f581b816c84e0c5bd0f625",
+  "projects": [
+    {
+      "project": "agent-config",
+      "workflow_commit": "382a3fbf56fbfd41b69b015699eb051be2dc17a7",
+      "revision": "489e074ab0daaadb732673c193047172a3744862",
+      "run": 49263607431,
+      "log": [
+        "Z EVIDENCE COUNT tools 3",
+        "Z EVIDENCE COUNT claude_templates 5",
+        "Z EVIDENCE COUNT hooks 5",
+        "Z COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "Z EVIDENCE REFERENCES 13 0",
+        "Z EVIDENCE MANIFESTS [15, 10] [5, 0]"
+      ]
+    },
+    {
+      "project": "agent-skills",
+      "workflow_commit": "cd4e64e4e532869050f6df65e0f389d5dd8c8491",
+      "revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+      "run": 49263624431,
+      "log": [
+        "Z COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "Z EVIDENCE REFERENCES 17 1",
+        "Z EVIDENCE MANIFESTS [15, 10] [5, 0]"
+      ]
+    }
+  ],
+  "registry": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+  "rechecked_heads": {
+    "sequential-rca": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "Wiki_PG": "d55721bb99bff25fae352341cfd630c048693d6b",
+    "project-registry": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
+    "bitvec-dsh": "40cee2f72ff4cb6656d201f88fa63d42dec286f2",
+    "agent-config": "489e074ab0daaadb732673c193047172a3744862",
+    "9router": "d15f5bf3289e50bddda8263cddd239d7078e4ef0",
+    "agent-skills": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+    "dsh-runtime": "b6a1635b1200071754e2871b9d9453368e6daf23",
+    "dsh-paper2agent": "c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd",
+    "akuz-schema-inventory": "f6d4a024cead188050e7addda517780b75e435b7"
+  },
+  "index_red": [
+    49257013037,
+    49259858288
+  ],
+  "index_green": 49263585033
+}

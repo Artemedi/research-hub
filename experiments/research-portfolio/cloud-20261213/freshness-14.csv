@@ -608,6 +608,8 @@ mcp-toolbox-postgres,Wiki_PG,CODE,49245015852,SAME
 memcomposer,dsh-runtime,CODE,49239731723,SAME
 memory-centric-continual-learning,Wiki_PG,CODE,49243192346,SAME
 memory-centric-continual-learning,Wiki_PG,CODE,49242421221,SAME
+package-hallucination-rule-files,agent-config,CODE,49263607431,SAME
+package-hallucination-rule-files,agent-skills,CODE,49263624431,SAME
 postgresql-19-ga-2026,Wiki_PG,CODE,49243192346,SAME
 postgresql-2026-11-minor-releases,Wiki_PG,CODE,49243192346,SAME
 realm,Wiki_PG,CODE,49242421221,SAME

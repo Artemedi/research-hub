@@ -36,6 +36,8 @@ P2,mcp-toolbox-postgres,Wiki_PG,ANALYSIS_ONLY,CONTROL,d55721bb99bff25fae352341cf
 P2,memcomposer,dsh-runtime,ANALYSIS_ONLY,REPLAY,b6a1635b1200071754e2871b9d9453368e6daf23,49239731723,runtime-14.json
 P2,memory-centric-continual-learning,Wiki_PG,NEEDS_PROJECT_EVIDENCE,CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49243192346,inventory-14.json
 P2,memory-centric-continual-learning,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
+P2,package-hallucination-rule-files,agent-config,NEEDS_PROJECT_EVIDENCE,STATIC_ONLY,489e074ab0daaadb732673c193047172a3744862,49263607431,manifest-14.json
+P2,package-hallucination-rule-files,agent-skills,NEEDS_PROJECT_EVIDENCE,STATIC_ONLY,157bb2739c40d040c994b629ec2da6bcdaa631c7,49263624431,manifest-14.json
 P2,postgresql-19-ga-2026,Wiki_PG,ANALYSIS_ONLY,CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49243192346,inventory-14.json
 P2,postgresql-2026-11-minor-releases,Wiki_PG,NEEDS_PROJECT_EVIDENCE,CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49243192346,inventory-14.json
 P2,realm,Wiki_PG,ANALYSIS_ONLY,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
