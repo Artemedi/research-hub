@@ -414,3 +414,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [Сверка inventory-14](../experiments/research-portfolio/cloud-20261213/inventory-14.json) · [Матрица 4995 пересечений](../experiments/research-portfolio/cloud-20261213/pairs.csv) разделяет 269 решений Paper2Project, 303 более ранние оценки и 4423 пересечения без решения. В [очереди пересмотра](../experiments/research-portfolio/cloud-20261213/recheck.csv) ещё 37 P1 и 22 P2. Учтены две проверки PostgreSQL и RRSI, повторно оценена актуальность данных Wiki_PG.
 
 [Julia 1 × 9router](../experiments/research-portfolio/cloud-20261213/shortlist-14.json) · при сужении в общей группе потеряны 20 из 20 правильных вариантов. Прямой выбор и раздельное размещение сохранили все 20. Модель не запускалась. Из дополнительной очереди P1 проверяем перенос наблюдений Agent Error Dataset в sequential-rca.
+
+[Сверка recheck-14](../experiments/research-portfolio/cloud-20261213/recheck-14.json) · Дополнительные пары Agent Error Dataset → sequential-rca и VeriHarness → agent-config получили ограниченные A/B-проверки. Следом проверяется NovaFabric. Новые пары не увеличивают число уникальных источников.

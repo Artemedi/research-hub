@@ -1,0 +1,70 @@
+name: Isolated capsule comparison
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+    paths:
+      - .github/workflows/research-capsules.yml
+      - experiments/2026-11-04-novafabric-real-capsule-lab.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capsules:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - name: Evaluate twenty recordings and compare behavioural controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          git init -q "$lab/source"
+          pin=cc1d71b64b4d1b4c9aa6e4a16a804686514fe667
+          git -C "$lab/source" fetch --no-tags --depth=1 https://github.com/MSKazemi/novafabric.git "$pin"
+          test "$(git -C "$lab/source" rev-parse FETCH_HEAD)" = "$pin"
+          git -C "$lab/source" archive FETCH_HEAD src/novafabric pyproject.toml | tar -x -C "$lab"
+          mkdir "$lab/build"
+          python3 - "$lab" <<'PY'
+          import sys, tomllib
+          from pathlib import Path
+          lab = Path(sys.argv[1])
+          project = tomllib.loads((lab / 'pyproject.toml').read_text())['project']
+          assert project['name'] == 'novafabric' and project['version'] == '0.108.0'
+          deps = project['dependencies']
+          assert all(d[0].isalpha() and not any(x in d for x in ('@', '/', '\n')) for d in deps)
+          (lab / 'build/requirements.txt').write_text('\n'.join(deps)+'\n')
+          PY
+          cat > "$lab/build/Containerfile" <<'BUILD'
+          FROM docker.io/library/python:3.12-bookworm
+          COPY requirements.txt /
+          RUN pip install --only-binary=:all: --no-cache-dir -r /requirements.txt
+          RUN printf '%s\n' '#!/usr/local/bin/python3' 'from novafabric.cli.main import app' 'app()' > /usr/local/bin/nova && chmod 555 /usr/local/bin/nova
+          BUILD
+          podman build -t localhost/research-nova "$lab/build"
+          image=$(podman image inspect --format '{{.Id}}' localhost/research-nova)
+          echo "CAPSULE_IMAGE $image"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=1 --timeout=750 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777 -e HOME=/tmp -e PYTHONPATH=/src \
+            -e PYTHONDONTWRITEBYTECODE=1 -w /tmp -v "$lab/src:/src:ro" \
+            -v "$PWD/experiments/2026-11-04-novafabric-real-capsule-lab.py:/lab.py:ro" \
+            "$image" python3 -B /lab.py --workspace /tmp/work --cases 20 \
+              --nova /usr/local/bin/nova --python /usr/local/bin/python3 > "$lab/result"
+          python3 - "$lab/result" <<'PY'
+          from pathlib import Path
+          import hashlib, json, sys
+          expected = json.loads(Path('data/results/novafabric/2026-11-04.json').read_bytes())['lab']
+          actual = json.loads(Path(sys.argv[1]).read_bytes())
+          print('OVERHEAD', actual['median_capsule_bytes'], json.dumps(actual['median_duration_ms']))
+          keys = ('cases', 'captured_tool_calls', 'mocked_tool_calls', 'tool_body_executions_on_replay',
+                  'byte_identical_outputs', 'capsule_validate_pass', 'capsule_seal_verify_pass',
+                  'local_ca_pinned_verify_pass', 'forensic_replay_pass', 'real_model_calls',
+                  'mutation_checks', 'mocked_replay_boundary_controls')
+          a, b = [json.dumps({k: r[k] for k in keys}, sort_keys=True) for r in (actual, expected)]
+          assert a == b
+          print('EVIDENCE CAPSULES', hashlib.sha256(a.encode()).hexdigest())
+          PY

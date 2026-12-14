@@ -1,0 +1,32 @@
+{
+  "scope": "project-specific synthetic comparisons only",
+  "agent_error_dataset": {
+    "project": "sequential-rca",
+    "revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "run": 49244580470,
+    "workflow_commit": "a697777e967ec21dfa6e064bccec0f6eef0041c0",
+    "harness": "566f1570654630b9815337580ec4e6630797ea17",
+    "repeats": 3,
+    "counts": {
+      "alternate_confirmed": 12,
+      "alternate_cost": 36,
+      "alternate_recorded": 24,
+      "mutations": 36,
+      "repeat_confirmed": 0,
+      "repeat_cost": 0,
+      "repeat_recorded": 0
+    }
+  },
+  "veriharness": {
+    "project": "agent-config",
+    "revision": "489e074ab0daaadb732673c193047172a3744862",
+    "run": 49244940398,
+    "workflow_commit": "30e796eb2bafca5d4c8d7776ce5aff720d932fa8",
+    "harness": "823b9de88c69f2756180add581fd676519be59aa",
+    "canonical_sha256_excluding_environment_and_resource_measurements": "830310f72147e71adef5daafeaccf4c2762a9274d956f8aece7f710e28abf19c",
+    "mean_wall_ms_per_seed": {
+      "baseline": 12.058,
+      "locality": 16.892
+    }
+  }
+}
