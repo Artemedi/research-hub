@@ -1,4 +1,5 @@
 priority,study,project,prior_cell,scope,revision,run,receipt
+P1,agent-error-dataset,Harness,RECHECK,CONTROL,70fe47a95a7bd9ce47583033e1740f03d134ab1c,49281670134,recheck-14.json
 P1,agent-error-dataset,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
 P1,agent-error-dataset,sequential-rca,RECHECK,CONTROL,13fa0c910c75d9e3b79c758bcba473a6406e008c,49244580470,recheck-14.json
 P1,alphaxiv-openresearch,dsh-paper2agent,ANALYSIS_ONLY,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
