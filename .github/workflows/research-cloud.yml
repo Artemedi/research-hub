@@ -496,3 +496,13 @@ jobs:
               assert encoded == json.dumps(expected, sort_keys=True, allow_nan=False), path
               print('EVIDENCE OFFLINE', path, hashlib.sha256(encoded.encode()).hexdigest())
           PY
+
+  project-replays:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - run: python3 -IB experiments/research-portfolio/cloud-20261213/project-replays.py

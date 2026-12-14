@@ -1,0 +1,15 @@
+{
+  "commit": "fdbec7bae65b37d8fb3661a1c6a954aba80a7783",
+  "run": 49240231929,
+  "scope": "synthetic checks and arithmetic only",
+  "htn_fields": [
+    "paired_results",
+    "synthetic_dag"
+  ],
+  "canonical_json_sha256": {
+    "data/results/cera-moa/2026-11-08-independent-oracle.json": "9cb599c3501dd147e683f889e161b81e30699791ac9b48c02784c343e826bc50",
+    "data/results/cera-moa/2026-11-08-routing-contract.json": "f070e65720b646077f3ad794d3fede36fe0151bafad08d73875c973670fbfa08",
+    "data/results/htn-orchestrate/2026-11-07-paired-audit.json": "814f5b1660f16f9c6e3ee55475b40f8630e7506573adbadf064b848e43366f56",
+    "data/results/behavior-beyond-text/2026-11-26-effect-oracle.json": "8f7fa267593b6ea21a2b7e5cb73d75ca55513bf823bf4a7a58efa0342f3ffdb9"
+  }
+}
