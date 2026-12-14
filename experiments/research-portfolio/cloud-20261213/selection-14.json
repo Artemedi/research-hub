@@ -1,0 +1,25 @@
+{
+  "scope": "offline text and numerical controls only",
+  "project": "akuz-schema-inventory",
+  "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+  "harness": "a58fc3b0a7c4cf60c9676137903ddb8a61fe5f00",
+  "workflow_commit": "acb39b34125cd5ae57d016ee541262d74e857a87",
+  "run": 49250373259,
+  "selection": [
+    "Z COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+    "Z EVIDENCE SELECTION [[25, 25, 25], [25, 20, 25], [25, 0, 0], [25, 0, 0]] abstained=20"
+  ],
+  "scores": {
+    "repo": "Artemedi/research-hub",
+    "run": 49250285978,
+    "source": "peloyl/SENTINEL-X@90e42fecd1560f8d59214f6fe3ba889dc2531134",
+    "risk_sha256": "e7651e5556cb09ae99b6704f8b9eb73562aa8d735808183313a8ee6e4817d336",
+    "audit_sha256": "6e2ad740054dd5db2a16aaa7c5de24435ea6479d9a33b599583d8a574d1db7a2",
+    "log": [
+      "Z COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "Z EVIDENCE SCORES 9261 {35: 0, 65: 28} decimal_errors=0",
+      "Z EVIDENCE AUDIT 0 rollback=30 replay=31 unique=30",
+      "Z EVIDENCE AUDIT 1 rollback=30 replay=31 unique=30"
+    ]
+  }
+}
