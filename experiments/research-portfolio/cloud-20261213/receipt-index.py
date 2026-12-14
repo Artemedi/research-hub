@@ -45,6 +45,7 @@ for path in sorted(here.glob('*-14.json')):
         for key, studies in [('wiki', ['postgresql-19-ga-2026', 'postgresql-2026-11-minor-releases',
                                         'memory-centric-continual-learning']),
                              ('rrsi', ['rrsi']), ('agent_error_dataset', ['agent-error-dataset']),
+                             ('runtime', ['agent-error-dataset']),
                              ('harness', ['agent-error-dataset']), ('veriharness', ['veriharness'])]:
             if key in report:
                 sub = report[key]

@@ -48,5 +48,24 @@
     "source": "README.md",
     "status": "BLOCKED",
     "reason": "configuration repository; need scrubbed labelled sessions, independent final state and a pinned engine"
+  },
+  "runtime": {
+    "project": "dsh-runtime",
+    "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+    "workflow_commit": "1f39bd3969451f3ea4c29e277ac32309fde8574b",
+    "run": 49298728548,
+    "scope": "isolated message validation and flush method with stubbed lookup and listener delivery, no persistent store",
+    "groups": [
+      "valid",
+      "stale",
+      "mismatched id",
+      "isError"
+    ],
+    "reference": "2*i and no error; manual listener outcomes",
+    "log": [
+      "Z COMPONENT_IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "Z EVIDENCE CHECKPOINT 0 [ 12, 12, 0, 12 ] [ 12, 0, 0, 0 ] empty=12 ok=12 failed=24",
+      "Z EVIDENCE CHECKPOINT 1 [ 12, 12, 0, 12 ] [ 12, 0, 0, 0 ] empty=12 ok=12 failed=24"
+    ]
   }
 }

@@ -573,6 +573,7 @@ zero-code,dsh-runtime,CARD,zero-code-document-dsh-runtime,UNKNOWN
 zero-code,wiki-tasks,CARD,zero-code-document-wiki-tasks,UNKNOWN
 agent-error-dataset,Harness,CODE,49281670134,SAME
 agent-error-dataset,Wiki_PG,CODE,49242421221,SAME
+agent-error-dataset,dsh-runtime,CODE,49298728548,SAME
 agent-error-dataset,sequential-rca,CODE,49244580470,SAME
 alphaxiv-openresearch,dsh-paper2agent,CODE,49238938198,SAME
 benchshield,dsh-paper2agent,CODE,49238938198,SAME
