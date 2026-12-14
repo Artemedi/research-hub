@@ -1,0 +1,37 @@
+{
+  "scope": "Synthetic SQLite namesakes. No source database, T-SQL execution or independent incident labels. Each shift replaces that many IDs per 50-member list. Mode 0 latest, 1 both windows, 2 both plus one tracked ID. Single timings are descriptive only.",
+  "runs": [
+    {
+      "commit": "dd883ec396d083c4e422fcbb3dbb0d62d5e4f49f",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49160385918",
+      "selected": [
+        "EVIDENCE COHORT rows [6, 10, 13] orders=2 ids=3,5,6"
+      ]
+    },
+    {
+      "commit": "d5b897194a8d1baf2720fc7eae5ee2a98362ca7e",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49160518589",
+      "selected": [
+        "EVIDENCE COHORT rows [6, 10, 13] orders=2 ids=3,5,6",
+        "EVIDENCE COVERAGE valid=1 rejected=14 both_windows_still_nonempty=4"
+      ]
+    },
+    {
+      "commit": "86180911c443fb86efc84e684ad1ec1820423f3e",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49160621730",
+      "selected": [
+        "EVIDENCE COHORT rows [6, 10, 13] orders=2 ids=3,5,6",
+        "EVIDENCE COVERAGE valid=1 rejected=14 both_windows_still_nonempty=4",
+        "EVIDENCE ROTATION {\"shift\": 0, \"mode\": 0, \"queries\": 100, \"lost\": 0, \"rows\": 2400, \"bytes\": 317768, \"gzip\": 9551, \"sqlite_us\": 60305}",
+        "EVIDENCE ROTATION {\"shift\": 0, \"mode\": 1, \"queries\": 100, \"lost\": 0, \"rows\": 2400, \"bytes\": 317768, \"gzip\": 9551, \"sqlite_us\": 72116}",
+        "EVIDENCE ROTATION {\"shift\": 0, \"mode\": 2, \"queries\": 101, \"lost\": 0, \"rows\": 2424, \"bytes\": 320950, \"gzip\": 9648, \"sqlite_us\": 70093}",
+        "EVIDENCE ROTATION {\"shift\": 25, \"mode\": 0, \"queries\": 100, \"lost\": 50, \"rows\": 2400, \"bytes\": 316400, \"gzip\": 9841, \"sqlite_us\": 59478}",
+        "EVIDENCE ROTATION {\"shift\": 25, \"mode\": 1, \"queries\": 150, \"lost\": 0, \"rows\": 3600, \"bytes\": 473268, \"gzip\": 14652, \"sqlite_us\": 65364}",
+        "EVIDENCE ROTATION {\"shift\": 25, \"mode\": 2, \"queries\": 151, \"lost\": 0, \"rows\": 3624, \"bytes\": 476450, \"gzip\": 14759, \"sqlite_us\": 65868}",
+        "EVIDENCE ROTATION {\"shift\": 50, \"mode\": 0, \"queries\": 100, \"lost\": 100, \"rows\": 2400, \"bytes\": 314648, \"gzip\": 9676, \"sqlite_us\": 58044}",
+        "EVIDENCE ROTATION {\"shift\": 50, \"mode\": 1, \"queries\": 200, \"lost\": 0, \"rows\": 4800, \"bytes\": 628816, \"gzip\": 19137, \"sqlite_us\": 66444}",
+        "EVIDENCE ROTATION {\"shift\": 50, \"mode\": 2, \"queries\": 201, \"lost\": 0, \"rows\": 4824, \"bytes\": 631998, \"gzip\": 19235, \"sqlite_us\": 68943}"
+      ]
+    }
+  ]
+}

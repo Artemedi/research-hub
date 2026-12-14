@@ -276,6 +276,7 @@
 - [research-portfolio/cloud-20261213/2026-12-13-2eaa32b.json](research-portfolio/cloud-20261213/2026-12-13-2eaa32b.json)
 - [research-portfolio/cloud-20261213/2026-12-13-589b593.json](research-portfolio/cloud-20261213/2026-12-13-589b593.json)
 - [research-portfolio/cloud-20261213/2026-12-13-6e4b871.json](research-portfolio/cloud-20261213/2026-12-13-6e4b871.json)
+- [research-portfolio/cloud-20261213/2026-12-13-8618091.json](research-portfolio/cloud-20261213/2026-12-13-8618091.json)
 - [research-portfolio/cloud-20261213/2026-12-13-a2f3536.json](research-portfolio/cloud-20261213/2026-12-13-a2f3536.json)
 - [research-portfolio/cloud-20261213/2026-12-13-adb9ef3.json](research-portfolio/cloud-20261213/2026-12-13-adb9ef3.json)
 - [research-portfolio/cloud-20261213/2026-12-13-c20d0c8.json](research-portfolio/cloud-20261213/2026-12-13-c20d0c8.json)
