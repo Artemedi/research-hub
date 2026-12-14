@@ -1,0 +1,21 @@
+{
+  "scope": "isolated regression only",
+  "project": "dsh-paper2agent",
+  "revision": "c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd",
+  "harness": "b550baab85e4a84ff42b0641fce4e476af024fac",
+  "workflow_commit": "b4e9c67326670a79127719864641e7fc0d9c4a4c",
+  "run": 49239850025,
+  "images": [
+    "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1"
+  ],
+  "upstream": "8f192b88bf777e2ad6da5e07e4b2ad7af40e2d7c",
+  "checks": [
+    {
+      "study": "hyperresearch",
+      "script": "experiments/hyperresearch/report-citation-routing.py",
+      "reference": "data/results/hyperresearch/2026-11-26-report-citation-routing.json",
+      "canonical_json_sha256": "af847223093a6fe4d32e3d33f1df407510e1ddca480f5db0ee783a92db0137d1",
+      "script_sha256": "039490606fd6de143324c7f3866b5a451610f111635278c277e4772707731037"
+    }
+  ]
+}

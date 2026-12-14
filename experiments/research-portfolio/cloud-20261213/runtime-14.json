@@ -1,0 +1,67 @@
+{
+  "scope": "isolated regression only",
+  "project": "dsh-runtime",
+  "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "0eb2554bf6b43f0dcf2b2095722f3a9bf5e273eb",
+  "run": 49239731723,
+  "images": [
+    "2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+    "3eb9c234e66accc473ac27d74070033b1860db4532539d7365e4c61051f20ba2"
+  ],
+  "red_run": 49239521338,
+  "red_commit": "7dea6854a61890c5123db80458dc80d3f3d587e7",
+  "fix": "Node 24.11.1 --experimental-transform-types. Node 26.13.1 unchanged for decision-geometry-harness.",
+  "zod_4_4_3_tgz_sha256": "ee38f17f533fd500610685a483ae2f413c26f4eb33a51684314563c8d60f279c",
+  "checks": [
+    {
+      "study": "lago",
+      "script": "experiments/lago/option-admission.mjs",
+      "reference": "data/results/lago/2026-11-27-option-admission.json",
+      "canonical_json_sha256": "4b592281bdfd6db0c50bf5dcbec032bc8e5a313aac18c6ceca029b718be197ef",
+      "script_sha256": "5632e4bea4226729f697e52a4dfd184df4105ce6f063c28119b37e34a0dc06bf"
+    },
+    {
+      "study": "maadbench",
+      "script": "experiments/maadbench/trace-attribution.mjs",
+      "reference": "data/results/maadbench/2026-11-27-trace-attribution.json",
+      "canonical_json_sha256": "2966039cd5249a63b426baa5fc43668d6752d0c75cfd0c0f7e73ff3405f2f705",
+      "script_sha256": "ffbb0be9cf53cabf278c24b417c266bb73513bd8b80c23ecba30a34915a9e63a"
+    },
+    {
+      "study": "memcomposer",
+      "script": "experiments/memcomposer/procedure-assembly.mjs",
+      "reference": "data/results/memcomposer/2026-11-27-procedure-assembly.json",
+      "canonical_json_sha256": "7c4c6742f70fd789dc59058a7a3862e184b5bd06217d03676d2db40eed3fe201",
+      "script_sha256": "e0516c5612c526bb94d3877adb24e19d91c8d4899ae67973e0126bfbc23878b7"
+    },
+    {
+      "study": "decision-geometry-harness",
+      "script": "experiments/decision-geometry-harness/order-isolation.mjs",
+      "reference": "data/results/decision-geometry-harness/2026-11-26-order-isolation.json",
+      "canonical_json_sha256": "2932e9c9dc5504a877749e10d426e0c08392b81401f916dd9e2c944749d68c3f",
+      "script_sha256": "bfdd2a2ef4d61de9cbe222877357fc960685b063f1cc63476033713b894c6e37"
+    },
+    {
+      "study": "jevagentharness",
+      "script": "experiments/jevagentharness/tool-choice-shift.mjs",
+      "reference": "data/results/jevagentharness/2026-11-27-tool-choice-shift.json",
+      "canonical_json_sha256": "116ccec4530ed2226d94bc7e48d8ecb21e4a0f4a2761dc4a58389a7539543674",
+      "script_sha256": "e41d33df5d5662f9df3fbb5f848e8cdb4b28f06e0b06ffd2733de134c9e2daba"
+    },
+    {
+      "study": "matoi",
+      "script": "experiments/matoi/effect-revalidation.mjs",
+      "reference": "data/results/matoi/2026-11-27-effect-revalidation.json",
+      "canonical_json_sha256": "26303cf5453fe6363b6ca5f1c16a142c0b6cff0f83478086e11aeb59903c7b7a",
+      "script_sha256": "4d8f06728d7fa4483acbceae0fc67a4b011c95fb15cd1e7dbc9c0dab24f247ae"
+    },
+    {
+      "study": "goal-aware-dynamic-collaboration",
+      "script": "experiments/goal-aware-dynamic-collaboration/dependency-acceptance.mjs",
+      "reference": "data/results/goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.json",
+      "canonical_json_sha256": "ef3c61854fe6db5995de553fe63732a55f652be03315cb29ed45af4f8aa70dd4",
+      "script_sha256": "8e4dd9ac55f1b3336613bf2e019307e6ab224cf39346f5bd067a7092672ba168"
+    }
+  ]
+}

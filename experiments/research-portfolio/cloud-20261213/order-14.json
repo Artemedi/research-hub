@@ -1,0 +1,25 @@
+{
+  "project": "dsh-paper2agent",
+  "revision": "c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd",
+  "harness": "b550baab85e4a84ff42b0641fce4e476af024fac",
+  "script": "experiments/toolgrad/partial-order.py",
+  "workflow_commit": "fd3943a5d2c60f148d1301fda87db6e4932b05c5",
+  "run": 49239408881,
+  "repeat_count": 2,
+  "per_repeat": {
+    "exact": {
+      "fn": 8,
+      "fp": 8,
+      "tn": 56,
+      "tp": 8
+    },
+    "observed": {
+      "fn": 0,
+      "fp": 0,
+      "tn": 64,
+      "tp": 16
+    }
+  },
+  "additional_regression": 49239850025,
+  "scope": "native comparator, synthetic claims and read-only files, no SFT"
+}

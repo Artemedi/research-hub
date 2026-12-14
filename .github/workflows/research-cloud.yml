@@ -457,3 +457,42 @@ jobs:
           podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
             --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
             -v "$lab:/lab:ro" "$image" python3 -B /lab/2026-12-14-delivery.py
+      - name: Recompute routing, paired statistics and observed effects
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          lab=$(mktemp -d)
+          cp --parents experiments/cera-moa/2026-11-08-*.py experiments/htn-orchestrate/2026-11-07-offline-audit.py experiments/behavior-beyond-text/effect-oracle.py "$lab/"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 -v "$lab:/lab:ro" "$image" sh -ec '
+              cd /tmp
+              cp -r /lab/experiments .
+              mkdir -p data/results/cera-moa data/results/htn-orchestrate
+              python3 -IB experiments/cera-moa/2026-11-08-routing-contract.py >/dev/null
+              python3 -IB experiments/cera-moa/2026-11-08-independent-oracle.py >/dev/null
+              python3 -IB experiments/htn-orchestrate/2026-11-07-offline-audit.py >/dev/null
+              python3 -IB experiments/behavior-beyond-text/effect-oracle.py > effects.json
+              for f in data/results/cera-moa/*.json data/results/htn-orchestrate/*.json effects.json; do
+                python3 -IB -c "import json,sys; print(json.dumps(json.load(open(sys.argv[1]))))" "$f"
+              done' > "$lab/reports"
+          python3 - "$lab/reports" <<'PY'
+          import hashlib, json, math, sys
+          from pathlib import Path
+          files = sorted(Path('data/results/cera-moa').glob('2026-11-08-*.json'))
+          files += [Path('data/results/htn-orchestrate/2026-11-07-paired-audit.json'),
+                    Path('data/results/behavior-beyond-text/2026-11-26-effect-oracle.json')]
+          for path, line in zip(files, Path(sys.argv[1]).read_text().splitlines(), strict=True):
+              actual, expected = json.loads(line), json.loads(path.read_text())
+              if path.parent.name == 'htn-orchestrate':
+                  fields = ('paired_results', 'synthetic_dag')
+                  actual, expected = [{k: row[k] for k in fields} for row in (actual, expected)]
+                  for result in actual['paired_results'].values():
+                      b, c = result['htn_only_correct'], result['ablation_only_correct']
+                      tails = sum(math.comb(b+c, i) for i in range(b+c+1) if abs(2*i-b-c) >= abs(b-c))
+                      assert result['two_sided_exact_mcnemar_p'] == tails / 2**(b+c)
+              encoded = json.dumps(actual, sort_keys=True, allow_nan=False)
+              assert encoded == json.dumps(expected, sort_keys=True, allow_nan=False), path
+              print('EVIDENCE OFFLINE', path, hashlib.sha256(encoded.encode()).hexdigest())
+          PY
