@@ -1,0 +1,47 @@
+{
+  "run": 49241822021,
+  "commit": "c50f9441ca2c3f4c804f2cb0aaa68ba7225da902",
+  "scope": "synthetic controls for agent-skills, no installed skill invoked",
+  "metrics": {
+    "batch_median_ns": [
+      {
+        "flag": 1983,
+        "verified": 10125
+      },
+      {
+        "flag": 1993,
+        "verified": 10085
+      },
+      {
+        "flag": 1992,
+        "verified": 10085
+      }
+    ],
+    "complete": 20,
+    "flag_accepted": 30,
+    "flag_bytes": 360,
+    "receipt_bytes": 3220,
+    "transactions": [
+      {
+        "clean": 20,
+        "flag": 30,
+        "observed": 10
+      },
+      {
+        "clean": 20,
+        "flag": 30,
+        "observed": 10
+      },
+      {
+        "clean": 20,
+        "flag": 30,
+        "observed": 10
+      }
+    ],
+    "verified": {
+      "abstain": 10,
+      "accept": 10,
+      "reject": 10
+    }
+  }
+}

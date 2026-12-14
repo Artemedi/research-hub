@@ -515,3 +515,45 @@ jobs:
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 \
             -v "$PWD/experiments/benchshield/skill-controls.py:/check.py:ro" "$image" python3 -IB /check.py
       - run: python3 -IB experiments/research-portfolio/cloud-20261213/project-replays.py
+      - name: Check pinned documentation inventories and JSONC with independent oracles
+        if: success()
+        run: |
+          set -euo pipefail
+          build=$(mktemp -d)
+          printf '%s\n' 'FROM docker.io/library/node:24-bookworm AS runtime' 'FROM docker.io/library/python:3.12-bookworm' 'COPY --from=runtime /usr/local/bin/node /usr/local/bin/node' > "$build/Containerfile"
+          podman build -t localhost/research-parser "$build"
+          image=$(podman image inspect --format '{{.Id}}' localhost/research-parser)
+          echo "PARSER_IMAGE $image"
+          for id in youtube-skills zero-code; do
+            lab=$(mktemp -d)
+            if [[ "$id" == youtube-skills ]]; then
+              repo=ZeroPointRepo/youtube-skills
+              pin=4f7994b94e7d5e250c3b51102d609992e04d5d0d
+              base=provider-boundary
+            else
+              repo=0-SOFT/0-CODE
+              pin=47f6a81724e87ff5e916f0eb146516d801a8fb28
+              base=jsonc
+            fi
+            git init -q "$lab/source"
+            git -C "$lab/source" fetch --no-tags --depth=1 "https://github.com/$repo.git" "$pin"
+            git -C "$lab/source" checkout -q --detach FETCH_HEAD
+            test "$(git -C "$lab/source" rev-parse HEAD)" = "$pin"
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+              --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 -e GIT_OPTIONAL_LOCKS=0 \
+              -v "$lab/source:/source:ro" -v "$PWD/experiments/$id:/lab:ro" "$image" sh -ec '
+                cd /tmp
+                export SOURCE=/source SOURCE_ROOT=/source FIXTURE=/tmp/fixtures.json INPUT=/tmp/report.json EVIDENCE=/tmp/report.json
+                if test -f /lab/2026-11-07-jsonc-runner.mjs; then
+                  OUTPUT=$FIXTURE python3 -IB /lab/2026-11-07-jsonc-fixtures.py >/dev/null
+                  OUTPUT=$INPUT node /lab/2026-11-07-jsonc-runner.mjs >/dev/null
+                else
+                  OUTPUT=$INPUT python3 -IB /lab/2026-11-07-pinned-provider-boundary.py >/dev/null
+                fi
+                OUTPUT=/tmp/oracle.json python3 -IB /lab/2026-11-07-*-oracle.py >/dev/null
+                sha256sum report.json oracle.json' > "$lab/hashes"
+            sha256sum "data/results/$id/2026-11-07-$base.json" "data/results/$id/2026-11-07-$base-oracle.json" | cut -d' ' -f1 > "$lab/reference"
+            diff -u "$lab/reference" <(cut -d' ' -f1 "$lab/hashes")
+            echo "EVIDENCE SOURCE $id $(xargs < "$lab/reference")"
+          done

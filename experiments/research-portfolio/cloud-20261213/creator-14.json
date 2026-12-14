@@ -1,0 +1,26 @@
+{
+  "scope": "isolated regression only",
+  "project": "agent-skills",
+  "revision": "8170c5fd92de212132bca7374bb050ac635a2c01",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "f1b02400ae9d497f44db00f552bbd03ca8912d5c",
+  "run": 49241882194,
+  "images": [
+    "9893ce78d24517680b6788d300a5f37bc7d73d60164c8815f571a4722f914fed"
+  ],
+  "diagnostic_runs": [
+    49241311043,
+    49241518184,
+    49241671978
+  ],
+  "fix": "Set Podman working directory before image and include PyYAML 6.0.3 to execute archived catalog tests.",
+  "checks": [
+    {
+      "study": "dsh-creator-mode",
+      "script": "experiments/dsh-creator-mode/offline-admission-evidence.py",
+      "reference": "data/results/dsh-creator/2026-11-26-offline-admission-evidence.json",
+      "canonical_json_sha256": "3aad65e3db9576c2c6c60dd5510a9057cd68dc01b9114465e42a248e123844da",
+      "script_sha256": "250a1739e8f52a8dc601b11804a617469f78efd45cdfca79a0dd76c791f4ee20"
+    }
+  ]
+}

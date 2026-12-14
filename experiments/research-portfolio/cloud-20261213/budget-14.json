@@ -1,0 +1,29 @@
+{
+  "scope": "isolated regression only",
+  "project": "dsh-runtime",
+  "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "17ea10f05b5fc4f8422af65ce6b6038ee8f133d4",
+  "run": 49242088373,
+  "images": [
+    "2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+    "3eb9c234e66accc473ac27d74070033b1860db4532539d7365e4c61051f20ba2",
+    "a681db586bb889d0f8cff109f3f93b95323af5f4086f8081a775df1e2341bc86"
+  ],
+  "checks": [
+    {
+      "study": "harnesssecurity-bench",
+      "script": "experiments/harnesssecurity-bench/approval-effects.mjs",
+      "reference": "data/results/harnesssecurity-bench/2026-11-26-approval-effects.json",
+      "canonical_json_sha256": "fd5317f77e0ee9a0320f4877d5171801b55a6a9e3411ad18d9cf5bc9b5f30187",
+      "script_sha256": "dec97be2d7d98c9ff2b5cb32125b6ecc911ed1cb1d0ab991a6476983142de19f"
+    },
+    {
+      "study": "cursor-token-efficiency",
+      "script": "experiments/cursor-token-efficiency/token-budget.py",
+      "reference": "data/results/cursor-token-efficiency/2026-11-26-token-budget.json",
+      "canonical_json_sha256": "d117a13681cb7979a087c102ffe81b8c42de3804979037ee32c1490a30359d34",
+      "script_sha256": "17826d68e756dc736c2796d8f7fe627cdd35093d591b45e99d4c64056c21ffbb"
+    }
+  ]
+}
