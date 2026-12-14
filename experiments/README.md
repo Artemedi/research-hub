@@ -311,6 +311,7 @@
 - [research-portfolio/cloud-20261213/shortlist-14.json](research-portfolio/cloud-20261213/shortlist-14.json)
 - [research-portfolio/cloud-20261213/skills-14.json](research-portfolio/cloud-20261213/skills-14.json)
 - [research-portfolio/cloud-20261213/sources-14.json](research-portfolio/cloud-20261213/sources-14.json)
+- [research-portfolio/cloud-20261213/temporal-14.json](research-portfolio/cloud-20261213/temporal-14.json)
 - [research-portfolio/cloud-20261213/wiki-14.json](research-portfolio/cloud-20261213/wiki-14.json)
 - [research-portfolio/cluster-critics.py](research-portfolio/cluster-critics.py)
 - [research-portfolio/controller.py](research-portfolio/controller.py)

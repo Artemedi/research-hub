@@ -1,0 +1,16 @@
+{
+  "scope": "live disposable PostgreSQL vs historical synthetic Wiki_PG snapshots",
+  "project": "Wiki_PG",
+  "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+  "run": 49245015852,
+  "workflow_commit": "97f5dea178d16f7b1fa4af8c3734f94be963d2d9",
+  "harness": "566f1570654630b9815337580ec4e6630797ea17",
+  "red_run": 49244608710,
+  "red_commit": "e56aa514a1bba74d0f7271b46ecbd93cd6d792bc",
+  "change": "restore module parent directory for original config lookup",
+  "images": {
+    "15.20": "2594c0c180ff139ebcd47f385a5d96097a1157e509fba68a962b6ac1b7f153b8",
+    "18.3": "f4209798cb539a25070f1999b1a88e17fa0243079cf56507e70d7e929fd5fa44"
+  },
+  "ordered_version_rows_sha256": "990ae370591a03f09304a3b63857d42ac17c96df2f78ddfcf0b9708542b74c06"
+}

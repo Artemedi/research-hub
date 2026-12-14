@@ -26,13 +26,14 @@ jobs:
           pin=cc1d71b64b4d1b4c9aa6e4a16a804686514fe667
           git -C "$lab/source" fetch --no-tags --depth=1 https://github.com/MSKazemi/novafabric.git "$pin"
           test "$(git -C "$lab/source" rev-parse FETCH_HEAD)" = "$pin"
-          git -C "$lab/source" archive FETCH_HEAD src/novafabric pyproject.toml | tar -x -C "$lab"
+          mkdir "$lab/package"
+          git -C "$lab/source" archive FETCH_HEAD | tar -x -C "$lab/package"
           mkdir "$lab/build"
           python3 - "$lab" <<'PY'
           import sys, tomllib
           from pathlib import Path
           lab = Path(sys.argv[1])
-          project = tomllib.loads((lab / 'pyproject.toml').read_text())['project']
+          project = tomllib.loads((lab / 'package/pyproject.toml').read_text())['project']
           assert project['name'] == 'novafabric' and project['version'] == '0.108.0'
           deps = project['dependencies']
           assert all(d[0].isalpha() and not any(x in d for x in ('@', '/', '\n')) for d in deps)
@@ -41,7 +42,7 @@ jobs:
           cat > "$lab/build/Containerfile" <<'BUILD'
           FROM docker.io/library/python:3.12-bookworm
           COPY requirements.txt /
-          RUN pip install --only-binary=:all: --no-cache-dir -r /requirements.txt
+          RUN pip install --only-binary=:all: --no-cache-dir hatchling==1.27.0 -r /requirements.txt
           RUN printf '%s\n' '#!/usr/local/bin/python3' 'from novafabric.cli.main import app' 'app()' > /usr/local/bin/nova && chmod 555 /usr/local/bin/nova
           BUILD
           podman build -t localhost/research-nova "$lab/build"
@@ -49,11 +50,15 @@ jobs:
           echo "CAPSULE_IMAGE $image"
           podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
             --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=1 --timeout=750 \
-            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777 -e HOME=/tmp -e PYTHONPATH=/src \
-            -e PYTHONDONTWRITEBYTECODE=1 -w /tmp -v "$lab/src:/src:ro" \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 -e HOME=/tmp \
+            -e PYTHONDONTWRITEBYTECODE=1 -w /tmp -v "$lab/package:/source:ro" \
             -v "$PWD/experiments/2026-11-04-novafabric-real-capsule-lab.py:/lab.py:ro" \
-            "$image" python3 -B /lab.py --workspace /tmp/work --cases 20 \
-              --nova /usr/local/bin/nova --python /usr/local/bin/python3 > "$lab/result"
+            "$image" sh -ec '
+              cp -r /source /tmp/pkg
+              pip install --no-index --no-build-isolation --no-deps --target /tmp/site /tmp/pkg >&2
+              export PYTHONPATH=/tmp/site
+              python3 -B /lab.py --workspace /tmp/work --cases 20 \
+                --nova /usr/local/bin/nova --python /usr/local/bin/python3' > "$lab/result"
           python3 - "$lab/result" <<'PY'
           from pathlib import Path
           import hashlib, json, sys
@@ -68,3 +73,52 @@ jobs:
           assert a == b
           print('EVIDENCE CAPSULES', hashlib.sha256(a.encode()).hexdigest())
           PY
+  privacy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - name: Check synthetic session attribution and text classification
+        shell: bash
+        run: |
+          set -euo pipefail
+          controls=(--rm --pull=never --network=none --read-only --cap-drop=ALL
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 -e HOME=/tmp -w /source)
+          for item in 'warpdotdev/common-skills 8792394ff1b655e0af451b8fabb68ef0cfcbd208 python:3.12-slim' 'microsoft/skill-recorder 505c97ae47be5642c0e1b44ebb8d1c1530c298fa node:24-bookworm'; do
+            read -r repo pin base <<< "$item"
+            source=$(mktemp -d)
+            git init -q "$source"
+            git -C "$source" fetch --no-tags --depth=1 "https://github.com/$repo.git" "$pin"
+            test "$(git -C "$source" rev-parse FETCH_HEAD)" = "$pin"
+            git -C "$source" checkout -q --detach FETCH_HEAD
+            podman pull "docker.io/library/$base"
+            image=$(podman image inspect --format '{{.Id}}' "docker.io/library/$base")
+            echo "PRIVACY_IMAGE $repo $image"
+            if [[ "$repo" == warpdotdev/* ]]; then
+              podman run "${controls[@]}" -v "$source:/source:ro" \
+                -e PYTHONPATH=/source/.agents/skills/skill-doctor/scripts \
+                -v "$PWD/experiments/bk019-skill-doctor/attribution-fixture.py:/fixture.py:ro" \
+                -i "$image" python3 -B - <<'PY'
+          import runpy
+          from pathlib import Path
+          from collect_sessions import session_matches_repo
+          runpy.run_path('/fixture.py')
+          repo = Path('/projects/alpha')
+          paths = ['/projects/alpha/src','/other/alpha/private','/other/beta/private']
+          labels = [True,False,False]
+          before = [session_matches_repo(path,repo) for path in paths]
+          after = [Path(path).is_relative_to(repo) for path in paths]
+          assert before == [True,True,False] and after == labels
+          print("EVIDENCE ATTRIBUTION",before,after)
+          PY
+            else
+              podman run "${controls[@]}" -v "$source:/source:ro" \
+                -v "$PWD/experiments/bk022-skill-recorder/pii-fixture.mjs:/fixture.mjs:ro" \
+                "$image" node --experimental-transform-types --no-warnings --import ./evals/register.mjs /fixture.mjs
+              echo 'EVIDENCE CLASSIFICATION 3'
+            fi
+          done
