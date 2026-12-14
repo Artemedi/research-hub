@@ -1,0 +1,31 @@
+{
+  "scope": "Synthetic SQLite CPU expression evaluations and staged JSON array lines. Not SQL Server I/O or tempdb. DELIVERY fields: query IDs, rows, uncompressed bytes, negative controls and bytes released on rejected cases.",
+  "runs": [
+    {
+      "commit": "5db132fa7a87cdc6dbf067dea7034cb386758585",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49236011579",
+      "selected": [
+        "EVIDENCE READS {\"arm\": \"native\", \"cells\": 1200, \"evaluations\": 1200, \"explicit_temp_bytes\": 0, \"ids\": 50}",
+        "EVIDENCE READS {\"arm\": \"twice\", \"cells\": 1200, \"evaluations\": 2400, \"explicit_temp_bytes\": 0, \"ids\": 50}",
+        "EVIDENCE READS {\"arm\": \"frozen\", \"cells\": 1200, \"evaluations\": 1200, \"explicit_temp_bytes\": 32768, \"ids\": 50}",
+        "EVIDENCE READS {\"arm\": \"native\", \"cells\": 48000, \"evaluations\": 48000, \"explicit_temp_bytes\": 0, \"ids\": 2000}",
+        "EVIDENCE READS {\"arm\": \"twice\", \"cells\": 48000, \"evaluations\": 96000, \"explicit_temp_bytes\": 0, \"ids\": 2000}",
+        "EVIDENCE READS {\"arm\": \"frozen\", \"cells\": 48000, \"evaluations\": 48000, \"explicit_temp_bytes\": 995328, \"ids\": 2000}"
+      ]
+    },
+    {
+      "commit": "7c90f17dc84b0a06e45c3b245994aa63a3d17b52",
+      "url": "https://github.com/Artemedi/research-hub/actions/runs/49236196001",
+      "selected": [
+        "EVIDENCE READS {\"arm\": \"native\", \"cells\": 1200, \"evaluations\": 1200, \"explicit_temp_bytes\": 0, \"ids\": 50}",
+        "EVIDENCE READS {\"arm\": \"twice\", \"cells\": 1200, \"evaluations\": 2400, \"explicit_temp_bytes\": 0, \"ids\": 50}",
+        "EVIDENCE READS {\"arm\": \"frozen\", \"cells\": 1200, \"evaluations\": 1200, \"explicit_temp_bytes\": 32768, \"ids\": 50}",
+        "EVIDENCE READS {\"arm\": \"native\", \"cells\": 48000, \"evaluations\": 48000, \"explicit_temp_bytes\": 0, \"ids\": 2000}",
+        "EVIDENCE READS {\"arm\": \"twice\", \"cells\": 48000, \"evaluations\": 96000, \"explicit_temp_bytes\": 0, \"ids\": 2000}",
+        "EVIDENCE READS {\"arm\": \"frozen\", \"cells\": 48000, \"evaluations\": 48000, \"explicit_temp_bytes\": 995328, \"ids\": 2000}",
+        "EVIDENCE DELIVERY 50 1200 24223 negative=7 leaked_bytes=0",
+        "EVIDENCE DELIVERY 2000 48000 1197019 negative=7 leaked_bytes=0"
+      ]
+    }
+  ]
+}

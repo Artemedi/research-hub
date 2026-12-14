@@ -282,6 +282,7 @@
 - [research-portfolio/cloud-20261213/2026-12-13-c20d0c8.json](research-portfolio/cloud-20261213/2026-12-13-c20d0c8.json)
 - [research-portfolio/cloud-20261213/2026-12-13-f018029.json](research-portfolio/cloud-20261213/2026-12-13-f018029.json)
 - [research-portfolio/cloud-20261213/2026-12-13-regression.json](research-portfolio/cloud-20261213/2026-12-13-regression.json)
+- [research-portfolio/cloud-20261213/2026-12-14-7c90f17.json](research-portfolio/cloud-20261213/2026-12-14-7c90f17.json)
 - [research-portfolio/cloud-20261213/coverage.md](research-portfolio/cloud-20261213/coverage.md)
 - [research-portfolio/cloud-20261213/github-blobs.json](research-portfolio/cloud-20261213/github-blobs.json)
 - [research-portfolio/cloud-20261213/observations.json](research-portfolio/cloud-20261213/observations.json)
