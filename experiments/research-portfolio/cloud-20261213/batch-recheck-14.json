@@ -1,0 +1,88 @@
+{
+  "run": 49241248671,
+  "sha": "4421c7868912e590985aa07a2a700a1323d331eb",
+  "scope": "offline control, not project benefit",
+  "checks": [
+    {
+      "id": "anthropic-agent-automations",
+      "hash": "af0eaa392abbc20154ef4a938359d211c11cd55e0221a64f0aa41c07391fb675",
+      "image": "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "metadata": {}
+    },
+    {
+      "id": "covert-assistance",
+      "hash": "b808346f8547338ee3a726c3b81baa489aa5799d5682be28572328cd8dd31ff5",
+      "image": "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "metadata": {}
+    },
+    {
+      "id": "concordat",
+      "hash": "85b1b0c6deb9cbb6ac31726e1f69c2de7072bce16de8e393760438e6a9fb2375",
+      "image": "sha256:86df173aa068286c914bc6827c01209d3160e58f5700060787d5253f0db01d31",
+      "metadata": {
+        "python": [
+          "3.12.16",
+          "3.12.16"
+        ]
+      }
+    },
+    {
+      "id": "harness2",
+      "hash": "171203b11a4b3b25419a35d44e7e35e9147b8d28f227e8d91b15efcf77fca76c",
+      "image": "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "metadata": {
+        "platform": [
+          "win32",
+          "linux"
+        ],
+        "python": [
+          "3.12.16",
+          "3.12.16"
+        ]
+      }
+    },
+    {
+      "id": "daedalus",
+      "hash": "f89d1d3497f608e6cba73a521fad1e798b614bbf87d61e95317673eeb59cbc1a",
+      "image": "8d05063b401a70ae7ef4c5f6ce1ecdff6ae33dacb476cbca070302ce28ffcd9a",
+      "metadata": {}
+    },
+    {
+      "id": "htn-orchestrate",
+      "hash": "ef9ec44fb6859951d405386cae74c5f52bb672086ba8b2fc74c719f155fe569c",
+      "image": "sha256:63d6e7bf8fc954982332512de1f4a4f3a132b4b9f4a9ff51c57ce0fc3dade229",
+      "metadata": {}
+    },
+    {
+      "id": "jetstream",
+      "hash": "20726bde5678e39415ebba241486adc454b65310f13d6f4272116356d791a720",
+      "image": "sha256:00ad2ad95acac7353837508a0c0024ce1c5ebb67aee1b9d57600afc5e1d17e35",
+      "metadata": {}
+    }
+  ],
+  "banks": {
+    "three_success_bank": {
+      "native": [
+        "4b1cd601d5324aacf3400212c52bb590c8e82fb2c4fcc61ef35e4055e7fcc7af",
+        907
+      ],
+      "crlf": [
+        "455623f99ab459fb9306c272a63e76549a882d0ccb387c6aab26e31f91f670c5",
+        943
+      ]
+    },
+    "reviewed_bank": {
+      "native": [
+        "b5076ad7a68068e76e0753a03d2db285dd0a2e1dabcd636b1840c19c0dbb59ed",
+        910
+      ],
+      "crlf": [
+        "00e21d3221dcb38cbb912de38716f3997c31c1db3b8be9ce8db5f3ea23097e97",
+        946
+      ]
+    }
+  },
+  "daedalus_native_match": false,
+  "daedalus_crlf_match": true,
+  "red": 49240780423
+}
