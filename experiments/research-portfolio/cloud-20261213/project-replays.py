@@ -50,6 +50,8 @@ def replay(folder, study, name, repository, revision):
     base = "docker.io/library/python:3.11-bookworm" if study == "daedalus" else "docker.io/library/python:3.12-bookworm"
     if study == "htn-orchestrate":
         image = build(folder, base, "pip install --no-cache-dir --only-binary=:all: pydantic==2.12.5")
+    elif study == "concordat":
+        image = build(folder, base, "pip install --no-cache-dir --only-binary=:all: hatchling==1.27.0")
     else:
         output("podman", "pull", base)
         image = output("podman", "image", "inspect", "--format", "{{.Id}}", base)
@@ -67,10 +69,62 @@ def replay(folder, study, name, repository, revision):
         cmd += ["-v", f"{checkout}:/source:ro"]
         args.append("/source")
         if study == "concordat":
-            # Byte-verified package with no runtime dependencies. Avoid executing build hooks.
-            args = ["sh", "-ec", "cp -r /source/src/concordat /tmp/; PYTHONPATH=/tmp python3 -B /check.py /source"]
+            args = ["sh", "-ec", "cp -r /source /tmp/pkg; pip install -q --no-index --no-deps "
+                    "--no-build-isolation --target /tmp/site /tmp/pkg; PYTHONPATH=/tmp/site python3 -B /check.py /source"]
+        if study == "daedalus":
+            args = ["python3", "-IB", "-c", BANK_AUDIT, "/source"]
     result = output(*cmd, image, *args)
+    if study == "daedalus":
+        original, alternate = result.split("\nDIAGNOSTIC\n")
+        observed = json.loads(original)
+        reference = json.loads(Path("data/results/daedalus/2026-11-26-frozen-bank.json").read_bytes())
+        if observed != reference:
+            print("BYTE_MISMATCH", hashlib.sha256(original.encode()).hexdigest(), flush=True)
+            for arm, pair in json.loads(alternate).items():
+                bank = observed["results"][arm]
+                assert pair["native"] == [bank["bank_sha256"], bank["bank_bytes"]]
+                print("BANK", arm, json.dumps(pair), flush=True)
+                bank["bank_sha256"], bank["bank_bytes"] = pair["crlf"]
+            assert observed == reference
+            print("CRLF_ONLY", study, flush=True)
+            # Separate portability control. Re-run the unmodified solver with Windows text I/O.
+            result = output(*cmd, image, "python3", "-IB", "-c", WINDOWS_WRITE, "/source")
+        else:
+            result = original
     compare(study, Path("data/results", study, f"2026-11-26-{name}.json"), result, image)
+
+
+WINDOWS_WRITE = """
+import runpy
+from pathlib import Path
+from unittest.mock import patch
+write = Path.write_text
+def windows(path, data, **kwargs):
+    return write(path, data, newline='\\r\\n', **kwargs)
+with patch.object(Path, 'write_text', windows):
+    runpy.run_path('/check.py', run_name='__main__')
+"""
+
+
+BANK_AUDIT = """
+import hashlib, json, runpy
+from pathlib import Path
+from unittest.mock import patch
+read = Path.read_bytes
+seen = {}
+def digest(data):
+    return [hashlib.sha256(data).hexdigest(), len(data)]
+def observe(path):
+    data = read(path)
+    if path.name in ("three_success_bank.json", "reviewed_bank.json"):
+        pair = dict(native=digest(data), crlf=digest(data.replace(b'\\n', b'\\r\\n')))
+        assert seen.setdefault(path.stem, pair) == pair
+    return data
+with patch.object(Path, 'read_bytes', observe):
+    runpy.run_path('/check.py', run_name='__main__')
+print('DIAGNOSTIC')
+print(json.dumps(seen))
+"""
 
 
 def jetstream(folder):

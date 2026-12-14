@@ -1,0 +1,50 @@
+{
+  "run": 49240780423,
+  "sha": "3c31ce23b7e52569806f5e06f9cc13d72def8250",
+  "scope": "offline control, not project benefit",
+  "checks": [
+    {
+      "id": "anthropic-agent-automations",
+      "hash": "af0eaa392abbc20154ef4a938359d211c11cd55e0221a64f0aa41c07391fb675",
+      "image": "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "metadata": {}
+    },
+    {
+      "id": "covert-assistance",
+      "hash": "b808346f8547338ee3a726c3b81baa489aa5799d5682be28572328cd8dd31ff5",
+      "image": "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "metadata": {}
+    },
+    {
+      "id": "harness2",
+      "hash": "171203b11a4b3b25419a35d44e7e35e9147b8d28f227e8d91b15efcf77fca76c",
+      "image": "e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "metadata": {
+        "platform": [
+          "win32",
+          "linux"
+        ],
+        "python": [
+          "3.12.16",
+          "3.12.16"
+        ]
+      }
+    },
+    {
+      "id": "htn-orchestrate",
+      "hash": "ef9ec44fb6859951d405386cae74c5f52bb672086ba8b2fc74c719f155fe569c",
+      "image": "sha256:79bcc6400837ebf9297d09f279237c306813e286212458d58fc6470fc34a841a",
+      "metadata": {}
+    },
+    {
+      "id": "jetstream",
+      "hash": "20726bde5678e39415ebba241486adc454b65310f13d6f4272116356d791a720",
+      "image": "sha256:0e6ca4083273c88e20915bcce57383227708e9aca3a33b20721077462be192f4",
+      "metadata": {}
+    }
+  ],
+  "failures": [
+    "concordat missing package metadata",
+    "daedalus report mismatch"
+  ]
+}
