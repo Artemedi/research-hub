@@ -1,0 +1,21 @@
+{
+  "scope": "isolated regression only",
+  "project": "Wiki_PG",
+  "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "86208d6ad5db70a127b9d4c4ea3a61879c0992ac",
+  "run": 49242763378,
+  "images": [
+    "74ddd986eec7273caa81c0700d8ea30a094f9bff08eb50171016254db728fa37"
+  ],
+  "upstream": "367b48da9de2d296f905aca4bf0eb384043bf643",
+  "checks": [
+    {
+      "study": "yahont-ce",
+      "script": "experiments/yahont-ce/wiki-pg-source-identity.py",
+      "reference": "data/results/yahont-ce/2026-11-26-wiki-pg-source-identity.json",
+      "canonical_json_sha256": "355d23d738ebbd0e4ebf9af740242683154c4be66ac790d5ecfc9c31f6ed16f9",
+      "script_sha256": "39df54d1b7d8406f24746759e2aecc8fe4956367f7edaf86f223edbe81fb0ad6"
+    }
+  ]
+}

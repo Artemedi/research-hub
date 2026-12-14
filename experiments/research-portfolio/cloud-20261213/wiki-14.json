@@ -1,0 +1,102 @@
+{
+  "scope": "isolated regression only",
+  "project": "Wiki_PG",
+  "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "workflow_commit": "7379a0fef8f8794a368a4d5c4646b2e9d8ca052f",
+  "run": 49242421221,
+  "images": [
+    "6f930ab007f33feaafde8bb8d897f59f94f1be21341087db5f19589f40f96579"
+  ],
+  "red_runs": [
+    49242004676,
+    49242214462
+  ],
+  "fix": "requests 2.32.5 and Wiki_PG/scripts provided for stdio imports; all 12 reports repeated",
+  "checks": [
+    {
+      "study": "agent-error-dataset",
+      "script": "experiments/agent-error-dataset/wiki-pg-paired-replay.py",
+      "reference": "data/results/agent-error-dataset/2026-11-25-wiki-pg-paired-replay.json",
+      "canonical_json_sha256": "47943b0fd3178b9bb8cd5b0f8f6064af6062ff00236d72feb68650153e1ee7f0",
+      "script_sha256": "73cea3abbeb721e8abead630206971bc03a303941c07e1b26ad3a379e3445bbb"
+    },
+    {
+      "study": "database-agent-observability",
+      "script": "experiments/database-agent-observability/wiki-pg-counter-evidence.py",
+      "reference": "data/results/database-agent-observability/2026-11-26-wiki-pg-counter-evidence.json",
+      "canonical_json_sha256": "7494653dbac237a1a77cdbedf3add2b52dcafd02757677bcc5d80be7d9e3969d",
+      "script_sha256": "f1a6ce1411f4ec42da0aeaa8b70cde2c5f5c29812f7ea65250d03fd39d6c2503"
+    },
+    {
+      "study": "agent-mosaic",
+      "script": "experiments/agent-mosaic/wiki-pg-session-policy.py",
+      "reference": "data/results/agent-mosaic/2026-11-25-wiki-pg-session-policy.json",
+      "canonical_json_sha256": "1510919d64be7ece7615b028bbbedf0ac27e80bfce46ccfefc4b8905bceed43e",
+      "script_sha256": "f32bf800f089f061fb8977864c75a72b19a4e82af1e3b85e41b598768fd882b5"
+    },
+    {
+      "study": "auto-ontology",
+      "script": "experiments/auto-ontology/wiki-pg-semantic-selectors.py",
+      "reference": "data/results/auto-ontology/2026-11-26-wiki-pg-semantic-selectors.json",
+      "canonical_json_sha256": "0a865ea3beabbe3b97561f65e4c25dc535672ea501b132220d884c18498ab6ba",
+      "script_sha256": "4efe69b901cfb91280307a29ae6f09ad96fbd6acb176e20acec3901ce393f990"
+    },
+    {
+      "study": "drag",
+      "script": "experiments/drag/wiki-pg-fts-routing.py",
+      "reference": "data/results/drag/2026-11-25-wiki-pg-fts-routing.json",
+      "canonical_json_sha256": "07890032b062d278d7a8caab3df1d4c7db51e75a549bbb6de73a0be1d7518783",
+      "script_sha256": "3e6908b450047b832fbb6fee8d1f860f365107620472aae87db227ca9a9ee849"
+    },
+    {
+      "study": "experienceindex",
+      "script": "experiments/experienceindex/wiki-pg-linked-validity.py",
+      "reference": "data/results/experienceindex/2026-11-25-wiki-pg-linked-validity.json",
+      "canonical_json_sha256": "8b807c3dd28048dc59c982adf9853356c3f62192a73321dbeee82f404f4595f5",
+      "script_sha256": "ae6e8f781d3d597fb5ca365a8d702313d06d88c315e0dc43ac3e087324d44987"
+    },
+    {
+      "study": "inspektor-gadget",
+      "script": "experiments/inspektor-gadget/wiki-pg-collection-coverage.py",
+      "reference": "data/results/inspektor-gadget/2026-11-25-wiki-pg-collection-coverage.json",
+      "canonical_json_sha256": "0818980719b5a6fe4eca1e02afbabb194157f6bee2ccc340f2a50ce472ad353f",
+      "script_sha256": "3247b8834113cb7a16ba2aed929f76da7cfc6b03f095f660ea8ec668d06a34f1"
+    },
+    {
+      "study": "memory-centric-continual-learning",
+      "script": "experiments/memory-centric-continual-learning/wiki-pg-catalogue-retention.py",
+      "reference": "data/results/memory-centric-continual-learning/2026-11-25-wiki-pg-catalogue-retention.json",
+      "canonical_json_sha256": "eefe84f586c5710a53755c1b6543f618448afd3dcc68a7dab6272b759937fc8e",
+      "script_sha256": "c2d25ef7069ccfbddba794b86bf5c53f58ad32bd415125a37d2df8fe82ef308c"
+    },
+    {
+      "study": "realm",
+      "script": "experiments/realm/wiki-pg-retrieval-feedback.py",
+      "reference": "data/results/realm/2026-11-25-wiki-pg-retrieval-feedback.json",
+      "canonical_json_sha256": "efc209bad7e3bf78339dca88da5048eb05d10e7cbfa8d454d12e1853277a3b7f",
+      "script_sha256": "85ad3d43c0a4ca04ed9c52118048504bc1d08b346ef2c078507b606dcd6c5338"
+    },
+    {
+      "study": "recap",
+      "script": "experiments/recap/wiki-pg-context-recovery.py",
+      "reference": "data/results/recap/2026-11-26-wiki-pg-context-recovery.json",
+      "canonical_json_sha256": "5579f6a7c7de72372d5918d22d81b24a4139caf36251330874eaddb029f00099",
+      "script_sha256": "f1f522bd1197c502d88234f226b246feac61e87b17e22c2e69c7056231728ebe"
+    },
+    {
+      "study": "reva",
+      "script": "experiments/reva/wiki-pg-frozen-span-views.py",
+      "reference": "data/results/reva/2026-11-26-wiki-pg-frozen-span-views.json",
+      "canonical_json_sha256": "c901df772871d04cc944dd98e0f7d3be2da9aa00479e6ba35ae6323ac4ce7d00",
+      "script_sha256": "964b6842b4a60f12abe59fdbcd1c78cc6e93aac56503c956a25cd8533993bf75"
+    },
+    {
+      "study": "silent-cue-loss",
+      "script": "experiments/silent-cue-loss/wiki-pg-markdown-cues.py",
+      "reference": "data/results/silent-cue-loss/2026-11-26-wiki-pg-markdown-cues.json",
+      "canonical_json_sha256": "7f0e06ade1705b62eef2e0ef5b845aaacec046fafe65f775688dcc6624a589a3",
+      "script_sha256": "fe2e8089f11bfa7740531ef2be7c6e3b2803e18805bd2737c6990d1b4276db0d"
+    }
+  ]
+}

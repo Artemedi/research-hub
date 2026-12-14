@@ -1,0 +1,43 @@
+{
+  "commit": "a6d20d11024c832e000e17a3ba2d1168e83596bd",
+  "run": 49242526768,
+  "scope": "source controls and transfer test only",
+  "image": "749c22aaf631e040209c4ead887922909c25717f077ed6dceda89b1a9d5d7c3f",
+  "reports": [
+    {
+      "id": "youtube-skills",
+      "report": "03399ad83285c66544bf605100d524674ce7d4de51e078fd8054755505bf288c",
+      "oracle": "2cb4648ece74ce37a4db38a5665e819d65be70605b57490a460fcd3fcb4d669c"
+    },
+    {
+      "id": "zero-code",
+      "report": "e495947daa4b9a6dff11b284ceb99d41acfde6586af921e4f200e5a373abda1a",
+      "oracle": "6454d3a0e33507ad321497de225fd99bf9f4db6dae6d084343c0aa2c1b5f62f5"
+    }
+  ],
+  "pyright": {
+    "project": "paper2project",
+    "revision": "57991e6681ad683a5be8111b7d470fed5d53625b",
+    "workflow_commit": "7b300f483a482daa7b38cdaca3d55558aa882d54",
+    "run": 49242666355,
+    "harness": "823b9de88c69f2756180add581fd676519be59aa",
+    "canonical_excluding_timing_ms": "8059faddd80ef9bd98f7d44bdfb764daae79dc9480a95540d0d0555430fa45fc",
+    "timings_ms": [
+      {
+        "compile": 5.85,
+        "pyright": 2392.01,
+        "runtime": 28.31
+      },
+      {
+        "compile": 5.04,
+        "pyright": 2387.42,
+        "runtime": 57.79
+      },
+      {
+        "compile": 5.03,
+        "pyright": 2374.71,
+        "runtime": 25.99
+      }
+    ]
+  }
+}
