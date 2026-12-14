@@ -321,6 +321,7 @@
 - [sequential-diagnosis-language-models/2026-12-13-stream.py](sequential-diagnosis-language-models/2026-12-13-stream.py)
 - [sequential-diagnosis-language-models/2026-12-13-window-oracle.json](sequential-diagnosis-language-models/2026-12-13-window-oracle.json)
 - [sequential-diagnosis-language-models/2026-12-13-windows.py](sequential-diagnosis-language-models/2026-12-13-windows.py)
+- [sequential-diagnosis-language-models/2026-12-14-delivery.py](sequential-diagnosis-language-models/2026-12-14-delivery.py)
 - [sequential-diagnosis-language-models/2026-12-14-reads.py](sequential-diagnosis-language-models/2026-12-14-reads.py)
 - [silent-cue-loss/2026-11-25-pdf-cue-ab.py](silent-cue-loss/2026-11-25-pdf-cue-ab.py)
 - [silent-cue-loss/2026-11-25-protocol.md](silent-cue-loss/2026-11-25-protocol.md)
