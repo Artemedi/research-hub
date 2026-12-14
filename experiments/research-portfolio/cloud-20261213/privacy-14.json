@@ -1,0 +1,22 @@
+{
+  "run": 49245739297,
+  "sha": "4888fb297229031d0cb6739a2b475de6e343219b",
+  "scope": "synthetic only",
+  "red": 49245317298,
+  "log": [
+    "Z PRIVACY_IMAGE warpdotdev/common-skills d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+    "Z own_child: True",
+    "Z unrelated_same_name: True",
+    "Z unrelated_other_name: False",
+    "Z EVIDENCE ATTRIBUTION [True, True, False] [True, False, False]",
+    "Z PRIVACY_IMAGE microsoft/skill-recorder 39c2dd42b7e81a98a3d8c5f6d612ec8ed1e4811ef9d02b8b8d17f6fb110a3768",
+    "Z synthetic_email [\"email\"]",
+    "Z synthetic_medical []",
+    "Z clean []",
+    "Z EVIDENCE CLASSIFICATION 3",
+    "Z CAPSULE_IMAGE c597c7e9bf3ae1f4a41de1bc96fb8ba7736f088007755ba6a477078097ff2d94",
+    "Z OVERHEAD 16295 {\"direct\": 129.929, \"capture\": 1340.311, \"validate\": 1209.338, \"verify\": 1110.705, \"verify_ca\": 1106.881, \"replay_mocked\": 1270.711, \"replay_forensic\": 1104.871}",
+    "Z EVIDENCE CAPSULES d1ee99c2903fbf99a0e62b2787766f459047596f48359d60783b0d0628b70ca3"
+  ],
+  "reference": "data/results/novafabric/2026-11-04.json#lab"
+}

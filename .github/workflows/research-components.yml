@@ -1,0 +1,80 @@
+name: Isolated component controls
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+    paths:
+      - .github/workflows/research-components.yml
+      - experiments/awesome-codex-subagents/role-contract.py
+      - experiments/skilldeck/links.swift
+      - experiments/claude-swarm/locks.mjs
+permissions:
+  contents: read
+jobs:
+  controls:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - repo: VoltAgent/awesome-codex-subagents
+            pin: 9abe3279a0aa4ee518381af800ca1062398f5433
+            image: python:3.12-slim
+            test: awesome-codex-subagents/role-contract.py
+          - repo: cj-vana/claude-swarm
+            pin: 31f19199bf3557cda4860231186a06b72c8edb94
+            image: node:24.11.1-bookworm
+            test: claude-swarm/locks.mjs
+          - repo: crossoverJie/SkillDeck
+            pin: 45a31373b0620a7c73f536f377271b9c6c82d235
+            image: swift:6.1
+            test: skilldeck/links.swift
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - name: Evaluate local controls without loading user configuration
+        shell: bash
+        env:
+          REPO: ${{ matrix.repo }}
+          PIN: ${{ matrix.pin }}
+          IMAGE: ${{ matrix.image }}
+          TEST: ${{ matrix.test }}
+        run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          git init -q "$lab/source"
+          git -C "$lab/source" fetch --no-tags --depth=1 "https://github.com/$REPO.git" "$PIN"
+          test "$(git -C "$lab/source" rev-parse FETCH_HEAD)" = "$PIN"
+          git -C "$lab/source" checkout -q --detach FETCH_HEAD
+          grep -q '^MIT License' "$lab/source/LICENSE"
+          podman pull "docker.io/library/$IMAGE"
+          image=$(podman image inspect --format '{{.Id}}' "docker.io/library/$IMAGE")
+          echo "COMPONENT_IMAGE $image"
+          cmd=(podman run --rm --pull=never --network=none --read-only --cap-drop=ALL
+            --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=1 --timeout=120
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=256m,mode=1777 -e HOME=/tmp -w /tmp
+            -v "$lab/source:/source:ro" -v "$PWD/experiments/$TEST:/test:ro")
+          case "$TEST" in
+            *.py) "${cmd[@]}" "$image" python3 -IB /test ;;
+            *.swift)
+              "${cmd[@]}" "$image" bash -ec '
+                head -n 117 /source/Sources/SkillDeck/Services/SymlinkManager.swift > check.swift
+                echo "}" >> check.swift
+                cat /test >> check.swift
+                swift check.swift' ;;
+            *.mjs)
+              (cd "$lab" && npm pack --ignore-scripts --silent zod@3.25.76)
+              pkg="$lab/zod-3.25.76.tgz"
+              test "$(openssl dgst -sha512 -binary "$pkg" | openssl base64 -A)" = "gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ=="
+              "${cmd[@]}" -v "$pkg:/dep.tgz:ro" "$image" bash -ec '
+                mkdir -p workers utils node_modules/zod
+                tar -xzf /dep.tgz --strip-components=1 -C node_modules/zod
+                cp /source/package.json .
+                cp /source/src/workers/lock-manager.ts workers/
+                cp /source/src/utils/security.ts utils/
+                ln -s security.ts utils/security.js
+                cp /test test.mjs
+                node --experimental-transform-types test.mjs' ;;
+          esac
