@@ -1,0 +1,21 @@
+{
+  "repo": "Artemedi/bitvec-dsh",
+  "project": "40cee2f72ff4cb6656d201f88fa63d42dec286f2",
+  "workflow": "432461ae38985faf1f5dd4c96d844e80c3cf5eb2",
+  "harness": "42ca271c446a10ec8867165bd898d7f217422797",
+  "run": 49247603128,
+  "prior_ci": {
+    "run": 40399973864,
+    "test": "failure",
+    "typecheck": "failure",
+    "cause": "no job steps or log contents returned"
+  },
+  "scope": "extracted CPU evaluation helper, synthetic generator and text baseline; no actor or GPU training",
+  "log": [
+    "COMPONENT_IMAGE 677c1cc67828f8438ce60951e95d78e0165ed1c2bbc2b5fdfb58f87ba04a9b8d",
+    "EVIDENCE TEXT 0 [[0, 0, 0, 0], [15, 0, 0, 15], [0, 0, 0, 15]] [15485, 2640, 3112]",
+    "EVIDENCE TEXT 1 [[0, 0, 0, 0], [15, 0, 0, 15], [0, 0, 0, 15]] [15485, 2640, 3112]",
+    "EVIDENCE TEXT 2 [[0, 0, 0, 0], [15, 0, 0, 15], [0, 0, 0, 15]] [15485, 2640, 3112]",
+    "EVIDENCE PREFIX 32 exact 2 rejected"
+  ]
+}

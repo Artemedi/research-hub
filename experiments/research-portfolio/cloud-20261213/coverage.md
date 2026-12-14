@@ -89,7 +89,7 @@
 | [realm](https://arxiv.org/abs/2609.16053) | Wiki_PG, dsh-team-context | [ANALYSIS_ONLY](../../../reviews/realm/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [recap](https://arxiv.org/abs/2609.40118) | Wiki_PG, dsh-runtime, dsh-team-context | [ANALYSIS_ONLY](../../../reviews/recap/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [red-teaming-auto-mode](https://arxiv.org/abs/2609.19587) | HermesAgent, agent-config, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/red-teaming-auto-mode/2026-12-13-paper2project.md) | Документы |
-| [remory](https://arxiv.org/abs/2610.11287) | bitvec-dsh | [NEEDS_PROJECT_EVIDENCE](../../../reviews/remory/2026-12-13-paper2project.md) | Документы |
+| [remory](https://arxiv.org/abs/2610.11287) | bitvec-dsh | [NEEDS_PROJECT_EVIDENCE](../../../reviews/remory/2026-12-13-paper2project.md) | [Сверка](prefix-14.json) |
 | [reva](https://arxiv.org/abs/2609.11209) | Wiki_PG, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/reva/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [rrsi](https://arxiv.org/abs/2609.24972) | agent-config, dsh-runtime | [ANALYSIS_ONLY](../../../reviews/rrsi/2026-12-13-paper2project.md) | [Сверка](inventory-14.json) |
 | [self-replicating-prompt-injections](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist) | HermesAgent, agent-config, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/self-replicating-prompt-injections/2026-12-13-paper2project.md) | Документы |
