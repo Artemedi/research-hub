@@ -331,6 +331,8 @@
 - [research-portfolio/cloud-20261213/retrieval.py](research-portfolio/cloud-20261213/retrieval.py)
 - [research-portfolio/cloud-20261213/runtime-14.json](research-portfolio/cloud-20261213/runtime-14.json)
 - [research-portfolio/cloud-20261213/scheduling.py](research-portfolio/cloud-20261213/scheduling.py)
+- [research-portfolio/cloud-20261213/scores.py](research-portfolio/cloud-20261213/scores.py)
+- [research-portfolio/cloud-20261213/selection.py](research-portfolio/cloud-20261213/selection.py)
 - [research-portfolio/cloud-20261213/shortlist-14.json](research-portfolio/cloud-20261213/shortlist-14.json)
 - [research-portfolio/cloud-20261213/skills-14.json](research-portfolio/cloud-20261213/skills-14.json)
 - [research-portfolio/cloud-20261213/sources-14.json](research-portfolio/cloud-20261213/sources-14.json)

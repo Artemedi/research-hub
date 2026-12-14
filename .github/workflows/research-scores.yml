@@ -1,0 +1,34 @@
+name: Score and audit controls
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+    paths:
+      - .github/workflows/research-scores.yml
+      - experiments/research-portfolio/cloud-20261213/scores.py
+permissions:
+  contents: read
+jobs:
+  scores:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - run: |
+          set -euo pipefail
+          lab=$(mktemp -d)
+          pin=90e42fecd1560f8d59214f6fe3ba889dc2531134
+          for item in audit/db risk/engine; do
+            curl -fsSL "https://raw.githubusercontent.com/peloyl/SENTINEL-X/$pin/src/$item.py" -o "$lab/${item%/*}.py"
+          done
+          sha256sum "$lab/"*.py
+          podman pull docker.io/library/python:3.12-slim
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          echo "COMPONENT_IMAGE $image"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 -e HOME=/tmp -w /tmp \
+            -v "$lab/risk.py:/risk.py:ro" -v "$lab/audit.py:/audit.py:ro" \
+            -v "$PWD/experiments/research-portfolio/cloud-20261213/scores.py:/scores.py:ro" "$image" python3 -IB /scores.py
