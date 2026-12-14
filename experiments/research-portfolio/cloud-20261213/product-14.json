@@ -1,0 +1,25 @@
+{
+  "project": "agent-config",
+  "revision": "489e074ab0daaadb732673c193047172a3744862",
+  "harness": "0c3d4b5d3097b9bb139a7b9b696314ade6edd505",
+  "workflow_commit": "723ba69f24645e51e480d251a07b13c6a2cdb274",
+  "run": 49248192052,
+  "discarded": {
+    "run": 49248033156,
+    "reason": "wrong template path and omitted hook formats, 3 files only"
+  },
+  "scope": "VaultUI static screening only; REMORY synthetic baseline independent of project",
+  "log": [
+    "Z EVIDENCE COUNT tools 3",
+    "Z EVIDENCE COUNT claude_templates 5",
+    "Z EVIDENCE COUNT hooks 5",
+    "Z COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+    "Z EVIDENCE TEXT 0 [[0, 0, 0, 0], [15, 0, 0, 15], [0, 0, 0, 15]] [15485, 2640, 3112]",
+    "Z EVIDENCE TEXT 1 [[0, 0, 0, 0], [15, 0, 0, 15], [0, 0, 0, 15]] [15485, 2640, 3112]",
+    "Z EVIDENCE TEXT 2 [[0, 0, 0, 0], [15, 0, 0, 15], [0, 0, 0, 15]] [15485, 2640, 3112]",
+    "Z EVIDENCE VERSION 0 [[0, 0, 0, 15, 0, 0], [0, 0, 0, 0, 15, 15], [0, 0, 0, 0, 0, 0]]",
+    "Z EVIDENCE VERSION 1 [[0, 0, 0, 15, 0, 0], [0, 0, 0, 0, 15, 15], [0, 0, 0, 0, 0, 0]]",
+    "Z EVIDENCE VERSION 2 [[0, 0, 0, 15, 0, 0], [0, 0, 0, 0, 15, 15], [0, 0, 0, 0, 0, 0]]",
+    "Z EVIDENCE PRODUCT [13, 0, 0]"
+  ]
+}

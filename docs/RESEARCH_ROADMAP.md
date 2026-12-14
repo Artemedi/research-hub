@@ -426,3 +426,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [Сверка paired-14](../experiments/research-portfolio/cloud-20261213/paired-14.json) · Независимо пересчитаны 480 долей Drift Inspector. В трёх повторах StateComp свёртка сохранила состояние, последние 16 событий потеряли его в 30 из 30 историй.
 
 [Сверка prefix-14](../experiments/research-portfolio/cloud-20261213/prefix-14.json) · REMORY → bitvec-dsh. На CPU 32 совпадения и два отказа. BM25 потерял актуальность 15 из 15 обновлений. Проверка модели и затраты GPU остаются открыты.
+
+[Сверка product-14](../experiments/research-portfolio/cloud-20261213/product-14.json) · В 13 файлах agent-config не выявлено явных маркеров Vault. Это статическая проверка, без запуска VaultUI. Для REMORY новая версия поиска устранила ошибки на синтетических данных с подтверждёнными ревизиями.
+
+[Состояние продолжения](../experiments/research-portfolio/cloud-20261213/resume-14.md) · [46 записей по 44 парам](../experiments/research-portfolio/cloud-20261213/project-checks-14.csv). Это отдельный указатель на часть проверок 14 декабря. Одна из пар отсутствовала в исходных оценках. Исторические решения не изменены.

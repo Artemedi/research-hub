@@ -4,6 +4,8 @@
 
 [Матрица 111 × 45](pairs.csv) · [Дополнительная очередь](recheck.csv)
 
+[Проверки 14 декабря](project-checks-14.csv) · [Условия продолжения](resume-14.md)
+
 Столбец «Проверка» описывает только текущий облачный проход. «Документы» означает сверку записей и цитат. Ссылка на проектную оценку ведёт к исходным решениям, ограничениям и плану тестов. Перечислены все рассмотренные проекты, включая отклонённые.
 
 | Исследование | Проекты | Срез Paper2Project | Проверка |
@@ -89,7 +91,7 @@
 | [realm](https://arxiv.org/abs/2609.16053) | Wiki_PG, dsh-team-context | [ANALYSIS_ONLY](../../../reviews/realm/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [recap](https://arxiv.org/abs/2609.40118) | Wiki_PG, dsh-runtime, dsh-team-context | [ANALYSIS_ONLY](../../../reviews/recap/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [red-teaming-auto-mode](https://arxiv.org/abs/2609.19587) | HermesAgent, agent-config, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/red-teaming-auto-mode/2026-12-13-paper2project.md) | Документы |
-| [remory](https://arxiv.org/abs/2610.11287) | bitvec-dsh | [NEEDS_PROJECT_EVIDENCE](../../../reviews/remory/2026-12-13-paper2project.md) | [Сверка](prefix-14.json) |
+| [remory](https://arxiv.org/abs/2610.11287) | bitvec-dsh | [NEEDS_PROJECT_EVIDENCE](../../../reviews/remory/2026-12-13-paper2project.md) | [Сверка](prefix-14.json) [Сверка](product-14.json) |
 | [reva](https://arxiv.org/abs/2609.11209) | Wiki_PG, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/reva/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [rrsi](https://arxiv.org/abs/2609.24972) | agent-config, dsh-runtime | [ANALYSIS_ONLY](../../../reviews/rrsi/2026-12-13-paper2project.md) | [Сверка](inventory-14.json) |
 | [self-replicating-prompt-injections](https://alignment.openai.com/misalignment-reports/self-replicating-prompt-injections-exist) | HermesAgent, agent-config, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/self-replicating-prompt-injections/2026-12-13-paper2project.md) | Документы |
@@ -112,7 +114,7 @@
 | [understand-anything](https://github.com/Egonex-AI/Understand-Anything/tree/4e6d3299017a7432da15957874992837a315c5b4) | Harness, MyWiki, akuz-schema-inventory | [NEEDS_PROJECT_EVIDENCE](../../../reviews/understand-anything/2026-12-13-paper2project.md) | [4 совпадения, 3 расхождения с SQLite](https://github.com/Artemedi/research-hub/actions/runs/49143245587) |
 | [unreal-agent](https://www.youtube.com/watch?v=eFBSlgXG3U0) | HermesAgent, agent-config, dsh-runtime | [ANALYSIS_ONLY](../../../reviews/unreal-agent/2026-12-13-paper2project.md) | Документы |
 | [unsloth-decision-model](https://unsloth.ai/docs/basics/train-your-own-decision-model-with-unsloth) | 9router, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/unsloth-decision-model/2026-12-13-paper2project.md) | Документы |
-| [vaultui](https://github.com/miladbeigi/vaultui) | agent-config, Harness | [NEEDS_PROJECT_EVIDENCE](../../../reviews/vaultui/2026-12-13-paper2project.md) | [README](https://github.com/miladbeigi/vaultui/blob/7d7b14bf4144be07298cdd5d70e7908e35680c79/README.md) и LICENSE |
+| [vaultui](https://github.com/miladbeigi/vaultui) | agent-config, Harness | [NEEDS_PROJECT_EVIDENCE](../../../reviews/vaultui/2026-12-13-paper2project.md) | [README](https://github.com/miladbeigi/vaultui/blob/7d7b14bf4144be07298cdd5d70e7908e35680c79/README.md) и LICENSE [Сверка](product-14.json) |
 | [vercel-agent-desktop](https://github.com/vercel-labs/agent-desktop) | agent-config, agent-skills, concept-loom-desktop | [NEEDS_PROJECT_EVIDENCE](../../../reviews/vercel-agent-desktop/2026-12-13-paper2project.md) | [README](https://github.com/vercel-labs/agent-desktop/blob/b43ac4f6e892ef608f8851428613c4009f0e84c7/README.md) и LICENSE |
 | [veriharness](https://arxiv.org/abs/2610.00972) | dsh-paper2agent, agent-skills, developer-safe-dotnet-core | [NEEDS_PROJECT_EVIDENCE](../../../reviews/veriharness/2026-12-13-paper2project.md) | [Повтор · dsh-paper2agent](handoff-14.json) [Сверка](recheck-14.json) |
 | [warp-skill-doctor](https://www.warp.dev/skill-doctor) | agent-config, agent-skills, dsh-team-context | [NEEDS_PROJECT_EVIDENCE](../../../reviews/warp-skill-doctor/2026-12-13-paper2project.md) | [Сверка](privacy-14.json) |
