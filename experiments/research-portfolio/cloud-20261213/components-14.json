@@ -1,0 +1,31 @@
+{
+  "sha": "7555c2def7dc9b5d8cce90d16ef88974ec987b47",
+  "run": 49246660918,
+  "scope": "isolated components only",
+  "checks": [
+    {
+      "job": "controls (crossoverJie/SkillDeck, 45a31373b0620a7c73f536f377271b9c6c82d235, swift:6.1, skilldeck/...",
+      "result": "success",
+      "log": [
+        "COMPONENT_IMAGE 4e3bd2570d55eb8815a2e6a14ae0f3c2d6dadf1221c25d47ac31443f8fe0a484",
+        "EVIDENCE LINKS cycles=12 conflicts=24 retained=12"
+      ]
+    },
+    {
+      "job": "controls (VoltAgent/awesome-codex-subagents, 9abe3279a0aa4ee518381af800ca1062398f5433, python:3.1...",
+      "result": "success",
+      "log": [
+        "COMPONENT_IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+        "EVIDENCE ROLES accepted=3 rejected_mutants=12"
+      ]
+    },
+    {
+      "job": "controls (cj-vana/claude-swarm, 31f19199bf3557cda4860231186a06b72c8edb94, node:24.11.1-bookworm, ...",
+      "result": "success",
+      "log": [
+        "COMPONENT_IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+        "EVIDENCE LOCKS partial=12 after_cleanup=0 retained_owner=12"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+name: Offline prevalence and state controls
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+    paths:
+      - .github/workflows/research-paired.yml
+      - experiments/research-portfolio/cloud-20261213/paired.py
+      - experiments/research-portfolio/cloud-20261213/state.py
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash scripts/qualify-research-runner.sh
+      - run: |
+          set -euo pipefail
+          podman pull docker.io/library/python:3.12-slim
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          echo "COMPONENT_IMAGE $image"
+          lab=$(mktemp -d)
+          base=$PWD/experiments/research-portfolio/cloud-20261213
+          cmd=(podman run --rm --pull=never --network=none --read-only --cap-drop=ALL
+            --security-opt=no-new-privileges --pids-limit=64 --memory=768m --cpus=1 --timeout=120
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=128m,mode=1777 -e HOME=/tmp -w /tmp)
+          "${cmd[@]}" -v "$base/state.py:/state.py:ro" "$image" python3 -IB /state.py
+          pin=6c643d6ebfaa771d01c743d921dac839dd771c40
+          curl -fsSL "https://raw.githubusercontent.com/Hamyrappy/drift-inspector/$pin/artifacts/baseline/acc_clusters_emnlp.csv" -o "$lab/input"
+          echo "e0854f1df2f3dca198d105417df70cb8832cb97230a39a0f6abad7789059b47e  $lab/input" | sha256sum -c -
+          "${cmd[@]}" -v "$base/paired.py:/paired.py:ro" -v "$lab/input:/input.csv:ro" \
+            -v "$PWD/experiments/drift-inspector:/archive/drift:ro" \
+            -v "$PWD/data/results/drift-inspector/2026-11-14-step-a-prevalence.json:/frozen.json:ro" \
+            "$image" python3 -IB /paired.py
