@@ -1,0 +1,17 @@
+{
+  "scope": "Comparing replay cases independently of snapshot identity",
+  "project": "agent-skills",
+  "revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+  "run": 49249503377,
+  "workflow_commit": "43a81945741d6cd14117278993684f787eea7e5c",
+  "harness": "823b9de88c69f2756180add581fd676519be59aa",
+  "identity_rejected": {
+    "run": 49249295574,
+    "workflow_commit": "bfbc7e3ca60d5c0ae220d9dd59f719c3896255be",
+    "expected": "8170c5fd92de212132bca7374bb050ac635a2c01"
+  },
+  "tests": 11,
+  "cases": 8,
+  "image": "63f4f4f7feca568727368c2713162b8d8bb106c1a04dda581bcd0187ef56a96e",
+  "canonical_payload_sha256": "7b9e7d24fef32e04147a3d27af3355a30d8c802ef1df07dc07bc3cf6c6797a5c"
+}

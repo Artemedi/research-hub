@@ -24,6 +24,7 @@ jobs:
           node scripts/check.mjs
           python3 -IB experiments/research-portfolio/cloud-20261213/pair-index.py
           python3 -IB experiments/research-portfolio/cloud-20261213/receipt-index.py
+          python3 -IB experiments/research-portfolio/cloud-20261213/freshness.py
           python3 scripts/check-paper2project-20261213.py
           python3 scripts/test-paper2project-20261213.py
           git diff --exit-code

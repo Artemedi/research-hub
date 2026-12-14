@@ -1,0 +1,16 @@
+{
+  "sha": "72a2051e2e3659d8dbfe74790ef05c5f992066eb",
+  "run": 49249020530,
+  "source": "jasonwitty/socktop@f17b60f269da099f1dede0361f4ee13a93cc27e8",
+  "scope": "socktop/src/app.rs 1799-1829, injected clock and counters only",
+  "checks": [
+    {
+      "job": "rates",
+      "result": "success",
+      "log": [
+        "COMPONENT_IMAGE 1dc2982f2cd4ba58fff5557629297b31e4ef59c02d8a38594afe9b02f59c4bd2",
+        "EVIDENCE RATES cases=20 stamped_exact=20 legacy_zero_double=20 stale_60s_repeated=20 reset_pairs=20"
+      ]
+    }
+  ]
+}

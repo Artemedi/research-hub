@@ -28,6 +28,8 @@ for path in sorted(here.glob('*-14.json')):
     if report.get('project') and report.get('checks'):
         for check in report['checks']:
             record(check['study'], report['project'], report['revision'], report['run'], 'REPLAY')
+    if path.name == 'current-14.json':
+        record('dsh-creator-mode', report['project'], report['revision'], report['run'], 'CONTROL')
     if path.name == 'prefix-14.json':
         record('remory', 'bitvec-dsh', report['project'], report['run'], 'CPU_HELPER')
     if path.name in ('temporal-14.json', 'order-14.json', 'product-14.json'):
