@@ -466,3 +466,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [Сверка 15 декабря](../experiments/research-portfolio/cloud-20261213/controls-15.json) · В дополнительных парах есть частичные проверки у 15/37 P1 и 1/22 P2. Зафиксированы последствия неполных записей в Harness и hermes-akuz-agents, конфликты версий в dsh-team-context и граница применимости проверки событий для Agent Mosaic.
 
 [Сверка 15 декабря](../experiments/research-portfolio/cloud-20261213/controls-15.json) · TelegramBot сохранил состояние при замене файла, однако при повторе понадобилась независимая квитанция. В agent-config при возобновлении потребовалась сверка цитаты со строкой и версией. Дополнительная очередь содержит 17 частично проверенных пар P1 и 2 P2.
+
+[Сверка 15 декабря](../experiments/research-portfolio/cloud-20261213/controls-15.json) · В дополнительных 59 парах частичные проверки есть для 19 из 37 P1 и 2 из 22 P2. Зафиксированы пределы проверки HEAD и статуса Git, а также восстановления только по синтаксису JSON.

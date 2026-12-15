@@ -586,11 +586,13 @@ database-agent-observability,Wiki_PG,CODE,49242421221,SAME
 dsh-superagent-prototype,Harness,CODE,49494650531,SAME
 dsh-superagent-prototype,TelegramBot,CODE,49495624021,SAME
 dsh-superagent-prototype,agent-config,CODE,49495417641,SAME
+dsh-superagent-prototype,agent-skills,CODE,49495912019,SAME
 dsh-superagent-prototype,dsh-claude-primary-agent,CODE,49491506896,SAME
 dsh-superagent-prototype,dsh-paper2agent,CODE,49238938198,SAME
 dsh-superagent-prototype,dsh-runtime,CODE,49492183511,SAME
 dsh-superagent-prototype,dsh-team-context,CODE,49494989188,SAME
 dsh-superagent-prototype,hermes-akuz-agents,CODE,49494867074,SAME
+dsh-superagent-prototype,wiki-tasks,CODE,49495946071,SAME
 geoagent,dsh-paper2agent,CODE,49238938198,SAME
 hyra-2,Harness,CODE,49491650881,SAME
 hyra-2,dsh-paper2agent,CODE,49238938198,SAME
