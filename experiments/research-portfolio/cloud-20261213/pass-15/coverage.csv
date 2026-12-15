@@ -22,4 +22,4 @@ P2,postgresql-2026-11-minor-releases,projects[0],RESTORE_49623311094,SERVER_ONLY
 P2,pgbot,projects[1],MINIMAL_SIGNAL_49624186232,UNRESOLVED,BLOCKED,unchanged
 P2,pgbot,projects[2],MINIMAL_SIGNAL_49624186232,UNRESOLVED,BLOCKED,unchanged
 P3,bigtext,projects[0],ROTATION_49624186232,READER_ONLY,BLOCKED,unchanged
-P1,veriharness,../project-checks-14.csv,OLDER_LOGS_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P1,veriharness,../project-checks-14.csv,OLDER_LOGS_24_OF_24,UNRESOLVED,BLOCKED,unchanged

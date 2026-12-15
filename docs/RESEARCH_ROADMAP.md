@@ -496,3 +496,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 15 декабря · [Протокол и результаты](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md) · P1 · проверены ключ триажа, потери между снимками PostgreSQL и назначение ролей GeoAgent. [Матрица запусков](../experiments/research-portfolio/cloud-20261213/evidence-matrix-15.csv) содержит 98 пар.
 
 15 декабря · [Протокол и результаты](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md) · P1 sequential-rca · три частичных контроля. Дополнительное подтверждение окна стоило +60% в модели затрат. Производственная польза открыта.
+
+## 15 декабря · продолжение после e73c425
+
+[Протоколы, результаты и условия возобновления](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [дополнение к матрице](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). В очереди 103 исследования и 300 пар-кандидатов. Для 99 из этих пар есть запись на сверенной ревизии. Остаются 4418 пересечений без содержательной оценки. Проверки PostgreSQL, pgbot, BigText и других компонентов не меняют вердикты о производственной применимости.
