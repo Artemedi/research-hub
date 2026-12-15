@@ -583,6 +583,11 @@ agent-error-dataset,wiki-tasks,CODE,49491063040,SAME
 alphaxiv-openresearch,dsh-paper2agent,CODE,49238938198,SAME
 benchshield,dsh-paper2agent,CODE,49238938198,SAME
 database-agent-observability,Wiki_PG,CODE,49242421221,SAME
+database-agent-observability,akuz-schema-inventory,CODE,49518173544,SAME
+database-agent-observability,akuzlogparser,CODE,49518214248,SAME
+database-agent-observability,akuzlogparser,CODE,49518496082,SAME
+database-agent-observability,akuzlogparser,CODE,49518599117,SAME
+database-agent-observability,akuzlogparser,CODE,49518789008,SAME
 dsh-superagent-prototype,Harness,CODE,49494650531,SAME
 dsh-superagent-prototype,TelegramBot,CODE,49495624021,SAME
 dsh-superagent-prototype,agent-config,CODE,49495417641,SAME

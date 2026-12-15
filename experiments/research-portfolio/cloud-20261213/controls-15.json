@@ -606,5 +606,73 @@
       "EVIDENCE COMPACT 120 pairs=12 misses [0, 0] median_us [2623.2, 388.6] logical_bytes [[315392], [319488]]",
       "EVIDENCE COMPACT 1200 pairs=12 misses [0, 0] median_us [3201.5, 527.4] logical_bytes [[442368], [446464]]"
     ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "akuz-schema-inventory",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "a3f6f9cc6208c659ea2551e7c6bf8ae3acebe4f8",
+    "run": 49518173544,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE SCOPE reverse False n=120 errors [110, 40, 0]",
+      "EVIDENCE SCOPE reverse True n=120 errors [110, 40, 0]"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "akuzlogparser",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "d92056a767074fc3e63de26dd8cb0f2afb0cefbf",
+    "run": 49518214248,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE JOIN sep 1 n=96 errors [48, 36, 0]",
+      "EVIDENCE JOIN sep 2 n=96 errors [48, 36, 0]"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "akuzlogparser",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "204ed5e20c58771f808933d5741db5dc060e9d2f",
+    "run": 49518496082,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE AMBIGUITY offset 0 n=72 errors [48, 0] unknown 72",
+      "EVIDENCE AMBIGUITY offset 1 n=72 errors [48, 0] unknown 72",
+      "EVIDENCE AMBIGUITY offset 2 n=72 errors [48, 0] unknown 72"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "akuzlogparser",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "004bfe1e557446c9d5166a50c0bb1f0785a4fcee",
+    "run": 49518599117,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE CLOCK reverse False n=54 errors [23, 6, 0]",
+      "EVIDENCE CLOCK reverse True n=54 errors [23, 6, 0]"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "akuzlogparser",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "31345dfa20b033abb7a9f9ff6c833b440fe33fc3",
+    "run": 49518789008,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE BOUNDS radius 0 n=169 errors [0, 0] unknown 25",
+      "EVIDENCE BOUNDS radius 1 n=169 errors [72, 0] unknown 97",
+      "EVIDENCE BOUNDS radius 2 n=169 errors [120, 0] unknown 145",
+      "EVIDENCE BOUNDS radius 3 n=169 errors [140, 0] unknown 165"
+    ]
   }
 ]

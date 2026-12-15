@@ -11,6 +11,11 @@ P1,agent-error-dataset,wiki-tasks,RECHECK,SCHEMA_CONTROL,84cf79d73c19d5372bfcd69
 P1,alphaxiv-openresearch,dsh-paper2agent,ANALYSIS_ONLY,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,benchshield,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,database-agent-observability,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
+P1,database-agent-observability,akuz-schema-inventory,UNASSESSED,CONTROL,f6d4a024cead188050e7addda517780b75e435b7,49518173544,controls-15.json
+P1,database-agent-observability,akuzlogparser,UNASSESSED,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49518214248,controls-15.json
+P1,database-agent-observability,akuzlogparser,UNASSESSED,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49518496082,controls-15.json
+P1,database-agent-observability,akuzlogparser,UNASSESSED,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49518599117,controls-15.json
+P1,database-agent-observability,akuzlogparser,UNASSESSED,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49518789008,controls-15.json
 P1,dsh-superagent-prototype,Harness,RECHECK,CONTROL,70fe47a95a7bd9ce47583033e1740f03d134ab1c,49494650531,controls-15.json
 P1,dsh-superagent-prototype,TelegramBot,RECHECK,CONTROL,3a9eeeac201ff0779d79a4ee7aa6cf8282dc58d4,49495624021,controls-15.json
 P1,dsh-superagent-prototype,agent-config,RECHECK,CONTROL,489e074ab0daaadb732673c193047172a3744862,49495417641,controls-15.json
