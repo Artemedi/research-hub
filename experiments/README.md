@@ -323,6 +323,7 @@
 - [research-portfolio/cloud-20261213/pass-15/days.py](research-portfolio/cloud-20261213/pass-15/days.py)
 - [research-portfolio/cloud-20261213/pass-15/episodes.csv](research-portfolio/cloud-20261213/pass-15/episodes.csv)
 - [research-portfolio/cloud-20261213/pass-15/episodes.sh](research-portfolio/cloud-20261213/pass-15/episodes.sh)
+- [research-portfolio/cloud-20261213/pass-15/fk-scope.sh](research-portfolio/cloud-20261213/pass-15/fk-scope.sh)
 - [research-portfolio/cloud-20261213/pass-15/incidents.py](research-portfolio/cloud-20261213/pass-15/incidents.py)
 - [research-portfolio/cloud-20261213/pass-15/isolation.py](research-portfolio/cloud-20261213/pass-15/isolation.py)
 - [research-portfolio/cloud-20261213/pass-15/links.py](research-portfolio/cloud-20261213/pass-15/links.py)

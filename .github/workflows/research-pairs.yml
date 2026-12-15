@@ -6,6 +6,7 @@ on:
       - .github/workflows/research-pairs.yml
       - experiments/research-portfolio/cloud-20261213/pass-15/replay.py
       - experiments/research-portfolio/cloud-20261213/pass-15/cascade.sh
+      - experiments/research-portfolio/cloud-20261213/pass-15/fk-scope.sh
 permissions:
   contents: read
 jobs:
@@ -44,4 +45,21 @@ jobs:
               --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
               --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
               -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/cascade.sh:/check.sh:ro" "$image" /check.sh
+          done
+      - name: Compare foreign keys under restricted PostgreSQL roles
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/NVIDIA/auto-ontology.git fc43a82600e18b19d159c52023f54f5572f537ac
+          git -C "$repo" show FETCH_HEAD:auto_ontology/connectors/postgres.py > "$repo/connector.py"
+          echo "5148523a993cbc8a28c710a903be3c7b793c006a8cb0fd8e418c7af85ec8ad70  $repo/connector.py" | sha256sum -c -
+          sed -n '274,290p' "$repo/connector.py" > "$repo/author.sql"
+          image=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+          for repeat in 1 2; do
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
+              --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
+              -v "$repo/author.sql:/author.sql:ro" \
+              -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/fk-scope.sh:/check.sh:ro" "$image" /check.sh
           done
