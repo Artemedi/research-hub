@@ -500,3 +500,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 ## 15 декабря · продолжение после e73c425
 
 [Протоколы, результаты и условия возобновления](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [дополнение к матрице](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). В очереди 103 исследования и 300 пар-кандидатов. Для 99 из этих пар есть запись на сверенной ревизии. Остаются 4418 пересечений без содержательной оценки. Проверки PostgreSQL, pgbot, BigText и других компонентов не меняют вердикты о производственной применимости.
+
+## 16 декабря · продолжение после fc093cd
+
+[Протоколы и доказательства](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [матрица](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). Проверены дополнительные квитанции P1, физическое отставание PostgreSQL 15/18 и ответы MCP Toolbox, общая шкала Chartli. В AvalancheBench порог p95 превышен в 4 из 48 кластеров для B и в 5 из 42 для C. Новых вердиктов о пользе нет. Для P2 открыт совместный отчёт по живым и историческим наблюдениям.
