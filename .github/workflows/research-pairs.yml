@@ -162,8 +162,9 @@ jobs:
           chmod 755 "$repo/toolbox"
           podman run "${opts[@]}" --user postgres --entrypoint /bin/bash \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
-            -v "$repo/pgbot:/usr/local/bin/pgbot:ro" -v "$src/replica.sh:/check.sh:ro" "$image" /check.sh "$version"
-            podman run "${opts[@]}" --user postgres --entrypoint /bin/bash \
+            -v "$repo/toolbox:/usr/local/bin/toolbox:ro" -v "$PWD/experiments/2026-11-04-mcp-toolbox-wikipg-tools.yaml:/tools.yaml:ro" \
+            -v "$src/replica.sh:/check.sh:ro" "$image" /check.sh "$version"
+          podman run "${opts[@]}" --user postgres --entrypoint /bin/bash \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
             -v "$repo/pgbot:/usr/local/bin/pgbot:ro" -v "$src/waits.sh:/check.sh:ro" "$image" /check.sh "$version" |
             podman run -i "${opts[@]}" -v "$lab:/lab:ro" "$python" python3 -IB -c \
