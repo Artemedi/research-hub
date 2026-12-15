@@ -337,6 +337,8 @@
 - [research-portfolio/cloud-20261213/pass-15/screen.csv](research-portfolio/cloud-20261213/pass-15/screen.csv)
 - [research-portfolio/cloud-20261213/pass-15/screen.py](research-portfolio/cloud-20261213/pass-15/screen.py)
 - [research-portfolio/cloud-20261213/pass-15/settings.sh](research-portfolio/cloud-20261213/pass-15/settings.sh)
+- [research-portfolio/cloud-20261213/pass-15/waits.py](research-portfolio/cloud-20261213/pass-15/waits.py)
+- [research-portfolio/cloud-20261213/pass-15/waits.sh](research-portfolio/cloud-20261213/pass-15/waits.sh)
 - [research-portfolio/cloud-20261213/paths-14.json](research-portfolio/cloud-20261213/paths-14.json)
 - [research-portfolio/cloud-20261213/prefix-14.json](research-portfolio/cloud-20261213/prefix-14.json)
 - [research-portfolio/cloud-20261213/prefix.py](research-portfolio/cloud-20261213/prefix.py)

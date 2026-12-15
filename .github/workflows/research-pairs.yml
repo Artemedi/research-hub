@@ -9,6 +9,8 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/fk-scope.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/lag.py
       - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/waits.sh
+      - experiments/research-portfolio/cloud-20261213/pass-15/waits.py
 permissions:
   contents: read
 jobs:
@@ -95,3 +97,52 @@ jobs:
                 "$node_image" node /render.mjs /source |
               "${oracle[@]}"
           done
+  pgbot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [150020, 180007]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm rootless isolation
+        run: bash scripts/qualify-research-runner.sh
+      - name: Check release, compare waiters and edges in a disposable cluster
+        run: |
+          set -euo pipefail
+          version=${{ matrix.version }}
+          lab=$(mktemp -d)
+          repo=$(mktemp -d)
+          curl -fsSL --retry 3 https://github.com/pgrundev/pgbot/releases/download/v0.9.0/pgbot_0.9.0_linux_amd64.tar.gz -o "$repo/pkg.tgz"
+          echo "adf0f08fbdd212a8c6b1e0462f872916866968c25e6e35ba1b5bba22a39841bc  $repo/pkg.tgz" | sha256sum -c -
+          tar -xOf "$repo/pkg.tgz" --wildcards '*pgbot' > "$repo/pgbot"
+          chmod 755 "$repo/pgbot"
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/pgrundev/pgbot.git 826531fefd7d13b4381327acd4cce5be98bd71eb
+          path=$(git -C "$repo" ls-tree -r --name-only FETCH_HEAD | grep -E '(^|/)pgbot-context-1\.5\.0\.json$' || true)
+          if [[ -n "$path" ]]; then
+            git -C "$repo" show "FETCH_HEAD:$path" > "$lab/schema.json"
+          else
+            curl -fsSL --retry 3 https://github.com/pgrundev/pgbot/releases/download/v0.9.0/pgbot-context-1.5.0.json -o "$lab/schema.json"
+          fi
+          echo "2219364363668b57cba2c90eb03e7299e9c6b6b315605ba60aac61dc1f5c233b  $lab/schema.json" | sha256sum -c -
+          src="$PWD/experiments/research-portfolio/cloud-20261213/pass-15"
+          cp "$src/waits.py" "$lab/"
+          python3 -m pip install --only-binary=:all: --target "$lab/vendor" jsonschema==4.25.1
+          python=docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+          pg=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+          if [[ $version == 150020 ]]; then pg=docker.io/library/postgres:15.20; fi
+          podman pull "$python"
+          podman pull "$pg"
+          image=$(podman image inspect --format '{{.Id}}' "$pg")
+          podman image inspect --format '{{.RepoDigests}}' "$image"
+          opts=(--rm --pull=never --network=none --read-only --cap-drop=ALL
+            --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=210)
+          podman run "${opts[@]}" --user postgres --entrypoint /bin/bash \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
+            -v "$repo/pgbot:/usr/local/bin/pgbot:ro" -v "$src/waits.sh:/check.sh:ro" "$image" /check.sh "$version" |
+            podman run -i "${opts[@]}" -v "$lab:/lab:ro" "$python" python3 -IB -c \
+              'import sys,runpy; sys.path.insert(0,"/lab/vendor"); runpy.run_path("/lab/waits.py")'
