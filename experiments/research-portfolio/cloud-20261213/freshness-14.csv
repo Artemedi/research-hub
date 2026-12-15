@@ -581,6 +581,7 @@ agent-error-dataset,hermes-akuz-agents,CODE,49491215814,SAME
 agent-error-dataset,sequential-rca,CODE,49244580470,SAME
 agent-error-dataset,wiki-tasks,CODE,49491063040,SAME
 alphaxiv-openresearch,dsh-paper2agent,CODE,49238938198,SAME
+avalanchebench,sequential-rca,CODE,49543698339,SAME
 benchshield,dsh-paper2agent,CODE,49238938198,SAME
 database-agent-observability,Wiki_PG,CODE,49242421221,SAME
 database-agent-observability,Wiki_PG,CODE,49524296780,SAME
@@ -594,6 +595,7 @@ database-agent-observability,akuzlogparser,CODE,49518599117,SAME
 database-agent-observability,akuzlogparser,CODE,49518789008,SAME
 database-agent-observability,hermes-akuz-agents,CODE,49524164482,SAME
 database-agent-observability,hermes-akuz-agents,CODE,49526318568,SAME
+database-agent-observability,sequential-rca,CODE,49543355736,SAME
 dsh-superagent-prototype,Harness,CODE,49494650531,SAME
 dsh-superagent-prototype,TelegramBot,CODE,49495624021,SAME
 dsh-superagent-prototype,agent-config,CODE,49495417641,SAME
@@ -623,6 +625,7 @@ karpathy-autoresearch,agent-skills,CODE,49491903824,SAME
 karpathy-autoresearch,dsh-paper2agent,CODE,49238938198,SAME
 karpathy-autoresearch,dsh-team-context,CODE,49490338410,SAME
 paper2agent,dsh-paper2agent,CODE,49238938198,SAME
+sequential-diagnosis-language-models,sequential-rca,CODE,49544211476,SAME
 toolgrad,dsh-paper2agent,CODE,49239408881,SAME
 toolgrad,dsh-paper2agent,CODE,49238938198,SAME
 veriharness,agent-config,CODE,49244940398,SAME

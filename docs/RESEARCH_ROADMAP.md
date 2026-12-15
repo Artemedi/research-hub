@@ -494,3 +494,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 15 декабря · [Протокол и результаты](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md) · P3 · BIRD-RL и Chartli. В трёх дополнительных опытах проверены вложенные изменения, цена снимка и стабильность шкалы. Применимость в production не установлена.
 
 15 декабря · [Протокол и результаты](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md) · P1 · проверены ключ триажа, потери между снимками PostgreSQL и назначение ролей GeoAgent. [Матрица запусков](../experiments/research-portfolio/cloud-20261213/evidence-matrix-15.csv) содержит 98 пар.
+
+15 декабря · [Протокол и результаты](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md) · P1 sequential-rca · три частичных контроля. Дополнительное подтверждение окна стоило +60% в модели затрат. Производственная польза открыта.

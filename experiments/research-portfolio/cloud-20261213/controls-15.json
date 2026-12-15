@@ -851,5 +851,44 @@
       "EVIDENCE ROLES reverse False n=48 false [36, 30, 18, 0] rejected [0, 0, 0, 0] wrong [24, 24, 18, 0]",
       "EVIDENCE ROLES reverse True n=48 false [36, 30, 18, 0] rejected [0, 0, 0, 0] wrong [24, 24, 18, 0]"
     ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "sequential-rca",
+    "revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "workflow_commit": "b05e57d9877b505bd3b958207cc5fd64acf9a580",
+    "run": 49543355736,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE RCA reverse False n=12 diagnoses [0, 6, 2] errors [2, 4, 0]",
+      "EVIDENCE RCA reverse True n=12 diagnoses [0, 6, 2] errors [2, 4, 0]"
+    ]
+  },
+  {
+    "study": "avalanchebench",
+    "scope": "CONTROL",
+    "project": "sequential-rca",
+    "revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "workflow_commit": "6917c198e432e6b7131ba8533a8ca5cc27187139",
+    "run": 49543698339,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE REUSE reverse False n=72 stale [60, 0] wrong_diagnosis 48",
+      "EVIDENCE REUSE reverse True n=72 stale [60, 0] wrong_diagnosis 48"
+    ]
+  },
+  {
+    "study": "sequential-diagnosis-language-models",
+    "scope": "CONTROL",
+    "project": "sequential-rca",
+    "revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "workflow_commit": "3ca76fb6c3f6b87bd9850152a9d90035eb1c8dd4",
+    "run": 49544211476,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE RIVAL reverse False n=48 errors [24, 0] cost [60, 96]",
+      "EVIDENCE RIVAL reverse True n=48 errors [24, 0] cost [60, 96]"
+    ]
   }
 ]
