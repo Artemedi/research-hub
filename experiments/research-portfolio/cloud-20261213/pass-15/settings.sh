@@ -9,6 +9,7 @@ pg_ctl -l /tmp/pg.log -o "-c listen_addresses='' -k /tmp -p 55432 -c shared_buff
 trap 'pg_ctl -m fast -w stop' EXIT
 query() { psql -X -v ON_ERROR_STOP=1 -Atq -d postgres -c "$1"; }
 version=$(query 'SHOW server_version_num')
+echo "EVIDENCE VERSION $version target=$1"
 [[ "$version" = "$1" ]]
 legacy=io_workers
 modern='io_max_workers io_min_workers io_worker_idle_timeout io_worker_launch_interval'
@@ -16,7 +17,8 @@ expected=$legacy
 if [[ $version = 190000 ]]; then expected=$modern; fi
 # Collect the whole catalog independently of the query predicates below.
 query "SELECT name, setting, unit FROM pg_settings ORDER BY name COLLATE \"C\"" > /tmp/all
-grep -E '^io_.*worker[^|]*\|' /tmp/all > /tmp/truth
+grep -E '^io_[^|]*worker[^|]*\|' /tmp/all > /tmp/truth
+cut -d"|" -f1 /tmp/truth
 [[ $(cut -d'|' -f1 /tmp/truth | xargs) = "$expected" ]]
 query "SELECT name, setting, unit FROM pg_settings WHERE name='io_workers'" > /tmp/a
 query "SELECT name, setting, unit FROM pg_settings WHERE
