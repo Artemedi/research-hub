@@ -9,7 +9,7 @@ P2,postgresql-19-ga-2026,projects[0],PG_SETTINGS_49571435020,SERVER_ONLY,BLOCKED
 P2,postgresql-19-ga-2026,projects[1],GET_OR_CREATE_49572330434,SQL_ONLY,BLOCKED,unchanged
 P1,agent-error-dataset,projects[2],SYNTHETIC_CARDS_AND_TRANSITIONS,UNRESOLVED,BLOCKED,unchanged
 P1,dsh-superagent-prototype,49495624021,REVISION_CHANGED,UNRESOLVED,BLOCKED,historical_only
-P1,agent-error-dataset,projects[1],ABSTENTION_NOT_MET_49620083490,UNRESOLVED,BLOCKED,unchanged
+P1,agent-error-dataset,projects[1],ABSTENTION_NOT_MET_49622327413,UNRESOLVED,BLOCKED,unchanged
 P1,avalanchebench,projects[0],CASCADE_P95_NOT_MET_49620328437,UNRESOLVED,BLOCKED,unchanged
 P2,auto-ontology,projects[0],ROLE_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,auto-ontology,projects[1],FK_49620328437,SQL_ONLY,BLOCKED,unchanged
@@ -18,3 +18,4 @@ P2,exactly-once-limbo,projects[1],CAS_49620948565,UNRESOLVED,BLOCKED,unchanged
 P3,chartli,projects[1],SVG_49620948565,RENDERER_ONLY,BLOCKED,unchanged
 P2,pgbot,projects[0],COUNT_MISMATCH_49621906342,UNRESOLVED,BLOCKED,unchanged
 P1,database-agent-observability,projects[1],GRAPH_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P2,postgresql-2026-11-minor-releases,projects[0],RESTORE_REGISTERED,UNRESOLVED,BLOCKED,unchanged
