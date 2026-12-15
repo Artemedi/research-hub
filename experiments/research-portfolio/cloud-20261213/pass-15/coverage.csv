@@ -15,3 +15,4 @@ P2,auto-ontology,projects[0],ROLE_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,auto-ontology,projects[1],FK_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,exactly-once-limbo,projects[0],SYNTHETIC_LAG,UNRESOLVED,BLOCKED,unchanged
 P2,exactly-once-limbo,projects[1],SYNTHETIC_CAS,UNRESOLVED,BLOCKED,unchanged
+P3,chartli,projects[1],SVG_REGISTERED,UNRESOLVED,BLOCKED,unchanged

@@ -14,7 +14,7 @@ CREATE TEMP TABLE timings(q int, arm int, micros numeric, wrong int, refused int
 DO $$
 DECLARE
     n int; arm int; round_no int; t text; k text; attrs text;
-    wanted oid; other oid; stale oid; offered oid; chosen oid; source_name text;
+    wanted oid; other oid; stale oid; resolved oid; offered oid; chosen oid; source_name text;
     got_count int; got_type text; correct_count int; correct_type text;
     started timestamptz; reject int; bad int;
 BEGIN
@@ -37,8 +37,8 @@ BEGIN
         offered := CASE n%4 WHEN 1 THEN other WHEN 3 THEN stale ELSE wanted END;
         source_name := CASE WHEN n%4<>2 THEN 'active_data.'||t END;
         FOR round_no IN 0..40 LOOP
-            FOR offset_no IN 0..1 LOOP
-                arm := (n+offset_no+round_no)%2;
+            FOR offset_no IN 0..2 LOOP
+                arm := (n+offset_no+round_no)%3;
                 reject := 0;
                 started := clock_timestamp();
                 chosen := offered;
@@ -46,6 +46,12 @@ BEGIN
                     OR offered IS DISTINCT FROM to_regclass('active_data.'||t)::oid) THEN
                     chosen := to_regclass('active_data.'||t);
                     reject := 1;
+                ELSIF arm=2 THEN
+                    resolved := to_regclass('active_data.'||t);
+                    IF source_name IS DISTINCT FROM 'active_data.'||t OR offered IS DISTINCT FROM resolved THEN
+                        chosen := resolved;
+                        reject := 1;
+                    END IF;
                 END IF;
                 SELECT count(*),max(format_type(atttypid,atttypmod)) FILTER (WHERE attname='id')
                   INTO got_count,got_type FROM pg_attribute
@@ -57,10 +63,12 @@ BEGIN
             END LOOP;
         END LOOP;
     END LOOP;
-    ASSERT (SELECT count(*) FROM timings)=960;
+    ASSERT (SELECT count(*) FROM timings)=1440;
     ASSERT (SELECT sum(wrong) FROM timings WHERE timings.arm=0)=480;
     ASSERT (SELECT sum(wrong) FROM timings WHERE timings.arm=1)=0;
     ASSERT (SELECT sum(refused) FROM timings WHERE timings.arm=1)=360;
+    ASSERT (SELECT sum(wrong) FROM timings WHERE timings.arm=2)=0;
+    ASSERT (SELECT sum(refused) FROM timings WHERE timings.arm=2)=360;
 END $$;
 SELECT 'EVIDENCE CASCADE',arm,count(*),sum((wrong=0)::int),sum(wrong),sum(refused),
        percentile_disc(0.95) WITHIN GROUP (ORDER BY micros)

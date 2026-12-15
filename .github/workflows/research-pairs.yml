@@ -7,6 +7,8 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/replay.py
       - experiments/research-portfolio/cloud-20261213/pass-15/cascade.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/fk-scope.sh
+      - experiments/research-portfolio/cloud-20261213/pass-15/lag.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
 permissions:
   contents: read
 jobs:
@@ -62,4 +64,34 @@ jobs:
               --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
               -v "$repo/author.sql:/author.sql:ro" \
               -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/fk-scope.sh:/check.sh:ro" "$image" /check.sh
+          done
+      - name: Replay delayed visibility and race two local recoveries
+        run: |
+          set -euo pipefail
+          image=docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777 \
+            -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/lag.py:/lag.py:ro" "$image" python3 -IB /lag.py
+      - name: Check rendered time series against independent numeric tables
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/ahmadawais/chartli.git 3b39b97aeb564646437b2b7501b60541994d7575
+          git -C "$repo" checkout FETCH_HEAD -- src/utils
+          python_image=docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
+          podman pull docker.io/library/node:24-slim
+          node_image=$(podman image inspect --format '{{.Id}}' docker.io/library/node:24-slim)
+          podman image inspect --format '{{.RepoDigests}}' "$node_image"
+          isolate=(podman run -i --rm --pull=never --network=none --read-only --cap-drop=ALL
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90)
+          oracle=("${isolate[@]}" -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/durations.py:/check.py:ro"
+            "$python_image" python3 -IB /check.py)
+          for repeat in 1 2; do
+            "${oracle[@]}" emit </dev/null |
+              "${isolate[@]}" -v "$repo/src:/source/src:ro" \
+                -v "$PWD/experiments/chartli/render-numeric-fixtures.mjs:/render.mjs:ro" \
+                "$node_image" node /render.mjs /source |
+              "${oracle[@]}"
           done
