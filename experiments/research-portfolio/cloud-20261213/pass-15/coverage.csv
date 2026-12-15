@@ -18,4 +18,7 @@ P2,exactly-once-limbo,projects[1],CAS_49620948565,UNRESOLVED,BLOCKED,unchanged
 P3,chartli,projects[1],SVG_49620948565,RENDERER_ONLY,BLOCKED,unchanged
 P2,pgbot,projects[0],COUNT_MISMATCH_SCOPED_49622679187,UNRESOLVED,BLOCKED,unchanged
 P1,database-agent-observability,projects[1],GRAPH_49622679187,UNRESOLVED,BLOCKED,unchanged
-P2,postgresql-2026-11-minor-releases,projects[0],RESTORE_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P2,postgresql-2026-11-minor-releases,projects[0],RESTORE_49623311094,SERVER_ONLY,BLOCKED,unchanged
+P2,pgbot,projects[1],MINIMIZATION_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P2,pgbot,projects[2],MINIMIZATION_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P3,bigtext,projects[0],ROTATION_REGISTERED,UNRESOLVED,BLOCKED,unchanged
