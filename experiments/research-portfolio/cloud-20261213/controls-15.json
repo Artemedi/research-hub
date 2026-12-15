@@ -24,5 +24,58 @@
       "EVIDENCE GAIN 0 61206 [ [ 0, 172 ], [ 0, 0 ] ] tie_rejections 172",
       "EVIDENCE GAIN 1 61206 [ [ 0, 172 ], [ 0, 0 ] ] tie_rejections 172"
     ]
+  },
+  {
+    "study": "agent-error-dataset",
+    "project": "dsh-team-context",
+    "scope": "CONTROL",
+    "revision": "373ba695512052753b1a9eb2183bac30ea795016",
+    "workflow_commit": "5477793285fd899bc486a9bb5277fe124646e777",
+    "run": 49490708313,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE RECEIPTS 0 [[12,12,12,12,12,0,0],[12,0,0,0,0,0,0]]",
+      "EVIDENCE RECEIPTS 1 [[12,12,12,12,12,0,0],[12,0,0,0,0,0,0]]"
+    ]
+  },
+  {
+    "study": "agent-error-dataset",
+    "project": "dsh-claude-primary-agent",
+    "scope": "CONTROL",
+    "revision": "625355078dc99ad04f347e8096f7f702ba4cb965",
+    "workflow_commit": "a00913654fc8f2577ca5dea5504e00435da6e3db",
+    "run": 49490927135,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE STREAM false [[12,12,12,12,0,0,12,12],[12,12,0,0,0,0,12,0],[12,0,0,0,0,0,0,0]]",
+      "EVIDENCE STREAM true [[12,12,12,12,0,0,12,12],[12,12,0,0,0,0,12,0],[12,0,0,0,0,0,0,0]]"
+    ]
+  },
+  {
+    "study": "agent-error-dataset",
+    "project": "wiki-tasks",
+    "scope": "SCHEMA_CONTROL",
+    "revision": "84cf79d73c19d5372bfcd692d9f668f3d430ca1e",
+    "workflow_commit": "b44742bcb6d0b368c1e26355d52d9658194dadfb",
+    "run": 49491063040,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE SCRIPT_COUNT 0",
+      "EVIDENCE RECOVERY 0 [[0, 20, 20, 20], [0, 0, 20, 20], [0, 0, 0, 0]]",
+      "EVIDENCE RECOVERY 1 [[0, 20, 20, 20], [0, 0, 20, 20], [0, 0, 0, 0]]"
+    ]
+  },
+  {
+    "study": "agent-error-dataset",
+    "project": "hermes-akuz-agents",
+    "scope": "CONTROL",
+    "revision": "93e7f77cbb8d29e8e4949a96046f9d5f80f8e932",
+    "workflow_commit": "8205a2fd2d856209ef148c20cc5bd88c8f24caf5",
+    "run": 49491215814,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE STATE_IO 0 [12, 12, 12, 12, 12] [12, 0, 0, 0, 0] [0, 12, 12, 12, 0]",
+      "EVIDENCE STATE_IO 1 [12, 12, 12, 12, 12] [12, 0, 0, 0, 0] [0, 12, 12, 12, 0]"
+    ]
   }
 ]

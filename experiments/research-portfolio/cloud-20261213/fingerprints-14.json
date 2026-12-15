@@ -11,7 +11,10 @@
     "sequential-rca": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
     "project-registry": "633313a11820f335f6e7bbacfd0a2c8d19df3a6e",
     "agent-skills": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
-    "dsh-team-context": "373ba695512052753b1a9eb2183bac30ea795016"
+    "dsh-team-context": "373ba695512052753b1a9eb2183bac30ea795016",
+    "dsh-claude-primary-agent": "625355078dc99ad04f347e8096f7f702ba4cb965",
+    "wiki-tasks": "84cf79d73c19d5372bfcd692d9f668f3d430ca1e",
+    "hermes-akuz-agents": "93e7f77cbb8d29e8e4949a96046f9d5f80f8e932"
   },
   "card_sha256": {
     "akuzlogparser": "f47a0c913a0bd6b5fe1f8dfc824e7b3c78c2272dc569610ff4e7b739ec8ccdc9",
