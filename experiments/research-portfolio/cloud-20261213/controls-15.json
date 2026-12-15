@@ -804,5 +804,52 @@
       "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
       "EVIDENCE PREFIX comparisons 48 changes [ 48, 0 ]"
     ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "hermes-akuz-agents",
+    "revision": "93e7f77cbb8d29e8e4949a96046f9d5f80f8e932",
+    "workflow_commit": "e7a78ac63b0b9536e02345b8a69cb26ec487bf53",
+    "run": 49526318568,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE DISPLAY 0 n=60 key age reason [12, 12, 36]",
+      "EVIDENCE DISPLAY 1 n=60 key age reason [12, 0, 0]",
+      "EVIDENCE DISPLAY 2 n=60 key age reason [0, 0, 0]"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "TEXT_CONTROL",
+    "project": "Wiki_PG",
+    "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+    "workflow_commit": "1c4e8f83bc61b9b34eb43fa8a5dcf8075a6e2a71",
+    "run": 49526737034,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "IMAGE docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b",
+      "EVIDENCE GAP run=1 overlap=1 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=2 overlap=0 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=3 overlap=1 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=4 overlap=0 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=5 overlap=1 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=6 overlap=0 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=7 overlap=1 endpoint_claim=0 inside_match=1 clean=1",
+      "EVIDENCE GAP run=8 overlap=0 endpoint_claim=0 inside_match=1 clean=1"
+    ]
+  },
+  {
+    "study": "geoagent",
+    "scope": "CONTROL",
+    "project": "akuz-schema-inventory",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "b0a2c365e7a10c728dbf9bc60fdfdbe5d9c1e346",
+    "run": 49526921673,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE ROLES reverse False n=48 false [36, 30, 18, 0] rejected [0, 0, 0, 0] wrong [24, 24, 18, 0]",
+      "EVIDENCE ROLES reverse True n=48 false [36, 30, 18, 0] rejected [0, 0, 0, 0] wrong [24, 24, 18, 0]"
+    ]
   }
 ]

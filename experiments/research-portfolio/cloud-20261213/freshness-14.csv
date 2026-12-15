@@ -585,6 +585,7 @@ benchshield,dsh-paper2agent,CODE,49238938198,SAME
 database-agent-observability,Wiki_PG,CODE,49242421221,SAME
 database-agent-observability,Wiki_PG,CODE,49524296780,SAME
 database-agent-observability,Wiki_PG,CODE,49524770826,SAME
+database-agent-observability,Wiki_PG,CODE,49526737034,SAME
 database-agent-observability,akuz-optimizer-twin,CODE,49524101955,SAME
 database-agent-observability,akuz-schema-inventory,CODE,49518173544,SAME
 database-agent-observability,akuzlogparser,CODE,49518214248,SAME
@@ -592,6 +593,7 @@ database-agent-observability,akuzlogparser,CODE,49518496082,SAME
 database-agent-observability,akuzlogparser,CODE,49518599117,SAME
 database-agent-observability,akuzlogparser,CODE,49518789008,SAME
 database-agent-observability,hermes-akuz-agents,CODE,49524164482,SAME
+database-agent-observability,hermes-akuz-agents,CODE,49526318568,SAME
 dsh-superagent-prototype,Harness,CODE,49494650531,SAME
 dsh-superagent-prototype,TelegramBot,CODE,49495624021,SAME
 dsh-superagent-prototype,agent-config,CODE,49495417641,SAME
@@ -602,6 +604,7 @@ dsh-superagent-prototype,dsh-runtime,CODE,49492183511,SAME
 dsh-superagent-prototype,dsh-team-context,CODE,49494989188,SAME
 dsh-superagent-prototype,hermes-akuz-agents,CODE,49494867074,SAME
 dsh-superagent-prototype,wiki-tasks,CODE,49495946071,SAME
+geoagent,akuz-schema-inventory,CODE,49526921673,SAME
 geoagent,dsh-paper2agent,CODE,49238938198,SAME
 hyra-2,Harness,CODE,49491650881,SAME
 hyra-2,agent-config,CODE,49496487353,SAME

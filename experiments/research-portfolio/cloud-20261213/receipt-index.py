@@ -95,3 +95,24 @@ if sys.argv[1:]:
     target.write_bytes(out.getvalue().encode())
 elif target.read_bytes() != out.getvalue().encode():
     raise SystemExit('Stale recheck progress')
+
+# Same order as pairs.csv. A blank is an absent receipt, never a verdict.
+projects = list(next(iter(matrix.values())))[2:]
+assert len(set(projects)) == 45
+by_pair = {}
+for priority, study, project, _, scope, revision, run, _ in sorted(rows):
+    assert project in projects and priority == matrix[study]['priority']
+    if heads.get(project) == revision:
+        by_pair.setdefault((study, project), []).append(f'{scope}@{run}')
+
+out = StringIO()
+writer = csv.writer(out, lineterminator='\n')
+writer.writerow(['priority', 'study', *projects])
+for study, row in matrix.items():
+    writer.writerow([row['priority'], study,
+                     *(' '.join(by_pair.get((study, p), [])) for p in projects)])
+target = here/'evidence-matrix-15.csv'
+if sys.argv[1:]:
+    target.write_bytes(out.getvalue().encode())
+elif target.read_bytes() != out.getvalue().encode():
+    raise SystemExit('Stale evidence matrix')

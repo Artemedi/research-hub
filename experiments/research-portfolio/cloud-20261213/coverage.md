@@ -2,7 +2,7 @@
 
 [Очередь и блокировки по проектам](queue-2026-12-14.md)
 
-[Матрица 111 × 45](pairs.csv) · [Дополнительная очередь](recheck.csv) · [Сверка 59 пар с запусками](recheck-progress-15.csv)
+[Историческая матрица 111 × 45](pairs.csv) · [Проверки на закреплённых ревизиях](evidence-matrix-15.csv) · [Дополнительная очередь](recheck.csv) · [Сверка 59 пар с запусками](recheck-progress-15.csv)
 
 [Проверки с 14 декабря](project-checks-14.csv) · [Условия продолжения](resume-14.md)
 
@@ -45,7 +45,7 @@
 | [exactly-once-limbo](https://arxiv.org/abs/2609.29095) | HermesAgent, TelegramBot | [ANALYSIS_ONLY](../../../reviews/exactly-once-limbo/2026-12-13-paper2project.md) | [120 симуляций и 24 сценария перезапуска](https://github.com/Artemedi/research-hub/actions/runs/49144801638) |
 | [experienceindex](https://arxiv.org/abs/2610.10091) | Wiki_PG, dsh-team-context, paper2agent-index | [ANALYSIS_ONLY](../../../reviews/experienceindex/2026-12-13-paper2project.md) | [Повтор · Wiki_PG](wiki-14.json) |
 | [freehand](https://arxiv.org/abs/2612.02442v1) | agent-config, agent-skills, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/freehand/2026-12-13-paper2project.md) | Документы |
-| [geoagent](https://arxiv.org/abs/2610.31096) | dsh-paper2agent, akuz-schema-inventory, developer-safe-dotnet-core | [ANALYSIS_ONLY](../../../reviews/geoagent/2026-12-13-paper2project.md) | [Повтор · dsh-paper2agent](handoff-14.json) |
+| [geoagent](https://arxiv.org/abs/2610.31096) | dsh-paper2agent, akuz-schema-inventory, developer-safe-dotnet-core | [ANALYSIS_ONLY](../../../reviews/geoagent/2026-12-13-paper2project.md) | [Повтор · dsh-paper2agent](handoff-14.json) [15 декабря](controls-15.json) |
 | [github-actions-log-secret-scanning](https://github.blog/changelog/2026-11-09-secret-scanning-detects-secrets-in-github-actions-workflow-logs/) | agent-config, dsh-paper2agent, TelegramBot | [NEEDS_PROJECT_EVIDENCE](../../../reviews/github-actions-log-secret-scanning/2026-12-13-paper2project.md) | Документы |
 | [goal-aware-dynamic-collaboration](https://arxiv.org/abs/2610.39193) | agent-skills, dsh-runtime, hermes-akuz-agents | [NEEDS_PROJECT_EVIDENCE](../../../reviews/goal-aware-dynamic-collaboration/2026-12-13-paper2project.md) | [Повтор · dsh-runtime](runtime-14.json) |
 | [google-antigravity](https://antigravity.google/docs/cli/headless/) | dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/google-antigravity/2026-12-13-paper2project.md) | Документы |
