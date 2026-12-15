@@ -13,6 +13,7 @@ P1,agent-error-dataset,projects[1],REPLAY_49620083490,UNRESOLVED,BLOCKED,unchang
 P1,avalanchebench,projects[0],CASCADE_P95_NOT_MET_49620328437,UNRESOLVED,BLOCKED,unchanged
 P2,auto-ontology,projects[0],ROLE_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,auto-ontology,projects[1],FK_49620328437,SQL_ONLY,BLOCKED,unchanged
-P2,exactly-once-limbo,projects[0],SYNTHETIC_LAG,UNRESOLVED,BLOCKED,unchanged
-P2,exactly-once-limbo,projects[1],SYNTHETIC_CAS,UNRESOLVED,BLOCKED,unchanged
-P3,chartli,projects[1],SVG_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P2,exactly-once-limbo,projects[0],LAG_49620948565,UNRESOLVED,BLOCKED,unchanged
+P2,exactly-once-limbo,projects[1],CAS_49620948565,UNRESOLVED,BLOCKED,unchanged
+P3,chartli,projects[1],SVG_49620948565,RENDERER_ONLY,BLOCKED,unchanged
+P2,pgbot,projects[0],LOCKS_REGISTERED,UNRESOLVED,BLOCKED,unchanged
