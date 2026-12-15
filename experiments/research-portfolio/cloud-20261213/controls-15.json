@@ -334,5 +334,45 @@
       "EVIDENCE CLAIM strict False errors 48 cases=72",
       "EVIDENCE CLAIM strict True errors 0 cases=72"
     ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "TelegramBot",
+    "scope": "CONTROL",
+    "revision": "3a9eeeac201ff0779d79a4ee7aa6cf8282dc58d4",
+    "workflow_commit": "d707a4c00d7c29a19218357d7c55516516e93fbd",
+    "run": 49495624021,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE DELIVERY 0 n=48 invalid 12 duplicates 24",
+      "EVIDENCE DELIVERY 1 n=48 invalid 0 duplicates 24",
+      "EVIDENCE DELIVERY 2 n=48 invalid 0 duplicates 0"
+    ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "agent-config",
+    "scope": "CONTROL",
+    "revision": "489e074ab0daaadb732673c193047172a3744862",
+    "workflow_commit": "f8b4ea8c62878565d4cba04c5f4c2870ee6f0c0a",
+    "run": 49495417641,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE FINDING reverse False n=144 errors [48, 24, 0]",
+      "EVIDENCE FINDING reverse True n=144 errors [48, 24, 0]"
+    ]
+  },
+  {
+    "study": "agent-mosaic",
+    "project": "agent-config",
+    "scope": "CONTROL",
+    "revision": "489e074ab0daaadb732673c193047172a3744862",
+    "workflow_commit": "f8b4ea8c62878565d4cba04c5f4c2870ee6f0c0a",
+    "run": 49495417641,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE FINDING reverse False n=144 errors [48, 24, 0]",
+      "EVIDENCE FINDING reverse True n=144 errors [48, 24, 0]"
+    ]
   }
 ]
