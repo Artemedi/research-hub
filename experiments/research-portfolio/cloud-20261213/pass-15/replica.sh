@@ -6,8 +6,10 @@ unset PGDATABASE
 cd /tmp
 [[ $EUID -ne 0 && ! -e primary && ! -e standby ]]
 initdb -D primary --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject >/dev/null
+# Only observer may use the private loopback. Replication stays on Unix sockets.
+sed -i '1i host postgres observer 127.0.0.1/32 scram-sha-256' primary/pg_hba.conf
 boot() {
-    pg_ctl -D "$1" -l "$1.log" -o "-c listen_addresses='' -k /tmp -p $2 -c work_mem=$((4096*(1+$2-55432)))kB -c shared_buffers=24MB -c autovacuum=off" -w start
+    pg_ctl -D "$1" -l "$1.log" -o "-c listen_addresses=127.0.0.1 -k /tmp -p $2 -c work_mem=$((4096*(1+$2-55432)))kB -c shared_buffers=24MB -c autovacuum=off" -w start
 }
 sql() { psql -X -v ON_ERROR_STOP=1 -Atq -p "$1" -d postgres -c "$2"; }
 await_state() {
@@ -21,7 +23,7 @@ await_state() {
 boot primary 55432
 trap 'pg_ctl -D standby -m immediate -w stop; pg_ctl -D primary -m immediate -w stop' EXIT
 [[ $(sql 55432 'SHOW server_version_num') == "$1" ]]
-sql 55432 "CREATE ROLE observer LOGIN; ALTER ROLE observer SET default_transaction_read_only=on;
+sql 55432 "CREATE ROLE observer LOGIN PASSWORD 'lab-only-no-secret'; ALTER ROLE observer SET default_transaction_read_only=on;
  CREATE TABLE sample(n int); INSERT INTO sample VALUES (0); GRANT SELECT ON sample TO observer"
 pg_basebackup -h /tmp -p 55432 -D standby -R -c fast -X stream
 boot standby 55433
@@ -70,7 +72,7 @@ SELECT 'EVIDENCE REPLICA',:cycle, sum(length(doc::text)),length(max(doc->>'value
 SQL
 done
 
-# Reuse only the ephemeral sockets. The fixture contains one SELECT.
+# Use only the container loopback for Toolbox. The fixture contains one SELECT.
 export HOME=/tmp
 rpc() {
     printf '%s\n' "$2" >&"${server[1]}"
@@ -85,7 +87,7 @@ rpc() {
     return 1
 }
 for port in 55432 55433; do
-    sed -e 's/127.0.0.1/\/tmp/' -e "s/5432/$port/" -e 's/database: lab/database: postgres/' /tools.yaml > config.yaml
+    sed -e "s/5432/$port/" -e 's/database: lab/database: postgres/' /tools.yaml > config.yaml
     expected=4096
     if [[ $port == 55433 ]]; then expected=8192; fi
     direct=$(PGUSER=observer sql "$port" "SELECT setting,unit,pg_is_in_recovery(),current_setting('server_version_num')
