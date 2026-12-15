@@ -640,6 +640,7 @@ dsh-creator-mode,agent-skills,CODE,49249503377,SAME
 dsh-creator-mode,agent-skills,CODE,49241882194,CHANGED
 experienceindex,Wiki_PG,CODE,49242421221,SAME
 goal-aware-dynamic-collaboration,dsh-runtime,CODE,49239731723,SAME
+gpt6-astra-skills-prompts,dsh-team-context,CODE,49525010565,SAME
 harnesssecurity-bench,dsh-runtime,CODE,49242088373,SAME
 hyperresearch,dsh-paper2agent,CODE,49239850025,SAME
 inspektor-gadget,Wiki_PG,CODE,49242421221,SAME
@@ -653,6 +654,7 @@ mcp-toolbox-postgres,Wiki_PG,CODE,49245015852,SAME
 memcomposer,dsh-runtime,CODE,49239731723,SAME
 memory-centric-continual-learning,Wiki_PG,CODE,49243192346,SAME
 memory-centric-continual-learning,Wiki_PG,CODE,49242421221,SAME
+open-steps,dsh-team-context,CODE,49525569582,SAME
 package-hallucination-rule-files,agent-config,CODE,49263607431,SAME
 package-hallucination-rule-files,agent-skills,CODE,49263624431,SAME
 postgresql-19-ga-2026,Wiki_PG,CODE,49243192346,SAME

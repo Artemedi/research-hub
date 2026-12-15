@@ -68,6 +68,7 @@ P2,dsh-creator-mode,agent-skills,NEEDS_PROJECT_EVIDENCE,CONTROL,157bb2739c40d040
 P2,dsh-creator-mode,agent-skills,NEEDS_PROJECT_EVIDENCE,REPLAY,8170c5fd92de212132bca7374bb050ac635a2c01,49241882194,creator-14.json
 P2,experienceindex,Wiki_PG,ANALYSIS_ONLY,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
 P2,goal-aware-dynamic-collaboration,dsh-runtime,NEEDS_PROJECT_EVIDENCE,REPLAY,b6a1635b1200071754e2871b9d9453368e6daf23,49239731723,runtime-14.json
+P2,gpt6-astra-skills-prompts,dsh-team-context,RECHECK,CONTROL,373ba695512052753b1a9eb2183bac30ea795016,49525010565,controls-15.json
 P2,harnesssecurity-bench,dsh-runtime,ANALYSIS_ONLY,REPLAY,b6a1635b1200071754e2871b9d9453368e6daf23,49242088373,budget-14.json
 P2,hyperresearch,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49239850025,citations-14.json
 P2,inspektor-gadget,Wiki_PG,ANALYSIS_ONLY,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
@@ -81,6 +82,7 @@ P2,mcp-toolbox-postgres,Wiki_PG,ANALYSIS_ONLY,CONTROL,d55721bb99bff25fae352341cf
 P2,memcomposer,dsh-runtime,ANALYSIS_ONLY,REPLAY,b6a1635b1200071754e2871b9d9453368e6daf23,49239731723,runtime-14.json
 P2,memory-centric-continual-learning,Wiki_PG,NEEDS_PROJECT_EVIDENCE,CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49243192346,inventory-14.json
 P2,memory-centric-continual-learning,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
+P2,open-steps,dsh-team-context,NEEDS_PROJECT_EVIDENCE,TEXT_CONTROL,373ba695512052753b1a9eb2183bac30ea795016,49525569582,controls-15.json
 P2,package-hallucination-rule-files,agent-config,NEEDS_PROJECT_EVIDENCE,STATIC_ONLY,489e074ab0daaadb732673c193047172a3744862,49263607431,manifest-14.json
 P2,package-hallucination-rule-files,agent-skills,NEEDS_PROJECT_EVIDENCE,STATIC_ONLY,157bb2739c40d040c994b629ec2da6bcdaa631c7,49263624431,manifest-14.json
 P2,postgresql-19-ga-2026,Wiki_PG,ANALYSIS_ONLY,CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49243192346,inventory-14.json
