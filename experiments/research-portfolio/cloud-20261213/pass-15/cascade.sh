@@ -58,9 +58,9 @@ BEGIN
         END LOOP;
     END LOOP;
     ASSERT (SELECT count(*) FROM timings)=960;
-    ASSERT (SELECT sum(wrong) FROM timings WHERE arm=0)=480;
-    ASSERT (SELECT sum(wrong) FROM timings WHERE arm=1)=0;
-    ASSERT (SELECT sum(refused) FROM timings WHERE arm=1)=360;
+    ASSERT (SELECT sum(wrong) FROM timings WHERE timings.arm=0)=480;
+    ASSERT (SELECT sum(wrong) FROM timings WHERE timings.arm=1)=0;
+    ASSERT (SELECT sum(refused) FROM timings WHERE timings.arm=1)=360;
 END $$;
 SELECT 'EVIDENCE CASCADE',arm,count(*),sum((wrong=0)::int),sum(wrong),sum(refused),
        percentile_disc(0.95) WITHIN GROUP (ORDER BY micros)
