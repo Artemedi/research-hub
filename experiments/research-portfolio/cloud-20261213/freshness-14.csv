@@ -618,6 +618,11 @@ veriharness,dsh-paper2agent,CODE,49238938198,SAME
 agent-mosaic,Harness,CODE,49494650531,SAME
 agent-mosaic,Wiki_PG,CODE,49242421221,SAME
 agent-mosaic,agent-config,CODE,49495417641,SAME
+agent-mosaic,agent-skills,CODE,49516747846,SAME
+agent-mosaic,dsh-claude-primary-agent,CODE,49516353641,SAME
+agent-mosaic,dsh-team-context,CODE,49516421814,SAME
+agent-mosaic,hermes-akuz-agents,CODE,49516571680,SAME
+agent-mosaic,wiki-tasks,CODE,49516451372,SAME
 auto-ontology,Wiki_PG,CODE,49242421221,SAME
 cursor-token-efficiency,dsh-runtime,CODE,49242088373,SAME
 decision-geometry-harness,dsh-runtime,CODE,49239731723,SAME
