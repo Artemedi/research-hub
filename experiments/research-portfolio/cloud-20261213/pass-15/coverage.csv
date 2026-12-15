@@ -3,3 +3,4 @@ P1,veriharness,../resume-14.md#L7-L9,SYNTHETIC_CITATIONS,UNRESOLVED,BLOCKED,unch
 P1,database-agent-observability,49524101955,SYNTHETIC_DATE,UNRESOLVED,BLOCKED,historical_only
 P1,veriharness,../controls-15.json,LOG_MATCH_170_OF_170,UNRESOLVED,BLOCKED,unchanged
 P2,understand-anything,projects[1],SYNTHETIC_MARKDOWN,UNRESOLVED,BLOCKED,unchanged
+P3,bird-rl,projects[2],SQLITE_COMMIT_CONTROL,UNRESOLVED,BLOCKED,unchanged
