@@ -637,6 +637,9 @@ transferable-tool-selection,akuz-schema-inventory,CODE,49250373259,SAME
 unsloth-decision-model,9router,CODE,49492693056,SAME
 vaultui,agent-config,CODE,49248192052,SAME
 yahont-ce,Wiki_PG,CODE,49242763378,SAME
+bigtext,akuzlogparser,CODE,49493950500,SAME
 bird-rl,akuz-schema-inventory,CODE,49492862665,SAME
 bird-rl,akuz-schema-inventory,CODE,49492984786,SAME
 bird-rl,sequential-rca,CODE,49493149913,SAME
+chartli,akuz-schema-inventory,CODE,49493443093,SAME
+chartli,akuzlogparser,CODE,49493950500,SAME

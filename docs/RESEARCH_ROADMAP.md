@@ -458,3 +458,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [Сверка 15 декабря](../experiments/research-portfolio/cloud-20261213/controls-15.json) · Восстановление 48 журналов проверено в трёх процессах. Для Hyra проверены 32 сочетания условий и три точки сохранения журнала. Полная реализация Hyra недоступна. Указатель содержит 65 записей по 62 парам.
 
 [Сверка 15 декабря](../experiments/research-portfolio/cloud-20261213/controls-15.json) · На схеме AKUZ подтверждена потеря дробной части usage_density на трёх путях. Проверка исправления выполнена в одноразовых копиях. В 9router проверена граница допустимых маршрутов. Сведения о пользе модели остаются открытыми.
+
+[Сверка 15 декабря](../experiments/research-portfolio/cloud-20261213/controls-15.json) · Chartli нарушил порядок в 7/12 сравнений на каждом из двух наборов при раздельных шкалах. Установлен baseline границ событий для BigText.

@@ -236,5 +236,48 @@
       "EVIDENCE RCA 1 [24, 0, 0, 0] [0.9, 14.7, 8.2, 17.0]",
       "EVIDENCE RCA 32 [24, 0, 0, 0] [1.9, 115.2, 66.2, 250.0]"
     ]
+  },
+  {
+    "study": "chartli",
+    "project": "akuz-schema-inventory",
+    "scope": "CONTROL",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "72b4c1a631676c0ab94d7f659322b1ccc4eecb7f",
+    "run": 49493443093,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE SCALE false rows=12 order_errors [ 7, 0 ] controls=4",
+      "EVIDENCE SCALE true rows=12 order_errors [ 7, 0 ] controls=4"
+    ]
+  },
+  {
+    "study": "chartli",
+    "project": "akuzlogparser",
+    "scope": "CONTROL",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "6440ba6bbfaae4a3959d1921f39492dc0efa0d47",
+    "run": 49493950500,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE EVENTS 1 line_misses=24 range_misses=0",
+      "EVIDENCE EVENTS 2 line_misses=24 range_misses=0",
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE MS pairs=12 order_errors [ 7, 0 ] reject=6"
+    ]
+  },
+  {
+    "study": "bigtext",
+    "project": "akuzlogparser",
+    "scope": "CONTROL",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "6440ba6bbfaae4a3959d1921f39492dc0efa0d47",
+    "run": 49493950500,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE EVENTS 1 line_misses=24 range_misses=0",
+      "EVIDENCE EVENTS 2 line_misses=24 range_misses=0",
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE MS pairs=12 order_errors [ 7, 0 ] reject=6"
+    ]
   }
 ]

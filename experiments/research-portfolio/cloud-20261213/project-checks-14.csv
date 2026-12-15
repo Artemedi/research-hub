@@ -65,6 +65,9 @@ P2,transferable-tool-selection,akuz-schema-inventory,NEEDS_PROJECT_EVIDENCE,CONT
 P2,unsloth-decision-model,9router,NEEDS_PROJECT_EVIDENCE,CONTROL,d15f5bf3289e50bddda8263cddd239d7078e4ef0,49492693056,controls-15.json
 P2,vaultui,agent-config,NEEDS_PROJECT_EVIDENCE,STATIC_ONLY,489e074ab0daaadb732673c193047172a3744862,49248192052,product-14.json
 P2,yahont-ce,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242763378,identity-14.json
+P3,bigtext,akuzlogparser,NEEDS_PROJECT_EVIDENCE,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49493950500,controls-15.json
 P3,bird-rl,akuz-schema-inventory,NEEDS_PROJECT_EVIDENCE,CONTROL,f6d4a024cead188050e7addda517780b75e435b7,49492862665,controls-15.json
 P3,bird-rl,akuz-schema-inventory,NEEDS_PROJECT_EVIDENCE,CONTROL,f6d4a024cead188050e7addda517780b75e435b7,49492984786,controls-15.json
 P3,bird-rl,sequential-rca,NEEDS_PROJECT_EVIDENCE,CONTROL,13fa0c910c75d9e3b79c758bcba473a6406e008c,49493149913,controls-15.json
+P3,chartli,akuz-schema-inventory,NEEDS_PROJECT_EVIDENCE,CONTROL,f6d4a024cead188050e7addda517780b75e435b7,49493443093,controls-15.json
+P3,chartli,akuzlogparser,NEEDS_PROJECT_EVIDENCE,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49493950500,controls-15.json
