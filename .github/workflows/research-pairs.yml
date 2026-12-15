@@ -9,6 +9,7 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/fk-scope.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/lag.py
       - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/risk.py
       - experiments/research-portfolio/cloud-20261213/pass-15/restore.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/rotation.rs
       - experiments/research-portfolio/cloud-20261213/pass-15/replica.sh
@@ -91,14 +92,16 @@ jobs:
           podman image inspect --format '{{.RepoDigests}}' "$node_image"
           isolate=(podman run -i --rm --pull=never --network=none --read-only --cap-drop=ALL
             --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90)
-          oracle=("${isolate[@]}" -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/durations.py:/check.py:ro"
-            "$python_image" python3 -IB /check.py)
-          for repeat in 1 2; do
-            "${oracle[@]}" emit </dev/null |
-              "${isolate[@]}" -v "$repo/src:/source/src:ro" \
-                -v "$PWD/experiments/chartli/render-numeric-fixtures.mjs:/render.mjs:ro" \
-                "$node_image" node /render.mjs /source |
-              "${oracle[@]}"
+          for check in durations risk; do
+            oracle=("${isolate[@]}" -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/$check.py:/check.py:ro"
+              "$python_image" python3 -IB /check.py)
+            for repeat in 1 2; do
+              "${oracle[@]}" emit </dev/null |
+                "${isolate[@]}" -v "$repo/src:/source/src:ro" \
+                  -v "$PWD/experiments/chartli/render-numeric-fixtures.mjs:/render.mjs:ro" \
+                  "$node_image" node /render.mjs /source |
+                "${oracle[@]}"
+            done
           done
       - name: Restore two incremental PostgreSQL backup chains
         run: |
