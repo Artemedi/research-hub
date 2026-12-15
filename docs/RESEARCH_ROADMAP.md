@@ -474,3 +474,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · Hyra 2 · проверены подсказки, версии цитат и полнота превью. Ограниченные проверки есть у 26 из 37 дополнительных P1.
 
 15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · Agent Mosaic · пять проверок обоснованности утверждений, включая RED/GREEN стенда unittest. Частичные проверки есть для 7 из 22 дополнительных P2.
+
+15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · Understand Anything · на исходном манифесте 9 корректных начал, на девяти изменённых примерах выявлены инверсии диапазонов. В дополнительной очереди частичные проверки у 8 из 22 P2.
