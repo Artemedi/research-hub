@@ -134,7 +134,7 @@ jobs:
           python3 -m pip install --only-binary=:all: --target "$lab/vendor" jsonschema==4.25.1
           python=docker.io/library/python@sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217
           pg=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
-          if [[ $version == 150020 ]]; then pg=docker.io/library/postgres:15.20; fi
+          if [[ $version == 150020 ]]; then pg=docker.io/library/postgres@sha256:b14fdb40f71c4ccdaf0f01afb3207f1f7e50fe281ad7480fe24e9974632bd892; fi
           podman pull "$python"
           podman pull "$pg"
           image=$(podman image inspect --format '{{.Id}}' "$pg")

@@ -37,16 +37,58 @@ until_equal() {
     echo "oracle did not stabilize" >&2
     return 1
 }
+sql <<'SQL'
+CREATE VIEW monitor_sample AS
+WITH sessions AS MATERIALIZED (
+ SELECT application_name AS app, usename, pid, pg_blocking_pids(pid) AS blockers
+ FROM pg_stat_activity WHERE datname=current_database()
+)
+SELECT (extract(epoch FROM clock_timestamp())*1000000)::bigint AS us,
+  coalesce((SELECT json_agg(json_build_array(s.app,t.app) ORDER BY s.app,t.app)
+    FROM sessions s JOIN sessions t ON t.pid=ANY(s.blockers)
+    WHERE s.app LIKE 'trial_wait%'), '[]') AS graph,
+  count(*) FILTER (WHERE usename='pgbot_ro') AS probe,
+  count(*) FILTER (WHERE usename <> 'pgbot_ro' AND app NOT LIKE 'trial_wait%') AS other
+FROM sessions WHERE cardinality(blockers)>0;
+SQL
+observe() {
+    sql <<'SQL'
+CREATE TEMP TABLE readings AS TABLE monitor_sample WITH NO DATA;
+DO $$
+BEGIN
+ FOR i IN 1..500 LOOP
+    PERFORM pg_stat_clear_snapshot();
+    INSERT INTO readings TABLE monitor_sample;
+    EXIT WHEN (pg_stat_file('/tmp/done',true)).size IS NOT NULL;
+    PERFORM pg_sleep(0.020);
+ END LOOP;
+END $$;
+SELECT json_agg(r ORDER BY us) FROM readings r;
+SQL
+}
 sample() {
-    local expected="$2|$(($1*$2))" start end
+    local expected="$2|$(($1*$2))" start end observer
     [[ $(sql -c "$oracle") == "$expected" ]]
+    rm -f /tmp/done
+    sql -c "SELECT row_to_json(m) FROM monitor_sample m" > /tmp/early
+    observe > /tmp/observed &
+    observer=$!
     start=$(date +%s%N)
     pgbot inspect "host=/tmp port=55432 dbname=postgres user=$3" --json --no-store \
       --interval 500ms --window 1s --ash-hz 0 --fail-on none >/tmp/report
     end=$(date +%s%N)
+    touch /tmp/done
+    wait "$observer"
+    sql -c "SELECT row_to_json(m) FROM monitor_sample m" > /tmp/last
     [[ $(sql -c "$oracle") == "$expected" ]]
-    printf '%s %s %s %s ' "$1" "$2" "$3" "$(((end-start)/1000))"
-    base64 -w0 /tmp/report
+    printf '%s %s %s %s %s %s ' "$1" "$2" "$3" "$(((end-start)/1000))" "$trial" "$((start/1000))"
+    for file in early observed last report; do
+        base64 -w0 "/tmp/$file"
+        printf ' '
+    done
+}
+late() {
+    sql -c "SELECT row_to_json(m) FROM monitor_sample m" | base64 -w0
     echo
 }
 before=$(snapshot)
@@ -56,7 +98,7 @@ for trial in {1..6}; do
         w=${topology:1:1}
         rm -f /tmp/release
         for ((i=0;i<h;i++)); do
-            sql >/dev/null <<'SQL' &
+            PGAPPNAME=trial_holder_$i sql >/dev/null <<'SQL' &
 BEGIN;
 LOCK TABLE a,b IN ACCESS SHARE MODE;
 \! while [ ! -f /tmp/release ]; do sleep 0.05; done
@@ -73,9 +115,12 @@ SQL
         sample "$h" "$w" pgbot_ro
         touch /tmp/release
         wait
+        late
     done
     sample 0 0 pgbot_ro
+    late
 done
 sample 0 0 limited
+late
 [[ $(snapshot) == "$before" ]]
 echo "EVIDENCE DML $1 $before unchanged" >&2
