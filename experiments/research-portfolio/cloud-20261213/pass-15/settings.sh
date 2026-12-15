@@ -36,7 +36,8 @@ cd /tmp
 query 'CREATE TABLE items (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, k int UNIQUE);
        CREATE TABLE receipts (client int PRIMARY KEY, got bigint NOT NULL);
        INSERT INTO items(k) VALUES(7)'
-[[ -z $(query 'INSERT INTO items(k) VALUES(7) ON CONFLICT(k) DO NOTHING RETURNING id') ]]
+conflict_result=$(query 'INSERT INTO items(k) VALUES(7) ON CONFLICT(k) DO NOTHING RETURNING id')
+[[ -z $conflict_result ]]
 cat > two.sql <<'SQL'
 BEGIN;
 INSERT INTO items(k) VALUES (7) ON CONFLICT(k) DO NOTHING;
