@@ -44,3 +44,4 @@ jobs:
                 --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
                 -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/settings.sh:/check.sh:ro" "$image" /check.sh "$version"
             done
+          done

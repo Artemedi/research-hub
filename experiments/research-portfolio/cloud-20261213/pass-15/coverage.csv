@@ -5,4 +5,4 @@ P1,veriharness,../controls-15.json,LOG_MATCH_170_OF_170,UNRESOLVED,BLOCKED,uncha
 P2,understand-anything,projects[1],SYNTHETIC_MARKDOWN,UNRESOLVED,BLOCKED,unchanged
 P3,bird-rl,projects[2],SQLITE_COMMIT_CONTROL,UNRESOLVED,BLOCKED,unchanged
 P3,bird-rl,projects[2],PG_EPISODES_49568992031,UNRESOLVED,BLOCKED,unchanged
-P2,postgresql-19-ga-2026,projects[0],PG_SETTINGS_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P2,postgresql-19-ga-2026,projects[0],PG_SETTINGS_RED_49570742946,UNRESOLVED,BLOCKED,unchanged
