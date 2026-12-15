@@ -20,11 +20,11 @@ pins = json.loads((base/'fingerprints-14.json').read_bytes())['heads']
 runs = defaultdict(list)
 for r in csv.DictReader((base/'project-checks-14.csv').open()):
     key = r['study'], r['project']
-    if r['revision'] == pins.get(r['project']) and r['run'] != '49524101955':
+    if r['revision'] == pins.get(r['project']) and r['run'] not in ('49524101955', '49495624021'):
         runs[key].append(r['run'])
     else:
         runs[key]  # Keep a historical candidate visible even without current runs.
-assert len(runs) == 101 and sum(map(bool, runs.values())) == 100
+assert len(runs) == 101 and sum(map(bool, runs.values())) == 99
 
 artifacts = {}
 for directory in ('data', 'experiments'):
