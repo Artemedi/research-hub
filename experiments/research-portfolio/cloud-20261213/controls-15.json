@@ -135,5 +135,46 @@
       "EVIDENCE SURFACES 0 [8, 16, 1]",
       "EVIDENCE SURFACES 1 [8, 16, 1]"
     ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "dsh-runtime",
+    "scope": "CONTROL",
+    "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+    "workflow_commit": "b0f90fb04ea36d725ae9e6b31bd69354a2e6dcba",
+    "run": 49492183511,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE TAIL restore [ 12, 12, 12, 12 ]",
+      "EVIDENCE TAIL verify [ 0, 0, 0, 0 ]"
+    ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "dsh-team-context",
+    "scope": "CONTROL",
+    "revision": "373ba695512052753b1a9eb2183bac30ea795016",
+    "workflow_commit": "75583de0cc0becc1d358c86fa727743c617af420",
+    "run": 49492288780,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE LIFECYCLE false { weak: 16, actual: 1, rolled: 12 }",
+      "EVIDENCE LIFECYCLE true { weak: 16, actual: 1, rolled: 12 }"
+    ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "wiki-tasks",
+    "scope": "SCHEMA_CONTROL",
+    "revision": "84cf79d73c19d5372bfcd692d9f668f3d430ca1e",
+    "workflow_commit": "2e0b59c0f1a0e17037f10c03ddeb00b9ee9a4a63",
+    "run": 49492339479,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE SCRIPT_COUNT 0",
+      "EVIDENCE JOURNAL 0 [[12, 24, 12, 12, 24], [12, 12, 12, 12, 24], [12, 12, 0, 0, 12]]",
+      "EVIDENCE JOURNAL 1 [[12, 24, 12, 12, 24], [12, 12, 12, 12, 24], [12, 12, 0, 0, 12]]",
+      "EVIDENCE JOURNAL 2 [[12, 24, 12, 12, 24], [12, 12, 12, 12, 24], [12, 12, 0, 0, 12]]"
+    ]
   }
 ]

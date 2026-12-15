@@ -585,9 +585,12 @@ benchshield,dsh-paper2agent,CODE,49238938198,SAME
 database-agent-observability,Wiki_PG,CODE,49242421221,SAME
 dsh-superagent-prototype,dsh-claude-primary-agent,CODE,49491506896,SAME
 dsh-superagent-prototype,dsh-paper2agent,CODE,49238938198,SAME
+dsh-superagent-prototype,dsh-runtime,CODE,49492183511,SAME
 geoagent,dsh-paper2agent,CODE,49238938198,SAME
 hyra-2,Harness,CODE,49491650881,SAME
 hyra-2,dsh-paper2agent,CODE,49238938198,SAME
+hyra-2,dsh-team-context,CODE,49492288780,SAME
+hyra-2,wiki-tasks,CODE,49492339479,SAME
 ipfire-fireperf,sequential-rca,CODE,49238707228,SAME
 karpathy-autoresearch,Wiki_PG,CODE,49491794289,SAME
 karpathy-autoresearch,agent-skills,CODE,49491903824,SAME
