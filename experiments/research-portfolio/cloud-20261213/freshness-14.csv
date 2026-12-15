@@ -601,6 +601,9 @@ hyra-2,dsh-claude-primary-agent,CODE,49496704165,SAME
 hyra-2,dsh-paper2agent,CODE,49238938198,SAME
 hyra-2,dsh-runtime,CODE,49496815271,SAME
 hyra-2,dsh-team-context,CODE,49492288780,SAME
+hyra-2,hermes-akuz-agents,CODE,49515791053,SAME
+hyra-2,paper2agent-index,CODE,49515837584,SAME
+hyra-2,teamai-cli,CODE,49515982564,SAME
 hyra-2,wiki-tasks,CODE,49492339479,SAME
 ipfire-fireperf,sequential-rca,CODE,49238707228,SAME
 karpathy-autoresearch,Wiki_PG,CODE,49491794289,SAME
