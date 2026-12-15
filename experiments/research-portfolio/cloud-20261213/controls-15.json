@@ -718,5 +718,21 @@
       "EVIDENCE CHAIN 5 COMMIT direct_miss=1 root_match=1 post_edges=0",
       "EVIDENCE CHAIN 6 ROLLBACK direct_miss=1 root_match=1 post_edges=0"
     ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "TEXT_CONTROL",
+    "project": "Wiki_PG",
+    "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+    "workflow_commit": "e214d1a135396f5d3e599c502979d121cf71b022",
+    "run": 49524770826,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "IMAGE docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b",
+      "EVIDENCE FANIN 1 first=a single_incomplete=1 stale=1 live=2,1,0",
+      "EVIDENCE FANIN 2 first=b single_incomplete=1 stale=1 live=2,1,0",
+      "EVIDENCE FANIN 3 first=a single_incomplete=1 stale=1 live=2,1,0",
+      "EVIDENCE FANIN 4 first=b single_incomplete=1 stale=1 live=2,1,0"
+    ]
   }
 ]

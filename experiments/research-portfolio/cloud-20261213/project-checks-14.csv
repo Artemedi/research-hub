@@ -12,6 +12,7 @@ P1,alphaxiv-openresearch,dsh-paper2agent,ANALYSIS_ONLY,REPLAY,c3bbe09bddf54b0efd
 P1,benchshield,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,database-agent-observability,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
 P1,database-agent-observability,Wiki_PG,NEEDS_PROJECT_EVIDENCE,TEXT_CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49524296780,controls-15.json
+P1,database-agent-observability,Wiki_PG,NEEDS_PROJECT_EVIDENCE,TEXT_CONTROL,d55721bb99bff25fae352341cfd630c048693d6b,49524770826,controls-15.json
 P1,database-agent-observability,akuz-optimizer-twin,UNASSESSED,CONTROL,fa71070b845ae99976ba5676f325f0469f396b29,49524101955,controls-15.json
 P1,database-agent-observability,akuz-schema-inventory,UNASSESSED,CONTROL,f6d4a024cead188050e7addda517780b75e435b7,49518173544,controls-15.json
 P1,database-agent-observability,akuzlogparser,UNASSESSED,CONTROL,d6061aa83cdeadc22e30cfaee36aea94ac131bb2,49518214248,controls-15.json
