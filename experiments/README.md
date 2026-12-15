@@ -294,6 +294,7 @@
 - [research-portfolio/cloud-20261213/card-basis-14.json](research-portfolio/cloud-20261213/card-basis-14.json)
 - [research-portfolio/cloud-20261213/citations-14.json](research-portfolio/cloud-20261213/citations-14.json)
 - [research-portfolio/cloud-20261213/components-14.json](research-portfolio/cloud-20261213/components-14.json)
+- [research-portfolio/cloud-20261213/controls-15.json](research-portfolio/cloud-20261213/controls-15.json)
 - [research-portfolio/cloud-20261213/coverage.md](research-portfolio/cloud-20261213/coverage.md)
 - [research-portfolio/cloud-20261213/creator-14.json](research-portfolio/cloud-20261213/creator-14.json)
 - [research-portfolio/cloud-20261213/current-14.json](research-portfolio/cloud-20261213/current-14.json)

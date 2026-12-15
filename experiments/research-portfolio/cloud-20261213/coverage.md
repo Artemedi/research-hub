@@ -1,10 +1,10 @@
-# Охват исследований · 2026-12-14
+# Охват исследований · 2026-12-15
 
 [Очередь и блокировки по проектам](queue-2026-12-14.md)
 
 [Матрица 111 × 45](pairs.csv) · [Дополнительная очередь](recheck.csv)
 
-[Проверки 14 декабря](project-checks-14.csv) · [Условия продолжения](resume-14.md)
+[Проверки с 14 декабря](project-checks-14.csv) · [Условия продолжения](resume-14.md)
 
 Столбец «Проверка» описывает только текущий облачный проход. «Документы» означает сверку записей и цитат. Ссылка на проектную оценку ведёт к исходным решениям, ограничениям и плану тестов. Перечислены все рассмотренные проекты, включая отклонённые.
 
@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | [9ns](https://github.com/amini8/9ns) | free-router, agent-config | [NOT_APPLICABLE](../../../reviews/9ns/2026-12-13-paper2project.md) | [README](https://github.com/amini8/9ns/blob/56e3458a2e23b7bb604032c76384b2f8cbac9427/README.md) и LICENSE |
 | [adaptive-prompt-injection-swarms](https://arxiv.org/abs/2611.11861) | dsh-runtime, Harness, agent-skills | [ANALYSIS_ONLY](../../../reviews/adaptive-prompt-injection-swarms/2026-12-13-paper2project.md) | Документы |
-| [agent-error-dataset](https://arxiv.org/abs/2609.40111) | Wiki_PG, dsh-paper2agent, akuz-issue | [NEEDS_PROJECT_EVIDENCE](../../../reviews/agent-error-dataset/2026-12-13-paper2project.md) | [Синтетика, 90 испытаний и 270 контролей](https://github.com/Artemedi/research-hub/actions/runs/49145079704) [Повтор · Wiki_PG](wiki-14.json) [Harness, dsh-runtime и sequential-rca](recheck-14.json) |
+| [agent-error-dataset](https://arxiv.org/abs/2609.40111) | Wiki_PG, dsh-paper2agent, akuz-issue | [NEEDS_PROJECT_EVIDENCE](../../../reviews/agent-error-dataset/2026-12-13-paper2project.md) | [Синтетика, 90 испытаний и 270 контролей](https://github.com/Artemedi/research-hub/actions/runs/49145079704) [Повтор · Wiki_PG](wiki-14.json) [Harness, dsh-runtime и sequential-rca](recheck-14.json) [15 декабря](controls-15.json) |
 | [agent-mosaic](https://arxiv.org/abs/2610.30418) | Wiki_PG, TrinMedicalBot, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/agent-mosaic/2026-12-13-paper2project.md) | [Синтетический журнал, 2 × 320](https://github.com/Artemedi/research-hub/actions/runs/49149379905) [Повтор · Wiki_PG](wiki-14.json) |
 | [agent-risk](https://arxiv.org/abs/2610.16280) | agent-config, dsh-runtime, HermesAgent | [ANALYSIS_ONLY](../../../reviews/agent-risk/2026-12-13-paper2project.md) | [17 авторских проверок и 3 × 32 случая](https://github.com/Artemedi/research-hub/actions/runs/49149982221) |
 | [agent-transfer-protocol](https://arxiv.org/abs/2610.38398) | HermesAgent, hermes-akuz-agents | [NEEDS_PROJECT_EVIDENCE](../../../reviews/agent-transfer-protocol/2026-12-13-paper2project.md) | [Очередь, 3 × 16](https://github.com/Artemedi/research-hub/actions/runs/49149719651) |
@@ -62,7 +62,7 @@
 | [jetstream](https://arxiv.org/abs/2610.20527) | akuz-optimizer-twin | [NEEDS_PROJECT_EVIDENCE](../../../reviews/jetstream/2026-12-13-paper2project.md) | [Сверка](batch-red-14.json) |
 | [jevagentharness](https://arxiv.org/abs/2610.21412) | dsh-runtime | [ANALYSIS_ONLY](../../../reviews/jevagentharness/2026-12-13-paper2project.md) | [Повтор · dsh-runtime](runtime-14.json) |
 | [julia-1](https://supersoniclabs.ai/julia-1/) | 9router, dsh-runtime | [NEEDS_PROJECT_EVIDENCE](../../../reviews/julia-1/2026-12-13-paper2project.md) | [Повтор · 9router](shortlist-14.json) |
-| [karpathy-autoresearch](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) | dsh-paper2agent, Wiki_PG, agent-skills | [NEEDS_PROJECT_EVIDENCE](../../../reviews/karpathy-autoresearch/2026-12-13-paper2project.md) | [README](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/README.md) [Повтор · dsh-paper2agent](handoff-14.json) |
+| [karpathy-autoresearch](https://github.com/karpathy/autoresearch/tree/228791fb499afffb54b46200aca536f79142f117) | dsh-paper2agent, Wiki_PG, agent-skills | [NEEDS_PROJECT_EVIDENCE](../../../reviews/karpathy-autoresearch/2026-12-13-paper2project.md) | [README](https://github.com/karpathy/autoresearch/blob/228791fb499afffb54b46200aca536f79142f117/README.md) [Повтор · dsh-paper2agent](handoff-14.json) [15 декабря](controls-15.json) |
 | [kvset](https://arxiv.org/abs/2609.27746) | dsh-paper2agent | [BENEFIT_CRITERIA_MET](../../../reviews/kvset/2026-12-13-paper2project.md) | [39/39, синтетика](observations.json) |
 | [kvtether](https://arxiv.org/abs/2609.39819) | dsh-runtime, HermesAgent, Wiki_PG | [NEEDS_PROJECT_EVIDENCE](../../../reviews/kvtether/2026-12-13-paper2project.md) | [Синтетика, 200 событий и 4 мутации](https://github.com/Artemedi/research-hub/actions/runs/49145329027) |
 | [lago](https://arxiv.org/abs/2610.19843) | agent-skills, dsh-runtime, hermes-akuz-agents | [ANALYSIS_ONLY](../../../reviews/lago/2026-12-13-paper2project.md) | [Повтор · dsh-runtime](runtime-14.json) |

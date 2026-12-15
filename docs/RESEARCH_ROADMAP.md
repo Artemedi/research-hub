@@ -446,3 +446,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [P1 · Agent Error Dataset](../experiments/research-portfolio/cloud-20261213/recheck-14.json) · в Harness проверка наличия события ошибочно приняла 12 неверных итогов и отклонила 12 верных из 48 случаев. Сверка файла с известным ответом разделила их без ошибок. Для HermesAgent требуются независимые данные.
 
 [P1 · границы сессии dsh-runtime](../experiments/research-portfolio/cloud-20261213/recheck-14.json) · проверены идентификаторы, статус, эталонный результат и завершение обработчиков. Восстановление из постоянного хранилища остаётся открытым.
+
+## P1 · 15 декабря 2026
+
+[Два новых контроля](../experiments/research-portfolio/cloud-20261213/controls-15.json) · [методика и ограничения](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md). В agent-skills каталог пропустил 14 из 14 потерь обязательных строк. В dsh-team-context шкала сотых дала 172 ложных отказа на пороге, на целых сотых ошибок не было. Оба результата ограничены стендом. В указателе 54 записи по 51 паре. Статусы исследований сохранены.

@@ -1,4 +1,4 @@
-"""Append-only evidence overlay for selected project-specific checks from December 14."""
+"""Append-only evidence overlay for selected project-specific checks from December 14 onward."""
 import csv
 from io import StringIO
 import json
@@ -51,6 +51,12 @@ for path in sorted(here.glob('*-14.json')):
                 sub = report[key]
                 for study in studies:
                     record(study, sub['project'], sub['revision'], sub['run'], 'CONTROL')
+
+path = here / 'controls-15.json'
+for item in json.loads(path.read_bytes()):
+    assert re.fullmatch('[0-9a-f]{40}', item['workflow_commit'])
+    assert any(line.startswith('EVIDENCE ') for line in item['measurements'])
+    record(item['study'], item['project'], item['revision'], item['run'], item['scope'])
 
 out = StringIO()
 writer = csv.writer(out, lineterminator='\n')

@@ -1,0 +1,28 @@
+[
+  {
+    "study": "agent-error-dataset",
+    "project": "agent-skills",
+    "scope": "TEXT_CONTROL",
+    "revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+    "workflow_commit": "7ac70aca4362b201d562defb6758802e26824a79",
+    "run": 49490203215,
+    "measurements": [
+      "IMAGE f4461fbc99a53ad106d25d32e04a8fa467640d9d4e1a48383ae0a1b9fdbdfe20",
+      "EVIDENCE CLAUSES 0 16 2 metadata_rejected=1",
+      "EVIDENCE CLAUSES 1 16 2 metadata_rejected=1"
+    ]
+  },
+  {
+    "study": "karpathy-autoresearch",
+    "project": "dsh-team-context",
+    "scope": "CONTROL",
+    "revision": "373ba695512052753b1a9eb2183bac30ea795016",
+    "workflow_commit": "d1002c3ab9ebc498bae5bd94d672f3a1e5a4f340",
+    "run": 49490338410,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE GAIN 0 61206 [ [ 0, 172 ], [ 0, 0 ] ] tie_rejections 172",
+      "EVIDENCE GAIN 1 61206 [ [ 0, 172 ], [ 0, 0 ] ] tie_rejections 172"
+    ]
+  }
+]
