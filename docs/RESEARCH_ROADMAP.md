@@ -484,3 +484,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · P1 Database Agent Observability · два новых кандидата. Найден контрпример для сырого окна времени, подтверждён порядок поправки часов на искусственных входах. 101 запись по 92 парам.
 
 15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · P1 · при погрешности ±3 с в тесте двух кандидатов 165 из 169 ответов неопределённы, в четырёх случаях совпадений нет. Всего 102 записи по 92 парам.
+
+15 декабря · [Протокол и результаты](../experiments/research-portfolio/cloud-20261213/queue-2026-12-14.md) · P1 · обнаружено смешение событий триажа, проверены точность времени и шесть цепочек PostgreSQL. В индекс добавлены три запуска, две новые пары.

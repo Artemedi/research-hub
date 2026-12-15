@@ -674,5 +674,49 @@
       "EVIDENCE BOUNDS radius 2 n=169 errors [120, 0] unknown 145",
       "EVIDENCE BOUNDS radius 3 n=169 errors [140, 0] unknown 165"
     ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "akuz-optimizer-twin",
+    "revision": "fa71070b845ae99976ba5676f325f0469f396b29",
+    "workflow_commit": "2274533ff2954cf492bf7551c30e6c9a500c65bf",
+    "run": 49524101955,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE TRACE reverse False n=60 errors [24, 12, 0]",
+      "EVIDENCE TRACE reverse True n=60 errors [24, 12, 0]"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "CONTROL",
+    "project": "hermes-akuz-agents",
+    "revision": "93e7f77cbb8d29e8e4949a96046f9d5f80f8e932",
+    "workflow_commit": "412a71d9b2a27bc11208b0568ae1da90a027aa70",
+    "run": 49524164482,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE TRIAGE reverse False n=48 marker time reason [[0, 24, 24], [0, 0, 0]]",
+      "EVIDENCE TRIAGE reverse True n=48 marker time reason [[0, 24, 24], [0, 0, 0]]"
+    ]
+  },
+  {
+    "study": "database-agent-observability",
+    "scope": "TEXT_CONTROL",
+    "project": "Wiki_PG",
+    "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+    "workflow_commit": "958d4f81061be3680dc17b3a653c1f6596b18780",
+    "run": 49524296780,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "IMAGE docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b",
+      "EVIDENCE CHAIN 1 COMMIT direct_miss=1 root_match=1 post_edges=0",
+      "EVIDENCE CHAIN 2 ROLLBACK direct_miss=1 root_match=1 post_edges=0",
+      "EVIDENCE CHAIN 3 COMMIT direct_miss=1 root_match=1 post_edges=0",
+      "EVIDENCE CHAIN 4 ROLLBACK direct_miss=1 root_match=1 post_edges=0",
+      "EVIDENCE CHAIN 5 COMMIT direct_miss=1 root_match=1 post_edges=0",
+      "EVIDENCE CHAIN 6 ROLLBACK direct_miss=1 root_match=1 post_edges=0"
+    ]
   }
 ]

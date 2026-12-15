@@ -116,6 +116,7 @@
 - [database-agent-observability/2026-12-13-blocking.sh](database-agent-observability/2026-12-13-blocking.sh)
 - [database-agent-observability/2026-12-13-reference.json](database-agent-observability/2026-12-13-reference.json)
 - [database-agent-observability/2026-12-13-window.py](database-agent-observability/2026-12-13-window.py)
+- [database-agent-observability/2026-12-15-victim-projection.py](database-agent-observability/2026-12-15-victim-projection.py)
 - [database-agent-observability/wiki-pg-counter-evidence.py](database-agent-observability/wiki-pg-counter-evidence.py)
 - [decision-geometry-harness/2026-11-07-bandit-oracle.py](decision-geometry-harness/2026-11-07-bandit-oracle.py)
 - [decision-geometry-harness/2026-11-07-bandit.py](decision-geometry-harness/2026-11-07-bandit.py)
