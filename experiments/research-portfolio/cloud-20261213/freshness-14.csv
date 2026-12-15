@@ -634,5 +634,9 @@ reva,Wiki_PG,CODE,49242421221,SAME
 rrsi,agent-config,CODE,49243335069,SAME
 silent-cue-loss,Wiki_PG,CODE,49242421221,SAME
 transferable-tool-selection,akuz-schema-inventory,CODE,49250373259,SAME
+unsloth-decision-model,9router,CODE,49492693056,SAME
 vaultui,agent-config,CODE,49248192052,SAME
 yahont-ce,Wiki_PG,CODE,49242763378,SAME
+bird-rl,akuz-schema-inventory,CODE,49492862665,SAME
+bird-rl,akuz-schema-inventory,CODE,49492984786,SAME
+bird-rl,sequential-rca,CODE,49493149913,SAME

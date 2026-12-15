@@ -176,5 +176,65 @@
       "EVIDENCE JOURNAL 1 [[12, 24, 12, 12, 24], [12, 12, 12, 12, 24], [12, 12, 0, 0, 12]]",
       "EVIDENCE JOURNAL 2 [[12, 24, 12, 12, 24], [12, 12, 12, 12, 24], [12, 12, 0, 0, 12]]"
     ]
+  },
+  {
+    "study": "unsloth-decision-model",
+    "project": "9router",
+    "scope": "CONTROL",
+    "revision": "d15f5bf3289e50bddda8263cddd239d7078e4ef0",
+    "workflow_commit": "5d0cb3375c3c7d3f05634be0324125d469c184b1",
+    "run": 49492693056,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE RANK 0 [ 200, 336 ] excluded=336",
+      "EVIDENCE RANK 1 [ 200, 336 ] excluded=336"
+    ]
+  },
+  {
+    "study": "bird-rl",
+    "project": "akuz-schema-inventory",
+    "scope": "CONTROL",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "374144ff073c7fd1b7a554d06ace63066790795b",
+    "run": 49492862665,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE RAW_BACKUP 120 foreign_keys 0 orphan True",
+      "EVIDENCE RATIO 120 [60, 0]",
+      "EVIDENCE ISOLATION 120 pairs=12 median_us [2226.7, 72.8] seed_bytes 311296 3.46.1",
+      "EVIDENCE RAW_BACKUP 1200 foreign_keys 0 orphan True",
+      "EVIDENCE RATIO 1200 [600, 0]",
+      "EVIDENCE ISOLATION 1200 pairs=12 median_us [5750.7, 96.4] seed_bytes 405504 3.46.1"
+    ]
+  },
+  {
+    "study": "bird-rl",
+    "project": "akuz-schema-inventory",
+    "scope": "CONTROL",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "93bc27ab7aeaebe36dd5521dc940da3501b03280",
+    "run": 49492984786,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE MIGRATION False fresh 36 11",
+      "EVIDENCE MIGRATION False empty 36 11",
+      "EVIDENCE MIGRATION False filled 36 11",
+      "EVIDENCE MIGRATION True fresh 36 0",
+      "EVIDENCE MIGRATION True empty 36 0",
+      "EVIDENCE MIGRATION True filled 36 0"
+    ]
+  },
+  {
+    "study": "bird-rl",
+    "project": "sequential-rca",
+    "scope": "CONTROL",
+    "revision": "13fa0c910c75d9e3b79c758bcba473a6406e008c",
+    "workflow_commit": "1420cccedb9c82d3e7c7f88ac70e9fb0d7bf4d9b",
+    "run": 49493149913,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE RCA 1 [24, 0, 0, 0] [0.9, 14.7, 8.2, 17.0]",
+      "EVIDENCE RCA 32 [24, 0, 0, 0] [1.9, 115.2, 66.2, 250.0]"
+    ]
   }
 ]
