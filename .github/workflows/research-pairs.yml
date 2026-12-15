@@ -11,6 +11,7 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
       - experiments/research-portfolio/cloud-20261213/pass-15/restore.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/rotation.rs
+      - experiments/research-portfolio/cloud-20261213/pass-15/replica.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/waits.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/waits.py
 permissions:
@@ -154,6 +155,9 @@ jobs:
           opts=(--rm --pull=never --network=none --read-only --cap-drop=ALL
             --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=210)
           podman run "${opts[@]}" --user postgres --entrypoint /bin/bash \
+            --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
+            -v "$repo/pgbot:/usr/local/bin/pgbot:ro" -v "$src/replica.sh:/check.sh:ro" "$image" /check.sh "$version"
+            podman run "${opts[@]}" --user postgres --entrypoint /bin/bash \
             --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
             -v "$repo/pgbot:/usr/local/bin/pgbot:ro" -v "$src/waits.sh:/check.sh:ro" "$image" /check.sh "$version" |
             podman run -i "${opts[@]}" -v "$lab:/lab:ro" "$python" python3 -IB -c \
