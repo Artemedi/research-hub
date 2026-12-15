@@ -1,0 +1,47 @@
+name: Research pair controls
+on:
+  push:
+    branches: [paper2project-hub-pass-20261213]
+    paths:
+      - .github/workflows/research-pairs.yml
+      - experiments/research-portfolio/cloud-20261213/pass-15/replay.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/cascade.sh
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm rootless isolation
+        run: bash scripts/qualify-research-runner.sh
+      - name: Replay synthetic traces through the exact comparator
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          git init -q "$repo"
+          sha=57991e6681ad683a5be8111b7d470fed5d53625b
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/Artemedi/paper2project.git "$sha"
+          git -C "$repo" show "$sha:src/paper2project/execution.py" > "$lab/execution.py"
+          cp experiments/research-portfolio/cloud-20261213/pass-15/replay.py "$lab/"
+          podman pull docker.io/library/python:3.12-slim
+          image=$(podman image inspect --format '{{.Id}}' docker.io/library/python:3.12-slim)
+          podman image inspect --format '{{.RepoDigests}}' "$image"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            -v "$lab:/lab:ro" "$image" python3 -IB /lab/replay.py /lab/execution.py
+      - name: Evaluate relation reuse on twelve paired questions
+        run: |
+          set -euo pipefail
+          image=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+          podman pull "$image"
+          for repeat in 1 2 3; do
+            podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
+              --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
+              -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/cascade.sh:/check.sh:ro" "$image" /check.sh
+          done

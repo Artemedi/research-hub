@@ -9,3 +9,5 @@ P2,postgresql-19-ga-2026,projects[0],PG_SETTINGS_49571435020,SERVER_ONLY,BLOCKED
 P2,postgresql-19-ga-2026,projects[1],GET_OR_CREATE_49572330434,SQL_ONLY,BLOCKED,unchanged
 P1,agent-error-dataset,projects[2],SYNTHETIC_CARDS_AND_TRANSITIONS,UNRESOLVED,BLOCKED,unchanged
 P1,dsh-superagent-prototype,49495624021,REVISION_CHANGED,UNRESOLVED,BLOCKED,historical_only
+P1,agent-error-dataset,projects[1],REPLAY_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P1,avalanchebench,projects[0],CASCADE_REGISTERED,UNRESOLVED,BLOCKED,unchanged
