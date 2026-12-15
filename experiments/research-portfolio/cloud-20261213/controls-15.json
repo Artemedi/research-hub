@@ -764,5 +764,45 @@
       "EVIDENCE PUB governance staged missed=0/4 digest=0 stable_errors=0",
       "EVIDENCE PUB governance untracked missed=4/4 digest=0 stable_errors=0"
     ]
+  },
+  {
+    "study": "bird-rl",
+    "scope": "CONTROL",
+    "project": "dsh-runtime",
+    "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+    "workflow_commit": "0e1e3fc6b90931799192d063001b3429aec16f0d",
+    "run": 49525040635,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE SNAPSHOT 8 n=40 dirty [40,0,0,0] median_us [0.5,14.7,29.4,121.6]",
+      "EVIDENCE SNAPSHOT 256 n=40 dirty [40,0,0,0] median_us [0.7,174.3,331.3,1508.7]",
+      "EVIDENCE INVALID rejected=3"
+    ]
+  },
+  {
+    "study": "chartli",
+    "scope": "CONTROL",
+    "project": "akuz-schema-inventory",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "0a0ad1a6111bc04c95b1d6eec5388fbddf2d775b",
+    "run": 49525675602,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE SCALE n 24 wrong_rows [ 24, 0 ] median_us [ 30.3, 33.7 ]",
+      "EVIDENCE SCALE n 2400 wrong_rows [ 2400, 0 ] median_us [ 1188.3, 1305.8 ]"
+    ]
+  },
+  {
+    "study": "chartli",
+    "scope": "CONTROL",
+    "project": "akuzlogparser",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "06c476b77fd7355bb221700abe31b09401e4d722",
+    "run": 49525920546,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE PREFIX comparisons 48 changes [ 48, 0 ]"
+    ]
   }
 ]
