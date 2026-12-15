@@ -329,6 +329,7 @@
 - [research-portfolio/cloud-20261213/rca-14.json](research-portfolio/cloud-20261213/rca-14.json)
 - [research-portfolio/cloud-20261213/receipt-index.py](research-portfolio/cloud-20261213/receipt-index.py)
 - [research-portfolio/cloud-20261213/recheck-14.json](research-portfolio/cloud-20261213/recheck-14.json)
+- [research-portfolio/cloud-20261213/recheck-progress-15.csv](research-portfolio/cloud-20261213/recheck-progress-15.csv)
 - [research-portfolio/cloud-20261213/recheck.csv](research-portfolio/cloud-20261213/recheck.csv)
 - [research-portfolio/cloud-20261213/resume-14.md](research-portfolio/cloud-20261213/resume-14.md)
 - [research-portfolio/cloud-20261213/retrieval.py](research-portfolio/cloud-20261213/retrieval.py)

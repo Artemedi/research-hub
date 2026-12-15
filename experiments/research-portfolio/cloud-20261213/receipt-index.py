@@ -69,3 +69,29 @@ if sys.argv[1:]:
 elif target.read_bytes() != out.getvalue().encode():
     raise SystemExit('Stale project receipt index')
 print('receipts', len(rows), 'distinct pairs', len({r[1:3] for r in rows}))
+
+# Reconcile the additional queue against pinned inputs without promoting partial tests.
+heads = json.loads((here / 'fingerprints-14.json').read_bytes())['heads']
+out = StringIO()
+writer = csv.writer(out, lineterminator='\n')
+writer.writerow(['priority', 'study', 'project', 'assessment_id', 'pinned_revision',
+                 'matching_scope_run', 'other_revision_runs'])
+seen = set()
+with (here/'recheck.csv').open() as source:
+    for item in csv.DictReader(source):
+        study, project = item['study'], item['project']
+        assert matrix[study][project] == 'RECHECK' and (study, project) not in seen
+        assert item['priority'] == matrix[study]['priority']
+        seen.add((study, project))
+        pin = heads.get(project, '')
+        hits = [r for r in sorted(rows) if r[1:3] == (study, project)]
+        current = [f'{r[4]}@{r[6]}' for r in hits if r[5] == pin]
+        old = [str(r[6]) for r in hits if r[5] != pin]
+        writer.writerow([item['priority'], study, project, item['assessment_id'], pin,
+                         ' '.join(current), ' '.join(old)])
+assert seen == {(s, p) for s, row in matrix.items() for p, state in row.items() if state == 'RECHECK'}
+target = here/'recheck-progress-15.csv'
+if sys.argv[1:]:
+    target.write_bytes(out.getvalue().encode())
+elif target.read_bytes() != out.getvalue().encode():
+    raise SystemExit('Stale recheck progress')
