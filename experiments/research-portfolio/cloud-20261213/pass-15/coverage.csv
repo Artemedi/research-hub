@@ -25,3 +25,4 @@ P3,bigtext,projects[0],ROTATION_49624186232,READER_ONLY,BLOCKED,unchanged
 P1,veriharness,../project-checks-14.csv,OLDER_LOGS_24_OF_24,UNRESOLVED,BLOCKED,unchanged
 P1,agent-error-dataset,projects[1],RECEIPT_62_RUNS_248_CONTROLS,UNRESOLVED,BLOCKED,unchanged
 P2,mcp-toolbox-postgres,projects[0],REPLICA_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P3,chartli,projects[0],RISK_REGISTERED,UNRESOLVED,BLOCKED,unchanged
