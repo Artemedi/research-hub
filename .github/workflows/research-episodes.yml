@@ -34,7 +34,7 @@ jobs:
           set -euo pipefail
           for version in 180007 190000; do
             tag=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
-            if [[ "$version" = 190000 ]]; then tag=docker.io/library/postgres:19.0; fi
+            if [[ "$version" = 190000 ]]; then tag=docker.io/library/postgres@sha256:4ea94de574c17f0372722806c949757050fbb1cd7648410fe45d6bba275cc00e; fi
             podman pull "$tag"
             image=$(podman image inspect --format '{{.Id}}' "$tag")
             podman image inspect --format '{{.RepoDigests}}' "$tag"
@@ -42,6 +42,6 @@ jobs:
               podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
                 --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=120 \
                 --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=384m,mode=1777 \
-                -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/settings.sh:/check.sh:ro" "$image" /check.sh "$version"
+                -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/settings.sh:/check.sh:ro" "$image" /check.sh "$version" "$repeat"
             done
           done

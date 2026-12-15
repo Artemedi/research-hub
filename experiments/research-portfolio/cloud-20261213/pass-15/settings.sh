@@ -30,3 +30,39 @@ cmp /tmp/truth /tmp/b
 if [[ $version = 190000 ]]; then [[ ! -s /tmp/a ]]; else cmp /tmp/truth /tmp/a; fi
 echo "EVIDENCE SETTINGS $version truth=$(wc -l < /tmp/truth) a=$(wc -l < /tmp/a) b=$(wc -l < /tmp/b)"
 sed 's/^/EVIDENCE GUC /' /tmp/truth
+
+# Independent synthetic get-or-create workload in the same disposable cluster.
+cd /tmp
+query 'CREATE TABLE items (id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY, k int UNIQUE);
+       CREATE TABLE receipts (client int PRIMARY KEY, got bigint NOT NULL);
+       INSERT INTO items(k) VALUES(7)'
+[[ -z $(query 'INSERT INTO items(k) VALUES(7) ON CONFLICT(k) DO NOTHING RETURNING id') ]]
+cat > two.sql <<'SQL'
+BEGIN;
+INSERT INTO items(k) VALUES (7) ON CONFLICT(k) DO NOTHING;
+SELECT id FROM items WHERE k=7 \gset
+INSERT INTO receipts VALUES (:client_id,:id);
+COMMIT;
+SQL
+cat > one.sql <<'SQL'
+BEGIN;
+INSERT INTO items(k) VALUES (7) ON CONFLICT(k) DO SELECT RETURNING id \gset
+INSERT INTO receipts VALUES (:client_id,:id);
+COMMIT;
+SQL
+arms=(two)
+if [[ $version = 190000 ]]; then
+  arms=(two one)
+  if [[ $2 = 2 ]]; then arms=(one two); fi
+fi
+for arm in "${arms[@]}"; do
+  query 'TRUNCATE items, receipts RESTART IDENTITY'
+  pgbench -n -c 50 -j 2 -t 1 -l --log-prefix="$arm" -f "$arm.sql" postgres > "$arm.out"
+  [[ $(query 'SELECT count(*),min(k) FROM items') = '1|7' ]]
+  [[ $(query 'SELECT count(*),min(client),max(client) FROM receipts r JOIN items i ON r.got=i.id') = '50|0|49' ]]
+  awk '{print $3}' "$arm".[0-9]* | sort -n > latencies
+  [[ $(wc -l < latencies) = 50 ]]
+  p95=$(sed -n '48p' latencies)
+  [[ $p95 =~ ^[0-9]+$ ]]
+  echo "EVIDENCE GET $version $2 $arm matched=50 rows=1 p95_us=$p95"
+done
