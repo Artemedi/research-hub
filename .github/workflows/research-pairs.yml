@@ -189,7 +189,7 @@ jobs:
           memmap2 = "=0.9.12"
           MANIFEST
           cat > "$build/Containerfile" <<'BUILD'
-          FROM docker.io/library/rust:1-slim-bookworm
+          FROM docker.io/library/rust@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
           WORKDIR /lab
           COPY Cargo.toml .
           RUN mkdir src && touch src/main.rs && cargo fetch && \
@@ -198,7 +198,7 @@ jobs:
           BUILD
           podman build -t localhost/rotation-test "$build"
           image=$(podman image inspect --format '{{.Id}}' localhost/rotation-test)
-          podman image inspect --format '{{.RepoDigests}}' docker.io/library/rust:1-slim-bookworm
+          podman image inspect --format '{{.RepoDigests}}' docker.io/library/rust@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
           echo "BigText image $image"
           podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
             --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=150 \
