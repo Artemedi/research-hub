@@ -11,10 +11,14 @@ P1,agent-error-dataset,wiki-tasks,RECHECK,SCHEMA_CONTROL,84cf79d73c19d5372bfcd69
 P1,alphaxiv-openresearch,dsh-paper2agent,ANALYSIS_ONLY,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,benchshield,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,database-agent-observability,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49242421221,wiki-14.json
+P1,dsh-superagent-prototype,dsh-claude-primary-agent,NEEDS_PROJECT_EVIDENCE,CONTROL,625355078dc99ad04f347e8096f7f702ba4cb965,49491506896,controls-15.json
 P1,dsh-superagent-prototype,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,geoagent,dsh-paper2agent,ANALYSIS_ONLY,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
+P1,hyra-2,Harness,NEEDS_PROJECT_EVIDENCE,CONTROL,70fe47a95a7bd9ce47583033e1740f03d134ab1c,49491650881,controls-15.json
 P1,hyra-2,dsh-paper2agent,ANALYSIS_ONLY,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,ipfire-fireperf,sequential-rca,ANALYSIS_ONLY,REPLAY,13fa0c910c75d9e3b79c758bcba473a6406e008c,49238707228,rca-14.json
+P1,karpathy-autoresearch,Wiki_PG,NEEDS_PROJECT_EVIDENCE,REPLAY,d55721bb99bff25fae352341cfd630c048693d6b,49491794289,controls-15.json
+P1,karpathy-autoresearch,agent-skills,NEEDS_PROJECT_EVIDENCE,TEXT_CONTROL,157bb2739c40d040c994b629ec2da6bcdaa631c7,49491903824,controls-15.json
 P1,karpathy-autoresearch,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json
 P1,karpathy-autoresearch,dsh-team-context,RECHECK,CONTROL,373ba695512052753b1a9eb2183bac30ea795016,49490338410,controls-15.json
 P1,paper2agent,dsh-paper2agent,NEEDS_PROJECT_EVIDENCE,REPLAY,c3bbe09bddf54b0efdcc0da1f17e1446dd35a4fd,49238938198,handoff-14.json

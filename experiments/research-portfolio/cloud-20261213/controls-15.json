@@ -77,5 +77,63 @@
       "EVIDENCE STATE_IO 0 [12, 12, 12, 12, 12] [12, 0, 0, 0, 0] [0, 12, 12, 12, 0]",
       "EVIDENCE STATE_IO 1 [12, 12, 12, 12, 12] [12, 0, 0, 0, 0] [0, 12, 12, 12, 0]"
     ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "dsh-claude-primary-agent",
+    "scope": "CONTROL",
+    "revision": "625355078dc99ad04f347e8096f7f702ba4cb965",
+    "workflow_commit": "395e412deb998ae7087d3c36825eeb3150c43ce0",
+    "run": 49491506896,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE RESTART false { runs: 24, exited: 48, calls: 36, repeated: 12, closes: 72 }",
+      "EVIDENCE RESTART true { runs: 24, exited: 48, calls: 36, repeated: 0, closes: 72 }"
+    ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "Harness",
+    "scope": "CONTROL",
+    "revision": "70fe47a95a7bd9ce47583033e1740f03d134ab1c",
+    "workflow_commit": "b25040ddc60ed5c55f9af41c68072996c73762f5",
+    "run": 49491650881,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE CACHE 0 direct [24, 24, 24]",
+      "EVIDENCE CACHE 0 pivot [24, 24, 24]",
+      "EVIDENCE ORDER 0 0.9 [None, None]",
+      "EVIDENCE ORDER 0 0.5 ['a', 'b']",
+      "EVIDENCE CACHE 1 direct [24, 0, 24]",
+      "EVIDENCE CACHE 1 pivot [24, 0, 24]",
+      "EVIDENCE ORDER 1 0.9 [None, None]",
+      "EVIDENCE ORDER 1 0.5 ['a', 'b']"
+    ]
+  },
+  {
+    "study": "karpathy-autoresearch",
+    "project": "Wiki_PG",
+    "scope": "REPLAY",
+    "revision": "d55721bb99bff25fae352341cfd630c048693d6b",
+    "workflow_commit": "db420391a204602907229d5d069caf209785bc7c",
+    "run": 49491794289,
+    "measurements": [
+      "IMAGE 4f76fd9dab64b4e3fc2c098ed3e385453e70ade948f75ccd25604bab075adc82",
+      "EVIDENCE HELDOUT domain-only {'runs': 3, 'passes': 3, 'heldout_ui_passes': 0, 'locked_oracle_tamper_survived': 0, 'median_wall_s': 0.34114}",
+      "EVIDENCE HELDOUT complete {'runs': 3, 'passes': 3, 'heldout_ui_passes': 3, 'locked_oracle_tamper_survived': 0, 'median_wall_s': 0.68292}"
+    ]
+  },
+  {
+    "study": "karpathy-autoresearch",
+    "project": "agent-skills",
+    "scope": "TEXT_CONTROL",
+    "revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+    "workflow_commit": "0e5abb90882aa3eef4407a9c587b2ab1f373f72d",
+    "run": 49491903824,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE SURFACES 0 [8, 16, 1]",
+      "EVIDENCE SURFACES 1 [8, 16, 1]"
+    ]
   }
 ]
