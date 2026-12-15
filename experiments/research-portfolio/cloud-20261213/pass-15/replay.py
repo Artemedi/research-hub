@@ -12,7 +12,7 @@ def digest(obj):
 
 
 def measure(score, reverse):
-    counts = dict(retry=0, corrected=0, held=0, invalid=0, initial=0)
+    counts = dict(retry=0, corrected=0, held=0, rejected=0, invalid=0, initial=0)
     traces = []
     durations = [0, 0]
     for i in range(24)[::-1 if reverse else 1]:
@@ -57,7 +57,9 @@ def measure(score, reverse):
                 selected = propose(*receipt)
                 success = selected is not None and evaluate(selected)[1]
                 counts['corrected'] += int(success)
-                counts['held'] += int(not success)
+                counts['held'] += int(selected is None)
+                counts['rejected'] += int(selected is not None and not success)
+                assert (selected is None) == (12 <= i < 16 or i >= 20)
                 assert success == (truth is not None)
                 if success:
                     assert selected == truth
@@ -69,7 +71,7 @@ def measure(score, reverse):
             assert propose(*changed) is None
             counts['invalid'] += 1
         assert digest(arms) == saved
-    assert list(counts.values()) == [0, 12, 12, 72, 24]
+    assert list(counts.values()) == [0, 12, 8, 4, 72, 24]
     print('EVIDENCE REPLAY', reverse, counts, 'elapsed_ns', durations, digest(sorted(traces)))
     return sorted(traces)
 
