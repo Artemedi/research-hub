@@ -332,6 +332,7 @@
 - [research-portfolio/cloud-20261213/pass-15/provenance.py](research-portfolio/cloud-20261213/pass-15/provenance.py)
 - [research-portfolio/cloud-20261213/pass-15/references.py](research-portfolio/cloud-20261213/pass-15/references.py)
 - [research-portfolio/cloud-20261213/pass-15/replay.py](research-portfolio/cloud-20261213/pass-15/replay.py)
+- [research-portfolio/cloud-20261213/pass-15/restore.sh](research-portfolio/cloud-20261213/pass-15/restore.sh)
 - [research-portfolio/cloud-20261213/pass-15/resume.py](research-portfolio/cloud-20261213/pass-15/resume.py)
 - [research-portfolio/cloud-20261213/pass-15/ROADMAP.md](research-portfolio/cloud-20261213/pass-15/ROADMAP.md)
 - [research-portfolio/cloud-20261213/pass-15/screen.csv](research-portfolio/cloud-20261213/pass-15/screen.csv)
