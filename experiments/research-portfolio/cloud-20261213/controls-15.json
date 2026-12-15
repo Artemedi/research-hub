@@ -279,5 +279,60 @@
       "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
       "EVIDENCE MS pairs=12 order_errors [ 7, 0 ] reject=6"
     ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "Harness",
+    "scope": "CONTROL",
+    "revision": "70fe47a95a7bd9ce47583033e1740f03d134ab1c",
+    "workflow_commit": "e4428efdc55d2e745b493bef26de9779ce34b80b",
+    "run": 49494650531,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE WRITE staged False lost 24 retries_ok=24",
+      "EVIDENCE WRITE staged True lost 0 retries_ok=24",
+      "EVIDENCE CLAIM strict False errors 48 cases=72",
+      "EVIDENCE CLAIM strict True errors 0 cases=72"
+    ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "hermes-akuz-agents",
+    "scope": "CONTROL",
+    "revision": "93e7f77cbb8d29e8e4949a96046f9d5f80f8e932",
+    "workflow_commit": "7deb92e730b21b09ae3743ae83f689a5ddc6248d",
+    "run": 49494867074,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE RENAG staged False expected=84 flat=576 extra 84",
+      "EVIDENCE RENAG staged True expected=84 flat=576 extra 0"
+    ]
+  },
+  {
+    "study": "dsh-superagent-prototype",
+    "project": "dsh-team-context",
+    "scope": "CONTROL",
+    "revision": "373ba695512052753b1a9eb2183bac30ea795016",
+    "workflow_commit": "7f2d639567a1f5d53bfb57bf51ac80bff1a175cc",
+    "run": 49494989188,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE ROLLBACK { collisions: 48, retried: 24, suppressed: 24, errors: 0 }"
+    ]
+  },
+  {
+    "study": "agent-mosaic",
+    "project": "Harness",
+    "scope": "CONTROL",
+    "revision": "70fe47a95a7bd9ce47583033e1740f03d134ab1c",
+    "workflow_commit": "e4428efdc55d2e745b493bef26de9779ce34b80b",
+    "run": 49494650531,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE WRITE staged False lost 24 retries_ok=24",
+      "EVIDENCE WRITE staged True lost 0 retries_ok=24",
+      "EVIDENCE CLAIM strict False errors 48 cases=72",
+      "EVIDENCE CLAIM strict True errors 0 cases=72"
+    ]
   }
 ]
