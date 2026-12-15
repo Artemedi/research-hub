@@ -399,5 +399,56 @@
       "EVIDENCE SCRIPT_COUNT 0",
       "EVIDENCE JOURNAL_EXIT n=60 errors [24, 0]"
     ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "agent-config",
+    "scope": "CONTROL",
+    "revision": "489e074ab0daaadb732673c193047172a3744862",
+    "workflow_commit": "1a1a27bce19062cdf6183ecbe2303ab803346da3",
+    "run": 49496487353,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE BLIND reverse False pairs=24 changed [24, 0] invalid_rejected 96",
+      "EVIDENCE BLIND reverse True pairs=24 changed [24, 0] invalid_rejected 96"
+    ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "agent-skills",
+    "scope": "TEXT_CONTROL",
+    "revision": "157bb2739c40d040c994b629ec2da6bcdaa631c7",
+    "workflow_commit": "a3ba5be3f1c052478af4468e55c57199f6a2483d",
+    "run": 49496563360,
+    "measurements": [
+      "IMAGE e42e087de056a377bf5a86d7232f81772108ed6a277ec716e7903617be331eb1",
+      "EVIDENCE BLIND_GIT n=24 mismatches [0, 18, 0] canaries [24, 12, 0]"
+    ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "dsh-claude-primary-agent",
+    "scope": "CONTROL",
+    "revision": "625355078dc99ad04f347e8096f7f702ba4cb965",
+    "workflow_commit": "b2d95ddc200898e2accfb539fcfdabd85bfc1353",
+    "run": 49496704165,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE SESSION shared true n=24 exposed 24",
+      "EVIDENCE SESSION shared false n=24 exposed 0"
+    ]
+  },
+  {
+    "study": "hyra-2",
+    "project": "dsh-runtime",
+    "scope": "CONTROL",
+    "revision": "b6a1635b1200071754e2871b9d9453368e6daf23",
+    "workflow_commit": "f427787759d2d3ed401a67056282be3dcc72f7fb",
+    "run": 49496815271,
+    "measurements": [
+      "IMAGE 2aeb78d59043d590b957bf89a98815612d1b5b2e4ba3d21928dd7f094c0810fc",
+      "EVIDENCE HEADER reset false n=24 prior 24 splits 96",
+      "EVIDENCE HEADER reset true n=24 prior 0 splits 120"
+    ]
   }
 ]
