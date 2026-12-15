@@ -476,3 +476,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · Agent Mosaic · пять проверок обоснованности утверждений, включая RED/GREEN стенда unittest. Частичные проверки есть для 7 из 22 дополнительных P2.
 
 15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · Understand Anything · на исходном манифесте 9 корректных начал, на девяти изменённых примерах выявлены инверсии диапазонов. В дополнительной очереди частичные проверки у 8 из 22 P2.
+
+15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · P3 · неполные копии при активном WAL 24/24, несоответствий backup 0/24. BigText совпал с эталоном в 28 комбинациях. При сверке 44 репозиториев обновлена одна ревизия.
+
+15 декабря · [Сверка очереди](../experiments/research-portfolio/cloud-20261213/recheck-progress-15.csv) · В 24 парах согласованные копии AKUZ сохранили все подтверждённые значения. На tmpfs backup быстрее по медиане, VACUUM INTO меньше на 4096 байт. В индексе 97 записей для 90 пар.

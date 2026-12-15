@@ -562,5 +562,49 @@
       "EVIDENCE ORIGINAL keys 9 errors [ 0, 0 ]",
       "EVIDENCE MUTATIONS wrong inverted fixed_cases [ 9, 9, 9 ]"
     ]
+  },
+  {
+    "study": "bird-rl",
+    "scope": "CONTROL",
+    "project": "akuz-schema-inventory",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "22e3e72f5703532b7c80b7e869905a29176c3faf",
+    "run": 49517207397,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE WAL 120 pairs=12 misses [12, 0] median_us [196.9, 252.6] logical_bytes [[311296], [319488]]",
+      "EVIDENCE WAL 1200 pairs=12 misses [12, 0] median_us [199.3, 332.8] logical_bytes [[311296], [446464]]"
+    ]
+  },
+  {
+    "study": "bigtext",
+    "scope": "CONTROL",
+    "project": "akuzlogparser",
+    "revision": "d6061aa83cdeadc22e30cfaee36aea94ac131bb2",
+    "workflow_commit": "87de06798cf95ff4e1bc7a4d013ca466e7a34192",
+    "run": 49517380981,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "IMAGE d743c90ce7b6c1d39101c3e99a3f9f5c2bcf7147b9fa4c4123cf4d1182baf9ff",
+      "EVIDENCE EVENT_GIB 1 pread offsets=4 errors=0",
+      "EVIDENCE EVENT_GIB 1 chunked offsets=4 errors=0",
+      "EVIDENCE EVENT_GIB 10 pread offsets=5 errors=0",
+      "EVIDENCE EVENT_GIB 10 chunked offsets=5 errors=0",
+      "EVIDENCE EVENT_GIB 50 pread offsets=5 errors=0",
+      "EVIDENCE EVENT_GIB 50 chunked offsets=5 errors=0"
+    ]
+  },
+  {
+    "study": "bird-rl",
+    "scope": "CONTROL",
+    "project": "akuz-schema-inventory",
+    "revision": "f6d4a024cead188050e7addda517780b75e435b7",
+    "workflow_commit": "97e175d76711abbc7e2f4d0eb0e1f496c0df7fcc",
+    "run": 49517891206,
+    "measurements": [
+      "IMAGE d497f3e5689c500c07dd6c13dee73cd21ed4da604e09ecd99059843c09ab8cd6",
+      "EVIDENCE COMPACT 120 pairs=12 misses [0, 0] median_us [2623.2, 388.6] logical_bytes [[315392], [319488]]",
+      "EVIDENCE COMPACT 1200 pairs=12 misses [0, 0] median_us [3201.5, 527.4] logical_bytes [[442368], [446464]]"
+    ]
   }
 ]
