@@ -335,6 +335,7 @@
 - [research-portfolio/cloud-20261213/pass-15/restore.sh](research-portfolio/cloud-20261213/pass-15/restore.sh)
 - [research-portfolio/cloud-20261213/pass-15/resume.py](research-portfolio/cloud-20261213/pass-15/resume.py)
 - [research-portfolio/cloud-20261213/pass-15/ROADMAP.md](research-portfolio/cloud-20261213/pass-15/ROADMAP.md)
+- [research-portfolio/cloud-20261213/pass-15/rotation.rs](research-portfolio/cloud-20261213/pass-15/rotation.rs)
 - [research-portfolio/cloud-20261213/pass-15/screen.csv](research-portfolio/cloud-20261213/pass-15/screen.csv)
 - [research-portfolio/cloud-20261213/pass-15/screen.py](research-portfolio/cloud-20261213/pass-15/screen.py)
 - [research-portfolio/cloud-20261213/pass-15/settings.sh](research-portfolio/cloud-20261213/pass-15/settings.sh)

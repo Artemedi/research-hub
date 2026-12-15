@@ -17,6 +17,15 @@ def admit(doc):
             and doc['server'].get('has_pg_monitor') is True and validator.is_valid(doc))
 
 
+def signal(doc):
+    if not admit(doc):
+        return None
+    n = doc['locks']['blocked_count']
+    if type(n) is not int or n < 0:
+        return None
+    return {'source': 'pgbot', 'version': doc['schema_version'], 'waiting': n > 0}
+
+
 def read(field):
     return json.loads(base64.b64decode(field, validate=True))
 
@@ -45,6 +54,7 @@ probe_runs = extra_runs = total = other = 0
 seen = Counter()
 elapsed, sizes = [], []
 limited = 0
+messages = []
 for line in sys.stdin:
     holders, waiters, role, duration, trial, origin, early, series, last, encoded, late = line.split()
     raw = base64.b64decode(encoded, validate=True)
@@ -52,11 +62,11 @@ for line in sys.stdin:
     validator.validate(doc)
     assert doc['schema_version'] == '1.5.0'
     if role == 'limited':
-        assert doc['server']['has_pg_monitor'] is False and not admit(doc)
+        assert doc['server']['has_pg_monitor'] is False and signal(doc) is None
         limited += 1
         continue
     assert role == 'pgbot_ro' and admit(doc)
-    assert not admit(dict(doc, schema_version='1.5.1'))
+    assert signal(dict(doc, schema_version='1.5.1')) is None
     n = doc['locks']['blocked_count']
     assert type(n) is int and n >= 0
     seen[int(holders), int(waiters), n] += 1
@@ -65,6 +75,10 @@ for line in sys.stdin:
     first, rows, after, final = map(read, (early, series, last, late))
     expected = [[f'trial_wait_{t}', f'trial_holder_{i}'] for t in 'ab'[:w] for i in range(h)]
     assert first['graph'] == expected
+    msg = signal(doc)
+    assert msg == {'source': 'pgbot', 'version': '1.5.0', 'waiting': bool(expected)}
+    assert type(msg['waiting']) is bool
+    messages.append(len(json.dumps(msg, separators=(',', ':')).encode()))
     assert scoped([], first, after, start, end) is None
     assert scoped(rows, first, dict(after, graph=None), start, end) is None
     scoped_count, gap = scoped(rows, first, after, start, end)
@@ -105,3 +119,6 @@ print('EVIDENCE GRAPH A B rejected min_bytes max_bytes',
       baseline, saved_graph, negatives, min(record_sizes), max(record_sizes))
 assert (baseline, saved_graph, negatives) == (2, 12, 48)
 assert presence == 36
+assert len(messages) == 36
+print('EVIDENCE SIGNAL n raw_bytes filtered_bytes partial_rejected changed_rejected',
+      len(messages), sum(sizes), sum(messages), limited, len(messages))
