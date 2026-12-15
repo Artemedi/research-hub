@@ -7,7 +7,7 @@ cd /tmp
 [[ $EUID -ne 0 && ! -e primary && ! -e standby ]]
 initdb -D primary --no-locale --encoding=UTF8 --auth-local=trust --auth-host=reject >/dev/null
 boot() {
-    pg_ctl -D "$1" -l "$1.log" -o "-c listen_addresses='' -k /tmp -p $2 -c shared_buffers=24MB -c autovacuum=off" -w start
+    pg_ctl -D "$1" -l "$1.log" -o "-c listen_addresses='' -k /tmp -p $2 -c work_mem=$((4096*(1+$2-55432)))kB -c shared_buffers=24MB -c autovacuum=off" -w start
 }
 sql() { psql -X -v ON_ERROR_STOP=1 -Atq -p "$1" -d postgres -c "$2"; }
 await_state() {
@@ -68,4 +68,56 @@ INSERT INTO observed SELECT name,doc-k FROM original CROSS JOIN LATERAL jsonb_ob
 SELECT 1 / ((SELECT count(*) FROM observed)=18 AND NOT EXISTS (SELECT FROM scoped))::int;
 SELECT 'EVIDENCE REPLICA',:cycle, sum(length(doc::text)),length(max(doc->>'value')) FROM original;
 SQL
+done
+
+# Reuse only the ephemeral sockets. The fixture contains one SELECT.
+export HOME=/tmp
+rpc() {
+    printf '%s\n' "$2" >&"${server[1]}"
+    local line
+    while IFS= read -r -t 25 line <&"${server[0]}"; do
+        printf '%s\n' "$line" > response.json
+        if [[ $(sql 55432 "SELECT pg_read_file('/tmp/response.json')::jsonb->>'id'") == "$1" ]]; then
+            return
+        fi
+    done
+    echo "Missing response $1" >&2
+    return 1
+}
+for port in 55432 55433; do
+    sed -e 's/127.0.0.1/\/tmp/' -e "s/5432/$port/" -e 's/database: lab/database: postgres/' /tools.yaml > config.yaml
+    expected=4096
+    if [[ $port == 55433 ]]; then expected=8192; fi
+    direct=$(PGUSER=observer sql "$port" "SELECT setting,unit,pg_is_in_recovery(),current_setting('server_version_num')
+                                         FROM pg_settings WHERE name='work_mem'")
+    role=f
+    if [[ $port == 55433 ]]; then role=t; fi
+    [[ $direct == "$expected|kB|$role|$1" ]]
+    coproc server { exec /usr/local/bin/toolbox --config /tmp/config.yaml --stdio; }
+    listener=$server_PID
+    rpc 1 '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"offline-check","version":"1"}}}'
+    printf '%s\n' '{"jsonrpc":"2.0","method":"notifications/initialized"}' >&"${server[1]}"
+    rpc 2 '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}'
+    [[ $(sql 55432 "SELECT jsonb_array_length(t),t->0->>'name' FROM
+       (SELECT pg_read_file('/tmp/response.json')::jsonb#>'{result,tools}' t) s") == '1|get_live_pg_setting' ]]
+    start=$(date +%s%N)
+    rpc 3 '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_live_pg_setting","arguments":{"setting":"work_mem"}}}'
+    end=$(date +%s%N)
+    psql -X -v ON_ERROR_STOP=1 -Atq -d postgres -v expected="$expected" -v version="$1" -v role="$role" -v start="$start" -v finish="$end" <<'SQL'
+CREATE TEMP VIEW result AS SELECT (pg_read_file('/tmp/response.json')::jsonb#>>'{result,content,0,text}')::jsonb AS doc;
+SELECT 'EVIDENCE TOOLBOX',jsonb_typeof(doc),jsonb_path_query_array(doc,'$.**.keyvalue().key') FROM result;
+SELECT 1 / coalesce((jsonb_path_query_first(doc,'$.**.setting')#>>'{}'=:'expected'
+ AND jsonb_path_query_first(doc,'$.**.unit')#>>'{}'='kB'
+ AND jsonb_path_query_first(doc,'$.**.name')#>>'{}'='work_mem')::int,0) FROM result;
+CREATE TEMP TABLE saved AS SELECT jsonb_build_object('kind','live','replica',:'role'::boolean,
+ 'version',:'version','start_ns',:start,'finish_ns',:finish,'response',doc) AS data FROM result;
+SELECT 'EVIDENCE TOOLBOX bound',data->>'version',data->>'replica',:finish-:start FROM saved
+ WHERE :finish>=:start AND data->>'kind'='live';
+SQL
+    rpc 4 '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"not_registered","arguments":{}}}'
+    [[ $(sql 55432 "SELECT d ? 'error' OR coalesce((d#>>'{result,isError}')::boolean,false)
+       FROM (SELECT pg_read_file('/tmp/response.json')::jsonb d) s") == t ]]
+    kill "$listener"
+    wait "$listener" || true
+    unset server
 done
