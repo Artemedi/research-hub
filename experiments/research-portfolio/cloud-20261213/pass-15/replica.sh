@@ -107,14 +107,15 @@ for port in 55432 55433; do
     end=$(date +%s%N)
     psql -X -v ON_ERROR_STOP=1 -Atq -d postgres -v expected="$expected" -v version="$1" -v role="$role" -v start="$start" -v finish="$end" <<'SQL'
 CREATE TEMP VIEW result AS SELECT (pg_read_file('/tmp/response.json')::jsonb#>>'{result,content,0,text}')::jsonb AS doc;
-SELECT 'EVIDENCE TOOLBOX',jsonb_typeof(doc),jsonb_path_query_array(doc,'$.**.keyvalue().key') FROM result;
+SELECT 'EVIDENCE TOOLBOX',jsonb_typeof(doc),jsonb_path_query_array(doc,'strict $.** ? (@.type() == "object").keyvalue().key') FROM result;
 SELECT 1 / coalesce((jsonb_path_query_first(doc,'$.**.setting')#>>'{}'=:'expected'
  AND jsonb_path_query_first(doc,'$.**.unit')#>>'{}'='kB'
  AND jsonb_path_query_first(doc,'$.**.name')#>>'{}'='work_mem')::int,0) FROM result;
 CREATE TEMP TABLE saved AS SELECT jsonb_build_object('kind','live','replica',:'role'::boolean,
  'version',:'version','start_ns',:start,'finish_ns',:finish,'response',doc) AS data FROM result;
-SELECT 'EVIDENCE TOOLBOX bound',data->>'version',data->>'replica',:finish-:start FROM saved
- WHERE :finish>=:start AND data->>'kind'='live';
+SELECT 'EVIDENCE TOOLBOX bound',data->>'version',data->>'replica',:finish-:start,
+ 1 / ((data->>'finish_ns')::bigint>=(data->>'start_ns')::bigint AND data->>'kind'='live'
+ AND data->>'version'=:'version' AND (data->>'replica')::boolean=:'role'::boolean)::int FROM saved;
 SQL
     rpc 4 '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"not_registered","arguments":{}}}'
     [[ $(sql 55432 "SELECT d ? 'error' OR coalesce((d#>>'{result,isError}')::boolean,false)
