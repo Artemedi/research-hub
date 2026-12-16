@@ -26,7 +26,8 @@ for line in screen.stderr.decode().splitlines():
 checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
            'decision-geometry-harness': 1, 'chartli': (2, 1), 'kvset': 1, 'geoagent': (2, 1),
            'goal-aware-dynamic-collaboration': 1, 'memory-centric-continual-learning': 1,
-           'transferable-tool-selection': 1}
+           'transferable-tool-selection': 1, 'cursor-token-efficiency': 1,
+           'experienceindex': (2, 1)}
 names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
 queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
 rows = list(csv.DictReader(io.StringIO(queue)))
