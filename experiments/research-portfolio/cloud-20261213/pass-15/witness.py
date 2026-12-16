@@ -18,17 +18,25 @@ def replay(path, action, key, arm):
     db = sqlite3.connect(path)
     db.execute('CREATE TABLE target(id INTEGER PRIMARY KEY, v INTEGER CHECK(v>0))')
     value = 100 + key
+    if action in ('update', 'stale', 'undo'):
+        db.execute('INSERT INTO target VALUES(?, ?)', (key, value if action == 'stale' else 1))
+        db.commit()
+    if arm == 'C':
+        before = db.execute('SELECT v FROM target WHERE id=?', (key,)).fetchone()
     rec = dict(pre_ok=True, opened_window=True, submitted=True, target_table='target')
     if action != 'idle':
         try:
-            changed = db.execute('INSERT INTO target VALUES(?, ?)', (
-                key + int(action == 'other_key'),
-                -1 if action == 'reject' else value + int(action == 'other_value')))
+            if action in ('update', 'undo'):
+                changed = db.execute('UPDATE target SET v=? WHERE id=?', (value, key))
+            else:
+                changed = db.execute('INSERT INTO target VALUES(?, ?)', (
+                    key + int(action in ('other_key', 'stale')),
+                    -1 if action == 'reject' else value + int(action == 'other_value')))
             rec['tables_mutated'] = {'target': changed.rowcount}
         except sqlite3.IntegrityError:
             assert action == 'reject'
             rec['sql_rejects'] = 1
-    if action == 'rollback':
+    if action in ('rollback', 'undo'):
         db.rollback()
     else:
         db.commit()
@@ -39,11 +47,11 @@ def replay(path, action, key, arm):
     reader = sqlite3.connect(path.as_uri()+'?mode=ro', uri=True)
     observed = reader.execute('SELECT v FROM target WHERE id=?', (key,)).fetchone()
     reader.close()
-    return signal and observed == (value,)
+    return signal and observed == (value,) and (arm != 'C' or before != observed)
 
 
 with tempfile.TemporaryDirectory() as tmp:
-    for order in ['AB', 'BA']:
+    for order in ['ABC', 'CBA']:
         for arm in order:
             errors = []
             for action, expected in journal:
@@ -54,3 +62,15 @@ with tempfile.TemporaryDirectory() as tmp:
                 errors.append(count)
             print(order, arm, errors)
             assert errors == ([0, 12, 12, 12, 0, 0] if arm == 'A' else [0]*6)
+
+
+extension = [('commit', True), ('update', True), ('stale', False), ('undo', False)]
+with tempfile.TemporaryDirectory() as tmp:
+    for order in ['BC', 'CB']:
+        for arm in order:
+            errors = []
+            for action, expected in extension:
+                errors.append(sum(replay(Path(tmp)/f'{order}-{arm}-{action}-{i}', action, i, arm)
+                                  != expected for i in range(12)))
+            print(order, arm, errors)
+            assert errors == ([0, 0, 12, 0] if arm == 'B' else [0]*4)

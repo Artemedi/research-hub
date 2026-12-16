@@ -58,3 +58,4 @@ P2,novafabric,readmes.csv#2,EVENTS_60,UNRESOLVED,BLOCKED,unchanged
 P1,dsh-superagent-prototype,49495624021,STATE_DELTA_2,UNRESOLVED,BLOCKED,historical_only
 P1,database-agent-observability,49524101955,PYTHON_DELTA_41,UNRESOLVED,BLOCKED,historical_only
 P1,database-agent-observability,witness.py,KEY_READBACK_72,UNRESOLVED,BLOCKED,unchanged
+P1,database-agent-observability,witness.py,STALE_RED_12_GREEN_0_48,UNRESOLVED,BLOCKED,unchanged
