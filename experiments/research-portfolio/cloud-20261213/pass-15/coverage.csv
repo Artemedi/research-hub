@@ -10,7 +10,7 @@ P2,postgresql-19-ga-2026,projects[1],GET_OR_CREATE_49572330434,SQL_ONLY,BLOCKED,
 P1,agent-error-dataset,projects[2],SYNTHETIC_CARDS_AND_TRANSITIONS,UNRESOLVED,BLOCKED,unchanged
 P1,dsh-superagent-prototype,49495624021,REVISION_CHANGED,UNRESOLVED,BLOCKED,historical_only
 P1,agent-error-dataset,projects[1],ABSTENTION_NOT_MET_49622327413,UNRESOLVED,BLOCKED,unchanged
-P1,avalanchebench,projects[0],CASCADE_B_C_P95_NOT_MET_49650885236,UNRESOLVED,BLOCKED,unchanged
+P1,avalanchebench,projects[0],CASCADE_B_C_P95_NOT_MET_49724096251,UNRESOLVED,BLOCKED,unchanged
 P2,auto-ontology,projects[0],ROLE_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,auto-ontology,projects[1],FK_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,exactly-once-limbo,projects[0],LAG_49620948565,UNRESOLVED,BLOCKED,unchanged
@@ -27,5 +27,5 @@ P1,agent-error-dataset,projects[1],RECEIPT_62_RUNS_248_CONTROLS,UNRESOLVED,BLOCK
 P2,mcp-toolbox-postgres,projects[0],REPLICA_TOOLBOX_49650885236,TOOL_ONLY,BLOCKED,unchanged
 P3,chartli,projects[0],RISK_49649762177,RENDERER_ONLY,BLOCKED,unchanged
 P1,agent-error-dataset,projects[1],WORKFLOW_17_MUTATIONS_147,UNRESOLVED,BLOCKED,unchanged
-P2,mcp-toolbox-postgres,projects[0],TIME_REGISTERED,UNRESOLVED,BLOCKED,unchanged
-P3,bird-rl,projects[2],SESSION_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P2,mcp-toolbox-postgres,projects[0],TIME_49723896091,TOOL_ONLY,BLOCKED,unchanged
+P3,bird-rl,projects[2],SESSION_49724096251,UNRESOLVED,BLOCKED,unchanged

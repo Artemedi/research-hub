@@ -504,3 +504,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 ## 16 декабря · продолжение после fc093cd
 
 [Протоколы и доказательства](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [матрица](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). Проверены дополнительные квитанции P1, физическое отставание PostgreSQL 15/18 и ответы MCP Toolbox, общая шкала Chartli. В AvalancheBench порог p95 превышен в 4 из 48 кластеров для B и в 5 из 42 для C. Новых вердиктов о пользе нет. Для P2 открыт совместный отчёт по живым и историческим наблюдениям.
+
+## 16 декабря · продолжение после 335357f
+
+[Результаты и условия продолжения](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [матрица](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). Проверены 17 реальных исходов Actions, история и текущая настройка Toolbox на PostgreSQL 15 и 18, четыре варианта сброса между эпизодами. Только клон сохранил оба признака чистоты в 12 из 12 случаев. Порог AvalancheBench превышен в 6/54 и 6/48 кластеров. Производственная применимость остаётся открытой.
