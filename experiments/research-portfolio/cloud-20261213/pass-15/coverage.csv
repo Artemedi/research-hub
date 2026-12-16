@@ -93,3 +93,15 @@ P2,open-steps,readmes.csv#2,STEPS_500,UNRESOLVED,BLOCKED,unchanged
 P2,open-steps,readmes.csv#3,STEPS_775,UNRESOLVED,BLOCKED,unchanged
 P2,pgbot,contracts16.py,SCHEMA_30,SCHEMA_ONLY,BLOCKED,unchanged
 P2,polar,contracts16.py,CONSENT_64,UNRESOLVED,BLOCKED,unchanged
+P2,reva,readmes.csv#1,REVISION_200,UNRESOLVED,BLOCKED,unchanged
+P2,reva,readmes.csv#2,REVISION_200,UNRESOLVED,BLOCKED,unchanged
+P2,silent-cue-loss,readmes.csv#1,MARKDOWN_200,UNRESOLVED,BLOCKED,unchanged
+P2,statecomp,readmes.csv#1,EVENTS_64,UNRESOLVED,BLOCKED,unchanged
+P2,understand-anything,readmes.csv#1,DELTA_20,UNRESOLVED,BLOCKED,unchanged
+P2,understand-anything,readmes.csv#2,DELTA_20,UNRESOLVED,BLOCKED,unchanged
+P2,understand-anything,readmes.csv#3,DELTA_20,UNRESOLVED,BLOCKED,unchanged
+P2,warp-skill-doctor,readmes.csv#1,WORKTREE_48,UNRESOLVED,BLOCKED,unchanged
+P2,warp-skill-doctor,readmes.csv#2,WORKTREE_48,UNRESOLVED,BLOCKED,unchanged
+P2,warp-skill-doctor,readmes.csv#3,WORKTREE_48,UNRESOLVED,BLOCKED,unchanged
+P2,yahont-ce,readmes.csv#1,SPACE_120,UNRESOLVED,BLOCKED,unchanged
+P2,yahont-ce,readmes.csv#2,SPACE_120,UNRESOLVED,BLOCKED,unchanged
