@@ -12,6 +12,7 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/lag.py
       - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
       - experiments/research-portfolio/cloud-20261213/pass-15/risk.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/collector.mjs
       - experiments/research-portfolio/cloud-20261213/pass-15/absolute.mjs
       - experiments/research-portfolio/cloud-20261213/pass-15/plan-plot.py
       - experiments/research-portfolio/cloud-20261213/pass-15/session.sh
@@ -116,6 +117,27 @@ jobs:
               fi
             done
           done
+      - name: Check completeness and order in public TeamAI summary functions
+        run: |
+          set -euo pipefail
+          repo=$(mktemp -d)
+          lab=$(mktemp -d)
+          git init -q "$repo"
+          git -C "$repo" fetch --no-tags --depth=1 https://github.com/Artemedi/teamai-cli.git 5a3c371f692675b6e080a6554af5a3da0752fe5c
+          for name in types dashboard-collector session-collector; do
+            git -C "$repo" show "FETCH_HEAD:src/$name.ts" > "$repo/$name.ts"
+          done
+          {
+            sed -n '/^export function emptyTokenUsage(/,/^}/p' "$repo/types.ts"
+            sed -n '/^export function aggregateSessionMetrics(/,/^}/p' "$repo/dashboard-collector.ts"
+            sed -n '/^const SUBSTANTIAL_TOOL_COUNT =/p; /^export function isValuable(/,/^}/p; /^export function collectSession(/,/^}/p' "$repo/session-collector.ts"
+          } > "$lab/collector.ts"
+          sha256sum "$lab/collector.ts"
+          cp experiments/research-portfolio/cloud-20261213/pass-15/collector.mjs "$lab/"
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+            --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90 \
+            -v "$lab:/lab:ro" docker.io/library/node@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 \
+            node /lab/collector.mjs
       - name: Restore two incremental PostgreSQL backup chains
         run: |
           set -euo pipefail
