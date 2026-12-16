@@ -76,3 +76,8 @@ P1,database-agent-observability,paired.py,JSON_PRESERVED12_PARTIAL24,UNRESOLVED,
 P2,depthline,readmes.csv#1,DEPTH_300_EDGE_FAIL,PARTIAL,BLOCKED,unchanged
 P2,drift-inspector,readmes.csv#1,EMNLP_480_400,COUNTS_ONLY,BLOCKED,unchanged
 P2,exactly-once-limbo,readmes.csv#1,EVENT_KEY_64_3_SEEDS,UNRESOLVED,BLOCKED,unchanged
+P2,harness2,readmes.csv#1,RANGES_160,UNRESOLVED,BLOCKED,unchanged
+P2,harness2,readmes.csv#2,RANGES_196,UNRESOLVED,BLOCKED,unchanged
+P2,hyperresearch,readmes.csv#1,CLAIMS_140,UNRESOLVED,BLOCKED,unchanged
+P2,hyperresearch,readmes.csv#2,CLAIMS_100,UNRESOLVED,BLOCKED,unchanged
+P2,hyperresearch,readmes.csv#3,CLAIMS_50,UNRESOLVED,BLOCKED,unchanged

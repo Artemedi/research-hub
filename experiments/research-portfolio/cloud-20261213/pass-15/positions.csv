@@ -45,10 +45,10 @@ P2,google-antigravity,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,
 P2,google-skills,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,gpt6-astra-skills-prompts,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,O,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,O,U,U,U,L,U,U,U,U,U,U,U,U
 P2,gshell,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,L,O,U,U,U,U,U,U,U,L,U,U,U,U,U
-P2,harness2,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,L,U,U,U,U,U,U
+P2,harness2,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,B,U,U,U,U,U,U
 P2,harnesssecurity-bench,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,L,U,U,U,U,U,U,L,U
 P2,htn-orchestrate,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,O,U,U,U,U,U,U,U,U
-P2,hyperresearch,U,U,U,U,U,U,U,L,U,U,U,U,U,U,L,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,L,U,U,U,U,U,U
+P2,hyperresearch,U,U,U,U,U,U,U,B,U,U,U,U,U,U,B,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,B,U,U,U,U,U,U
 P2,inspektor-gadget,U,O,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,O,L,U,U,U,U
 P2,jetstream,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U
 P2,jevagentharness,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
