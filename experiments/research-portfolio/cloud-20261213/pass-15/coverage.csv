@@ -91,3 +91,5 @@ P2,microsoft-skill-recorder,readmes.csv#2,MARKERS_24,UNRESOLVED,BLOCKED,unchange
 P2,open-steps,readmes.csv#1,STEPS_400,UNRESOLVED,BLOCKED,unchanged
 P2,open-steps,readmes.csv#2,STEPS_500,UNRESOLVED,BLOCKED,unchanged
 P2,open-steps,readmes.csv#3,STEPS_775,UNRESOLVED,BLOCKED,unchanged
+P2,pgbot,contracts16.py,SCHEMA_30,SCHEMA_ONLY,BLOCKED,unchanged
+P2,polar,contracts16.py,CONSENT_64,UNRESOLVED,BLOCKED,unchanged

@@ -570,3 +570,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После c3f105d — [пять проверок цитат и протоколы следующих десяти пар P2](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 341 открытая пара.
 
 После e131eee — [десять контролей P2 и протоколы pgbot и Polar](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 351 открытая пара.
+
+После ebf9c06 — [контракты pgbot и Polar, протоколы шести работ](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Проектная применимость не подтверждена.
