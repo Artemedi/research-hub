@@ -81,3 +81,13 @@ P2,harness2,readmes.csv#2,RANGES_196,UNRESOLVED,BLOCKED,unchanged
 P2,hyperresearch,readmes.csv#1,CLAIMS_140,UNRESOLVED,BLOCKED,unchanged
 P2,hyperresearch,readmes.csv#2,CLAIMS_100,UNRESOLVED,BLOCKED,unchanged
 P2,hyperresearch,readmes.csv#3,CLAIMS_50,UNRESOLVED,BLOCKED,unchanged
+P2,jetstream,readmes.csv#1,SNAPSHOT_48,UNRESOLVED,BLOCKED,unchanged
+P2,julia-1,readmes.csv#1,ROUTE_72,UNRESOLVED,BLOCKED,unchanged
+P2,julia-1,readmes.csv#2,ROUTE_72,UNRESOLVED,BLOCKED,unchanged
+P2,local-knowledge-graph,readmes.csv#1,LINKS_200,UNRESOLVED,BLOCKED,unchanged
+P2,local-knowledge-graph,readmes.csv#2,LINKS_80,UNRESOLVED,BLOCKED,unchanged
+P2,microsoft-skill-recorder,readmes.csv#1,MARKERS_588,UNRESOLVED,BLOCKED,unchanged
+P2,microsoft-skill-recorder,readmes.csv#2,MARKERS_24,UNRESOLVED,BLOCKED,unchanged
+P2,open-steps,readmes.csv#1,STEPS_400,UNRESOLVED,BLOCKED,unchanged
+P2,open-steps,readmes.csv#2,STEPS_500,UNRESOLVED,BLOCKED,unchanged
+P2,open-steps,readmes.csv#3,STEPS_775,UNRESOLVED,BLOCKED,unchanged
