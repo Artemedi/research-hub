@@ -26,5 +26,5 @@ P1,veriharness,../project-checks-14.csv,OLDER_LOGS_24_OF_24,UNRESOLVED,BLOCKED,u
 P1,agent-error-dataset,projects[1],RECEIPT_62_RUNS_248_CONTROLS,UNRESOLVED,BLOCKED,unchanged
 P2,mcp-toolbox-postgres,projects[0],REPLICA_TOOLBOX_49650885236,TOOL_ONLY,BLOCKED,unchanged
 P3,chartli,projects[0],RISK_49649762177,RENDERER_ONLY,BLOCKED,unchanged
-P1,agent-error-dataset,projects[1],WORKFLOW_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P1,agent-error-dataset,projects[1],WORKFLOW_17_MUTATIONS_147,UNRESOLVED,BLOCKED,unchanged
 P2,mcp-toolbox-postgres,projects[0],TIME_REGISTERED,UNRESOLVED,BLOCKED,unchanged
