@@ -592,3 +592,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После 64d1aed — [P1 alphaXiv, границы восстановления Git-архива](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Повторная проверка открытой пары 31, число пар не изменилось.
 
 После 6f6ce9c — [P1 AvalancheBench, повтор на FTS5](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Критерий p95 не выполнен, производственная польза не подтверждена.
+
+После ccedcaa — [P2 SPILLWAY, пересчёт 12 ячеек и контрольный журнал](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Исходные трассы недоступны, 0/2847 подтверждено только по агрегатам.
