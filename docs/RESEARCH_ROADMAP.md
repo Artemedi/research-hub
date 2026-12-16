@@ -588,3 +588,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После 0b42ad2 — [P1, доступность входов в столбце 2 и обработчики столбцов 3–4](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 367 открытых, 4351 без оценки.
 
 После a9eb6ea — [P1, 39 описаний и четыре проверки источников для Agentic Self-Awareness](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 371 открытая пара, 4347 без оценки.
+
+После 64d1aed — [P1 alphaXiv, границы восстановления Git-архива](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Повторная проверка открытой пары 31, число пар не изменилось.
