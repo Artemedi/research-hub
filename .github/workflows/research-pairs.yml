@@ -10,6 +10,7 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/lag.py
       - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
       - experiments/research-portfolio/cloud-20261213/pass-15/risk.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/session.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/restore.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/rotation.rs
       - experiments/research-portfolio/cloud-20261213/pass-15/temporal.py
@@ -114,6 +115,14 @@ jobs:
               --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=640m,mode=1777 \
               -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/restore.sh:/check.sh:ro" "$image" /check.sh
           done
+      - name: Compare session resets and fresh database clones
+        run: |
+          set -euo pipefail
+          image=docker.io/library/postgres@sha256:c699303802144847d238196173655dbbecf7a96aeca1565f2b02eb671a1f0b6b
+          podman run --rm --pull=never --network=none --read-only --cap-drop=ALL \
+              --security-opt=no-new-privileges --pids-limit=96 --memory=1g --cpus=2 --timeout=150 \
+              --user postgres --entrypoint /bin/bash --tmpfs /tmp:rw,noexec,nosuid,nodev,size=640m,mode=1777 \
+              -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/session.sh:/check.sh:ro" "$image" /check.sh
   pgbot:
     runs-on: ubuntu-24.04
     timeout-minutes: 9
