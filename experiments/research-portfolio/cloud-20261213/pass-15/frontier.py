@@ -24,7 +24,7 @@ for line in screen.stderr.decode().splitlines():
     leads[key] = projects
 # One-based positions within the exact local ranking, never generalize across snapshots.
 checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
-           'decision-geometry-harness': 1, 'chartli': 2, 'geoagent': 2}
+           'decision-geometry-harness': 1, 'chartli': 2, 'geoagent': (2, 1)}
 names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
 queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
 rows = list(csv.DictReader(io.StringIO(queue)))
@@ -34,14 +34,17 @@ for row in rows:
     key = row['study']
     targets = list(leads.get(key, []))
     columns = set(map(int, row['open_columns'].split()))
-    if key in checked:
-        target = targets.pop(checked[key]-1)
+    positions = checked.get(key, ())
+    if isinstance(positions, int):
+        positions = (positions,)
+    for position in sorted(positions, reverse=True):
+        target = targets.pop(position-1)
         col = names.index(target)+1
         assert col not in columns
         columns.add(col)
         if '--local' in sys.argv:
             print('BLOCKED', row['priority'], key, col, file=sys.stderr)
     writer.writerow([row['priority'], key, len(columns),
-                     int(row['unscreened_content'])-int(key in checked), len(targets)])
+                     int(row['unscreened_content'])-len(positions), len(targets)])
     if '--local' in sys.argv and targets:
         print(row['priority'], key, *(names.index(t)+1 for t in targets), file=sys.stderr)

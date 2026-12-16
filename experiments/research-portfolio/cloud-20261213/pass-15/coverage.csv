@@ -36,3 +36,4 @@ P1,avalanchebench,readmes.csv,SNAPSHOT_49729735764,UNRESOLVED,BLOCKED,unchanged
 P1,toolgrad,readmes.csv,ORDER_49730455191,COMPONENT_ONLY,BLOCKED,unchanged
 P1,benchshield,readmes.csv,COMPLETENESS_49730455191,COMPONENT_ONLY,BLOCKED,unchanged
 P1,geoagent,readmes.csv,SNAPSHOT_BINDING_48,UNRESOLVED,BLOCKED,unchanged
+P1,geoagent,intake.csv,SPLIT_108,UNRESOLVED,BLOCKED,unchanged

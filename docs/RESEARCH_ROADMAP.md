@@ -514,3 +514,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [Протоколы и результаты](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [очередь по 111 источникам](../experiments/research-portfolio/cloud-20261213/pass-15/frontier.csv) · [контроли](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). Шесть новых пар получили отдельные проверки и остаются BLOCKED. Из 4995 пересечений 306 кандидатов и 4412 без содержательной оценки. В последних 132 подсказки для проверки. Условие замены прежнего отбора не выполнено. Применимость в production не установлена.
 
 [Входы P1](../experiments/research-portfolio/cloud-20261213/pass-15/intake.csv) для девяти оставшихся подсказок требуют дополнительной проверки. В счётчик экспериментов они не входят.
+
+### Продолжение от ef80086
+
+[Проверка состава выборки](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) переводит одну из девяти подсказок P1 в кандидаты BLOCKED. Осталось восемь. В матрице 307 кандидатов и 4411 пересечений без оценки.
