@@ -1,0 +1,10 @@
+priority,study,remaining_position,basis,status,missing_evidence,resume_when
+P1,benchshield,1,profile+readme,BLOCKED,scoring consumer,obtain evaluator and independently labeled submissions
+P1,database-agent-observability,1,profile+readme,BLOCKED,database agent observation trace,obtain matched incident runs with controlled access variation
+P1,geoagent,1,profile+readme,BLOCKED,independent artifact reference,obtain paired intermediate outputs and expected shape and provenance contracts
+P1,ipfire-fireperf,1,profile+readme,BLOCKED,authorized network benchmark target,identify measured transfer stage and isolated sender and receiver
+P1,karpathy-autoresearch,1,profile+readme,BLOCKED,fixed objective and budget,obtain isolated optimization workload and held-out metric
+P1,sequential-diagnosis-language-models,1,profile,BLOCKED,diagnostic action space,obtain ordered observations with known outcomes and action costs
+P1,sequential-diagnosis-language-models,2,profile,BLOCKED,adjudicated cases,obtain curated sequential queries with hidden references and retrieval costs
+P1,sequential-diagnosis-language-models,3,profile,BLOCKED,replayable decision traces,obtain deterministic replay with independent target labels and costs
+P1,toolgrad,1,profile+readme,BLOCKED,verified action chain,obtain isolated executable sequence and trusted state assertions
