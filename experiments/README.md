@@ -350,6 +350,7 @@
 - [research-portfolio/cloud-20261213/pass-15/session-results.csv](research-portfolio/cloud-20261213/pass-15/session-results.csv)
 - [research-portfolio/cloud-20261213/pass-15/session.sh](research-portfolio/cloud-20261213/pass-15/session.sh)
 - [research-portfolio/cloud-20261213/pass-15/settings.sh](research-portfolio/cloud-20261213/pass-15/settings.sh)
+- [research-portfolio/cloud-20261213/pass-15/snapshots.sh](research-portfolio/cloud-20261213/pass-15/snapshots.sh)
 - [research-portfolio/cloud-20261213/pass-15/temporal.py](research-portfolio/cloud-20261213/pass-15/temporal.py)
 - [research-portfolio/cloud-20261213/pass-15/waits.py](research-portfolio/cloud-20261213/pass-15/waits.py)
 - [research-portfolio/cloud-20261213/pass-15/waits.sh](research-portfolio/cloud-20261213/pass-15/waits.sh)
