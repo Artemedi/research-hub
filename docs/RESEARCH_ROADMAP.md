@@ -520,3 +520,5 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 [Проверка состава выборки](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) переводит одну из девяти подсказок P1 в кандидаты BLOCKED. Осталось восемь. В матрице 307 кандидатов и 4411 пересечений без оценки.
 
 P2 после 070e63b — три дополнительных сравнения на шести примерах. Все три BLOCKED. Итого 310 кандидатов, 4408 без оценки. Для P3 зафиксированы протоколы Chartli и KVSET.
+
+P3 после 169d5ef — [проверки Chartli и KVSET](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Теперь у 104 исследований есть открытые пары. Новая пара KVSET не отменяет прежнего результата. 312 кандидатов, 4406 без оценки, из них 126 подсказок.

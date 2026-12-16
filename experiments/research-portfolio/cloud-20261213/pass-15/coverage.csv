@@ -40,3 +40,5 @@ P1,geoagent,intake.csv,SPLIT_108,UNRESOLVED,BLOCKED,unchanged
 P2,goal-aware-dynamic-collaboration,readmes.csv,CONTEXT_4,UNRESOLVED,BLOCKED,unchanged
 P2,memory-centric-continual-learning,readmes.csv,VERSIONS_6,UNRESOLVED,BLOCKED,unchanged
 P2,transferable-tool-selection,readmes.csv,BM25_TIE_4_4,UNRESOLVED,BLOCKED,unchanged
+P3,chartli,readmes.csv,COUNTS_RED12_GREEN0,PARSER_ONLY,BLOCKED,unchanged
+P3,kvset,readmes.csv,COUNTERS_1458,ORACLE_ONLY,BLOCKED,unchanged
