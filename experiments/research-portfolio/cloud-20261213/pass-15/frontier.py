@@ -1,0 +1,47 @@
+"""Append investigated leads to the dated queue without exposing names by default."""
+import csv
+import hashlib
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+here = Path(__file__).resolve().parent
+registry, evidence = sys.argv[1:3]
+docs = {p.stem: json.loads(p.read_bytes()) for p in Path(evidence).glob('*.json')
+        if p.stem != 'project-registry'}
+fingerprint = hashlib.sha256(json.dumps(docs, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+if fingerprint != '0cc98644dc256c3d20c6b1ec5b0fb47d74e7148ca7e237f4d72aa181f11489de':
+    raise SystemExit('README snapshot changed. Reassess targets before assigning positions.')
+screen = subprocess.run([sys.executable, '-IB', str(here/'readmes.py'), registry, evidence, '--local'],
+                        capture_output=True, check=True)
+if screen.stdout != (here/'readmes.csv').read_bytes():
+    raise SystemExit('Ranking changed')
+leads = {}
+for line in screen.stderr.decode().splitlines():
+    priority, key, *projects = line.split()
+    leads[key] = projects
+# One-based positions within the exact local ranking, never generalize across snapshots.
+checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
+           'decision-geometry-harness': 1, 'chartli': 2}
+names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
+queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
+rows = list(csv.DictReader(io.StringIO(queue)))
+writer = csv.writer(sys.stdout, lineterminator='\n')
+writer.writerow(['priority', 'study', 'open', 'unassessed', 'unreviewed_leads'])
+for row in rows:
+    key = row['study']
+    targets = list(leads.get(key, []))
+    columns = set(map(int, row['open_columns'].split()))
+    if key in checked:
+        target = targets.pop(checked[key]-1)
+        col = names.index(target)+1
+        assert col not in columns
+        columns.add(col)
+        if '--local' in sys.argv:
+            print('BLOCKED', row['priority'], key, col, file=sys.stderr)
+    writer.writerow([row['priority'], key, len(columns),
+                     int(row['unscreened_content'])-int(key in checked), len(targets)])
+    if '--local' in sys.argv and targets:
+        print(row['priority'], key, *(names.index(t)+1 for t in targets), file=sys.stderr)

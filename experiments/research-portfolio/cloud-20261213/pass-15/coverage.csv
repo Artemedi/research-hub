@@ -10,7 +10,7 @@ P2,postgresql-19-ga-2026,projects[1],GET_OR_CREATE_49572330434,SQL_ONLY,BLOCKED,
 P1,agent-error-dataset,projects[2],SYNTHETIC_CARDS_AND_TRANSITIONS,UNRESOLVED,BLOCKED,unchanged
 P1,dsh-superagent-prototype,49495624021,REVISION_CHANGED,UNRESOLVED,BLOCKED,historical_only
 P1,agent-error-dataset,projects[1],ABSTENTION_NOT_MET_49622327413,UNRESOLVED,BLOCKED,unchanged
-P1,avalanchebench,projects[0],CASCADE_B_C_P95_NOT_MET_49724096251,UNRESOLVED,BLOCKED,unchanged
+P1,avalanchebench,projects[0],CASCADE_B_C_P95_NOT_MET_49730455191,UNRESOLVED,BLOCKED,unchanged
 P2,auto-ontology,projects[0],ROLE_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,auto-ontology,projects[1],FK_49620328437,SQL_ONLY,BLOCKED,unchanged
 P2,exactly-once-limbo,projects[0],LAG_49620948565,UNRESOLVED,BLOCKED,unchanged
@@ -33,5 +33,5 @@ P1,avalanchebench,readmes.csv,PLAN_49729307977,UNRESOLVED,BLOCKED,unchanged
 P2,decision-geometry-harness,readmes.csv,ORDER_BYTES_60,UNRESOLVED,BLOCKED,unchanged
 P3,chartli,readmes.csv,PLAN_SVG_49730052684,RENDERER_ONLY,BLOCKED,unchanged
 P1,avalanchebench,readmes.csv,SNAPSHOT_49729735764,UNRESOLVED,BLOCKED,unchanged
-P1,toolgrad,readmes.csv,ORDER_REGISTERED,UNRESOLVED,BLOCKED,unchanged
-P1,benchshield,readmes.csv,COMPLETENESS_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P1,toolgrad,readmes.csv,ORDER_49730455191,COMPONENT_ONLY,BLOCKED,unchanged
+P1,benchshield,readmes.csv,COMPLETENESS_49730455191,COMPONENT_ONLY,BLOCKED,unchanged

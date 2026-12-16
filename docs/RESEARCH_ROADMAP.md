@@ -508,3 +508,7 @@ PYTHONDONTWRITEBYTECODE=1 PYTHONPATH="$PAPER2PROJECT/src" python3 scripts/check-
 ## 16 декабря · продолжение после 335357f
 
 [Результаты и условия продолжения](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [матрица](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). Проверены 17 реальных исходов Actions, история и текущая настройка Toolbox на PostgreSQL 15 и 18, четыре варианта сброса между эпизодами. Только клон сохранил оба признака чистоты в 12 из 12 случаев. Порог AvalancheBench превышен в 6/54 и 6/48 кластеров. Производственная применимость остаётся открытой.
+
+## 16 декабря · расширение после b1c6294
+
+[Протоколы и результаты](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [очередь по 111 источникам](../experiments/research-portfolio/cloud-20261213/pass-15/frontier.csv) · [контроли](../experiments/research-portfolio/cloud-20261213/pass-15/coverage.csv). Пять новых пар получили отдельные проверки и остаются BLOCKED. Из 4995 пересечений 305 кандидатов и 4413 без содержательной оценки. В последних 133 подсказки для проверки. Условие замены прежнего отбора не выполнено. Применимость в production не установлена.
