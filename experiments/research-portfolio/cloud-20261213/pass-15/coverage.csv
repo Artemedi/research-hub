@@ -60,3 +60,5 @@ P1,database-agent-observability,49524101955,PYTHON_DELTA_41,UNRESOLVED,BLOCKED,h
 P1,database-agent-observability,witness.py,KEY_READBACK_72,UNRESOLVED,BLOCKED,unchanged
 P1,database-agent-observability,witness.py,STALE_RED_12_GREEN_0_48,UNRESOLVED,BLOCKED,unchanged
 P1,database-agent-observability,paired.py,PARTIAL_RED12_GREEN0_48,UNRESOLVED,BLOCKED,unchanged
+P2,agent-transfer-protocol,readmes.csv#1,QUEUE_45,UNRESOLVED,BLOCKED,unchanged
+P2,anthropic-agent-automations,readmes.csv#1,BOOKMARKS_50,UNRESOLVED,BLOCKED,unchanged
