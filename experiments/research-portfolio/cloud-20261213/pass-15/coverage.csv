@@ -29,6 +29,6 @@ P3,chartli,projects[0],RISK_49649762177,RENDERER_ONLY,BLOCKED,unchanged
 P1,agent-error-dataset,projects[1],WORKFLOW_17_MUTATIONS_147,UNRESOLVED,BLOCKED,unchanged
 P2,mcp-toolbox-postgres,projects[0],TIME_49723896091,TOOL_ONLY,BLOCKED,unchanged
 P3,bird-rl,projects[2],SESSION_49724096251,UNRESOLVED,BLOCKED,unchanged
-P1,avalanchebench,readmes.csv,PLAN_REGISTERED,UNRESOLVED,BLOCKED,unchanged
-P2,decision-geometry-harness,readmes.csv,ORDER_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P1,avalanchebench,readmes.csv,PLAN_49729307977,UNRESOLVED,BLOCKED,unchanged
+P2,decision-geometry-harness,readmes.csv,ORDER_BYTES_60,UNRESOLVED,BLOCKED,unchanged
 P3,chartli,readmes.csv,PLAN_SVG_REGISTERED,UNRESOLVED,BLOCKED,unchanged
