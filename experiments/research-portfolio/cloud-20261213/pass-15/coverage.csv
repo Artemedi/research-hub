@@ -72,3 +72,4 @@ P2,awesome-codex-subagents,readmes.csv#2,STATIC_TOML_3_SHARED,INPUT_ONLY,BLOCKED
 P2,concordat,readmes.csv#1,PROPOSALS_112,UNRESOLVED,BLOCKED,unchanged
 P2,covert-assistance,readmes.csv#1,CATALOG_68,UNRESOLVED,BLOCKED,unchanged
 P2,covert-assistance,readmes.csv#2,METADATA_16,UNRESOLVED,BLOCKED,unchanged
+P1,database-agent-observability,paired.py,JSON_PRESERVED12_PARTIAL24,UNRESOLVED,BLOCKED,unchanged

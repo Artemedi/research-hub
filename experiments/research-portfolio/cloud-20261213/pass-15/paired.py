@@ -1,4 +1,4 @@
-"""Supply mssql/truth_oracle.py at 993f052 and 3c4d2a2 in that order."""
+"""Supply mssql/truth_oracle.py at 993f052 or 5cb727c and 3c4d2a2 in that order."""
 import ast
 from hashlib import sha256
 import json
@@ -7,10 +7,12 @@ import sys
 import tempfile
 
 new, old = [Path(p).read_bytes() for p in sys.argv[1:]]
-if sys.flags.optimize or [sha256(x).hexdigest() for x in (new, old)] != [
+latest = '4c7630dae85be9cc366988ef7b73ed35337daeb67f3e4f2b597917c992ee1088'
+revision = sha256(new).hexdigest()
+if sys.flags.optimize or revision not in (
+    latest,
     '7fb9dcf1eaf05faef44095c8a069b25c0dd70e42f1c16cfb8ccd56d6cf5c0ff6',
-    '44d2b7bba1e1bd407801c0e8d8940aadd5216cc036f9580641efd859fbbf5807',
-]:
+) or sha256(old).hexdigest() != '44d2b7bba1e1bd407801c0e8d8940aadd5216cc036f9580641efd859fbbf5807':
     raise SystemExit('Pinned inputs and assertions required')
 
 
@@ -56,3 +58,15 @@ for order in ('AB', 'BA'):
                     errors += seen != (case in ('success', 'retry'))
         print(order, arm, errors, partial)
         assert partial == 24 and errors == (12 if arm == 'A' else 0)
+
+
+preserved = 0
+for i in range(12):
+    with tempfile.TemporaryDirectory() as tmp:
+        first, second = Path(tmp)/'chains', Path(tmp)/'forms'
+        second.write_bytes(b'{')
+        record = dict(key=f'k{i}', navigation=dict(arm='x', trigger='y'), witness_row_found=True)
+        result = scope['promote_proven_transition'](record, explored_path=second, chains_path=first)
+        preserved += not result and not first.exists() and second.read_bytes() == b'{'
+print('preserved', preserved)
+assert preserved == (12 if revision == latest else 0)

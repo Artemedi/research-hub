@@ -560,3 +560,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После 9de38bd — [составные ключи и три роли](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 330 открытых, 4388 без оценки.
 
 После e49d270 — [три проверки P2 и протокол повторного контроля записи P1](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 333 открытых, 4385 без оценки.
+
+После bde4699 — [проверка P1 на 5cb727c и протоколы Depthline и Drift Inspector](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Повреждённый файл сохраняется, частичная запись пары воспроизводится.
