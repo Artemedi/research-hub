@@ -26,8 +26,8 @@ P2,awesome-codex-subagents,U,U,U,U,U,B,U,U,U,U,U,U,U,B,U,O,O,U,U,U,U,U,U,U,U,U,U
 P2,behavior-beyond-text,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,cera-moa,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,N,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T
 P2,claude-swarm,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,O,U,O,U,U,U,U,U,U,U,U,U,U,U,U,O
-P2,concordat,U,U,U,O,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
-P2,covert-assistance,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,L,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,O,U,U,U,U,U,U,U,U
+P2,concordat,U,U,U,O,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
+P2,covert-assistance,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,O,U,U,U,U,U,U,U,U
 P2,cursor-token-efficiency,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,cve-2026-82533-technical-disclosure,U,U,L,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,daedalus,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,O,U,L,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,L,U,U,U,U,U,U,U,U

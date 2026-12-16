@@ -69,3 +69,6 @@ P3,kvset,readmes.csv#1,LRU_648,ORACLE_ONLY,BLOCKED,unchanged
 P2,auto-ontology,readmes.csv#2,FK_PERMUTATIONS_24,SQL_ONLY,BLOCKED,unchanged
 P2,awesome-codex-subagents,readmes.csv#1,STATIC_TOML_3,INPUT_ONLY,BLOCKED,unchanged
 P2,awesome-codex-subagents,readmes.csv#2,STATIC_TOML_3_SHARED,INPUT_ONLY,BLOCKED,unchanged
+P2,concordat,readmes.csv#1,PROPOSALS_112,UNRESOLVED,BLOCKED,unchanged
+P2,covert-assistance,readmes.csv#1,CATALOG_68,UNRESOLVED,BLOCKED,unchanged
+P2,covert-assistance,readmes.csv#2,METADATA_16,UNRESOLVED,BLOCKED,unchanged

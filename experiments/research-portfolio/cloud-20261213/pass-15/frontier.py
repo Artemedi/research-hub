@@ -31,7 +31,7 @@ checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
            'anthropic-unhobbling': (2, 1), 'auto-ontology': (2, 1), 'claude-swarm': 1,
            'behavior-beyond-text': 1, 'maadbench': 1, 'jetstream': 2,
            'novafabric': (2, 1), 'agent-transfer-protocol': 1,
-           'awesome-codex-subagents': (2, 1)}
+           'awesome-codex-subagents': (2, 1), 'concordat': 1, 'covert-assistance': (2, 1)}
 names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
 queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
 rows = list(csv.DictReader(io.StringIO(queue)))
