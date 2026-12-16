@@ -33,6 +33,11 @@ for line in raw.stderr.decode().splitlines():
     ranked[key] = projects
 front = run('frontier.py')
 assert front.stdout == (here/'frontier.csv').read_bytes()
+direct = defaultdict(set)
+for item in csv.DictReader((here/'coverage.csv').open()):
+    if item['public_reference'].startswith('pairs.csv#'):
+        assert item['project_benefit'] == 'BLOCKED'
+        direct[item['study']].add(int(item['public_reference'].split('#')[1]))
 actual = defaultdict(list)
 for line in front.stderr.decode().splitlines():
     tag, *fields = line.split()
@@ -58,6 +63,10 @@ for row, summary in zip(matrix, csv.DictReader((here/'frontier.csv').open()), st
         col = names.index(name)+1
         assert row[name] == 'UNASSESSED' and (key, name) not in extra
         expected[col] = 'B' if i in positions else 'L'
+    for col in direct.pop(key, ()):
+        assert 1 <= col <= 45 and col not in expected
+        assert row[names[col-1]] == 'UNASSESSED' and (key, names[col-1]) not in extra
+        expected[col] = 'B'
     observed = actual.pop((priority, key), [])
     assert len(observed) == len(expected) and dict(observed) == expected
     cells = {}
@@ -80,6 +89,6 @@ for row, summary in zip(matrix, csv.DictReader((here/'frontier.csv').open()), st
         controls += 1
     totals.update(counts)
     out.writerow([priority, key, *cells.values()])
-assert not actual and len(matrix) == len({r['study'] for r in matrix}) == 111 and len(names) == 45
-assert totals == Counter(O=300, B=64, U=4280, L=74, N=32, T=244, H=1)
+assert not direct and not actual and len(matrix) == len({r['study'] for r in matrix}) == 111 and len(names) == 45
+assert totals == Counter(O=300, B=65, U=4279, L=74, N=32, T=244, H=1)
 print('Rows with undetected count-preserving swaps:', controls, file=sys.stderr)

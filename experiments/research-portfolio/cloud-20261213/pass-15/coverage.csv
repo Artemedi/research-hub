@@ -108,3 +108,4 @@ P2,yahont-ce,readmes.csv#2,SPACE_120,UNRESOLVED,BLOCKED,unchanged
 P2,tencent-teamai-cli,readmes.csv#1,RESOLVER_40,RESOLVER_ONLY,BLOCKED,unchanged
 P2,simurg,simurg16.py,TIES_FLIPS_2120_6309,METRIC_FAIL,BLOCKED,unchanged
 P3,chartli,projects[1],TIMING_UNITS_391_SCALE_390,PARSER_ONLY,BLOCKED,unchanged
+P1,agentic-self-awareness,pairs.csv#1,ROUTING_72,UNRESOLVED,BLOCKED,unchanged

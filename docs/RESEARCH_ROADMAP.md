@@ -582,3 +582,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После 5828588 — [Chartli, исправление индекса экспериментов и протокол проверки 4995 привязок](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md).
 
 После a5c58f2 — [сверка 4995 позиций и протокол первого неоценённого P1](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Явные ссылки в профилях не закрывают дополнительные пары.
+
+После d8c9b8f — [первая проверка P1 вне подсказок](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 365 открытых, 4353 без оценки.

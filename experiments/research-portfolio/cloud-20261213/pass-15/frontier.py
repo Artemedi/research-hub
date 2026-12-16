@@ -39,6 +39,7 @@ checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
            'reva': (2, 1), 'silent-cue-loss': 1, 'statecomp': 1,
            'understand-anything': (3, 2, 1), 'warp-skill-doctor': (3, 2, 1),
            'yahont-ce': (2, 1), 'tencent-teamai-cli': 1}
+direct = {'agentic-self-awareness': (1,)}
 names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
 queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
 rows = list(csv.DictReader(io.StringIO(queue)))
@@ -58,7 +59,12 @@ for row in rows:
         columns.add(col)
         if '--local' in sys.argv:
             print('BLOCKED', row['priority'], key, col, file=sys.stderr)
+    for col in direct.get(key, ()):
+        assert 1 <= col <= len(names) and col not in columns and names[col-1] not in targets
+        columns.add(col)
+        if '--local' in sys.argv:
+            print('BLOCKED', row['priority'], key, col, file=sys.stderr)
     writer.writerow([row['priority'], key, len(columns),
-                     int(row['unscreened_content'])-len(positions), len(targets)])
+                     int(row['unscreened_content'])-len(positions)-len(direct.get(key, ())), len(targets)])
     if '--local' in sys.argv and targets:
         print(row['priority'], key, *(names.index(t)+1 for t in targets), file=sys.stderr)
