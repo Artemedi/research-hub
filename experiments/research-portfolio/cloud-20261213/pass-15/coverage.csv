@@ -50,3 +50,5 @@ P2,anthropic-unhobbling,readmes.csv#1,PROCEDURE_81,UNRESOLVED,BLOCKED,unchanged
 P2,anthropic-unhobbling,readmes.csv#2,GRADE_90,UNRESOLVED,BLOCKED,unchanged
 P2,auto-ontology,readmes.csv#1,FIELDS_9,UNRESOLVED,BLOCKED,unchanged
 P2,claude-swarm,readmes.csv#1,TASK_MAPS_192,UNRESOLVED,BLOCKED,unchanged
+P2,behavior-beyond-text,readmes.csv#1,CLAIMS_288,UNRESOLVED,BLOCKED,unchanged
+P2,maadbench,readmes.csv#1,ATOMS_84,UNRESOLVED,BLOCKED,unchanged

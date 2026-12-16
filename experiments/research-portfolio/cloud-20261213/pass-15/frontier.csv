@@ -23,7 +23,7 @@ P2,anthropic-agent-automations,4,41,1
 P2,anthropic-unhobbling,5,40,0
 P2,auto-ontology,3,41,1
 P2,awesome-codex-subagents,2,43,2
-P2,behavior-beyond-text,3,42,1
+P2,behavior-beyond-text,4,41,0
 P2,cera-moa,0,0,0
 P2,claude-swarm,4,41,0
 P2,concordat,3,42,1
@@ -57,7 +57,7 @@ P2,kvtether,2,42,2
 P2,lago,3,42,0
 P2,lemonsees,0,43,2
 P2,local-knowledge-graph,1,44,2
-P2,maadbench,3,42,1
+P2,maadbench,4,41,0
 P2,matoi,3,42,0
 P2,mcp-toolbox-postgres,1,44,0
 P2,memcomposer,2,43,0
