@@ -330,6 +330,7 @@
 - [research-portfolio/cloud-20261213/pass-15/isolation.py](research-portfolio/cloud-20261213/pass-15/isolation.py)
 - [research-portfolio/cloud-20261213/pass-15/lag.py](research-portfolio/cloud-20261213/pass-15/lag.py)
 - [research-portfolio/cloud-20261213/pass-15/links.py](research-portfolio/cloud-20261213/pass-15/links.py)
+- [research-portfolio/cloud-20261213/pass-15/plans.sh](research-portfolio/cloud-20261213/pass-15/plans.sh)
 - [research-portfolio/cloud-20261213/pass-15/provenance.py](research-portfolio/cloud-20261213/pass-15/provenance.py)
 - [research-portfolio/cloud-20261213/pass-15/readmes.csv](research-portfolio/cloud-20261213/pass-15/readmes.csv)
 - [research-portfolio/cloud-20261213/pass-15/readmes.py](research-portfolio/cloud-20261213/pass-15/readmes.py)
