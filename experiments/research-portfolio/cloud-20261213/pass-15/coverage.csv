@@ -55,3 +55,5 @@ P2,maadbench,readmes.csv#1,ATOMS_84,UNRESOLVED,BLOCKED,unchanged
 P2,jetstream,readmes.csv#2,SQLITE_COUNTS_100_5000,UNRESOLVED,BLOCKED,unchanged
 P2,novafabric,readmes.csv#1,SECTIONS_24,UNRESOLVED,BLOCKED,unchanged
 P2,novafabric,readmes.csv#2,EVENTS_60,UNRESOLVED,BLOCKED,unchanged
+P1,dsh-superagent-prototype,49495624021,STATE_DELTA_2,UNRESOLVED,BLOCKED,historical_only
+P1,database-agent-observability,49524101955,PYTHON_DELTA_41,UNRESOLVED,BLOCKED,historical_only
