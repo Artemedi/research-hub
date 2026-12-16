@@ -31,5 +31,7 @@ P2,mcp-toolbox-postgres,projects[0],TIME_49723896091,TOOL_ONLY,BLOCKED,unchanged
 P3,bird-rl,projects[2],SESSION_49724096251,UNRESOLVED,BLOCKED,unchanged
 P1,avalanchebench,readmes.csv,PLAN_49729307977,UNRESOLVED,BLOCKED,unchanged
 P2,decision-geometry-harness,readmes.csv,ORDER_BYTES_60,UNRESOLVED,BLOCKED,unchanged
-P3,chartli,readmes.csv,PLAN_SVG_RED_49729571661,UNRESOLVED,BLOCKED,unchanged
+P3,chartli,readmes.csv,PLAN_SVG_49730052684,RENDERER_ONLY,BLOCKED,unchanged
 P1,avalanchebench,readmes.csv,SNAPSHOT_49729735764,UNRESOLVED,BLOCKED,unchanged
+P1,toolgrad,readmes.csv,ORDER_REGISTERED,UNRESOLVED,BLOCKED,unchanged
+P1,benchshield,readmes.csv,COMPLETENESS_REGISTERED,UNRESOLVED,BLOCKED,unchanged
