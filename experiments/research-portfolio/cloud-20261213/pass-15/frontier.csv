@@ -32,9 +32,9 @@ P2,cursor-token-efficiency,3,42,0
 P2,cve-2026-82533-technical-disclosure,2,43,2
 P2,daedalus,2,43,3
 P2,decision-geometry-harness,4,41,0
-P2,depthline,0,43,1
+P2,depthline,1,42,0
 P2,drag,3,42,1
-P2,drift-inspector,2,43,1
+P2,drift-inspector,3,42,0
 P2,dsh-creator-mode,2,43,1
 P2,exactly-once-limbo,2,43,1
 P2,experienceindex,4,40,0

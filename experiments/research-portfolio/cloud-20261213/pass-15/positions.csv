@@ -32,9 +32,9 @@ P2,cursor-token-efficiency,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U
 P2,cve-2026-82533-technical-disclosure,U,U,L,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,daedalus,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,O,U,L,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,L,U,U,U,U,U,U,U,U
 P2,decision-geometry-harness,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,B,U,U,U,U,U
-P2,depthline,U,U,N,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,N,U,U,U,U,U,U,U,U,U,U,U,U,U
+P2,depthline,U,U,N,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,N,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,drag,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,O,U,U,U,U,U
-P2,drift-inspector,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,L,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U
+P2,drift-inspector,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,dsh-creator-mode,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,L,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,exactly-once-limbo,U,U,U,O,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,experienceindex,U,U,U,U,U,U,U,B,U,B,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,N,U,U,U,U,U,U,U
