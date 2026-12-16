@@ -11,6 +11,7 @@ on:
       - experiments/research-portfolio/cloud-20261213/pass-15/lag.py
       - experiments/research-portfolio/cloud-20261213/pass-15/durations.py
       - experiments/research-portfolio/cloud-20261213/pass-15/risk.py
+      - experiments/research-portfolio/cloud-20261213/pass-15/plan-plot.py
       - experiments/research-portfolio/cloud-20261213/pass-15/session.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/restore.sh
       - experiments/research-portfolio/cloud-20261213/pass-15/rotation.rs
@@ -95,7 +96,7 @@ jobs:
           podman image inspect --format '{{.RepoDigests}}' "$node_image"
           isolate=(podman run -i --rm --pull=never --network=none --read-only --cap-drop=ALL
             --security-opt=no-new-privileges --pids-limit=64 --memory=512m --cpus=1 --timeout=90)
-          for check in durations risk; do
+          for check in durations risk plan-plot; do
             oracle=("${isolate[@]}" -v "$PWD/experiments/research-portfolio/cloud-20261213/pass-15/$check.py:/check.py:ro"
               "$python_image" python3 -IB /check.py)
             for repeat in 1 2; do
