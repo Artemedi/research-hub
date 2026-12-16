@@ -111,3 +111,7 @@ P3,chartli,projects[1],TIMING_UNITS_391_SCALE_390,PARSER_ONLY,BLOCKED,unchanged
 P1,agentic-self-awareness,pairs.csv#1,ROUTING_72,UNRESOLVED,BLOCKED,unchanged
 P1,agentic-self-awareness,pairs.csv#3,TERMINAL_72_DUPLICATE_RED_GREEN,UNRESOLVED,BLOCKED,unchanged
 P1,agentic-self-awareness,pairs.csv#4,AUTHOR_48_RETRY_144,UNRESOLVED,BLOCKED,unchanged
+P1,agentic-self-awareness,pairs.csv#29,EVENT_TYPES_64,UNRESOLVED,BLOCKED,unchanged
+P1,agentic-self-awareness,pairs.csv#31,SCORE_GUARDS_84,UNRESOLVED,BLOCKED,unchanged
+P1,agentic-self-awareness,pairs.csv#33,REASONS_24,UNRESOLVED,BLOCKED,unchanged
+P1,agentic-self-awareness,pairs.csv#42,SESSION_COST_24,UNRESOLVED,BLOCKED,unchanged
