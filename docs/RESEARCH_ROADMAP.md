@@ -600,3 +600,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После 07ee24c — [повтор P1, BenchShield и Karpathy AutoResearch по новому входу 19](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 373 открытых, 4345 без оценки, включая 74 L.
 
 После f348f52 — [P1 Database Agent Observability, контроль окна наблюдения и повтор BLOCKED](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 374 открытых пары, 4344 без оценки с учётом 74 L.
+
+После 2d5f2f6 — [P1 GeoAgent, 48 переходов на новом проверяющем коде](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 375 открытых пар, 4343 без оценки, включая 74 L.

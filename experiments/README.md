@@ -367,6 +367,7 @@
 - [research-portfolio/cloud-20261213/pass-15/links.py](research-portfolio/cloud-20261213/pass-15/links.py)
 - [research-portfolio/cloud-20261213/pass-15/mechanisms16.py](research-portfolio/cloud-20261213/pass-15/mechanisms16.py)
 - [research-portfolio/cloud-20261213/pass-15/monotone16.py](research-portfolio/cloud-20261213/pass-15/monotone16.py)
+- [research-portfolio/cloud-20261213/pass-15/named16.py](research-portfolio/cloud-20261213/pass-15/named16.py)
 - [research-portfolio/cloud-20261213/pass-15/order-bytes.py](research-portfolio/cloud-20261213/pass-15/order-bytes.py)
 - [research-portfolio/cloud-20261213/pass-15/paired.py](research-portfolio/cloud-20261213/pass-15/paired.py)
 - [research-portfolio/cloud-20261213/pass-15/plan-plot.py](research-portfolio/cloud-20261213/pass-15/plan-plot.py)

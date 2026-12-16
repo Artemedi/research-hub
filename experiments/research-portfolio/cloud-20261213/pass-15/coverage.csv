@@ -122,3 +122,4 @@ P3,chartli,../pairs.csv#20,STRICT_JSON_HEADER_108_RED_GREEN,PARSER_ONLY,BLOCKED,
 P1,benchshield,pairs.csv#19,REPORTED_VS_RECORDED_84,UNRESOLVED,BLOCKED,unchanged
 P1,karpathy-autoresearch,pairs.csv#19,GROUP_MONOTONICITY_84,UNRESOLVED,BLOCKED,unchanged
 P1,database-agent-observability,pairs.csv#18,INCIDENT_WINDOW_72,UNRESOLVED,BLOCKED,unchanged
+P1,geoagent,pairs.csv#18,NAMED_ARTIFACT_48_RED_GREEN,UNRESOLVED,BLOCKED,unchanged
