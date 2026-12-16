@@ -20,12 +20,12 @@ P2,agent-mosaic,14,0,0
 P2,agent-risk,3,42,0
 P2,agent-transfer-protocol,2,43,1
 P2,anthropic-agent-automations,4,41,1
-P2,anthropic-unhobbling,4,41,1
-P2,auto-ontology,2,42,2
+P2,anthropic-unhobbling,5,40,0
+P2,auto-ontology,3,41,1
 P2,awesome-codex-subagents,2,43,2
 P2,behavior-beyond-text,3,42,1
 P2,cera-moa,0,0,0
-P2,claude-swarm,3,42,1
+P2,claude-swarm,4,41,0
 P2,concordat,3,42,1
 P2,covert-assistance,3,42,2
 P2,cursor-token-efficiency,3,42,0

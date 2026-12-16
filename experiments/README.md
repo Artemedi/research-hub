@@ -338,6 +338,7 @@
 - [research-portfolio/cloud-20261213/pass-15/intake.csv](research-portfolio/cloud-20261213/pass-15/intake.csv)
 - [research-portfolio/cloud-20261213/pass-15/isolation.py](research-portfolio/cloud-20261213/pass-15/isolation.py)
 - [research-portfolio/cloud-20261213/pass-15/lag.py](research-portfolio/cloud-20261213/pass-15/lag.py)
+- [research-portfolio/cloud-20261213/pass-15/learning.mjs](research-portfolio/cloud-20261213/pass-15/learning.mjs)
 - [research-portfolio/cloud-20261213/pass-15/links.py](research-portfolio/cloud-20261213/pass-15/links.py)
 - [research-portfolio/cloud-20261213/pass-15/order-bytes.py](research-portfolio/cloud-20261213/pass-15/order-bytes.py)
 - [research-portfolio/cloud-20261213/pass-15/plan-plot.py](research-portfolio/cloud-20261213/pass-15/plan-plot.py)
