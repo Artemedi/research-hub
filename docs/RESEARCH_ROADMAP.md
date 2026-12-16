@@ -576,3 +576,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После e191d33 — [двенадцать контролей на документах и журнале](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 363 открытых, 4355 без оценки.
 
 После e7b3e6c — [40 проверок разрешения снимка TeamAI и протокол SIMURG](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 364 открытых пары.
+
+После 0055f44 — [инверсии AUROC, 74 условия возобновления и протокол Chartli](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md).

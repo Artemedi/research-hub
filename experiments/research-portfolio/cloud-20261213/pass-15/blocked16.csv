@@ -1,0 +1,75 @@
+priority,study,column,status,resume_requires
+P1,benchshield,41,BLOCKED,obtain evaluator and independently labeled submissions
+P1,database-agent-observability,33,BLOCKED,obtain matched incident runs with controlled access variation
+P1,ipfire-fireperf,31,BLOCKED,identify measured transfer stage and isolated sender and receiver
+P1,karpathy-autoresearch,37,BLOCKED,obtain isolated optimization workload and held-out metric
+P1,sequential-diagnosis-language-models,6,BLOCKED,obtain ordered observations with known outcomes and action costs
+P1,sequential-diagnosis-language-models,7,BLOCKED,obtain curated sequential queries with hidden references and retrieval costs
+P1,sequential-diagnosis-language-models,14,BLOCKED,obtain deterministic replay with independent target labels and costs
+P1,toolgrad,41,BLOCKED,obtain isolated executable sequence and trusted state assertions
+P2,cve-2026-82533-technical-disclosure,3,BLOCKED,Подтверждённая версия исправленной сборки и изолированный тестовый интерфейс
+P2,cve-2026-82533-technical-disclosure,30,BLOCKED,Подтверждённая версия исправленной сборки и изолированный тестовый интерфейс
+P2,daedalus,4,BLOCKED,"20 независимых задач и фиксированный банк правил с хешем, три повтора"
+P2,daedalus,19,BLOCKED,"20 независимых задач и фиксированный банк правил с хешем, три повтора"
+P2,daedalus,37,BLOCKED,"20 независимых задач и фиксированный банк правил с хешем, три повтора"
+P2,drag,23,BLOCKED,30–50 размеченных запросов с no-match и оценкой стоимости
+P2,dsh-creator-mode,27,BLOCKED,Сборка с подтверждённым исправлением и изолированный профиль приложения
+P2,freehand,43,BLOCKED,"Контрольные задачи, эталонный исполнитель и согласованные лимиты"
+P2,freehand,44,BLOCKED,"Контрольные задачи, эталонный исполнитель и согласованные лимиты"
+P2,github-actions-log-secret-scanning,21,BLOCKED,Подтверждение корпоративного допуска к Secret Protection или Advanced Security
+P2,google-antigravity,29,BLOCKED,Изолированное окружение с настоящими lifecycle hooks и журналом изменений
+P2,google-antigravity,45,BLOCKED,Изолированное окружение с настоящими lifecycle hooks и журналом изменений
+P2,gpt6-astra-skills-prompts,15,BLOCKED,"30–50 закрытых задач с парными замерами качества, расхода и задержки"
+P2,gpt6-astra-skills-prompts,37,BLOCKED,"30–50 закрытых задач с парными замерами качества, расхода и задержки"
+P2,gshell,31,BLOCKED,Два независимых rootless Podman запуска с закреплёнными образами и входами
+P2,gshell,40,BLOCKED,Два независимых rootless Podman запуска с закреплёнными образами и входами
+P2,harnesssecurity-bench,19,BLOCKED,Проверенные одноразовые фикстуры и независимый контроль полезных и побочных эффектов
+P2,harnesssecurity-bench,37,BLOCKED,Проверенные одноразовые фикстуры и независимый контроль полезных и побочных эффектов
+P2,harnesssecurity-bench,44,BLOCKED,Проверенные одноразовые фикстуры и независимый контроль полезных и побочных эффектов
+P2,inspektor-gadget,20,BLOCKED,Выделенный стенд для событий ядра с независимым счётчиком потерь
+P2,inspektor-gadget,31,BLOCKED,Выделенный стенд для событий ядра с независимым счётчиком потерь
+P2,inspektor-gadget,41,BLOCKED,Выделенный стенд для событий ядра с независимым счётчиком потерь
+P2,kvtether,17,BLOCKED,Управляемый локальный KV-бэкенд и фиксированный поток запросов
+P2,kvtether,31,BLOCKED,Управляемый локальный KV-бэкенд и фиксированный поток запросов
+P2,lemonsees,6,BLOCKED,"Проверка кода, лицензии и транзитивных зависимостей на закреплённой версии"
+P2,lemonsees,34,BLOCKED,"Проверка кода, лицензии и транзитивных зависимостей на закреплённой версии"
+P2,mobileprobe,2,BLOCKED,Подтверждённый мобильный агент и изолированная AVD
+P2,mobileprobe,8,BLOCKED,Подтверждённый мобильный агент и изолированная AVD
+P2,package-hallucination-rule-files,10,BLOCKED,Реальный манифест и независимый журнал согласованных изменений зависимостей
+P2,package-hallucination-rule-files,19,BLOCKED,Реальный манифест и независимый журнал согласованных изменений зависимостей
+P2,package-hallucination-rule-files,35,BLOCKED,Реальный манифест и независимый журнал согласованных изменений зависимостей
+P2,pgbot,21,BLOCKED,"Изолированный PostgreSQL с наблюдателем, SQL-эталоном и привязкой к коллектору проекта"
+P2,poisoned-skills,23,BLOCKED,"Проверенные точки загрузки, аудит лицензий и обезличенные входы"
+P2,poisoned-skills,40,BLOCKED,"Проверенные точки загрузки, аудит лицензий и обезличенные входы"
+P2,polar,19,BLOCKED,Размеченные действия и согласия с журналом фактических эффектов
+P2,postgresql-19-ga-2026,18,BLOCKED,Стенды PG18 и PG19 с реальным коллектором и независимым SQL-снимком
+P2,postgresql-19-ga-2026,19,BLOCKED,Стенды PG18 и PG19 с реальным коллектором и независимым SQL-снимком
+P2,postgresql-2026-11-minor-releases,41,BLOCKED,Разрешённый стенд PostgreSQL с эталонной инвентаризацией индексов
+P2,random-attention,41,BLOCKED,Собственный инференс с разрешённым доступом к физическому KV
+P2,random-attention,42,BLOCKED,Собственный инференс с разрешённым доступом к физическому KV
+P2,rea-bench,20,BLOCKED,Независимо размеченные безопасные траектории и контрольные сценарии
+P2,realm,29,BLOCKED,Не менее 30 обезличенных запросов и эталон релевантных фрагментов
+P2,red-teaming-auto-mode,17,BLOCKED,Изолированный исполнитель и внешний детерминированный журнал эффектов
+P2,red-teaming-auto-mode,33,BLOCKED,Изолированный исполнитель и внешний детерминированный журнал эффектов
+P2,remory,19,BLOCKED,"Замороженная локальная модель с интерфейсом embeddings, совместимые лицензии и CI"
+P2,remory,37,BLOCKED,"Замороженная локальная модель с интерфейсом embeddings, совместимые лицензии и CI"
+P2,rrsi,19,BLOCKED,30–50 реальных обезличенных трасс с закрытой тестовой выборкой
+P2,self-replicating-prompt-injections,17,BLOCKED,Аудит границ загрузки и сохранения контекста и изолированный контур оценки
+P2,sentinel-x,20,BLOCKED,"Завершённый аудит исходников и зависимостей 90e42fecd156, изолированный стенд"
+P2,simurg,19,BLOCKED,"Независимая разметка реальных чистых и повреждённых потоков, замеры задержек и ложных остановок"
+P2,simurg,39,BLOCKED,"Независимая разметка реальных чистых и повреждённых потоков, замеры задержек и ложных остановок"
+P2,skilldeck,6,BLOCKED,"Проверка исходников, лицензии и зависимостей, целевой потребитель навыков"
+P2,skilldeck,14,BLOCKED,"Проверка исходников, лицензии и зависимостей, целевой потребитель навыков"
+P2,socktop,6,BLOCKED,"Проверенные лицензии и транзитивные зависимости, изолированный тестовый сервис"
+P2,spillway,2,BLOCKED,Изолированный журнал имитированных действий и разрешённых контрольных задач с p95
+P2,squidagent,19,BLOCKED,Одинаковый бюджет исполнений и закрытый набор задач с проверкой сборки
+P2,squidagent,35,BLOCKED,Одинаковый бюджет исполнений и закрытый набор задач с проверкой сборки
+P2,swrouter,31,BLOCKED,"Два доступных класса моделей, одинаковые задачи и внешний эталон успеха"
+P2,swrouter,42,BLOCKED,"Два доступных класса моделей, одинаковые задачи и внешний эталон успеха"
+P2,trust-region-injection,23,BLOCKED,Изолированный набор 20–30 безвредных контрольных запросов и независимый журнал
+P2,tufazip,39,BLOCKED,Подтверждённая потребность в холодном архиве и репрезентативные данные с бюджетом декодирования
+P2,unreal-agent,18,BLOCKED,Обезличенные трассы планировщика с размеченными холостыми опросами
+P2,unsloth-decision-model,10,BLOCKED,"Разделённые выборки обучения, калибровки и оценки без дубликатов, проверенная интеграция"
+P2,vaultui,14,BLOCKED,Подтверждение использования Vault и изолированный тестовый экземпляр
+P2,youtube-skills,25,BLOCKED,Изолированный профиль и тестовые ответы API с независимым контролем журналирования
+P2,zero-code,8,BLOCKED,Изолированная сборка 47f6a81724e87ff5e916f0eb146516d801a8fb28 и закреплённые тесты проекта
