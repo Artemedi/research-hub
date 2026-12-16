@@ -40,7 +40,7 @@ checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
            'understand-anything': (3, 2, 1), 'warp-skill-doctor': (3, 2, 1),
            'yahont-ce': (2, 1), 'tencent-teamai-cli': 1}
 direct = {'agentic-self-awareness': (1, 3, 4, 29, 31, 33, 42),
-          'benchshield': (19,), 'karpathy-autoresearch': (19,)}
+          'database-agent-observability': (18,), 'benchshield': (19,), 'karpathy-autoresearch': (19,)}
 names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
 queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
 rows = list(csv.DictReader(io.StringIO(queue)))

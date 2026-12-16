@@ -598,3 +598,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После b500f9b — [P3 Chartli, JSON до парсера и повторная сверка ревизий](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Изменились входы 18 и 19, повторный вход в P1.
 
 После 07ee24c — [повтор P1, BenchShield и Karpathy AutoResearch по новому входу 19](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 373 открытых, 4345 без оценки, включая 74 L.
+
+После f348f52 — [P1 Database Agent Observability, контроль окна наблюдения и повтор BLOCKED](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 374 открытых пары, 4344 без оценки с учётом 74 L.

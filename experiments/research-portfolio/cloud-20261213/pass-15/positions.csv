@@ -4,7 +4,7 @@ P1,agentic-self-awareness,B,U,B,B,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,
 P1,alphaxiv-openresearch,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P1,avalanchebench,U,N,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,O,U,U,U,U,U
 P1,benchshield,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,B,U,U,U,U,U,U,U,U,U,U,U,O,O,U,U,U,U,U,U,U,U,L,B,U,U,U
-P1,database-agent-observability,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,O,O,O,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,O,U,U,O,U,U,U,U,U
+P1,database-agent-observability,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,B,O,O,O,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,O,U,U,O,U,U,U,U,U
 P1,dsh-superagent-prototype,T,T,O,O,T,T,T,T,T,T,O,T,T,T,O,O,O,T,T,T,T,O,T,T,T,T,T,O,O,O,O,O,O,T,T,T,O,T,T,T,T,T,T,T,O
 P1,geoagent,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,B,U,U,U,U,O,U,U,O,U,U,U,U,U,U,U,U,B,U,U,U,U,U
 P1,hyra-2,T,T,O,O,T,T,O,T,T,T,T,O,T,T,T,O,O,T,T,T,T,T,T,T,T,T,T,T,O,O,O,O,O,T,T,T,O,O,T,T,T,O,T,T,O
