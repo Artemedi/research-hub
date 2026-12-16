@@ -542,3 +542,5 @@ P2 после 4ae497c — [JetStream](../experiments/research-portfolio/cloud-20
 P2 после 8fb4f30 — [две проверки NovaFabric и план повторной сверки P1](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 325 кандидатов, 4393 без оценки, 113 подсказок.
 
 P1 после 4f556b6 — [два исключения подтверждены, новый протокол для проверки свидетельства записи](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Число пар без изменений.
+
+P1 после 7f876d3 — [проверка записи по ключу и протокол контроля прежнего значения](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Та же пара, без переноса вердикта.
