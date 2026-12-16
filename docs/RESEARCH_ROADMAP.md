@@ -538,3 +538,5 @@ P3 после 169d5ef — [проверки Chartli и KVSET](../experiments/res
 P2 после 6605026 — [два сравнения оценщика](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 322 кандидата, 4396 без оценки, 116 подсказок. Оба новых результата BLOCKED по пользе.
 
 P2 после 4ae497c — [JetStream](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 323 кандидата, 4395 без оценки, 115 подсказок. Два исторических контроля P1 требуют актуализации.
+
+P2 после 8fb4f30 — [две проверки NovaFabric и план повторной сверки P1](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 325 кандидатов, 4393 без оценки, 113 подсказок.
