@@ -9,7 +9,8 @@ initdb -D primary --no-locale --encoding=UTF8 --auth-local=trust --auth-host=rej
 # Only observer may use the private loopback. Replication stays on Unix sockets.
 sed -i '1i host postgres observer 127.0.0.1/32 scram-sha-256' primary/pg_hba.conf
 boot() {
-    pg_ctl -D "$1" -l "$1.log" -o "-c listen_addresses=127.0.0.1 -k /tmp -p $2 -c work_mem=$((4096*(1+$2-55432)))kB -c shared_buffers=24MB -c autovacuum=off" -w start
+    echo "work_mem=$((4096*(1+$2-55432)))" >> "$1/postgresql.conf"
+    pg_ctl -D "$1" -l "$1.log" -o "-c listen_addresses=127.0.0.1 -k /tmp -p $2 -c shared_buffers=24MB -c autovacuum=off" -w start
 }
 sql() { psql -X -v ON_ERROR_STOP=1 -Atq -p "$1" -d postgres -c "$2"; }
 await_state() {
@@ -86,10 +87,12 @@ rpc() {
     echo "Missing response $1" >&2
     return 1
 }
-for port in 55432 55433; do
+read_toolbox() {
+    local port=$2 phase=$3
     sed -e "s/5432/$port/" -e 's/database: lab/database: postgres/' /tools.yaml > config.yaml
     expected=4096
     if [[ $port == 55433 ]]; then expected=8192; fi
+    if [[ $phase == live ]]; then expected=$((12288-expected)); fi
     direct=$(PGUSER=observer sql "$port" "SELECT setting,unit,pg_is_in_recovery(),current_setting('server_version_num')
                                          FROM pg_settings WHERE name='work_mem'")
     role=f
@@ -105,7 +108,7 @@ for port in 55432 55433; do
     start=$(date +%s%N)
     rpc 3 '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"get_live_pg_setting","arguments":{"setting":"work_mem"}}}'
     end=$(date +%s%N)
-    psql -X -v ON_ERROR_STOP=1 -Atq -d postgres -v expected="$expected" -v version="$1" -v role="$role" -v start="$start" -v finish="$end" <<'SQL'
+    psql -X -v ON_ERROR_STOP=1 -Atq -d postgres -v phase="$phase" -v expected="$expected" -v version="$1" -v role="$role" -v start="$start" -v finish="$end" <<'SQL'
 CREATE TEMP VIEW result AS SELECT (pg_read_file('/tmp/response.json')::jsonb#>>'{result,content,0,text}')::jsonb AS doc;
 SELECT 'EVIDENCE TOOLBOX',jsonb_typeof(doc),jsonb_path_query_array(doc,'strict $.** ? (@.type() == "object").keyvalue().key') FROM result;
 SELECT 1 / coalesce((jsonb_path_query_first(doc,'$.**.setting')#>>'{}'=:'expected'
@@ -116,6 +119,7 @@ CREATE TEMP TABLE saved AS SELECT jsonb_build_object('kind','live','replica',:'r
 SELECT 'EVIDENCE TOOLBOX bound',data->>'version',data->>'replica',:finish-:start,
  1 / ((data->>'finish_ns')::bigint>=(data->>'start_ns')::bigint AND data->>'kind'='live'
  AND data->>'version'=:'version' AND (data->>'replica')::boolean=:'role'::boolean)::int FROM saved;
+SELECT 'OBSERVED ' || (data || jsonb_build_object('phase',:'phase'))::text FROM saved;
 SQL
     rpc 4 '{"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"not_registered","arguments":{}}}'
     [[ $(sql 55432 "SELECT d ? 'error' OR coalesce((d#>>'{result,isError}')::boolean,false)
@@ -123,4 +127,14 @@ SQL
     kill "$listener"
     wait "$listener" || true
     unset server
+}
+
+for port in 55432 55433; do read_toolbox "$1" "$port" history; done
+echo 'work_mem=8192' >> primary/postgresql.conf
+echo 'work_mem=4096' >> standby/postgresql.conf
+for node in primary standby; do pg_ctl -D "$node" reload; done
+for attempt in {1..100}; do
+    if [[ $(sql 55432 'SHOW work_mem') == 8MB && $(sql 55433 'SHOW work_mem') == 4MB ]]; then break; fi
+    sleep 0.05
 done
+for port in 55432 55433; do read_toolbox "$1" "$port" live; done
