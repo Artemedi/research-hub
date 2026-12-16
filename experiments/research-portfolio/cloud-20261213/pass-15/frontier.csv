@@ -3,13 +3,13 @@ P1,agent-error-dataset,14,0,0
 P1,agentic-self-awareness,10,35,0
 P1,alphaxiv-openresearch,1,44,0
 P1,avalanchebench,3,41,0
-P1,benchshield,4,41,1
+P1,benchshield,5,40,1
 P1,database-agent-observability,6,39,1
 P1,dsh-superagent-prototype,15,0,0
 P1,geoagent,5,40,0
 P1,hyra-2,15,0,0
 P1,ipfire-fireperf,2,43,1
-P1,karpathy-autoresearch,5,40,1
+P1,karpathy-autoresearch,6,39,1
 P1,paper2agent,1,43,0
 P1,sequential-diagnosis-language-models,2,43,3
 P1,toolgrad,4,41,1

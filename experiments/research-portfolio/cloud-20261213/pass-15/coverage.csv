@@ -119,3 +119,5 @@ P1,alphaxiv-openresearch,../pairs.csv#31,ARCHIVE_GIT_OBJECTS_RED_GREEN,BLOCKED,B
 P1,avalanchebench,../pairs.csv#15,FTS5_ABC_P95_NOT_MET,BLOCKED,BLOCKED,unchanged
 P2,spillway,blocked16.csv#2,AGGREGATES_12_JOURNAL_96,AGGREGATES_ONLY,BLOCKED,unchanged
 P3,chartli,../pairs.csv#20,STRICT_JSON_HEADER_108_RED_GREEN,PARSER_ONLY,BLOCKED,unchanged
+P1,benchshield,pairs.csv#19,REPORTED_VS_RECORDED_84,UNRESOLVED,BLOCKED,unchanged
+P1,karpathy-autoresearch,pairs.csv#19,GROUP_MONOTONICITY_84,UNRESOLVED,BLOCKED,unchanged
