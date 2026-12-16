@@ -318,6 +318,7 @@
 - [research-portfolio/cloud-20261213/paired.py](research-portfolio/cloud-20261213/paired.py)
 - [research-portfolio/cloud-20261213/pairs.csv](research-portfolio/cloud-20261213/pairs.csv)
 - [research-portfolio/cloud-20261213/pass-15/absolute.mjs](research-portfolio/cloud-20261213/pass-15/absolute.mjs)
+- [research-portfolio/cloud-20261213/pass-15/binding.py](research-portfolio/cloud-20261213/pass-15/binding.py)
 - [research-portfolio/cloud-20261213/pass-15/cascade-p95.csv](research-portfolio/cloud-20261213/pass-15/cascade-p95.csv)
 - [research-portfolio/cloud-20261213/pass-15/cascade.sh](research-portfolio/cloud-20261213/pass-15/cascade.sh)
 - [research-portfolio/cloud-20261213/pass-15/check-episodes.py](research-portfolio/cloud-20261213/pass-15/check-episodes.py)
