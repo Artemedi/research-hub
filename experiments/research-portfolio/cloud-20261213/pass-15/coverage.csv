@@ -116,3 +116,4 @@ P1,agentic-self-awareness,pairs.csv#31,SCORE_GUARDS_84,UNRESOLVED,BLOCKED,unchan
 P1,agentic-self-awareness,pairs.csv#33,REASONS_24,UNRESOLVED,BLOCKED,unchanged
 P1,agentic-self-awareness,pairs.csv#42,SESSION_COST_24,UNRESOLVED,BLOCKED,unchanged
 P1,alphaxiv-openresearch,../pairs.csv#31,ARCHIVE_GIT_OBJECTS_RED_GREEN,BLOCKED,BLOCKED,ANALYSIS_ONLY
+P1,avalanchebench,../pairs.csv#15,FTS5_ABC_P95_NOT_MET,BLOCKED,BLOCKED,unchanged
