@@ -528,3 +528,5 @@ P3 после 169d5ef — [проверки Chartli и KVSET](../experiments/res
 [Точка продолжения](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [матрица](../experiments/research-portfolio/cloud-20261213/pass-15/frontier.csv). Девять новых пар после ef80086 остаются BLOCKED. 315 кандидатов по 104 исследованиям. Из 4403 пересечений без оценки выделено 123 подсказки. Исторические результаты не пересматривались.
 
 После d507bc8 проверена ещё одна пара P2 на четырёх реальных отчётах. [Расхождение списков и сводки, RED/GREEN и очередь](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Всего 316 кандидатов и 4402 пересечения без оценки. 104 исследования с открытыми парами.
+
+Итог серии от ef80086 — 11 дополнительных пар BLOCKED. [Протоколы и условия продолжения](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md) · [очередь](../experiments/research-portfolio/cloud-20261213/pass-15/frontier.csv). Среди 4995 пересечений 317 кандидатов и 4401 без оценки. 104 исследования с открытыми парами. Для новых опытов подтверждения production нет.
