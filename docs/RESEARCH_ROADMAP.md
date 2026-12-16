@@ -594,3 +594,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После 6f6ce9c — [P1 AvalancheBench, повтор на FTS5](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Критерий p95 не выполнен, производственная польза не подтверждена.
 
 После ccedcaa — [P2 SPILLWAY, пересчёт 12 ячеек и контрольный журнал](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Исходные трассы недоступны, 0/2847 подтверждено только по агрегатам.
+
+После b500f9b — [P3 Chartli, JSON до парсера и повторная сверка ревизий](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Изменились входы 18 и 19, повторный вход в P1.
