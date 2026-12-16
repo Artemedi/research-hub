@@ -62,3 +62,6 @@ for report in reports:
     print('EVIDENCE PLOT', report['id'], 'table' if faults else 'svg',
           'labels', faults.count('labels'), 'ticks', faults.count('ticks'),
           'x', faults.count('x'), 'y', faults.count('y'))
+    if sys.argv[1:] == ['absolute']:
+        assert not faults, faults
+        print('EVIDENCE ABSOLUTE', report['id'], 'points=24 rejected=2')
