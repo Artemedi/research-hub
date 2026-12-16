@@ -36,7 +36,7 @@ P2,depthline,U,U,N,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,N,U,U
 P2,drag,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,O,U,U,U,U,U
 P2,drift-inspector,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,dsh-creator-mode,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,L,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
-P2,exactly-once-limbo,U,U,U,O,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U
+P2,exactly-once-limbo,U,U,U,O,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,experienceindex,U,U,U,U,U,U,U,B,U,B,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,N,U,U,U,U,U,U,U
 P2,freehand,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,L,L,U
 P2,github-actions-log-secret-scanning,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,N,U,U,U,U,L,U,U,U,U,U,U,U,U,U,N,U,U,U,U,U,U,U,U,U,U,U,U,U,U

@@ -75,3 +75,4 @@ P2,covert-assistance,readmes.csv#2,METADATA_16,UNRESOLVED,BLOCKED,unchanged
 P1,database-agent-observability,paired.py,JSON_PRESERVED12_PARTIAL24,UNRESOLVED,BLOCKED,unchanged
 P2,depthline,readmes.csv#1,DEPTH_300_EDGE_FAIL,PARTIAL,BLOCKED,unchanged
 P2,drift-inspector,readmes.csv#1,EMNLP_480_400,COUNTS_ONLY,BLOCKED,unchanged
+P2,exactly-once-limbo,readmes.csv#1,EVENT_KEY_64_3_SEEDS,UNRESOLVED,BLOCKED,unchanged
