@@ -81,5 +81,5 @@ for row, summary in zip(matrix, csv.DictReader((here/'frontier.csv').open()), st
     totals.update(counts)
     out.writerow([priority, key, *cells.values()])
 assert not actual and len(matrix) == len({r['study'] for r in matrix}) == 111 and len(names) == 45
-assert totals == Counter(O=300, B=27, U=4280, L=111, N=32, T=244, H=1)
+assert totals == Counter(O=300, B=30, U=4280, L=108, N=32, T=244, H=1)
 print('Rows with undetected count-preserving swaps:', controls, file=sys.stderr)

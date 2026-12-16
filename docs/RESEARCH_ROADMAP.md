@@ -556,3 +556,5 @@ P1 после 179e234 — [RED/GREEN для прежнего значения и
 После a7f2afb — [четыре контроля P3 и повторная сверка входов](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). Новых PASS нет. Условия возобновления приведены для каждой работы.
 
 После 41dc955 — [позиционная матрица 111 × 45 и условия продолжения](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 68 отрицательных контролей подмены проекта.
+
+После 9de38bd — [составные ключи и три роли](../experiments/research-portfolio/cloud-20261213/pass-15/ROADMAP.md). 330 открытых, 4388 без оценки.

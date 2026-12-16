@@ -21,8 +21,8 @@ P2,agent-risk,3,42,0
 P2,agent-transfer-protocol,3,42,0
 P2,anthropic-agent-automations,5,40,0
 P2,anthropic-unhobbling,5,40,0
-P2,auto-ontology,3,41,1
-P2,awesome-codex-subagents,2,43,2
+P2,auto-ontology,4,40,0
+P2,awesome-codex-subagents,4,41,0
 P2,behavior-beyond-text,4,41,0
 P2,cera-moa,0,0,0
 P2,claude-swarm,4,41,0

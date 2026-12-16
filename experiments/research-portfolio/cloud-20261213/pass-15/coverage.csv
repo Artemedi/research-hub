@@ -66,3 +66,6 @@ P3,bigtext,projects[0],PREFIX_RED12_GREEN0_48,READER_ONLY,BLOCKED,unchanged
 P3,bird-rl,projects[0],TIMELINE_RED24_GREEN0,UNRESOLVED,BLOCKED,unchanged
 P3,chartli,projects[0],UPTIME_RED36_GREEN0_60,EXPORT_ONLY,BLOCKED,unchanged
 P3,kvset,readmes.csv#1,LRU_648,ORACLE_ONLY,BLOCKED,unchanged
+P2,auto-ontology,readmes.csv#2,FK_PERMUTATIONS_24,SQL_ONLY,BLOCKED,unchanged
+P2,awesome-codex-subagents,readmes.csv#1,STATIC_TOML_3,INPUT_ONLY,BLOCKED,unchanged
+P2,awesome-codex-subagents,readmes.csv#2,STATIC_TOML_3_SHARED,INPUT_ONLY,BLOCKED,unchanged

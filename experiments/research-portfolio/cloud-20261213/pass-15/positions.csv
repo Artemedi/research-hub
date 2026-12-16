@@ -21,8 +21,8 @@ P2,agent-risk,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,
 P2,agent-transfer-protocol,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,B,U,U,U,U,U
 P2,anthropic-agent-automations,B,U,U,O,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O
 P2,anthropic-unhobbling,U,U,B,U,U,U,U,U,U,U,U,U,U,U,U,O,O,U,U,U,U,U,U,U,B,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
-P2,auto-ontology,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,N,O,U,U,U,U,B,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U
-P2,awesome-codex-subagents,U,U,U,U,U,L,U,U,U,U,U,U,U,L,U,O,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U
+P2,auto-ontology,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,N,O,U,U,U,U,B,U,U,U,U,U,U,U,U,B,U,U,U,U,U,U,U,U,U,U,U
+P2,awesome-codex-subagents,U,U,U,U,U,B,U,U,U,U,U,U,U,B,U,O,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,behavior-beyond-text,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,cera-moa,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,N,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T,T
 P2,claude-swarm,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,U,O,U,O,U,U,U,U,U,U,U,U,U,U,U,U,O
