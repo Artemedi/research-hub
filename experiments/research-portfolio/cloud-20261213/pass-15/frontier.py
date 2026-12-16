@@ -38,7 +38,7 @@ checked = {'avalanchebench': 1, 'benchshield': 2, 'toolgrad': 2,
            'microsoft-skill-recorder': (2, 1), 'open-steps': (3, 2, 1),
            'reva': (2, 1), 'silent-cue-loss': 1, 'statecomp': 1,
            'understand-anything': (3, 2, 1), 'warp-skill-doctor': (3, 2, 1),
-           'yahont-ce': (2, 1)}
+           'yahont-ce': (2, 1), 'tencent-teamai-cli': 1}
 names = next(csv.reader((here.parent/'pairs.csv').open()))[2:]
 queue = subprocess.check_output([sys.executable, '-IB', str(here/'resume.py')], text=True)
 rows = list(csv.DictReader(io.StringIO(queue)))

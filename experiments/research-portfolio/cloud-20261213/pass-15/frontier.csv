@@ -93,7 +93,7 @@ P2,squidagent,2,43,2
 P2,statecomp,3,42,0
 P2,static-library-hallucinations,1,44,0
 P2,swrouter,3,42,2
-P2,tencent-teamai-cli,3,42,1
+P2,tencent-teamai-cli,4,41,0
 P2,transferable-tool-selection,4,41,0
 P2,trust-region-injection,3,42,1
 P2,tufazip,0,42,1

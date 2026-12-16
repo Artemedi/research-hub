@@ -93,7 +93,7 @@ P2,squidagent,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,U,U,U,U,U,U,U,U,U,O,U,
 P2,statecomp,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,B,U,U,O,O,U,U,U,U,U,U,U,U,U,U,U,U
 P2,static-library-hallucinations,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,swrouter,O,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,L,O,U,U,U,U,U,U,U,U,U,L,U,U,U
-P2,tencent-teamai-cli,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,L,U,U,U,O,U,U,U,U,U,U,U,U,O,U,U,U
+P2,tencent-teamai-cli,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,B,U,U,U,O,U,U,U,U,U,U,U,U,O,U,U,U
 P2,transferable-tool-selection,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,B,U,U,U,U,U
 P2,trust-region-injection,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,O,O,U,U,U,U,U,L,U,U,U,U,U,U,U,U,O,U,U,U,U,U,U,U,U,U,U,U,U,U
 P2,tufazip,U,U,U,U,U,U,U,U,U,U,U,N,U,U,N,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,U,N,U,U,U,U,U,U,L,U,U,U,U,U,U
