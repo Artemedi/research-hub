@@ -62,3 +62,7 @@ P1,database-agent-observability,witness.py,STALE_RED_12_GREEN_0_48,UNRESOLVED,BL
 P1,database-agent-observability,paired.py,PARTIAL_RED12_GREEN0_48,UNRESOLVED,BLOCKED,unchanged
 P2,agent-transfer-protocol,readmes.csv#1,QUEUE_45,UNRESOLVED,BLOCKED,unchanged
 P2,anthropic-agent-automations,readmes.csv#1,BOOKMARKS_50,UNRESOLVED,BLOCKED,unchanged
+P3,bigtext,projects[0],PREFIX_RED12_GREEN0_48,READER_ONLY,BLOCKED,unchanged
+P3,bird-rl,projects[0],TIMELINE_RED24_GREEN0,UNRESOLVED,BLOCKED,unchanged
+P3,chartli,projects[0],UPTIME_RED36_GREEN0_60,EXPORT_ONLY,BLOCKED,unchanged
+P3,kvset,readmes.csv#1,LRU_648,ORACLE_ONLY,BLOCKED,unchanged
