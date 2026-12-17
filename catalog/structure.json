@@ -117,7 +117,8 @@
     "studies/anthropic-unhobbling.md",
     "studies/keyboard-36kb.md",
     "studies/gitdeck.md",
-    "studies/holmesgpt.md"
+    "studies/holmesgpt.md",
+    "studies/linkunzip.md"
   ],
   "documents": [
     {
@@ -4765,6 +4766,27 @@
       "from": null,
       "to": "experiments/holmesgpt/2026-12-18-akuz-readonly-rca-pilot.md",
       "title": "HolmesGPT — AKUZ read-only RCA pilot",
+      "kind": "experiment",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "reviews/linkunzip/2026-12-18-ultrareview.md",
+      "title": "LinkUnzip — UltraReview",
+      "kind": "review",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-18/linkunzip.md",
+      "title": "Portfolio fit — LinkUnzip",
+      "kind": "portfolio",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "experiments/linkunzip/2026-12-18-range-extraction-protocol.md",
+      "title": "LinkUnzip — range extraction protocol",
       "kind": "experiment",
       "date": "2026-12-18"
     }
