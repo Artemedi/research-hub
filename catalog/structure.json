@@ -114,7 +114,8 @@
     "studies/socktop.md",
     "studies/vaultui.md",
     "studies/freehand.md",
-    "studies/anthropic-unhobbling.md"
+    "studies/anthropic-unhobbling.md",
+    "studies/keyboard-36kb.md"
   ],
   "documents": [
     {
@@ -4701,6 +4702,27 @@
       "title": "MAHE H2 independent review record",
       "kind": "review",
       "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "reviews/keyboard-36kb/2026-12-18-ultrareview.md",
+      "title": "makes-sense/keyboard 36KB — UltraReview",
+      "kind": "review",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-18/review.md",
+      "title": "Portfolio review — keyboard-36KB",
+      "kind": "portfolio",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "experiments/keyboard-36kb/2026-12-18-replay-protocol.md",
+      "title": "keyboard-36KB — offline replay protocol",
+      "kind": "experiment",
+      "date": "2026-12-18"
     }
   ]
 }
