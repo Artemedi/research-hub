@@ -115,7 +115,8 @@
     "studies/vaultui.md",
     "studies/freehand.md",
     "studies/anthropic-unhobbling.md",
-    "studies/keyboard-36kb.md"
+    "studies/keyboard-36kb.md",
+    "studies/gitdeck.md"
   ],
   "documents": [
     {
@@ -4721,6 +4722,27 @@
       "from": null,
       "to": "experiments/keyboard-36kb/2026-12-18-replay-protocol.md",
       "title": "keyboard-36KB — offline replay protocol",
+      "kind": "experiment",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "reviews/gitdeck/2026-12-18-ultrareview.md",
+      "title": "Gitdeck — UltraReview",
+      "kind": "review",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-18/gitdeck.md",
+      "title": "Portfolio fit — Gitdeck",
+      "kind": "portfolio",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "experiments/gitdeck/2026-12-18-local-security-pilot.md",
+      "title": "Gitdeck — local security pilot",
       "kind": "experiment",
       "date": "2026-12-18"
     }
