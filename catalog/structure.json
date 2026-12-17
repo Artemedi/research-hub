@@ -116,7 +116,8 @@
     "studies/freehand.md",
     "studies/anthropic-unhobbling.md",
     "studies/keyboard-36kb.md",
-    "studies/gitdeck.md"
+    "studies/gitdeck.md",
+    "studies/holmesgpt.md"
   ],
   "documents": [
     {
@@ -4743,6 +4744,27 @@
       "from": null,
       "to": "experiments/gitdeck/2026-12-18-local-security-pilot.md",
       "title": "Gitdeck — local security pilot",
+      "kind": "experiment",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "reviews/holmesgpt/2026-12-18-ultrareview.md",
+      "title": "HolmesGPT — UltraReview",
+      "kind": "review",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-18/holmesgpt.md",
+      "title": "Portfolio fit — HolmesGPT",
+      "kind": "portfolio",
+      "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "experiments/holmesgpt/2026-12-18-akuz-readonly-rca-pilot.md",
+      "title": "HolmesGPT — AKUZ read-only RCA pilot",
       "kind": "experiment",
       "date": "2026-12-18"
     }
