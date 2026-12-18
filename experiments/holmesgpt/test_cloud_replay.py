@@ -81,3 +81,21 @@ def test_invalid_params_and_failed_read_do_not_fake_success():
     assert [json.loads(row)["status"] for row in journal.getvalue().splitlines()] == [
         "invalid", "started", "failed", "refused"
     ]
+
+
+def test_reject_foreign_listener_even_when_healthy(tmp_path):
+    import pytest
+    from cloud_replay import require_listener
+
+    (tmp_path / "net").mkdir()
+    fd = tmp_path / "42/fd"
+    fd.mkdir(parents=True)
+    (fd / "3").symlink_to("socket:[123]")
+    tcp = tmp_path / "net/tcp"
+    tcp.write_text("header\n0: 0100007F:46A0 remote 0A 0 0 0 0 0 124\n")
+    with pytest.raises(PermissionError):
+        require_listener(42, 18080, tmp_path)
+    tcp.write_text(tcp.read_text().replace("124", "123"))
+    require_listener(42, 18080, tmp_path)
+    with pytest.raises(PermissionError):
+        require_listener(42, 18081, tmp_path)

@@ -39,7 +39,19 @@ def model_evidence(case: dict) -> list[dict]:
     ]
 
 
-def restrict_network() -> None:
+def require_listener(pid, port, proc=Path("/proc")):
+    """Linux only. Reject a healthy but unrelated loopback listener."""
+    owned = {os.readlink(fd) for fd in (proc / str(pid) / "fd").iterdir()
+             if fd.is_symlink()}
+    address = f"0100007F:{port:04X}"
+    rows = (proc / "net/tcp").read_text().splitlines()[1:]
+    listeners = [row.split()[9] for row in rows
+                 if row.split()[1] == address and row.split()[3] == "0A"]
+    if len(listeners) != 1 or f"socket:[{listeners[0]}]" not in owned:
+        raise PermissionError("Replay server does not own the loopback listener")
+
+
+def restrict_network(pid, port) -> None:
     """Fail closed for Python TCP/UDP connections outside loopback.
 
     This is an application-level guard, not an OS-level network sandbox.
@@ -49,8 +61,9 @@ def restrict_network() -> None:
     original_sendto = socket.socket.sendto
 
     def check(address):
-        if not isinstance(address, tuple) or address[0] not in ("127.0.0.1", "::1"):
-            raise PermissionError("Replay allows only loopback sockets")
+        if not isinstance(address, tuple) or address != ("127.0.0.1", port):
+            raise PermissionError("Unexpected replay endpoint")
+        require_listener(pid, port)
 
     def connect(sock, address):
         check(address)
@@ -178,6 +191,7 @@ def run_case(case: dict, model: str, port: int, seed: int, journal) -> dict:
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": "Investigate the current frozen incident. Read its evidence before answering."},
     ]
+    prompt_hash = hashlib.sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest()
     start = time.monotonic()
     try:
         result = ai.call(messages).model_dump(mode="json")
@@ -186,7 +200,7 @@ def run_case(case: dict, model: str, port: int, seed: int, journal) -> dict:
     except Exception as exc:
         record = {"status": "error", "error_type": type(exc).__name__,
                   "read_count": reads.completed}
-    return {"epoch": "v2", "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
+    return {"epoch": "v2", "prompt_sha256": prompt_hash, "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
             "elapsed_seconds": round(time.monotonic() - start, 3), **record}
 
 
@@ -196,6 +210,8 @@ def main() -> None:
     parser.add_argument("--case-id", action="append")
     parser.add_argument("--model", required=True, choices=["qwen2.5-3b", "qwen2.5-7b"])
     parser.add_argument("--port", type=int, default=18080)
+    parser.add_argument("--server-pid", type=int, required=True)
+    parser.add_argument("--weight-sha256", action="append", required=True)
     parser.add_argument("--seed", type=int, action="append", required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
@@ -205,7 +221,13 @@ def main() -> None:
         cases = [case for case in cases if case["case_id"] in args.case_id]
     if not cases or len({case["case_id"] for case in cases}) != len(cases):
         parser.error("No cases or duplicate case IDs")
-    restrict_network()
+    require_listener(args.server_pid, args.port)
+    executable = Path(f"/proc/{args.server_pid}/exe")
+    with executable.open("rb") as binary:
+        runtime = hashlib.file_digest(binary, "sha256").hexdigest()
+    manifest = {"server_sha256": runtime, "weights_sha256": args.weight_sha256,
+                "runner_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
+    restrict_network(args.server_pid, args.port)
     os.umask(0o077)
     with args.output.open("x", encoding="utf-8") as handle, Path(
         str(args.output) + ".events"
@@ -215,6 +237,7 @@ def main() -> None:
                 journal.write(json.dumps({"run": handle.tell(), "seed": seed}) + "\n")
                 journal.flush()
                 record = run_case(case, args.model, args.port, seed, journal)
+                record["runtime"] = manifest
                 record["fixture_sha256"] = hashlib.sha256(raw).hexdigest()
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 handle.flush()
