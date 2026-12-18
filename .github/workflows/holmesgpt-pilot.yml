@@ -86,12 +86,12 @@ jobs:
           echo "$RUNNER_TEMP/poetry/bin" >> "$GITHUB_PATH"
           "$RUNNER_TEMP/poetry/bin/poetry" build -f wheel
           sha256sum dist/*.whl
-      - name: Install locked main environment and test tools
+      - name: Install locked main and development dependencies
         working-directory: upstream
         run: |
-          poetry install --only main --no-root --no-interaction --no-ansi -q
+          poetry install --only main,dev --no-root --no-interaction --no-ansi -q
           .venv/bin/pip install -q --no-deps dist/*.whl
-          .venv/bin/pip install -q pytest==8.3.5 ruff==0.7.4 pytest-socket==0.7.0
+          .venv/bin/pip install -q pytest-socket==0.7.0
           .venv/bin/pip check
           git diff --exit-code -- poetry.lock
       - name: Run mocked upstream loop with sockets disabled
@@ -109,6 +109,48 @@ jobs:
               rows = json.load(actual)
               assert rows == json.load(saved)
               print("Matched invocation counts", [row["actual_tool_invocations"] for row in rows])
+          PY
+      - name: Check v2 through the real executor with mocked model responses
+        if: success() || failure()
+        run: |
+          PYTHONPATH="$PWD/upstream:$PWD/experiments/holmesgpt" upstream/.venv/bin/python -B - <<'PY'
+          import io, json
+          from unittest.mock import MagicMock, patch
+          from cloud_replay import run_case
+          from holmes.core.llm import LLM
+          from tests.test_tool_calling_llm import (
+              DEFAULT_TOKEN_COUNT, _make_context_limiter_passthrough,
+              _make_llm_response, _make_mock_tool_call,
+          )
+
+          for count in (2, 4, 16, 17):
+              journal = io.StringIO()
+              llm = MagicMock(spec=LLM)
+              llm.model = "gpt-4o"
+              llm.count_tokens.return_value = DEFAULT_TOKEN_COUNT
+              llm.get_context_window_size.return_value = 128000
+              llm.get_maximum_output_token.return_value = 4096
+              llm.get_max_token_count_for_single_tool.return_value = 4096
+              batch = [_make_mock_tool_call(tool_call_id=f"c{i}", tool_name="read_evidence", arguments={})
+                       for i in range(count)]
+              llm.completion.side_effect = [
+                  _make_llm_response(content="", tool_calls=batch),
+                  _make_llm_response(content="done"),
+              ]
+              with patch("holmes.core.llm.DefaultLLM", return_value=llm), patch(
+                  "holmes.core.tool_calling_llm.compact_if_necessary",
+                  side_effect=_make_context_limiter_passthrough,
+              ):
+                  row = run_case({"case_id": "mock", "facts": ["one"]}, "mock", 18080, 41, journal)
+              assert row["status"] == "completed", row.get("error_type")
+              assert row["contract"]["read_count"] == 1
+              calls = row["result"]["tool_calls"]
+              assert len(calls) == count
+              successes = [call for call in calls if call["result"]["status"] == "success"]
+              assert len(successes) == 1 and successes[0]["result"]["params"] == {}
+              events = [json.loads(line)["status"] for line in journal.getvalue().splitlines()]
+              assert events.count("completed") == events.count("started") == 1
+              print("batch", count, "adapter attempts", row["adapter_attempts"], "physical reads", 1)
           PY
       - name: Lint pilot Python
         if: success() || failure()
