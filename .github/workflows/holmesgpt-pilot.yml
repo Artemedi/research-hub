@@ -110,6 +110,23 @@ jobs:
               assert rows == json.load(saved)
               print("Matched invocation counts", [row["actual_tool_invocations"] for row in rows])
           PY
+      - name: Recheck baseline full loop with literal empty arguments
+        if: success() || failure()
+        run: |
+          PYTHONPATH="$PWD/upstream:$PWD/experiments/holmesgpt" upstream/.venv/bin/python -B - <<'PY'
+          from unittest.mock import patch
+          from tests import test_tool_calling_llm as helpers
+          from probe_duplicate_guard import probe
+          original = helpers._make_mock_tool_call
+          def empty_call(**kwargs):
+              call = original(**kwargs)
+              call.function.arguments = "{}"
+              return call
+          with patch.object(helpers, "_make_mock_tool_call", empty_call):
+              row = probe(True, True, True)
+          print("Literal empty arguments", row)
+          assert row["actual_tool_invocations"] == 4 and row["statuses"] == ["success"] * 4
+          PY
       - name: Check v2 through the real executor with mocked model responses
         if: success() || failure()
         run: |
@@ -123,6 +140,10 @@ jobs:
               _make_llm_response, _make_mock_tool_call,
           )
 
+          # Upstream's helper substitutes a non-empty example for falsy arguments.
+          control = _make_mock_tool_call(tool_name="read_evidence", arguments={})
+          assert json.loads(control.function.arguments) == {"command": "kubectl get pods"}
+          print("Confirmed upstream helper replaces empty arguments")
           for count in (2, 4, 16, 17):
               journal = io.StringIO()
               llm = MagicMock(spec=LLM)
@@ -133,6 +154,8 @@ jobs:
               llm.get_max_token_count_for_single_tool.return_value = 4096
               batch = [_make_mock_tool_call(tool_call_id=f"c{i}", tool_name="read_evidence", arguments={})
                        for i in range(count)]
+              for call in batch:
+                  call.function.arguments = "{}"
               llm.completion.side_effect = [
                   _make_llm_response(content="", tool_calls=batch),
                   _make_llm_response(content="done"),
@@ -143,7 +166,7 @@ jobs:
               ):
                   row = run_case({"case_id": "mock", "facts": ["one"]}, "mock", 18080, 41, journal)
               assert row["status"] == "completed", row.get("error_type")
-              assert row["contract"]["read_count"] == 1
+              assert row["contract"]["read_count"] == 1, journal.getvalue()
               calls = row["result"]["tool_calls"]
               assert len(calls) == count
               successes = [call for call in calls if call["result"]["status"] == "success"]
