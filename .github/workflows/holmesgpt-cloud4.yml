@@ -1,0 +1,103 @@
+name: HolmesGPT synthetic 4 CPU qualification
+on:
+  push:
+    branches: [holmesgpt-akuz-clean-2026-12-19]
+    paths: ['.github/workflows/holmesgpt-cloud4.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[cloud4]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      POETRY_VIRTUALENVS_IN_PROJECT: 'true'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      ENABLE_TELEMETRY: 'false'
+      TOOL_CALL_SAFEGUARDS_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: HolmesGPT/holmesgpt
+          ref: 72ab2fa7795859a5b7f615f4bf2027d0762e5dac
+          path: upstream
+          persist-credentials: false
+      - name: Verify source and build wheel
+        working-directory: upstream
+        run: |
+          test "$(git rev-parse HEAD)" = 72ab2fa7795859a5b7f615f4bf2027d0762e5dac
+          echo '63e0490ed424d71f6383496b77d3adc8eced1fe89a9370722b37304b0e156cfd  poetry.lock' | sha256sum -c
+          python3 -V
+          python3 -m venv "$RUNNER_TEMP/poetry"
+          "$RUNNER_TEMP/poetry/bin/pip" install -q poetry==2.2.1
+          echo "$RUNNER_TEMP/poetry/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/poetry/bin/poetry" build -f wheel
+          sha256sum dist/*.whl
+      - name: Install locked main dependencies
+        working-directory: upstream
+        run: |
+          poetry install --only main --no-root --no-interaction --no-ansi -q
+          .venv/bin/pip install -q --no-deps dist/*.whl
+          .venv/bin/pip check
+          git diff --exit-code -- poetry.lock
+      - name: Verify resource profile and pinned CPU archive
+        run: |
+          set -euo pipefail
+          nproc
+          test "$(nproc)" = 4
+          grep MemTotal /proc/meminfo
+          df -h .
+          cd upstream
+          digest=2f6ea9c46364f656f37def5a3ca20ff08b6cc9bda67b5551cdf0d6ac48f4a126
+          curl -fsSL --retry 3 https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/b13468 -o release.json
+          url=$(jq -er --arg hash "sha256:$digest" '.assets[] | select(.digest == $hash) | .browser_download_url' release.json)
+          curl -fsSL --retry 3 "$url" -o cpu.tar.gz
+          echo "$digest  cpu.tar.gz" | sha256sum -c
+          mkdir -p llama-b13468 models
+          tar -xf cpu.tar.gz --strip-components=1 -C llama-b13468
+          test -x llama-b13468/llama-server
+          llama-b13468/llama-server --version
+          cd ..
+          cp experiments/holmesgpt/cloud_replay.py "$RUNNER_TEMP/"
+          sed 's/-t 8 -tb 8/-t 4 -tb 4/' experiments/holmesgpt/run_local_replay.sh > "$RUNNER_TEMP/launch.sh"
+          grep -q -- '-t 4 -tb 4' "$RUNNER_TEMP/launch.sh"
+          sha256sum "$RUNNER_TEMP/launch.sh"
+      - name: Qualify SYN-001 once per model on CPU
+        run: |
+          set -euo pipefail
+          failed=0
+          for size in 3 7; do
+            model="qwen2.5-${size}b"
+            if [ "$size" = 3 ]; then
+              revision=7dabda4d13d513e3e842b20f0d435c732f172cbe
+              files=(qwen2.5-3b-instruct-q4_k_m.gguf)
+            else
+              revision=bb5d59e06d9551d752d08b292a50eb208b07ab1f
+              files=(qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf)
+            fi
+            for file in "${files[@]}"; do
+              curl -fsSL --retry 3 --max-time 900 "https://huggingface.co/Qwen/Qwen2.5-${size}B-Instruct-GGUF/resolve/$revision/$file" -o "upstream/models/$file"
+            done
+            out="$RUNNER_TEMP/$model.jsonl"
+            timeout 600 bash "$RUNNER_TEMP/launch.sh" "$PWD/upstream" "$model" experiments/holmesgpt/fixtures/2026-12-19-synthetic-cases.json "$out" 41 SYN-001 || failed=1
+            if [ -s "$out" ]; then
+              python3 - "$out" <<'PY'
+          import json, pathlib, sys
+          path = pathlib.Path(sys.argv[1])
+          row = json.loads(path.read_text())
+          assert row["case_id"] == "SYN-001" and row["seed"] == 41
+          row["series"] = "cloud-4cpu-qualification"
+          row["journal"] = [json.loads(line) for line in pathlib.Path(str(path)+".events").read_text().splitlines()]
+          raw = json.dumps(row, ensure_ascii=True).encode().hex()
+          for offset in range(0, len(raw), 3000):
+              print("SYNTHETIC_ROW", row["model"], offset, raw[offset:offset+3000])
+          PY
+              jq -e '.status == "completed"' "$out" >/dev/null || failed=1
+            else
+              failed=1
+            fi
+          done
+          exit "$failed"
