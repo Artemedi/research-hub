@@ -8,6 +8,7 @@ import json
 import os
 import socket
 import time
+from threading import Lock
 from pathlib import Path
 
 # No provider credentials or non-loopback inference endpoints.
@@ -75,7 +76,7 @@ def score_contract(case: dict, result: dict, read_count: int) -> dict:
     except (TypeError, ValueError):
         return {"json_valid": False, "read_count": read_count}
     if not isinstance(answer, dict):
-        return {"json_valid": False, "read_count": read_count}
+        return {"json_valid": True, "schema_valid": False, "read_count": read_count}
     ids = answer.get("evidence_ids")
     valid_ids = {row["id"] for row in model_evidence(case)}
     cited = set(ids) if isinstance(ids, list) and all(isinstance(x, str) for x in ids) else set()
@@ -97,7 +98,43 @@ def score_contract(case: dict, result: dict, read_count: int) -> dict:
     }
 
 
-def run_case(case: dict, model: str, port: int, seed: int) -> dict:
+class FrozenRead:
+    """One immutable observation set per investigation, including concurrent calls."""
+
+    def __init__(self, case, journal):
+        self.case = case
+        self.journal = journal
+        self.lock = Lock()
+        self.attempts = 0
+        self.reserved = False
+        self.completed = 0
+
+    def event(self, status):
+        self.journal.write(json.dumps({"attempt": self.attempts, "status": status}) + "\n")
+        self.journal.flush()
+
+    def read(self, params):
+        with self.lock:
+            self.attempts += 1
+            if params != {}:
+                self.event("invalid")
+                return None, "No parameters allowed"
+            if self.reserved:
+                self.event("refused")
+                return None, "Read budget exhausted. Use the existing observations."
+            self.reserved = True
+            self.event("started")
+            try:
+                data = model_evidence(self.case)
+            except Exception:
+                self.event("failed")
+                raise
+            self.completed = 1
+            self.event("completed")
+            return data, None
+
+
+def run_case(case: dict, model: str, port: int, seed: int, journal) -> dict:
     from holmes.core.llm import DefaultLLM
     from holmes.core.tool_calling_llm import ToolCallingLLM
     from holmes.core.tools import (
@@ -106,20 +143,21 @@ def run_case(case: dict, model: str, port: int, seed: int) -> dict:
     )
     from holmes.core.tools_utils.tool_executor import ToolExecutor
 
-    reads = []
-    evidence = model_evidence(case)
+    reads = FrozenRead(case, journal)
 
     class ReadEvidence(Tool):
         name: str = "read_evidence"
         description: str = "Read all observations from the current frozen incident. No parameters."
 
         def _invoke(self, params, context):
-            if params:
+            data, error = reads.read(params)
+            if error:
                 return StructuredToolResult(
-                    status=StructuredToolResultStatus.ERROR, error="No parameters allowed"
+                    status=StructuredToolResultStatus.ERROR, error=error, params=params
                 )
-            reads.append(1)
-            return StructuredToolResult(status=StructuredToolResultStatus.SUCCESS, data=evidence)
+            return StructuredToolResult(
+                status=StructuredToolResultStatus.SUCCESS, data=data, params=params
+            )
 
         def get_parameterized_one_liner(self, params):
             return "Read frozen observations"
@@ -144,11 +182,11 @@ def run_case(case: dict, model: str, port: int, seed: int) -> dict:
     try:
         result = ai.call(messages).model_dump(mode="json")
         record = {"status": "completed", "result": result,
-                  "contract": score_contract(case, result, len(reads))}
+                  "contract": score_contract(case, result, reads.completed)}
     except Exception as exc:
         record = {"status": "error", "error_type": type(exc).__name__,
-                  "error": str(exc), "read_count": len(reads)}
-    return {"case_id": case["case_id"], "model": model, "seed": seed,
+                  "read_count": reads.completed}
+    return {"epoch": "v2", "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
             "elapsed_seconds": round(time.monotonic() - start, 3), **record}
 
 
@@ -168,10 +206,15 @@ def main() -> None:
     if not cases or len({case["case_id"] for case in cases}) != len(cases):
         parser.error("No cases or duplicate case IDs")
     restrict_network()
-    with args.output.open("x", encoding="utf-8") as handle:
+    os.umask(0o077)
+    with args.output.open("x", encoding="utf-8") as handle, Path(
+        str(args.output) + ".events"
+    ).open("x", encoding="utf-8") as journal:
         for seed in args.seed:
             for case in cases:
-                record = run_case(case, args.model, args.port, seed)
+                journal.write(json.dumps({"run": handle.tell(), "seed": seed}) + "\n")
+                journal.flush()
+                record = run_case(case, args.model, args.port, seed, journal)
                 record["fixture_sha256"] = hashlib.sha256(raw).hexdigest()
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
                 handle.flush()

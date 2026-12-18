@@ -25,7 +25,8 @@ def test_scoring_rejects_unread_or_fabricated_evidence():
 def test_invalid_json_and_wrong_field_types():
     case = {"facts": ["one"]}
     assert score_contract(case, {"result": "not json"}, 1)["json_valid"] is False
-    assert score_contract(case, {"result": "[]"}, 1)["json_valid"] is False
+    array = score_contract(case, {"result": "[]"}, 1)
+    assert array["json_valid"] and not array["schema_valid"]
     assert score_contract(case, {"result": "{}"}, 1)["schema_valid"] is False
 
 
@@ -40,3 +41,43 @@ def test_controlled_draft_has_valid_unique_ids_and_anchor_references():
         valid = {row["id"] for row in model_evidence(case)}
         assert set(case["oracle"]["anchors"]) <= valid
         assert all(row.keys() == {"id", "observation"} for row in model_evidence(case))
+
+
+def test_one_physical_read_per_case_across_batches():
+    from concurrent.futures import ThreadPoolExecutor
+    from io import StringIO
+    from threading import Barrier
+    from cloud_replay import FrozenRead
+
+    for size in (2, 4, 16, 17):
+        journal = StringIO()
+        reader = FrozenRead({"facts": ["one"]}, journal)
+        barrier = Barrier(size, timeout=5)
+
+        def invoke(_):
+            barrier.wait()
+            return reader.read({})
+
+        with ThreadPoolExecutor(max_workers=size) as pool:
+            outcomes = list(pool.map(invoke, range(size)))
+        assert sum(data is not None for data, _ in outcomes) == reader.completed == 1
+        assert reader.read({})[0] is None
+        events = [json.loads(row)["status"] for row in journal.getvalue().splitlines()]
+        assert events == ["started", "completed"] + ["refused"] * size
+
+
+def test_invalid_params_and_failed_read_do_not_fake_success():
+    from io import StringIO
+    import pytest
+    from cloud_replay import FrozenRead
+
+    journal = StringIO()
+    reader = FrozenRead({}, journal)
+    assert reader.read({"unexpected": True})[0] is None
+    with pytest.raises(KeyError):
+        reader.read({})
+    assert reader.read({})[0] is None
+    assert reader.completed == 0
+    assert [json.loads(row)["status"] for row in journal.getvalue().splitlines()] == [
+        "invalid", "started", "failed", "refused"
+    ]
