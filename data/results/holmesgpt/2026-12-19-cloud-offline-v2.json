@@ -1,0 +1,72 @@
+{
+  "tested_revision": "6893288c9a2ae3f8fb2dafc8b9732b1d97711f45",
+  "baseline": "343906bb95f99c090bbec8d7579305a34ab44c1e",
+  "upstream": "72ab2fa7795859a5b7f615f4bf2027d0762e5dac",
+  "run": "https://github.com/Artemedi/research-hub/actions/runs/50413474079",
+  "workflow": "failure",
+  "jobs": {
+    "upstream": 155545477899,
+    "offline": 155545478284
+  },
+  "python": "3.12.3",
+  "wheel_sha256": "4cda349a0738fa6dd11189e8172639b110dfd5deee81cab1ec1412d76580a3f1",
+  "poetry_lock_verified": true,
+  "pip_check_exit": 0,
+  "ruff_exit": 0,
+  "upstream_pytest": {
+    "passed": 68,
+    "warnings": 1,
+    "exit": 0
+  },
+  "pilot_pytest": {
+    "passed": 10,
+    "exit": 0
+  },
+  "original_probe_counts": [
+    2,
+    1,
+    4,
+    4
+  ],
+  "control": "Upstream test helper replaces {} with a sample command. Explicit literal {} also yielded 4/4 baseline full-loop executions.",
+  "v2_columns": [
+    "batch_size",
+    "adapter_attempts",
+    "physical_reads"
+  ],
+  "v2_rows": [
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      3,
+      1
+    ],
+    [
+      16,
+      15,
+      1
+    ],
+    [
+      17,
+      15,
+      1
+    ]
+  ],
+  "scope": "Synthetic HTTP child and real upstream executor with mock LLM and context limiter. Attempts vary with scheduling. No bound on queued work inferred.",
+  "catalog_baseline_and_head": {
+    "build_exit": 1,
+    "check_exit": 1,
+    "node_exit": 1,
+    "tests": 49,
+    "passed": 20,
+    "failed": 29,
+    "same_failure_names": true,
+    "assertion": "Entity model: study must be modeled or explicitly legacy"
+  },
+  "model_runs": 0,
+  "production": "NOT_TESTED"
+}
