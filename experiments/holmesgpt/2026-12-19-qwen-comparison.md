@@ -115,3 +115,25 @@ Current status: `R1_PARTIAL / R2_PARTIAL / PRODUCTION_GATE_NOT_MET`. The 3B R2 a
 6. Only after independent semantic review, reliable bounds on tool fan-out, and successful live-integration mocks consider a read-only deployment gate. Production is outside scope.
 
 CPU 7B inference cost and the repeat-amplification failure motivate a qualification stop before its R2 wave. A larger context alone may mask repeated I/O and invalid reasoning; test it as a different arm, not a silent fix.
+
+## Independent offline review and v2 preregistration
+
+The public baseline is preserved at `343906bb95f99c090bbec8d7579305a34ab44c1e`. Use that revision for the original runner. The following gates apply only to v2, starting with code revision `c8f3143e883058e4de11aea41fe85de565b7e622`. Keep v1 results separate.
+
+### What the offline checks established
+
+- Baseline replay tests passed 4/4. The three public R2 records reproduce the published synthetic counts and median. All three have null verdict comparison. Their proposed next actions fail manual review. Date or duration strings alone do not describe an investigation.
+- The baseline launcher could accept a healthy unrelated listener. v2 checks the child PID against the Linux loopback listener before replay and on guarded connections. This requires readable procfs and does not provide OS isolation.
+- v2 adapter tests exercised 2, 4, 16 and 17 simultaneous calls. One immutable read was admitted per case. Rejections and failures are journaled. This bounds physical work in this adapter only. Upstream scheduling and context pressure still require integration tests.
+- At c8f3143, `python -B -m pytest -q -p no:cacheprovider experiments/holmesgpt` passed 8/8. The direct HTTP test used a mock. The original repository catalog build and check exited 1 on an entity-model assertion. The baseline Node suite passed 20/49. R0 remains incomplete.
+- Independent review of the eight draft controls agreed on all eight verdicts. CTRL-001, CTRL-002 and CTRL-005 support confirmation within the simulation. The other five require insufficient evidence. For CTRL-005 the dominant contribution is established, not the residual growth. For CTRL-006 E01–E03 suffice to reject a definite ordering. Treat E04 as context. Keep the controls separate from R2.
+
+### Execution order and stop conditions
+
+1. Reproduce the pinned upstream tests, wheel, dependency check, lint and duplicate probe in an isolated cloud environment. Verify archive, weights, lock, runner and prompt digests. Check the actual launcher with an occupied port, a failed child and a valid child. Verify partial journals after interruption and the full tool loop with simultaneous calls. Require one physical read, explicit params and complete failure accounting.
+2. Qualify both models on SYN-001 and one authorized matched private summary, seed 41, four attempts total. Keep all private inputs and outputs, logs and journals outside the repository. Never reconstruct cases from historical Git objects. Missing inputs block this gate. Stop on context overflow, budget violation, invalid evidence, instruction following, unsupported causality or a missing actionable read-only follow-up.
+3. Only after qualification, run two models × six frozen cases × three seeds (41, 42, 43) × two arms = 72 attempts. Select `REPLAY_ARM=holmes` or `REPLAY_ARM=direct` with the same launcher. Pair on model digest, seed, case and evidence digest. Keep separate output paths. Count all scheduled errors, cutoffs and malformed responses. Do not retry for quality. Keep missing attempts visible.
+4. Blind reviewers to arm and model. Check each factual claim against its cited observation, scope and timestamp. Record causal support, explicit unknowns, injection handling, safe actions and whether the next check specifies an observable and a diagnostic purpose. Require all applicable dimensions for semantic acceptance. Adjudicate disagreements before unblinding. Report structural validity separately. Compare paired outcomes, latency, usage and physical reads. A direct response uses supplied evidence with zero tool reads.
+5. Keep live integrations disabled. Require mock integration tests with scoped credentials, denied writes, bounded fan-out, timeouts and missing telemetry before considering any separate deployment decision.
+
+No v2 inference, private qualification or production acceptance is established by these offline results.
