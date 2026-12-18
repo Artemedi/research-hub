@@ -56,3 +56,60 @@ jobs:
           diff -u "$base/status" "$RUNNER_TEMP/HEAD/status"
           diff -u "$base/failures" "$RUNNER_TEMP/HEAD/failures"
           grep -qx '0 0 0' "$RUNNER_TEMP/HEAD/status"
+
+  upstream:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      POETRY_VIRTUALENVS_IN_PROJECT: 'true'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      ENABLE_TELEMETRY: 'false'
+      TOOL_CALL_SAFEGUARDS_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: HolmesGPT/holmesgpt
+          ref: 72ab2fa7795859a5b7f615f4bf2027d0762e5dac
+          path: upstream
+          persist-credentials: false
+      - name: Verify source and build wheel
+        working-directory: upstream
+        run: |
+          test "$(git rev-parse HEAD)" = 72ab2fa7795859a5b7f615f4bf2027d0762e5dac
+          echo '63e0490ed424d71f6383496b77d3adc8eced1fe89a9370722b37304b0e156cfd  poetry.lock' | sha256sum -c
+          python3 -V
+          python3 -m venv "$RUNNER_TEMP/poetry"
+          "$RUNNER_TEMP/poetry/bin/pip" install -q poetry==2.2.1
+          echo "$RUNNER_TEMP/poetry/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/poetry/bin/poetry" build -f wheel
+          sha256sum dist/*.whl
+      - name: Install locked main environment and test tools
+        working-directory: upstream
+        run: |
+          poetry install --only main --no-root --no-interaction --no-ansi -q
+          .venv/bin/pip install -q --no-deps dist/*.whl
+          .venv/bin/pip install -q pytest==8.3.5 ruff==0.7.4 pytest-socket==0.7.0
+          .venv/bin/pip check
+          git diff --exit-code -- poetry.lock
+      - name: Run mocked upstream loop with sockets disabled
+        working-directory: upstream
+        run: |
+          .venv/bin/python -B -m pytest -o addopts= -o log_cli=false -q --disable-socket --tb=short tests/test_tool_calling_llm.py
+      - name: Reproduce duplicate probe and compare all stored rows
+        if: success() || failure()
+        run: |
+          test -x upstream/.venv/bin/python
+          PYTHONPATH="$PWD/upstream" upstream/.venv/bin/python -B experiments/holmesgpt/probe_duplicate_guard.py > "$RUNNER_TEMP/probe.json"
+          python3 - "$RUNNER_TEMP/probe.json" <<'PY'
+          import json, sys
+          with open(sys.argv[1]) as actual, open("data/results/holmesgpt/2026-12-19-duplicate-guard-probe.json") as saved:
+              rows = json.load(actual)
+              assert rows == json.load(saved)
+              print("Matched invocation counts", [row["actual_tool_invocations"] for row in rows])
+          PY
+      - name: Lint pilot Python
+        if: success() || failure()
+        run: upstream/.venv/bin/ruff check --no-cache experiments/holmesgpt
