@@ -1,0 +1,58 @@
+name: HolmesGPT pilot offline checks
+on:
+  push:
+    branches: [holmesgpt-akuz-clean-2026-12-19]
+    paths:
+      - '.github/workflows/holmesgpt-pilot.yml'
+      - 'experiments/holmesgpt/**'
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare disposable Python environment
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install pytest==8.3.5
+      - name: Run synthetic pilot tests
+        run: |
+          git diff --check 343906bb95f99c090bbec8d7579305a34ab44c1e HEAD
+          bash -n experiments/holmesgpt/run_local_replay.sh
+          python3 -B experiments/holmesgpt/validate_fixtures.py
+          "$RUNNER_TEMP/venv/bin/python" -B -m pytest -q -p no:cacheprovider experiments/holmesgpt
+          git diff --exit-code
+      - name: Compare repository checks in isolated snapshots
+        run: |
+          node --version
+          for rev in 343906bb95f99c090bbec8d7579305a34ab44c1e HEAD; do
+            dest="$RUNNER_TEMP/$rev"
+            mkdir "$dest"
+            git archive "$rev" | tar -x -C "$dest"
+            (
+              cd "$dest"
+              set +e
+              node scripts/build-catalog.mjs >build.log 2>&1
+              build=$?
+              node scripts/check.mjs >check.log 2>&1
+              check=$?
+              node --test --test-reporter=tap scripts/check.test.mjs scripts/entity-model.test.mjs scripts/document-assessment.test.mjs scripts/private-tmux.test.mjs >tests.log 2>&1
+              suite=$?
+              set -e
+              echo "$rev build=$build check=$check suite=$suite"
+              printf '%s %s %s\n' "$build" "$check" "$suite" >status
+              grep -E '^# (tests|pass|fail|skipped) ' tests.log
+              grep -E '^not ok ' tests.log | sed -E 's/^not ok [0-9]+ - //' | sort >failures || true
+              grep -h -m1 'AssertionError' build.log check.log || true
+            )
+          done
+          base="$RUNNER_TEMP/343906bb95f99c090bbec8d7579305a34ab44c1e"
+          diff -u "$base/status" "$RUNNER_TEMP/HEAD/status"
+          diff -u "$base/failures" "$RUNNER_TEMP/HEAD/failures"
+          grep -qx '0 0 0' "$RUNNER_TEMP/HEAD/status"
