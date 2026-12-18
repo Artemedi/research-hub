@@ -99,3 +99,28 @@ def test_reject_foreign_listener_even_when_healthy(tmp_path):
     require_listener(42, 18080, tmp_path)
     with pytest.raises(PermissionError):
         require_listener(42, 18081, tmp_path)
+
+
+def test_direct_baseline_receives_only_matched_observations(monkeypatch):
+    from unittest.mock import Mock
+    from cloud_replay import direct_case
+
+    case = {"case_id": "X", "facts": ["one"], "oracle": {"answer": "hidden"}}
+    connection = Mock()
+    monkeypatch.setattr("cloud_replay.http.client.HTTPConnection", lambda *a, **k: connection)
+    response = connection.getresponse.return_value
+    response.status = 200
+    response.read.return_value = json.dumps({
+        "choices": [{"message": {"content": '{"evidence_ids":["E01"]}'}, "finish_reason": "stop"}],
+        "usage": {"prompt_tokens": 42, "completion_tokens": 9},
+    })
+    record = direct_case(case, "test", 18080, 41)
+    payload = json.loads(connection.request.call_args.args[2])
+    assert json.loads(payload["messages"][1]["content"].split("\n", 1)[1]) == model_evidence(case)
+    assert "hidden" not in str(payload) and "read_evidence" not in str(payload)
+    assert "tools" not in payload and payload["seed"] == 41
+    assert record["contract"]["read_count"] == 0 and record["contract"]["cited_ids_valid"]
+    assert not record["contract"]["schema_valid"]
+    response.status = 503
+    assert direct_case(case, "test", 18080, 41)["status"] == "error"
+    assert connection.request.call_count == connection.close.call_count == 2

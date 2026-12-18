@@ -28,7 +28,7 @@ case "$model" in
     ;;
   *) echo "Unsupported model: $model" >&2; exit 2 ;;
 esac
-extra=()
+extra=(--arm "${REPLAY_ARM:-holmes}")
 for i in "${!files[@]}"; do
   printf '%s  %s\n' "${hashes[i]}" "${files[i]}" | sha256sum -c
   extra+=(--weight-sha256 "${hashes[i]}")
