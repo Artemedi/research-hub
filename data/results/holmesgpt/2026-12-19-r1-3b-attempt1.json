@@ -1,0 +1,13 @@
+{
+  "case_id": "SYN-001",
+  "model": "qwen2.5-3b",
+  "seed": 41,
+  "status": "error",
+  "elapsed_seconds": 0.596,
+  "error_type": "TypeError",
+  "error": "litellm.chat_completions.dispatch.completion() got multiple values for keyword argument 'timeout'",
+  "read_count": 0,
+  "fixture_sha256": "46fe00117aa539a1cb8904fb70258abbc8c59f8e08c5f3a1c9456cd464669a51",
+  "qualification_attempt": 1,
+  "classification": "HARNESS_CONFIGURATION_ERROR"
+}

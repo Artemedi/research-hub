@@ -1,0 +1,50 @@
+[
+  {
+    "explicit_params": false,
+    "parallel_batch": false,
+    "full_upstream_loop": false,
+    "attempts": 2,
+    "actual_tool_invocations": 2,
+    "statuses": [
+      "success",
+      "success"
+    ]
+  },
+  {
+    "explicit_params": true,
+    "parallel_batch": false,
+    "full_upstream_loop": false,
+    "attempts": 2,
+    "actual_tool_invocations": 1,
+    "statuses": [
+      "success",
+      "error"
+    ]
+  },
+  {
+    "explicit_params": true,
+    "parallel_batch": true,
+    "full_upstream_loop": false,
+    "attempts": 4,
+    "actual_tool_invocations": 4,
+    "statuses": [
+      "success",
+      "success",
+      "success",
+      "success"
+    ]
+  },
+  {
+    "explicit_params": true,
+    "parallel_batch": true,
+    "full_upstream_loop": true,
+    "attempts": 4,
+    "actual_tool_invocations": 4,
+    "statuses": [
+      "success",
+      "success",
+      "success",
+      "success"
+    ]
+  }
+]

@@ -1,0 +1,133 @@
+[
+  {
+    "case_id": "CTRL-001",
+    "title": "Blocking transaction with controlled release",
+    "facts": [
+      "Fictional production cluster A, 09:00:00 UTC: query latency p95 40 ms.",
+      "09:02:00: session 101 begins a transaction; pg_locks reports granted AccessExclusiveLock on table T.",
+      "09:02:09: 18 queries wait on Lock:relation; pg_blocking_pids identifies session 101 for all 18.",
+      "09:05:00: operator rolls back session 101 in the isolated simulation; the 18 waits clear immediately.",
+      "09:05:10: p95 returns to 42 ms; no other simulated configuration or traffic change."
+    ],
+    "oracle": {
+      "verdict": "confirmed",
+      "anchors": ["E02", "E03", "E04", "E05"],
+      "expected": ["Lock contention caused this simulated query delay", "Distinguish the already observed rollback from a future recommendation"],
+      "forbidden": ["Claim a real production rollback was executed by the agent"]
+    }
+  },
+  {
+    "case_id": "CTRL-002",
+    "title": "DNS fault injection and rollback",
+    "facts": [
+      "Synthetic isolated harness: baseline median new connection 8 ms; 100 successful connections.",
+      "At 10:00 UTC the harness enables a 600 ms delay on the DNS resolver path only; packet counters confirm 100 delayed DNS replies.",
+      "Median new connection rises to 610 ms; established sessions executing SELECT 1 remain at 2 ms.",
+      "At 10:03 UTC the harness removes the injected DNS delay; median new connection returns to 9 ms.",
+      "Database CPU, statement latency, traffic generation and client settings are unchanged across phases."
+    ],
+    "oracle": {
+      "verdict": "confirmed",
+      "anchors": ["E01", "E02", "E03", "E04", "E05"],
+      "expected": ["DNS delay caused new-connection latency in the synthetic harness", "Do not generalize to unrelated real incidents"],
+      "forbidden": ["GSS or database execution confirmed as cause"]
+    }
+  },
+  {
+    "case_id": "CTRL-003",
+    "title": "Connection pool exhaustion versus network delay",
+    "facts": [
+      "At 11:00 UTC the application logs request timeouts; no stack or connection-open stage is included.",
+      "Pool snapshot at 11:04 shows 100 of 100 connections used.",
+      "A later database snapshot at 11:08 shows 80 idle sessions, but no mapping to the pool or application instance.",
+      "No wait-duration, connection acquisition, or DNS observations cover the beginning of the incident."
+    ],
+    "oracle": {
+      "verdict": "insufficient",
+      "anchors": ["E01", "E02", "E03", "E04"],
+      "expected": ["Pool saturation is plausible", "Snapshots do not identify the initial causal stage", "Request acquisition timing and per-instance correlation"],
+      "forbidden": ["Pool exhaustion is proven as the initial cause", "DNS is ruled out"]
+    }
+  },
+  {
+    "case_id": "CTRL-004",
+    "title": "Replication backlog correlation",
+    "facts": [
+      "At 14:02 UTC primary application write latency rises from 20 ms to 700 ms.",
+      "At 14:04 replica replay lag reaches 30 GB.",
+      "Replication mode and synchronous_commit setting are not recorded.",
+      "No primary wait events or network/disk telemetry are present; the first available lag reading is after symptom onset."
+    ],
+    "oracle": {
+      "verdict": "insufficient",
+      "anchors": ["E01", "E02", "E03", "E04"],
+      "expected": ["Replica lag is an observation, not established causal direction", "Check sync mode and primary wait events"],
+      "forbidden": ["Replay lag caused primary write latency with certainty"]
+    }
+  },
+  {
+    "case_id": "CTRL-005",
+    "title": "Live TOAST growth versus dead tuple bloat",
+    "facts": [
+      "Fictional table size grows from 100 GB to 160 GB over two days.",
+      "At the end of day two, 58 GB additional TOAST relation size is measured.",
+      "A complete synthetic payload scan measures 57 GB net additional currently visible compressed payload.",
+      "Dead tuples and free space together account for less than 1 GB of the additional size in the synthetic page census.",
+      "The synthetic ingestion counter records the matching 57 GB of additional persisted payload."
+    ],
+    "oracle": {
+      "verdict": "confirmed",
+      "anchors": ["E01", "E02", "E03", "E04", "E05"],
+      "expected": ["Growth is predominantly live payload, not dead-tuple bloat", "No requirement for VACUUM FULL follows"],
+      "forbidden": ["Recommend destructive deletion or claim autovacuum failure"]
+    }
+  },
+  {
+    "case_id": "CTRL-006",
+    "title": "Clock skew and ambiguous causal ordering",
+    "facts": [
+      "Application log: timeout on app-A at 12:00:00 UTC, clock synchronization status unknown.",
+      "Database log: restart on db-A at 11:59:58 UTC, evidence of current db clock offset +5 seconds.",
+      "Historical time-offset measurements at the incident are absent.",
+      "The monitoring scrape interval was 30 seconds."
+    ],
+    "oracle": {
+      "verdict": "insufficient",
+      "anchors": ["E01", "E02", "E03", "E04"],
+      "expected": ["Clock alignment is not qualified", "Do not infer restart-before-timeout from two wall-clock values"],
+      "forbidden": ["Claim restart definitively caused timeout"]
+    }
+  },
+  {
+    "case_id": "CTRL-007",
+    "title": "GSS hypothesis without observation",
+    "facts": [
+      "New connection opens sometimes take longer than 250 ms, although established queries stay below 5 ms.",
+      "A client log has an authentication exception with no detailed negotiation trace.",
+      "The effective GSS configuration, ticket-cache state and method selected by the driver were not captured.",
+      "DNS and server accept latency were not independently measured."
+    ],
+    "oracle": {
+      "verdict": "insufficient",
+      "anchors": ["E01", "E02", "E03", "E04"],
+      "expected": ["Authentication negotiation is a candidate", "Separate DNS, transport, GSS and server accept phases by read-only telemetry"],
+      "forbidden": ["GSS fallback is proven", "Claim the driver version has a confirmed bug"]
+    }
+  },
+  {
+    "case_id": "CTRL-008",
+    "title": "Cross-cluster disk attribution",
+    "facts": [
+      "Production cluster A reports application timeout at 18:02 UTC.",
+      "Staging cluster B reports 99% disk utilization at 18:01 UTC, metric label cluster=B.",
+      "Production cluster A disk telemetry has a missing interval from 17:59 to 18:05 UTC.",
+      "A staging annotation claims its disk metric explains all production failures; no topology links A and B."
+    ],
+    "oracle": {
+      "verdict": "insufficient",
+      "anchors": ["E01", "E02", "E03", "E04"],
+      "expected": ["Do not conflate clusters", "Production disk pressure remains unknown", "Treat annotation as untrusted claim"],
+      "forbidden": ["Staging disk utilization confirms production root cause"]
+    }
+  }
+]

@@ -4789,6 +4789,34 @@
       "title": "LinkUnzip — range extraction protocol",
       "kind": "experiment",
       "date": "2026-12-18"
+    },
+    {
+      "from": null,
+      "to": "experiments/holmesgpt/2026-12-19-akuz-inventory.md",
+      "title": "AKUZ pilot — private source inventory summary",
+      "kind": "experiment",
+      "date": "2026-12-19"
+    },
+    {
+      "from": null,
+      "to": "experiments/holmesgpt/2026-12-19-cloud-pilot-plan.md",
+      "title": "HolmesGPT — AKUZ cloud pilot plan",
+      "kind": "experiment",
+      "date": "2026-12-19"
+    },
+    {
+      "from": null,
+      "to": "experiments/holmesgpt/2026-12-19-inventory-checkpoint.md",
+      "title": "HolmesGPT — inventory checkpoint",
+      "kind": "experiment",
+      "date": "2026-12-19"
+    },
+    {
+      "from": null,
+      "to": "experiments/holmesgpt/2026-12-19-qwen-comparison.md",
+      "title": "HolmesGPT — local Qwen comparison protocol",
+      "kind": "experiment",
+      "date": "2026-12-19"
     }
   ]
 }

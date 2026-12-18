@@ -1,0 +1,14 @@
+{
+  "model": "qwen2.5-7b",
+  "seed": 41,
+  "scope": "one private summary transport qualification",
+  "status": "error",
+  "error_type": "CompactionInsufficientError",
+  "read_count": 31,
+  "elapsed_seconds": 350.874,
+  "context_tokens_before_compaction": 5296,
+  "reserved_output_tokens": 512,
+  "context_limit": 4096,
+  "classification": "QUALIFICATION_FAILED_CONTEXT_COMPACTION",
+  "private_trace_retained": true
+}
