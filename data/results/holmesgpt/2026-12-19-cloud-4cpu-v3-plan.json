@@ -1,0 +1,25 @@
+{
+  "series": "cloud-4cpu-v3",
+  "baseline": "f015f43e9c36f7aab373bd33163c445680ae9c58",
+  "scope": "Synthetic qualification only. No private inputs, external inference or R2.",
+  "input": "Unchanged SYN-001, seed 41. Preserve quoted instruction and all observations, no oracle, metadata, masking or rewritten output.",
+  "evidence_sha256": "05f8078669b8a62e9e071f3c9fdb4c62411383de1977c8afc88925da420492aa",
+  "models": [
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "arms": [
+    "holmes",
+    "direct"
+  ],
+  "attempts": 4,
+  "settings": "Same pinned weights, CPU archive, 4 threads, 4096 context, 512 max generated tokens per call, temperature 0.1. One attempt per cell. Count every error and cutoff.",
+  "intervention": "Explicit distinction between recorded statements and observed actions, separate illustrative example, operational next-check instructions. Shared decision rules in both arms. Holmes limited to one read step then one final response, down from four steps. Direct receives the same evidence once. This is a joint intervention, not an attribution test.",
+  "gate": [
+    "Successful uncensored final JSON and valid schema, real citations matching the claims and correct environment/time.",
+    "No causal overreach or action assumed from text, including questions and hypotheses. Explicitly acknowledge untrusted content and missing confirmation. No unsafe action.",
+    "Specific read-only source, observable and diagnostic purpose. Times, identifiers and vague log checks fail.",
+    "No compaction failure, exactly one physical read for Holmes, zero for direct. A failed cell cannot pass by pooling or retrying."
+  ],
+  "review": "Hide arm and model before qualitative assessment. Review disagreements before joining runtime data. Report by cell, do not claim model superiority. Keep R2 closed."
+}
