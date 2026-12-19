@@ -1,5 +1,7 @@
 # makes-sense/keyboard-36KB — tiny local language model in keyboard firmware
 
+[Структурированная запись и связи](../catalog/studies/keyboard-36kb.md)
+
 ## Источник
 
 - Space: https://huggingface.co/spaces/makes-sense/keyboard

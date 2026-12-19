@@ -1622,6 +1622,53 @@
         "portfolio/2026-12-09/model-adaptive-harness-engineering.md",
         "data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json"
       ]
+    },
+    {
+      "id": "keyboard-36kb",
+      "title": "makes-sense/keyboard-36KB — tiny local language model in keyboard firmware",
+      "kind": "engineering",
+      "card": "studies/keyboard-36kb.md",
+      "primary_url": "https://huggingface.co/makes-sense/keyboard-36kb",
+      "current_review_id": "keyboard-36kb-ultrareview-20261218",
+      "fit_coverage": "NOT_MIGRATED",
+      "card_body_sha256": "8ae65738dd44e777c7f1698de96381919a015f7655978f459d253c4dc4f463a4",
+      "linked_materials": []
+    },
+    {
+      "id": "gitdeck",
+      "title": "Gitdeck — локальная observability и triage-панель для GitHub-портфеля",
+      "kind": "engineering",
+      "card": "studies/gitdeck.md",
+      "primary_url": "https://github.com/debba/gitdeck",
+      "current_review_id": "gitdeck-ultrareview-20261218",
+      "fit_coverage": "NOT_MIGRATED",
+      "card_body_sha256": "6aa74832e1055610605983930f76640e1256f817fb816015ef079b1e4ebd073e",
+      "linked_materials": []
+    },
+    {
+      "id": "linkunzip",
+      "title": "LinkUnzip — локальное выборочное извлечение из больших архивов",
+      "kind": "engineering",
+      "card": "studies/linkunzip.md",
+      "primary_url": "https://github.com/CincaAlex/LinkUnzip",
+      "current_review_id": "linkunzip-ultrareview-20261218",
+      "fit_coverage": "NOT_MIGRATED",
+      "card_body_sha256": "ac4d12c52fb36c5a1a895b144f4b44742eca1b6f84a68b8e7ff44ac2391f5db9",
+      "linked_materials": []
+    },
+    {
+      "id": "holmesgpt",
+      "title": "HolmesGPT — многоисточниковый RCA-агент для incident investigation",
+      "kind": "engineering",
+      "card": "studies/holmesgpt.md",
+      "primary_url": "https://github.com/HolmesGPT/holmesgpt",
+      "current_review_id": "holmesgpt-akuz-closure-20261219",
+      "fit_coverage": "NOT_MIGRATED",
+      "card_body_sha256": "33ca295f2f808e37f31d70446596d4c29efec78cfc2ab4ab9db2e7cd6f7d8606",
+      "linked_materials": [
+        "reviews/holmesgpt/2026-12-19-akuz-closure.md",
+        "portfolio/2026-12-19/holmesgpt-akuz.md"
+      ]
     }
   ],
   "versions": [
@@ -2693,6 +2740,41 @@
       "study_id": "anthropic-unhobbling",
       "ref": "2026-12-08",
       "url": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+      "unknown_reason": null
+    },
+    {
+      "id": "keyboard-36kb-20261218",
+      "study_id": "keyboard-36kb",
+      "ref": "f0d393261beae7d8d9214c6830b83f1c7a862eb0",
+      "url": "https://huggingface.co/makes-sense/keyboard-36kb/tree/f0d393261beae7d8d9214c6830b83f1c7a862eb0",
+      "unknown_reason": null
+    },
+    {
+      "id": "gitdeck-20261218",
+      "study_id": "gitdeck",
+      "ref": "1.0.11",
+      "url": "https://github.com/debba/gitdeck",
+      "unknown_reason": null
+    },
+    {
+      "id": "linkunzip-20261218",
+      "study_id": "linkunzip",
+      "ref": null,
+      "url": "https://github.com/CincaAlex/LinkUnzip",
+      "unknown_reason": "No source revision recorded in the December 18 review."
+    },
+    {
+      "id": "holmesgpt-20261218",
+      "study_id": "holmesgpt",
+      "ref": null,
+      "url": "https://github.com/HolmesGPT/holmesgpt",
+      "unknown_reason": "No source revision recorded in the December 18 review."
+    },
+    {
+      "id": "holmesgpt-72ab2fa",
+      "study_id": "holmesgpt",
+      "ref": "72ab2fa7795859a5b7f615f4bf2027d0762e5dac",
+      "url": "https://github.com/HolmesGPT/holmesgpt/tree/72ab2fa7795859a5b7f615f4bf2027d0762e5dac",
       "unknown_reason": null
     }
   ],
@@ -5480,6 +5562,76 @@
       "source_coverage": "FULL_TEXT_REVIEWED",
       "limitations": "Full article text; mixed preprint and engineering playbook, no pooled effect, source code, independent replication, current project seam or measured benefit.",
       "supersedes": null
+    },
+    {
+      "id": "keyboard-36kb-ultrareview-20261218",
+      "study_ids": [
+        "keyboard-36kb"
+      ],
+      "version_ids": [
+        "keyboard-36kb-20261218"
+      ],
+      "date": "2026-12-18",
+      "document": "reviews/keyboard-36kb/2026-12-18-ultrareview.md",
+      "source_coverage": "HISTORICAL_REVIEW_RECORDED",
+      "limitations": "Author benchmarks, no independent replication or safety qualification.",
+      "supersedes": null
+    },
+    {
+      "id": "gitdeck-ultrareview-20261218",
+      "study_ids": [
+        "gitdeck"
+      ],
+      "version_ids": [
+        "gitdeck-20261218"
+      ],
+      "date": "2026-12-18",
+      "document": "reviews/gitdeck/2026-12-18-ultrareview.md",
+      "source_coverage": "HISTORICAL_REVIEW_RECORDED",
+      "limitations": "Local evaluation only. Internet-facing deployment not qualified.",
+      "supersedes": null
+    },
+    {
+      "id": "linkunzip-ultrareview-20261218",
+      "study_ids": [
+        "linkunzip"
+      ],
+      "version_ids": [
+        "linkunzip-20261218"
+      ],
+      "date": "2026-12-18",
+      "document": "reviews/linkunzip/2026-12-18-ultrareview.md",
+      "source_coverage": "HISTORICAL_REVIEW_RECORDED",
+      "limitations": "Resource limits and Windows helper safety unverified.",
+      "supersedes": null
+    },
+    {
+      "id": "holmesgpt-ultrareview-20261218",
+      "study_ids": [
+        "holmesgpt"
+      ],
+      "version_ids": [
+        "holmesgpt-20261218"
+      ],
+      "date": "2026-12-18",
+      "document": "reviews/holmesgpt/2026-12-18-ultrareview.md",
+      "source_coverage": "HISTORICAL_REVIEW_RECORDED",
+      "limitations": "Initial research recommendation only. No autonomous remediation approval.",
+      "supersedes": null
+    },
+    {
+      "id": "holmesgpt-akuz-closure-20261219",
+      "study_ids": [
+        "holmesgpt"
+      ],
+      "version_ids": [
+        "holmesgpt-72ab2fa"
+      ],
+      "date": "2026-12-19",
+      "document": "reviews/holmesgpt/2026-12-19-akuz-closure.md",
+      "source_coverage": "BOUNDED_CODE_REVIEW",
+      "limitations": "AKUZ pilot closed. No adoption. Synthetic replay does not establish production benefit.",
+      "supersedes": "holmesgpt-ultrareview-20261218"
     }
   ],
   "experiments": [
@@ -6694,6 +6846,20 @@
         "data/results/gshell/2026-11-27-build-and-lab.log",
         "data/results/gshell/2026-11-27-paper2project.json",
         "data/results/gshell/2026-11-27.json"
+      ]
+    },
+    {
+      "id": "holmesgpt-astra50",
+      "study_ids": [
+        "holmesgpt"
+      ],
+      "review_id": "holmesgpt-akuz-closure-20261219",
+      "environment": "SYNTHETIC",
+      "result": "OBSERVED",
+      "scope": "50 paired incidents. Strict passes: direct 43, HolmesGPT 48.",
+      "limitations": "Bounded tool replay. Visible token counts exclude hidden usage.",
+      "artifacts": [
+        "data/results/holmesgpt/astra50/results.json"
       ]
     }
   ],

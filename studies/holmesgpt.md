@@ -1,5 +1,7 @@
 # HolmesGPT — многоисточниковый RCA-агент для incident investigation
 
+[Структурированная запись и связи](../catalog/studies/holmesgpt.md)
+
 ## Источник
 
 - Repository: https://github.com/HolmesGPT/holmesgpt

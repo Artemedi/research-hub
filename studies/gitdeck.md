@@ -1,5 +1,7 @@
 # Gitdeck — локальная observability и triage-панель для GitHub-портфеля
 
+[Структурированная запись и связи](../catalog/studies/gitdeck.md)
+
 ## Источник
 
 - Repository: https://github.com/debba/gitdeck

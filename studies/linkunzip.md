@@ -1,5 +1,7 @@
 # LinkUnzip — локальное выборочное извлечение из больших архивов
 
+[Структурированная запись и связи](../catalog/studies/linkunzip.md)
+
 ## Источник
 
 - Repository: https://github.com/CincaAlex/LinkUnzip
