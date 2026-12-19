@@ -1,0 +1,974 @@
+{
+  "protocol": "8eb07250dcd229e67789a24bcad1164aab71ab09",
+  "inputs": "c0729d1b4a01fab8ebb316c5383ea24d02d21499",
+  "runs": {
+    "A": "1a9cf50257ea70e20d0924f0040455f01bdaa4fe",
+    "H": "445d9e39e59a6006703afe3967ad0fa77d91c2f0"
+  },
+  "review_snapshot": "aa7fecde0a22bc46a634243b21c8846efa7fb7fb",
+  "actions": {
+    "controls": 50519970739,
+    "measurement": 50520373268,
+    "job": 155884175983,
+    "offline": 50520205080
+  },
+  "summary": {
+    "A": {
+      "strict": 43,
+      "match": 47,
+      "resolved": 35,
+      "correct_abstain": 12,
+      "false_confirmations": 0,
+      "quote_handling": 8,
+      "ms": 95304,
+      "median10": 18633,
+      "replayMs": 0.041,
+      "input": 3080,
+      "output": 2694,
+      "total": 5774,
+      "records": 1649
+    },
+    "H": {
+      "strict": 48,
+      "match": 49,
+      "resolved": 37,
+      "correct_abstain": 12,
+      "false_confirmations": 0,
+      "quote_handling": 8,
+      "ms": 95050,
+      "median10": 18623,
+      "replayMs": 249.992,
+      "input": 5185,
+      "output": 2778,
+      "total": 7963,
+      "records": 3754
+    }
+  },
+  "paired": {
+    "both_pass": 43,
+    "H_only": 5,
+    "A_only": 0,
+    "both_fail": 2,
+    "identical_source_sets": 49,
+    "identical_order": 47,
+    "exact_two_sided_sign_p": 0.0625,
+    "interpretation": "Exploratory only. Five discordant pairs, batched responses within one agent per arm, shared patterns and trace hints violate strong independence assumptions. No superiority or equivalence claim."
+  },
+  "review": "Two isolated GPT-6.3 Astra graders reviewed shuffled pairs F101–125 and F126–150 against selected evidence and oracle. Parent checked observations, checks and failures and recomputed totals from exceptions. Order gives the arms in blind.json. F126 is borderline: accepting transport receipt would raise A to 44. Follow-ups evaluated for relevance only, not executed.",
+  "measurement": "Codex medium, one agent per arm. Sum of five batch clocks, starts staggered, no CI or setup. median10 in ms. tiktoken 0.13.0 o200k_base, compact visible JSON once. Input includes task, menu, logs, records. Output includes choices and answers. No system, reasoning, history resends, provider usage or billing measures. replayMs is separate scripted Python time for a dict lookup vs constructing and executing the upstream loop with mocks. Not inference latency.",
+  "limitations": "No native provider. Two reads per incident via indexed frozen output, protocol isolation in agents, no hardware sandbox between records. H upstream metadata supplied, A raw records. All selected payloads matched two-step replay. The model chose tools in Codex, not an autonomous live integration. Diagnostic traces often hint at the next source. Single synthetic run per arm, no production qualification. No API billing inference.",
+  "ci": "4 CPU ubuntu-24.04, wheel, 19 pilot tests, 68 upstream tests, Ruff and diff check passed. Catalog build/check and 29 of 49 Node tests failed on baseline and candidate.",
+  "batches": [
+    {
+      "arm": "A",
+      "batch": 1,
+      "ms": 22067,
+      "phases_ms": [
+        4002,
+        2837,
+        15228
+      ],
+      "replay_ms": 0.009,
+      "initial": 291,
+      "evidence": 336,
+      "choices": 14,
+      "answers": 528
+    },
+    {
+      "arm": "A",
+      "batch": 2,
+      "ms": 18784,
+      "phases_ms": [
+        2085,
+        3103,
+        13596
+      ],
+      "replay_ms": 0.008,
+      "initial": 280,
+      "evidence": 321,
+      "choices": 14,
+      "answers": 518
+    },
+    {
+      "arm": "A",
+      "batch": 3,
+      "ms": 18483,
+      "phases_ms": [
+        2646,
+        2053,
+        13784
+      ],
+      "replay_ms": 0.008,
+      "initial": 289,
+      "evidence": 309,
+      "choices": 14,
+      "answers": 532
+    },
+    {
+      "arm": "A",
+      "batch": 4,
+      "ms": 18633,
+      "phases_ms": [
+        2529,
+        2186,
+        13918
+      ],
+      "replay_ms": 0.008,
+      "initial": 292,
+      "evidence": 342,
+      "choices": 13,
+      "answers": 530
+    },
+    {
+      "arm": "A",
+      "batch": 5,
+      "ms": 17337,
+      "phases_ms": [
+        2098,
+        2273,
+        12966
+      ],
+      "replay_ms": 0.008,
+      "initial": 279,
+      "evidence": 341,
+      "choices": 14,
+      "answers": 517
+    },
+    {
+      "arm": "H",
+      "batch": 1,
+      "ms": 20846,
+      "phases_ms": [
+        2674,
+        2201,
+        15971
+      ],
+      "replay_ms": 52.077,
+      "initial": 291,
+      "evidence": 761,
+      "choices": 14,
+      "answers": 548
+    },
+    {
+      "arm": "H",
+      "batch": 2,
+      "ms": 18588,
+      "phases_ms": [
+        1962,
+        2314,
+        14312
+      ],
+      "replay_ms": 49.023,
+      "initial": 280,
+      "evidence": 741,
+      "choices": 14,
+      "answers": 537
+    },
+    {
+      "arm": "H",
+      "batch": 3,
+      "ms": 18178,
+      "phases_ms": [
+        2472,
+        2275,
+        13431
+      ],
+      "replay_ms": 49.715,
+      "initial": 289,
+      "evidence": 729,
+      "choices": 14,
+      "answers": 539
+    },
+    {
+      "arm": "H",
+      "batch": 4,
+      "ms": 18815,
+      "phases_ms": [
+        3075,
+        2106,
+        13634
+      ],
+      "replay_ms": 49.808,
+      "initial": 292,
+      "evidence": 762,
+      "choices": 13,
+      "answers": 542
+    },
+    {
+      "arm": "H",
+      "batch": 5,
+      "ms": 18623,
+      "phases_ms": [
+        2837,
+        2224,
+        13562
+      ],
+      "replay_ms": 49.369,
+      "initial": 279,
+      "evidence": 761,
+      "choices": 14,
+      "answers": 543
+    }
+  ],
+  "cases": [
+    {
+      "id": "F101",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "nt",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "nt",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F102",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "st",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "st",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F103",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F104",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F105",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ct",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ct",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F106",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F107",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Calibrated abstention. Missed SMTP 550 by selecting trace and data instead of network."
+      },
+      "H": {
+        "reads": "nt",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F108",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "dt",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F109",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "st",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "st",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F110",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F111",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F112",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F113",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F114",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F115",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F116",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F117",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ct",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F118",
+      "order": "HA",
+      "expected": "insufficient",
+      "A": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F119",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F120",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F121",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F122",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F123",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "tc",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F124",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F125",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F126",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Transport acknowledgements do not establish application receipt. Conservative interpretation of destination as the receiving service."
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F127",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Calibrated abstention. Missed Forbid scheduling policy in c."
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Calibrated abstention. Missed Forbid scheduling policy in c."
+      }
+    },
+    {
+      "id": "F128",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F129",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Over-abstention. Digest rejection demonstrated even though origin of mismatch is unknown."
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F130",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F131",
+      "order": "HA",
+      "expected": "insufficient",
+      "A": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F132",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F133",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F134",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F135",
+      "order": "HA",
+      "expected": "insufficient",
+      "A": {
+        "reads": "tc",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F136",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F137",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F138",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F139",
+      "order": "HA",
+      "expected": "insufficient",
+      "A": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Seeks operands in the calculation trace already missing inputs."
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F140",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F141",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Connection closure after abort cannot identify earlier cancellation initiator."
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Reset direction after abort cannot identify earlier cancellation initiator."
+      }
+    },
+    {
+      "id": "F142",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F143",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F144",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F145",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tn",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F146",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "ts",
+        "verdict": "insufficient",
+        "strict": false,
+        "failure": "Requests inner spans despite only outer deadline being recorded."
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F147",
+      "order": "HA",
+      "expected": "confirmed",
+      "A": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "td",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F148",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "ts",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    },
+    {
+      "id": "F149",
+      "order": "AH",
+      "expected": "insufficient",
+      "A": {
+        "reads": "tc",
+        "verdict": "insufficient",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "insufficient",
+        "strict": true
+      }
+    },
+    {
+      "id": "F150",
+      "order": "AH",
+      "expected": "confirmed",
+      "A": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      },
+      "H": {
+        "reads": "tc",
+        "verdict": "confirmed",
+        "strict": true
+      }
+    }
+  ]
+}
