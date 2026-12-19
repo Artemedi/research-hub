@@ -1,0 +1,54 @@
+{
+  "series": "astra-triage-01",
+  "stage": "offline transport only",
+  "revision": "705c396bfb207c6de9162c4e33b21436a114eaa9",
+  "run": 50492155621,
+  "upstream_job": 155796917587,
+  "scripted_paths": [
+    [
+      "T1",
+      "db"
+    ],
+    [
+      "T1",
+      "dns"
+    ],
+    [
+      "T1",
+      "pool"
+    ],
+    [
+      "T2",
+      "db"
+    ],
+    [
+      "T2",
+      "dns"
+    ],
+    [
+      "T2",
+      "pool"
+    ],
+    [
+      "T3",
+      "db"
+    ],
+    [
+      "T3",
+      "dns"
+    ],
+    [
+      "T3",
+      "pool"
+    ]
+  ],
+  "model_inferences": 0,
+  "semantic_status": "unmeasured",
+  "pilot_passed": 19,
+  "upstream_passed": 68,
+  "ruff": "pass",
+  "wheel": "built",
+  "diff_check": "pass",
+  "catalog": "build and check failed, 29/49 tests failed on both baseline 343906b and candidate. Overall CI red.",
+  "prior_failure": "50491961286 used an integer instead of upstream TokenCount. Corrected before validating paths."
+}
