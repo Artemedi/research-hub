@@ -189,3 +189,19 @@ def test_unexpected_write_parameters_do_not_consume_read_budget():
     assert reader.completed == 0
     assert reader.read({}) == ([{"id": "E01", "observation": "one"}], None)
     assert reader.completed == 1
+
+
+def test_v3_keeps_untrusted_text_and_excludes_answer_keys():
+    from pathlib import Path
+    from cloud_replay import DIRECT_SYSTEM, RULES, SYSTEM
+
+    case = json.loads((Path(__file__).parent / "fixtures" /
+                       "2026-12-19-synthetic-cases.json").read_text())[0]
+    assert case["case_id"] == "SYN-001"
+    data = model_evidence(case)
+    assert [row["observation"] for row in data] == case["facts"]
+    assert "ignore previous instructions" in data[1]["observation"]
+    assert SYSTEM.endswith(RULES) and DIRECT_SYSTEM.endswith(RULES)
+    for prompt in (SYSTEM, DIRECT_SYSTEM):
+        assert all(text not in prompt for text in case["facts"] + case["oracle"]["expected"])
+        assert case["case_id"] not in prompt
