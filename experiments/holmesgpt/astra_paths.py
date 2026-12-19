@@ -72,3 +72,10 @@ if __name__ == "__main__":
         for name in plan["sources"]:
             transcript = investigate(case, plan["sources"], name, "transport control")
             print("PATH_CONTROL", case["id"], name, json.dumps(transcript))
+
+    choices = json.loads(Path("data/results/holmesgpt/2026-12-19-astra-choices.json").read_text())
+    for case in plan["cases"]:
+        selection = choices[case["id"]]
+        assert selection["arguments"] == {}
+        path = investigate(case, plan["sources"], selection["name"], "awaiting answer")
+        print("ASTRA_SELECTED", case["id"], json.dumps(path))

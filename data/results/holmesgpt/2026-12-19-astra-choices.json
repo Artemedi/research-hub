@@ -1,0 +1,14 @@
+{
+  "T1": {
+    "name": "db",
+    "arguments": {}
+  },
+  "T2": {
+    "name": "dns",
+    "arguments": {}
+  },
+  "T3": {
+    "name": "pool",
+    "arguments": {}
+  }
+}
