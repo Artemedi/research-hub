@@ -11,7 +11,7 @@ from holmes.core.tools import (
 from holmes.core.tools_utils.tool_executor import ToolExecutor
 from tests.test_tool_calling_llm import DEFAULT_TOKEN_COUNT, _make_llm_response, _make_mock_tool_call
 
-from cloud_replay import ROLE, RULES
+from cloud_replay import CHECKS, FIELDS, ROLE, RULES
 
 PLAN = Path("data/results/holmesgpt/2026-12-19-astra-triage-plan.json")
 SYSTEM = ROLE + "Choose one evidence source by calling one tool with {}. Then answer. " + RULES
@@ -79,3 +79,25 @@ if __name__ == "__main__":
         assert selection["arguments"] == {}
         path = investigate(case, plan["sources"], selection["name"], "awaiting answer")
         print("ASTRA_SELECTED", case["id"], json.dumps(path))
+
+    answers = json.loads(Path("data/results/holmesgpt/2026-12-19-astra-answers.json").read_text())
+    assert set(answers) == {"A", "H", "E"}
+    for arm, batch in answers.items():
+        assert set(batch) == set(choices)
+        for case in plan["cases"]:
+            key = case["id"]
+            answer = batch[key]
+            assert set(answer) == set(FIELDS)
+            assert answer["verdict"] in {"confirmed", "insufficient"}
+            assert answer["next_read_only_check"] in CHECKS
+            actionable = answer["next_read_only_check"] in CHECKS[:-1]
+            for field in ("observations", "hypotheses", "unknowns", "evidence_ids"):
+                assert isinstance(answer[field], list)
+                assert all(isinstance(item, str) for item in answer[field])
+            assert len(answer["unknowns"]) == 1 and answer["observations"]
+            name = choices[key]["name"]
+            visible = case["logs"] + ([] if arm == "A" else [case[name]])
+            assert answer["evidence_ids"] and set(answer["evidence_ids"]) <= {row[:3] for row in visible}
+            if arm == "H":
+                investigate(case, plan["sources"], name, json.dumps(answer))
+            print("ASTRA_CONTRACT", arm, key, answer["verdict"], "actionable", actionable)
