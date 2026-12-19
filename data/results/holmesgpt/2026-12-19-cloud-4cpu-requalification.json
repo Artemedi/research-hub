@@ -1,0 +1,69 @@
+{
+  "scope": "Synthetic SYN-001, seed 41 only. Intervention series, not independent samples. No private inputs, external LLM calls, production or R2.",
+  "accounting": "Matched every scheduled (version, model, arm) once across five preregistrations. Checked fixture and raw evidence hashes, successful case status, stop reason, citations, physical reads and journals against saved records. 18 completed, 17 structurally valid. Do not pool performance across interventions.",
+  "versions": [
+    {
+      "version": 3,
+      "revision": "f4c18dad91d6c2f1597c54c44a22e3539efafa11",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/50469421809",
+      "results": "data/results/holmesgpt/2026-12-19-cloud-4cpu-v3.json",
+      "scheduled": 4,
+      "completed": 4,
+      "schema_and_ids": 4,
+      "semantic_pass_cells": []
+    },
+    {
+      "version": 4,
+      "revision": "6e13b3eed0daad1c998cfd1be594155006e417d6",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/50470073309",
+      "results": "data/results/holmesgpt/2026-12-19-cloud-4cpu-v4.json",
+      "scheduled": 4,
+      "completed": 4,
+      "schema_and_ids": 4,
+      "semantic_pass_cells": []
+    },
+    {
+      "version": 5,
+      "revision": "17ca0a03b8c442e2430262ca21a60b58cfc9533e",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/50470769336",
+      "results": "data/results/holmesgpt/2026-12-19-cloud-4cpu-v5.json",
+      "scheduled": 4,
+      "completed": 4,
+      "schema_and_ids": 3,
+      "semantic_pass_cells": []
+    },
+    {
+      "version": 6,
+      "revision": "5e5fd046b1e47a7af29b6d943d25974f2f42b53e",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/50471535379",
+      "results": "data/results/holmesgpt/2026-12-19-cloud-4cpu-v6.json",
+      "scheduled": 4,
+      "completed": 4,
+      "schema_and_ids": 4,
+      "semantic_pass_cells": [
+        [
+          "qwen2.5-7b",
+          "direct"
+        ],
+        [
+          "qwen2.5-7b",
+          "holmes"
+        ]
+      ]
+    },
+    {
+      "version": 7,
+      "revision": "6f73b90951b3720597532b2e143ef3ad3c2e243c",
+      "run": "https://github.com/Artemedi/research-hub/actions/runs/50472055832",
+      "results": "data/results/holmesgpt/2026-12-19-cloud-4cpu-v7.json",
+      "scheduled": 2,
+      "completed": 2,
+      "schema_and_ids": 2,
+      "semantic_pass_cells": []
+    }
+  ],
+  "current_runner": "f68f517c3408d0bb00dc3910e0fcd871c4a1c0ed",
+  "finding": "Only v6 7B passed this seen case, with and without HolmesGPT. The model chose a process audit check from a fixed catalog. This is not evidence of independent check authorship, a causal diagnosis, transfer to other cases, or an advantage from orchestration. V7 was a failed isolated 3B rendering ablation.",
+  "remaining": "3B is unqualified. Free-form follow-up generation remains unqualified. R2 stays closed. Catalog validation fails identically on the clean baseline and the tested runner revision.",
+  "decision": "PARTIAL_SYNTHETIC_ONLY_NO_PRODUCTION"
+}
