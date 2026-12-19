@@ -9,7 +9,7 @@ from holmes.core.tools import (
     StructuredToolResult, StructuredToolResultStatus, Tool, Toolset, ToolsetStatusEnum,
 )
 from holmes.core.tools_utils.tool_executor import ToolExecutor
-from tests.test_tool_calling_llm import _make_llm_response, _make_mock_tool_call
+from tests.test_tool_calling_llm import DEFAULT_TOKEN_COUNT, _make_llm_response, _make_mock_tool_call
 
 from cloud_replay import ROLE, RULES
 
@@ -37,7 +37,7 @@ def investigate(case, sources, choice, answer):
                       tools=tools, enabled=True, status=ToolsetStatusEnum.ENABLED)
     llm = MagicMock(spec=LLM)
     llm.model = "gpt-6.3-astra"
-    llm.count_tokens.return_value = 1000
+    llm.count_tokens.return_value = DEFAULT_TOKEN_COUNT
     llm.get_context_window_size.return_value = 128000
     llm.get_maximum_output_token.return_value = 4096
     llm.get_max_token_count_for_single_tool.return_value = 4096
