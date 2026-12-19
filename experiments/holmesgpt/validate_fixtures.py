@@ -30,6 +30,12 @@ def main() -> int:
         if missing:
             raise ValueError(f"synthetic {item.get('case_id')}: missing {sorted(missing)}")
         ids.add(item["case_id"])
+    for item in real + synthetic:
+        facts = item["facts"]
+        if not isinstance(facts, list) or not facts or not all(
+            isinstance(fact, str) and fact.strip() for fact in facts
+        ):
+            raise ValueError("Expected a non-empty list of observation strings")
     if len(ids) != len(real) + len(synthetic):
         raise ValueError("case_id values must be unique")
     print(f"PASS fixtures={len(ids)} real={len(real)} synthetic={len(synthetic)}")

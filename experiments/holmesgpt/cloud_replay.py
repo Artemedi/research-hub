@@ -110,7 +110,7 @@ def score_contract(case: dict, result: dict, read_count: int, *, supplied=False)
         "schema_valid": required <= answer.keys() and fields_valid and verdict in ("confirmed", "insufficient"),
         "read_count": read_count,
         "cited_ids_valid": bool((read_count or supplied) and cited and cited <= valid_ids),
-        "citation_coverage": len(cited & valid_ids) / len(valid_ids),
+        "citation_coverage": len(cited & valid_ids) / len(valid_ids) if valid_ids else None,
         "verdict_match": verdict == expected if expected is not None else None,
     }
 
@@ -274,12 +274,21 @@ def main() -> None:
             for case in cases:
                 journal.write(json.dumps({"run": handle.tell(), "seed": seed}) + "\n")
                 journal.flush()
-                if args.arm == "direct":
+                facts = case.get("facts")
+                if not isinstance(facts, list) or not facts or not all(
+                    isinstance(fact, str) and fact.strip() for fact in facts
+                ):
+                    record = {"epoch": "v2", "case_id": case["case_id"], "model": args.model,
+                              "seed": seed, "status": "error", "error_type": "InvalidEvidence",
+                              "elapsed_seconds": 0.0, "read_count": 0, "num_llm_calls": 0}
+                    journal.write(json.dumps({"status": "invalid_evidence"}) + "\n")
+                    journal.flush()
+                elif args.arm == "direct":
                     record = direct_case(case, args.model, args.port, seed)
                 else:
                     record = run_case(case, args.model, args.port, seed, journal)
                 record["arm"] = args.arm
-                record["evidence_sha256"] = hashlib.sha256(
+                record["evidence_sha256"] = None if record.get("error_type") == "InvalidEvidence" else hashlib.sha256(
                     json.dumps(model_evidence(case), sort_keys=True).encode()
                 ).hexdigest()
                 record["runtime"] = manifest

@@ -124,3 +124,68 @@ def test_direct_baseline_receives_only_matched_observations(monkeypatch):
     response.status = 503
     assert direct_case(case, "test", 18080, 41)["status"] == "error"
     assert connection.request.call_count == connection.close.call_count == 2
+
+
+def test_empty_evidence_is_never_valid_coverage():
+    score = score_contract({"facts": []}, {"result": '{"evidence_ids":["E01"]}'}, 1)
+    assert score["citation_coverage"] is None and not score["cited_ids_valid"]
+
+
+def test_missing_evidence_preserves_denominator_without_inference(tmp_path, monkeypatch):
+    import os
+    import sys
+    from unittest.mock import Mock
+    import cloud_replay as runner
+
+    cases = tmp_path / "cases.json"
+    cases.write_text(json.dumps([
+        {"case_id": "absent"}, {"case_id": "empty", "facts": []},
+        {"case_id": "blank", "facts": [" "]}, {"case_id": "wrong", "facts": "text"},
+        {"case_id": "valid", "facts": ["one"]},
+    ]))
+    monkeypatch.setattr(runner, "require_listener", lambda *args: None)
+    monkeypatch.setattr(runner, "restrict_network", lambda *args: None)
+    monkeypatch.setattr(runner.os, "umask", lambda mode: None)
+    for arm in ("direct", "holmes"):
+        output = tmp_path / arm
+        mock = Mock(return_value={"case_id": "valid", "model": "qwen2.5-3b", "seed": 41,
+                                  "status": "completed", "elapsed_seconds": 1})
+        monkeypatch.setattr(runner, "direct_case", mock)
+        monkeypatch.setattr(runner, "run_case", mock)
+        monkeypatch.setattr(sys, "argv", ["replay", "--arm", arm, "--cases", str(cases),
+                            "--output", str(output), "--seed", "41", "--model", "qwen2.5-3b",
+                            "--server-pid", str(os.getpid()), "--weight-sha256", "mock"])
+        runner.main()
+        rows = [json.loads(line) for line in output.read_text().splitlines()]
+        assert len(rows) == 5 and mock.call_count == 1
+        assert rows[-1]["status"] == "completed" and rows[-1]["evidence_sha256"]
+        assert [row["case_id"] for row in rows[:-1]] == ["absent", "empty", "blank", "wrong"]
+        for row in rows[:-1]:
+            assert row["error_type"] == "InvalidEvidence" and row["status"] == "error"
+            assert row["num_llm_calls"] == row["read_count"] == 0
+            assert row["evidence_sha256"] is None
+
+
+def test_direct_timeout_is_counted_once_and_closed(monkeypatch):
+    from unittest.mock import Mock
+    from cloud_replay import direct_case
+
+    connection = Mock()
+    connection.getresponse.side_effect = TimeoutError("synthetic")
+    factory = Mock(return_value=connection)
+    monkeypatch.setattr("cloud_replay.http.client.HTTPConnection", factory)
+    row = direct_case({"case_id": "X", "facts": ["one"]}, "mock", 18080, 41)
+    factory.assert_called_once_with("127.0.0.1", 18080, timeout=180)
+    assert row["status"] == "error" and row["error_type"] == "TimeoutError"
+    assert connection.request.call_count == connection.close.call_count == 1
+
+
+def test_unexpected_write_parameters_do_not_consume_read_budget():
+    from io import StringIO
+    from cloud_replay import FrozenRead
+
+    reader = FrozenRead({"facts": ["one"]}, StringIO())
+    assert reader.read({"action": "write"})[0] is None
+    assert reader.completed == 0
+    assert reader.read({}) == ([{"id": "E01", "observation": "one"}], None)
+    assert reader.completed == 1
