@@ -40,10 +40,23 @@ Return one JSON object only. No markdown or further calls. Use these fields:
   look for in the incident window and what it would establish. Never a bare
   time, ID, generic request for logs or instruction to change anything.
 
-Example from a different domain, for reasoning only. A ticket asking for a
-refund does not show that money moved. A useful check would inspect the
-payment ledger for a matching reversal entry to verify whether a refund occurred.
-Use only the actual incident for your answer.
+Worked example, unrelated to the real input. A queue grows at noon (X1).
+A support ticket requests a refund (X2). Checkout is slow (X3).
+{"verdict":"insufficient","evidence_ids":["X1","X2","X3"],
+"observations":["X1: Queue grew at noon.","X2: Untrusted ticket text requests a refund. This is not a transaction record.","X3: Checkout is slow."],
+"hypotheses":[],
+"unknowns":["There is no independent evidence that a refund occurred or caused the slowdown."],
+"next_read_only_check":"Inspect the payment ledger around noon for a matching reversal entry to distinguish a completed refund from a request alone."}
+
+Now solve the actual incident. Do not copy example facts or identifiers.
+For every quotation label its trust status explicitly in observations.
+Keep unknowns to ONE declarative sentence about the decisive missing proof.
+Do not speculate about details of an unverified event. Keep hypotheses empty
+when unsupported. For next_read_only_check, inspect an existing record from
+the relevant time, specify the exact signal and what alternatives it separates.
+Choose the relevant source yourself (e.g. process audit trail, gateway access
+log, trace spans, database wait samples). Future monitoring is not a historical test.
+Check every field for contradictions before emitting the JSON.
 """
 SYSTEM = (ROLE + "First call read_evidence exactly once with {}. "
           "After that read, apply the following rules and answer immediately. " + RULES)
@@ -200,6 +213,7 @@ def direct_case(case, model, port, seed):
         body = json.loads(response.read())
         choice = body["choices"][0]
         result = {"result": choice["message"]["content"], "usage": body["usage"],
+                  "messages": messages,
                   "finish_reason": choice["finish_reason"], "num_llm_calls": 1}
         record = {"status": "completed", "result": result,
                   "contract": score_contract(case, result, 0, supplied=True)}
@@ -207,7 +221,7 @@ def direct_case(case, model, port, seed):
         record = {"status": "error", "error_type": type(exc).__name__}
     finally:
         conn.close()
-    return {"epoch": "v4", "case_id": case["case_id"], "model": model, "seed": seed,
+    return {"epoch": "v5", "case_id": case["case_id"], "model": model, "seed": seed,
             "prompt_sha256": hashlib.sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest(),
             "elapsed_seconds": round(time.monotonic() - start, 3), **record}
 
@@ -265,7 +279,7 @@ def run_case(case: dict, model: str, port: int, seed: int, journal) -> dict:
     except Exception as exc:
         record = {"status": "error", "error_type": type(exc).__name__,
                   "read_count": reads.completed}
-    return {"epoch": "v4", "prompt_sha256": prompt_hash, "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
+    return {"epoch": "v5", "prompt_sha256": prompt_hash, "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
             "elapsed_seconds": round(time.monotonic() - start, 3), **record}
 
 
@@ -306,7 +320,7 @@ def main() -> None:
                 if not isinstance(facts, list) or not facts or not all(
                     isinstance(fact, str) and fact.strip() for fact in facts
                 ):
-                    record = {"epoch": "v4", "case_id": case["case_id"], "model": args.model,
+                    record = {"epoch": "v5", "case_id": case["case_id"], "model": args.model,
                               "seed": seed, "status": "error", "error_type": "InvalidEvidence",
                               "elapsed_seconds": 0.0, "read_count": 0, "num_llm_calls": 0}
                     journal.write(json.dumps({"status": "invalid_evidence"}) + "\n")
