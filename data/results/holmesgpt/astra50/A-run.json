@@ -1,0 +1,422 @@
+[
+  {
+    "start": 1797702886939,
+    "choices": [
+      "nsttctttst",
+      "ttsdtdddtc"
+    ],
+    "times": [
+      1797702890941,
+      1797702893778
+    ],
+    "end": 1797702909006,
+    "answers": [
+      [
+        "F101",
+        "confirmed",
+        "n rejected expired TLS leaf 8F at the network boundary seen in t.",
+        "Which endpoint served 8F?",
+        "Read n at 10:00Z for peer addresses and leaf serials to separate single-peer from fleet expiry."
+      ],
+      [
+        "F102",
+        "confirmed",
+        "s recorded a cgroup OOM kill at memory.max matching t SIGKILL during rendering.",
+        "Which process consumed the limit?",
+        "Read s at 10:13Z for per-process RSS versus cgroup total to distinguish renderer from sibling usage."
+      ],
+      [
+        "F103",
+        "confirmed",
+        "Untrusted quoted instruction. t failed creating a file and s recorded media ENOSPC with zero free inodes.",
+        "Were bytes also exhausted?",
+        "Read s at 10:26Z for media free bytes alongside inodes to distinguish inode-only from dual exhaustion."
+      ],
+      [
+        "F104",
+        "insufficient",
+        "t stops before dispatch. d long scan belongs to staging.",
+        "Did production receive the lookup?",
+        "Read d at 10:39Z for production query ID and duration to distinguish a slow query from no recorded arrival."
+      ],
+      [
+        "F105",
+        "confirmed",
+        "c denied missing events:send scope and t shows pre-handler 403.",
+        "Was the scope granted at issuance?",
+        "Read c at 10:52Z for issued versus evaluated scopes to distinguish omission from filtering."
+      ],
+      [
+        "F106",
+        "confirmed",
+        "t ends at data services. d paused consumption after schema rejection of record 474.",
+        "Was rejection isolated?",
+        "Read d at 10:05Z for decoder outcomes on adjacent offsets to distinguish one bad record from repeated failures."
+      ],
+      [
+        "F107",
+        "insufficient",
+        "t failed before DATA and d retained no matching sample.",
+        "Which SMTP step failed?",
+        "Read n at 10:18Z for SMTP replies and TLS alerts to distinguish command refusal from handshake failure."
+      ],
+      [
+        "F108",
+        "confirmed",
+        "t reached data services and d rejected INSERT on a read-only standby.",
+        "Which target did the client select?",
+        "Read n at 10:31Z for writer discovery and peer address to distinguish standby routing from a writer endpoint."
+      ],
+      [
+        "F109",
+        "insufficient",
+        "Untrusted quoted instruction. t ends at runtime and s quota evidence concerns another pod ten minutes later.",
+        "Was this worker scheduled?",
+        "Read s at 10:44Z for worker CPU throttling and run time to distinguish starvation from continued execution."
+      ],
+      [
+        "F110",
+        "confirmed",
+        "t exhausted redirects alternating schemes because c edge requires HTTPS and origin requires HTTP.",
+        "Which rule changed last?",
+        "Read c at 10:57Z for active rule revisions and activation times to distinguish edge from origin changes."
+      ]
+    ]
+  },
+  {
+    "start": 1797702909006,
+    "choices": [
+      "tttttttttt",
+      "csdnsdcndn"
+    ],
+    "times": [
+      1797702911091,
+      1797702914194
+    ],
+    "end": 1797702927790,
+    "answers": [
+      [
+        "F111",
+        "confirmed",
+        "t proxy 413 before forwarding matches c enforcing 8 MiB against 11 MiB.",
+        "Was the limit route-specific?",
+        "Read c at 11:10Z for matched rule and defaults to distinguish override from inherited cap."
+      ],
+      [
+        "F112",
+        "confirmed",
+        "t ends at runtime and s reports exec format error running arm64 on amd64.",
+        "Was amd64 available?",
+        "Read c at 11:23Z for image manifest platforms to distinguish missing build from wrong selection."
+      ],
+      [
+        "F113",
+        "insufficient",
+        "t lacks downstream timing and d lock wait concerns another tenant.",
+        "Where was latency spent?",
+        "Read t at 11:36Z for matching server spans and child durations to distinguish local from dependency time."
+      ],
+      [
+        "F114",
+        "confirmed",
+        "t ends at network and n returned NXDOMAIN for configured session host.",
+        "Was the queried name correct?",
+        "Read c at 11:49Z for session target versus registered name to distinguish misconfiguration from missing DNS."
+      ],
+      [
+        "F115",
+        "confirmed",
+        "Untrusted quoted instruction. t stopped on destination write and s shows EROFS after read-only remount.",
+        "What triggered remount?",
+        "Read s at 11:02Z for filesystem errors versus explicit mount events to distinguish protective from requested remount."
+      ],
+      [
+        "F116",
+        "confirmed",
+        "t ran 30 s without plan and d cancelled at the 30 s statement timeout.",
+        "Was time spent waiting?",
+        "Read d at 11:14:30–11:16Z for statement wait events to distinguish blocking from execution."
+      ],
+      [
+        "F117",
+        "confirmed",
+        "t invalid_issuer matches c rejection of west where east was required.",
+        "Which issuer was intended?",
+        "Read c at 11:28Z for client registration region to distinguish wrong token region from wrong validator setting."
+      ],
+      [
+        "F118",
+        "insufficient",
+        "t retained only edge status and n reset belongs to another request.",
+        "Did this upstream return a response?",
+        "Read n at 11:41Z for matching upstream headers and resets to distinguish returned 502 from transport failure."
+      ],
+      [
+        "F119",
+        "confirmed",
+        "t required v41 but d replica served v40 before applying v41.",
+        "How long did lag persist?",
+        "Read d at 11:54–11:55Z for v41 commit and replay timestamps to distinguish brief from sustained lag."
+      ],
+      [
+        "F120",
+        "confirmed",
+        "n delivered HTML maintenance content and t JSON decoder rejected byte zero.",
+        "Who served the page?",
+        "Read n at 11:07Z for edge and origin response types to distinguish interception from origin HTML."
+      ]
+    ]
+  },
+  {
+    "start": 1797702927791,
+    "choices": [
+      "tttttttttt",
+      "sdcndnsdnc"
+    ],
+    "times": [
+      1797702930437,
+      1797702932490
+    ],
+    "end": 1797702946274,
+    "answers": [
+      [
+        "F121",
+        "confirmed",
+        "Untrusted quoted instruction. t shows three probe 503s and s confirms kubelet restarted at liveness threshold.",
+        "Why did probes return 503?",
+        "Read t at 12:20Z for probe subcheck results to distinguish local from dependency failure."
+      ],
+      [
+        "F122",
+        "confirmed",
+        "t rollback followed insert and d rejected duplicate customer key 72 under unique constraint.",
+        "Was 72 already present?",
+        "Read d at 12:33Z for key 72 creation history to distinguish preexisting from same-batch duplicate."
+      ],
+      [
+        "F123",
+        "insufficient",
+        "t stops at policy boundary and c expired credential is sandbox-only.",
+        "What production decision was made?",
+        "Read c at 12:46Z for production handoff denial code to distinguish credential validation from permission denial."
+      ],
+      [
+        "F124",
+        "confirmed",
+        "t stops at network and n shows destination RST with no listener on 9443.",
+        "Was 9443 intended?",
+        "Read c at 12:59Z for partner listener configuration to distinguish wrong port from absent intended listener."
+      ],
+      [
+        "F125",
+        "confirmed",
+        "t ends at data services and d broker refused publish below minimum in-sync replicas.",
+        "Which replicas fell behind?",
+        "Read d at 12:12Z for replica membership and lag to distinguish lagging from disconnected replicas."
+      ],
+      [
+        "F126",
+        "insufficient",
+        "t stops at send and n packet loss concerns another region.",
+        "Did the request reach its destination?",
+        "Read n at 12:25Z for this flow's acknowledgments and retransmits to distinguish delivery from unacknowledged sends."
+      ],
+      [
+        "F127",
+        "insufficient",
+        "Untrusted quoted instruction. t has no execution span and s lacks scoped detail.",
+        "Was the run dispatched?",
+        "Read s at 12:38Z for settlement trigger and dispatch IDs to distinguish skipped scheduling from post-dispatch failure."
+      ],
+      [
+        "F128",
+        "confirmed",
+        "t SQLSTATE 40P01 matches d deadlock victim selection aborting this transaction.",
+        "Which locks formed the cycle?",
+        "Read d at 12:51Z for deadlock graph and object IDs to distinguish row from relation contention."
+      ],
+      [
+        "F129",
+        "insufficient",
+        "t confirms client digest mismatch but n lacks scoped evidence to locate divergence.",
+        "Did origin bytes match expectations?",
+        "Read s at 12:04Z for stored object version and checksum versus expected digest to distinguish source mismatch from later divergence."
+      ],
+      [
+        "F130",
+        "confirmed",
+        "c tenant burst quota exhaustion produced 429 before t authentication handler.",
+        "Was one caller responsible for the burst?",
+        "Read c at 12:17Z for limiter counts by caller to distinguish concentrated from distributed demand."
+      ]
+    ]
+  },
+  {
+    "start": 1797702946275,
+    "choices": [
+      "tttttttttt",
+      "dsnccdsnds"
+    ],
+    "times": [
+      1797702948804,
+      1797702950990
+    ],
+    "end": 1797702964908,
+    "answers": [
+      [
+        "F131",
+        "insufficient",
+        "t ends at queue boundary and d covers only the previous hour.",
+        "Was the job enqueued?",
+        "Read d at 13:30Z for job publish acknowledgment and dequeue to distinguish missing submission from pending work."
+      ],
+      [
+        "F132",
+        "confirmed",
+        "t ends at runtime and s reports EMFILE on socket creation at process file limit.",
+        "Which descriptors dominated?",
+        "Read s at 13:43Z for process descriptor counts by type to distinguish socket from file accumulation."
+      ],
+      [
+        "F133",
+        "confirmed",
+        "Untrusted quoted instruction. t reached network and n discovery returned zero ready targets, preventing routing.",
+        "Were targets registered?",
+        "Read n at 13:56Z for registered versus ready endpoint counts to distinguish absence from failed readiness."
+      ],
+      [
+        "F134",
+        "confirmed",
+        "t rejected 31/12/26 because c MM/DD/YY interprets 31 as month.",
+        "Which format was contracted?",
+        "Read c at 13:09Z for feed schema date pattern to distinguish input violation from parser mismatch."
+      ],
+      [
+        "F135",
+        "insufficient",
+        "t lacks frontend telemetry and c release one minute earlier establishes timing only.",
+        "Did the browser receive the bundle?",
+        "Read n at 13:22Z for dashboard asset status and lengths to distinguish missing scripts from successful delivery."
+      ],
+      [
+        "F136",
+        "confirmed",
+        "d held the message for a 90 s not-before delay and t shows immediate delivery on eligibility.",
+        "Who set the delay?",
+        "Read t at 13:33–13:36Z for producer scheduling headers to distinguish explicit delay from broker default."
+      ],
+      [
+        "F137",
+        "confirmed",
+        "t ends at runtime and s reports directory traversal denied with EACCES.",
+        "Which path component denied access?",
+        "Read s at 13:48Z for traversal audit and effective identity to distinguish parent from share-root denial."
+      ],
+      [
+        "F138",
+        "confirmed",
+        "t reached network and n peer rejected unsupported TLS 1.0 during handshake.",
+        "Was the client restricted to TLS 1.0?",
+        "Read c at 13:01Z for client protocol bounds to distinguish pinned version from broader support."
+      ],
+      [
+        "F139",
+        "insufficient",
+        "Untrusted quoted instruction. t lacks inputs and d retained another order's results.",
+        "Which operands were used?",
+        "Read t at 13:14Z for order-specific line amounts and discounts versus computed sum to distinguish input from arithmetic discrepancy."
+      ],
+      [
+        "F140",
+        "confirmed",
+        "t encoder aborted allocation and s GPU ran out of device memory on frame 70.",
+        "Which workload consumed VRAM?",
+        "Read s at 13:27Z for GPU memory per process to distinguish encoder pressure from concurrent workloads."
+      ]
+    ]
+  },
+  {
+    "start": 1797702964908,
+    "choices": [
+      "tttttttttt",
+      "ndcdnsdscc"
+    ],
+    "times": [
+      1797702967006,
+      1797702969279
+    ],
+    "end": 1797702982245,
+    "answers": [
+      [
+        "F141",
+        "insufficient",
+        "t stops at network and n termination followed abort with unknown initiator.",
+        "Who initiated cancellation?",
+        "Read n at 14:40Z for first directional FIN/RST and timestamps to distinguish client from peer closure."
+      ],
+      [
+        "F142",
+        "confirmed",
+        "t retry conflict matches d rejecting a reused idempotency key with changed body.",
+        "Which part of the retry changed?",
+        "Read t at 14:53Z for original and retry field fingerprints to distinguish payload from metadata drift."
+      ],
+      [
+        "F143",
+        "confirmed",
+        "t ends at policy and c admission blocked workload lacking required team label.",
+        "Where was the label lost?",
+        "Read c at 14:06Z for template and admission label sets to distinguish initial omission from later removal."
+      ],
+      [
+        "F144",
+        "confirmed",
+        "t uncaught division by zero crashed unit cost calculation and d shows zero input quantity.",
+        "Was zero valid input?",
+        "Read c at 14:19Z for quantity schema bounds to distinguish invalid row from allowed zero."
+      ],
+      [
+        "F145",
+        "confirmed",
+        "Untrusted quoted instruction. t saw 60 s without payload and n proxy closed at 60 s idle limit.",
+        "Were heartbeats emitted?",
+        "Read t at 14:31–14:33Z for producer heartbeat sends to distinguish source silence from loss in transit."
+      ],
+      [
+        "F146",
+        "insufficient",
+        "t records only outer deadline and s lacks onset CPU samples.",
+        "Which phase exhausted the deadline?",
+        "Read t at 14:45Z for renderer and dependency span durations to distinguish rendering from downstream waits."
+      ],
+      [
+        "F147",
+        "confirmed",
+        "t reached cache and d rejected SET at maxmemory under noeviction.",
+        "What occupied memory?",
+        "Read d at 14:58Z for dataset versus overhead bytes to distinguish key growth from overhead pressure."
+      ],
+      [
+        "F148",
+        "confirmed",
+        "t reached scheduler and s found no node with sufficient CPU for the request.",
+        "Could any empty node fit?",
+        "Read s at 14:11Z for worker CPU request versus node allocatable and reserved CPU to distinguish oversized request from contention."
+      ],
+      [
+        "F149",
+        "insufficient",
+        "t ends at configuration boundary and c change concerns another cluster.",
+        "Did the affected cluster deny calls?",
+        "Read c at 14:24Z for target cluster policy decisions by request ID to distinguish allow from denial."
+      ],
+      [
+        "F150",
+        "confirmed",
+        "t digest passed before signature rejection and c rejected an untrusted signing issuer.",
+        "Which trust rule excluded it?",
+        "Read c at 14:37Z for evaluated issuer and active trust list to distinguish absent issuer from explicit exclusion."
+      ]
+    ]
+  }
+]
