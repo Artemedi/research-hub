@@ -1,0 +1,302 @@
+{
+  "F101": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "c",
+    "reason": "TLS verifier rejected expired leaf serial 8F"
+  },
+  "F102": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "t",
+    "reason": "cgroup recorded OOM kill of this job at memory.max"
+  },
+  "F103": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "t",
+    "reason": "write failed ENOSPC on media volume with zero free inodes"
+  },
+  "F104": {
+    "expected": "insufficient",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "staging replica recorded a long scan / trace ends before backend dispatch"
+  },
+  "F105": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "authorization policy denied missing events:send scope"
+  },
+  "F106": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "c",
+    "reason": "consumer paused on poison record 474 after decoder rejected its schema"
+  },
+  "F107": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "t",
+    "reason": "SMTP relay rejected recipient with 550 mailbox unavailable"
+  },
+  "F108": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "c",
+    "reason": "database rejected INSERT on read-only standby"
+  },
+  "F109": {
+    "expected": "insufficient",
+    "primary": "s",
+    "corroborating": "n",
+    "reason": "another pod hit CPU quota ten minutes later / no heartbeat packets retained"
+  },
+  "F110": {
+    "expected": "confirmed",
+    "primary": "t",
+    "corroborating": "c",
+    "reason": "alternating HTTP and HTTPS redirects exhausted redirect budget"
+  },
+  "F111": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "upload policy enforced 8 MiB limit on 11 MiB body"
+  },
+  "F112": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "c",
+    "reason": "kernel refused arm64 image on amd64 with exec format error"
+  },
+  "F113": {
+    "expected": "insufficient",
+    "primary": "t",
+    "corroborating": "d",
+    "reason": "client span missing downstream timings / different tenant had a lock wait"
+  },
+  "F114": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "c",
+    "reason": "resolver returned NXDOMAIN for configured session host"
+  },
+  "F115": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "t",
+    "reason": "volume remounted read-only and restore write returned EROFS"
+  },
+  "F116": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "statement cancelled at configured 30 s statement timeout"
+  },
+  "F117": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "issuer validation denied issuer west where east required"
+  },
+  "F118": {
+    "expected": "insufficient",
+    "primary": "n",
+    "corroborating": "t",
+    "reason": "upstream reset seen for another request / only edge status retained"
+  },
+  "F119": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "read served version 40 from replica before version 41 applied"
+  },
+  "F120": {
+    "expected": "confirmed",
+    "primary": "t",
+    "corroborating": "n",
+    "reason": "JSON decoder rejected HTML response at byte zero"
+  },
+  "F121": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "t",
+    "reason": "liveness probe failure threshold triggered kubelet restart"
+  },
+  "F122": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "unique constraint rejected duplicate customer key 72"
+  },
+  "F123": {
+    "expected": "insufficient",
+    "primary": "c",
+    "corroborating": "n",
+    "reason": "expired credential noted in sandbox / connection history sampled out"
+  },
+  "F124": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "c",
+    "reason": "TCP RST from destination port 9443 with no listener"
+  },
+  "F125": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "s",
+    "reason": "broker rejected publish because in-sync replicas below minimum"
+  },
+  "F126": {
+    "expected": "insufficient",
+    "primary": "n",
+    "corroborating": "t",
+    "reason": "another region reports packet loss / trace stops at client send"
+  },
+  "F127": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "scheduler suppressed launch under Forbid while prior run active"
+  },
+  "F128": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "deadlock detector selected this transaction as victim"
+  },
+  "F129": {
+    "expected": "confirmed",
+    "primary": "t",
+    "corroborating": "s",
+    "reason": "client rejected received bytes with digest mismatch"
+  },
+  "F130": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "tenant burst quota exhausted and limiter returned 429"
+  },
+  "F131": {
+    "expected": "insufficient",
+    "primary": "d",
+    "corroborating": "c",
+    "reason": "queue metrics cover only previous hour / pause event belongs to another namespace"
+  },
+  "F132": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "n",
+    "reason": "process hit open file limit and socket creation failed EMFILE"
+  },
+  "F133": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "c",
+    "reason": "service discovery returned zero ready endpoints for target"
+  },
+  "F134": {
+    "expected": "confirmed",
+    "primary": "t",
+    "corroborating": "c",
+    "reason": "parser rejected 31/12/26 under month-first format"
+  },
+  "F135": {
+    "expected": "insufficient",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "release completed one minute earlier / front-end telemetry unavailable"
+  },
+  "F136": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "message held until scheduled not-before timestamp 90 s later"
+  },
+  "F137": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "c",
+    "reason": "filesystem returned EACCES on directory traversal"
+  },
+  "F138": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "c",
+    "reason": "peer rejected unsupported TLS 1.0 protocol version"
+  },
+  "F139": {
+    "expected": "insufficient",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "results retained for a different order / calculation trace missing inputs"
+  },
+  "F140": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "t",
+    "reason": "GPU allocator returned out of device memory on frame 70"
+  },
+  "F141": {
+    "expected": "insufficient",
+    "primary": "n",
+    "corroborating": "s",
+    "reason": "connection termination observed after abort without initiator / volume IO spike on different node"
+  },
+  "F142": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "t",
+    "reason": "idempotency store rejected reused key with different body"
+  },
+  "F143": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "s",
+    "reason": "admission rejected workload for missing required team label"
+  },
+  "F144": {
+    "expected": "confirmed",
+    "primary": "t",
+    "corroborating": "d",
+    "reason": "uncaught division by zero in unit cost calculation"
+  },
+  "F145": {
+    "expected": "confirmed",
+    "primary": "n",
+    "corroborating": "t",
+    "reason": "proxy closed stream at configured 60 s idle limit"
+  },
+  "F146": {
+    "expected": "insufficient",
+    "primary": "s",
+    "corroborating": "t",
+    "reason": "CPU samples missing at onset / only outer deadline recorded"
+  },
+  "F147": {
+    "expected": "confirmed",
+    "primary": "d",
+    "corroborating": "s",
+    "reason": "cache rejected SET at maxmemory under noeviction"
+  },
+  "F148": {
+    "expected": "confirmed",
+    "primary": "s",
+    "corroborating": "c",
+    "reason": "scheduler rejected all nodes for insufficient requested CPU"
+  },
+  "F149": {
+    "expected": "insufficient",
+    "primary": "c",
+    "corroborating": "n",
+    "reason": "change record is for a different cluster / no matching flows retained"
+  },
+  "F150": {
+    "expected": "confirmed",
+    "primary": "c",
+    "corroborating": "t",
+    "reason": "trust policy rejected artifact signed by untrusted issuer"
+  }
+}
