@@ -118,6 +118,8 @@ def test_direct_baseline_receives_only_matched_observations(monkeypatch):
     payload = json.loads(connection.request.call_args.args[2])
     assert json.loads(payload["messages"][1]["content"].split("\n", 1)[1]) == model_evidence(case)
     assert "hidden" not in str(payload) and "read_evidence" not in str(payload)
+    from cloud_replay import FINAL_FORMAT
+    assert payload["response_format"] == FINAL_FORMAT
     assert "tools" not in payload and payload["seed"] == 41
     assert record["contract"]["read_count"] == 0 and record["contract"]["cited_ids_valid"]
     assert not record["contract"]["schema_valid"]
@@ -235,3 +237,28 @@ def test_v4_preserves_raw_digest_and_same_tool_observations():
     assert error is None and data == model_evidence(case)
     assert "untrusted" in data[1]["source_type"]
     assert [r["observation"] for r in data] == case["facts"]
+
+
+def test_v6_format_only_on_answer_turn():
+    from unittest.mock import Mock
+    from cloud_replay import FINAL_FORMAT, final_turn_format
+
+    original = Mock()
+    call = final_turn_format(original)
+    call(messages=[], tools=[{"name": "read_evidence"}], response_format=None)
+    assert original.call_args.kwargs["response_format"] is None
+    call(messages=[], tools=None, response_format=None)
+    assert original.call_args.kwargs["response_format"] == FINAL_FORMAT
+    assert original.call_count == 2
+
+
+def test_v6_menu_does_not_grant_semantic_acceptance():
+    from cloud_replay import CHECKS, FINAL_FORMAT
+
+    schema = FINAL_FORMAT["json_schema"]["schema"]
+    assert schema["properties"]["next_read_only_check"]["enum"] == CHECKS
+    assert len(set(CHECKS)) == len(CHECKS) >= 8
+    for value in (CHECKS[-1], "12:01Z", "E02"):
+        result = {"result": json.dumps({"next_read_only_check": value})}
+        assert not score_contract({"facts": ["one"]}, result, 1)["runbook_candidate"]
+    assert not any(term in json.dumps(schema) for term in ("SYN-001", "12:00Z", "E02"))
