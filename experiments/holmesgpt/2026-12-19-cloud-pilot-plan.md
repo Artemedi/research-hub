@@ -1,5 +1,7 @@
 # HolmesGPT — AKUZ cloud pilot plan
 
+> 19 декабря 2026 г. Пилот закрыт. Ниже сохранён исходный план. [Решение и фактически выполненные проверки](../../reviews/holmesgpt/2026-12-19-akuz-closure.md).
+
 ## Scope
 
 Провести изолированный read-only replay HolmesGPT на материалах `Artemedi/akuz-issue@main` и синтетических инцидентах. Production-системы, production credentials и write-capable integrations не используются.

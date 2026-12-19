@@ -4824,6 +4824,13 @@
       "title": "AKUZ — какие решения из пилота HolmesGPT стоит заимствовать",
       "kind": "portfolio",
       "date": "2026-12-19"
+    },
+    {
+      "from": null,
+      "to": "reviews/holmesgpt/2026-12-19-akuz-closure.md",
+      "title": "HolmesGPT — итоги пилота для AKUZ",
+      "kind": "review",
+      "date": "2026-12-19"
     }
   ]
 }

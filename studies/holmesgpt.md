@@ -26,4 +26,6 @@ HolmesGPT использует agentic loop для расследования и
 
 ## Решение
 
-**P1 controlled pilot.** Запускать только read-only, с redacted incident bundles и независимым RCA oracle. Не подключать production write/remediation actions.
+**19 декабря 2026 г. Пилот AKUZ закрыт. HolmesGPT не внедрять.** Предварительная рекомендация P1 для AKUZ снята. Выигрыш на синтетических задачах не подтверждает преимущество оркестрации в рабочей среде.
+
+[Итоги и ограничения](../reviews/holmesgpt/2026-12-19-akuz-closure.md) · [Что заимствовать для AKUZ](../portfolio/2026-12-19/holmesgpt-akuz.md)
