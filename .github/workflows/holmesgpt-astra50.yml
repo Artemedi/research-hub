@@ -46,4 +46,4 @@ jobs:
       - name: Check frozen evidence through the upstream executor
         run: |
           test "$(nproc)" = 4
-          PYTHONPATH="$PWD/upstream" upstream/.venv/bin/python -B experiments/holmesgpt/astra50.py
+          PYTHONPATH="$PWD/upstream" upstream/.venv/bin/python -B experiments/holmesgpt/astra50.py ${{ contains(github.event.head_commit.message, '[measure]') && '--measure' || '--tokenizer' }}

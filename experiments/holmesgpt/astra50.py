@@ -1,6 +1,8 @@
 """Emit synthetic HolmesGPT decision paths offline. Scripted responses are never scores."""
 import json
+import sys
 from pathlib import Path
+from time import perf_counter
 from unittest.mock import MagicMock
 
 from holmes.core.llm import LLM
@@ -10,8 +12,6 @@ from holmes.core.tools import (
 )
 from holmes.core.tools_utils.tool_executor import ToolExecutor
 from tests.test_tool_calling_llm import DEFAULT_TOKEN_COUNT, _make_llm_response, _make_mock_tool_call
-
-from time import perf_counter
 
 ROOT = Path("data/results/holmesgpt/astra50")
 plan = json.loads((ROOT / "protocol.json").read_text())
@@ -79,3 +79,52 @@ if __name__ == "__main__":
             rows = investigate(case, [name, other], "control")
             print("FROZEN50", key, json.dumps(rows, separators=(",", ":")))
     print("CONTROL_SECONDS", perf_counter() - started)
+
+    if "--measure" in sys.argv or "--tokenizer" in sys.argv:
+        import tiktoken
+        enc = tiktoken.get_encoding("o200k_base")
+
+        def tokens(value):
+            return len(enc.encode(json.dumps(value, ensure_ascii=False, separators=(",", ":"))))
+
+        print("ENCODING", enc.name, getattr(tiktoken, "__version__", "locked"))
+        if "--measure" not in sys.argv:
+            assert tokens(plan["task"]) > 0
+            sys.exit(0)
+        for arm in "AH":
+            frozen = json.loads((ROOT / f"{arm}-input.json").read_text())
+            assert frozen["plan"] == {"tools": sources, "task": plan["task"]}
+            batches = json.loads((ROOT / f"{arm}-run.json").read_text())
+            assert len(batches) == 5
+            for index, batch in enumerate(batches):
+                keys = list(bank)[index*10:index*10+10]
+                first, second = batch["choices"]
+                assert len(first) == len(second) == len(batch["answers"]) == 10
+                t0, t1, t2, t3 = batch["start"], *batch["times"], batch["end"]
+                assert t0 <= t1 <= t2 <= t3 and t0 < t3
+                initial = [plan["task"], sources, [[k, bank[k]["log"]] for k in keys]]
+                packets = [[], []]
+                playback = 0.0
+                for i, key in enumerate(keys):
+                    assert frozen["bank"][key]["log"] == bank[key]["log"]
+                    answer = batch["answers"][i]
+                    assert len(answer) == 5 and answer[0] == key
+                    assert answer[1] in ("confirmed", "insufficient")
+                    assert all(isinstance(v, str) and v.strip() for v in answer)
+                    names = [first[i], second[i]]
+                    assert len(set(names)) == 2 and set(names) <= set(sources)
+                    start = perf_counter()
+                    if arm == "H":
+                        result = investigate(bank[key], names, json.dumps(answer))
+                        payload = [row["content"] for row in result]
+                    else:
+                        payload = [bank[key]["records"][n] for n in names]
+                    playback += perf_counter() - start
+                    for j, name in enumerate(names):
+                        assert payload[j] == frozen["bank"][key]["records"][name][j]
+                        packets[j].append([key, name, payload[j]])
+                print("MEASURE50", json.dumps(dict(
+                    arm=arm, batch=index+1, ms=t3-t0, phases_ms=[t1-t0, t2-t1, t3-t2],
+                    replay_ms=round(1000*playback, 3), initial=tokens(initial),
+                    evidence=sum(map(tokens, packets)), choices=tokens(first)+tokens(second),
+                    answers=tokens(batch["answers"]))))
