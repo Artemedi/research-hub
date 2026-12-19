@@ -4817,6 +4817,13 @@
       "title": "HolmesGPT — local Qwen comparison protocol",
       "kind": "experiment",
       "date": "2026-12-19"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-19/holmesgpt-akuz.md",
+      "title": "AKUZ — какие решения из пилота HolmesGPT стоит заимствовать",
+      "kind": "portfolio",
+      "date": "2026-12-19"
     }
   ]
 }
