@@ -3,6 +3,20 @@
   "coverage": "NORMALIZED",
   "studies": [
     {
+      "id": "awesome-chatgpt-trading",
+      "title": "Awesome ChatGPT Trading — агентский торговый контур",
+      "kind": "engineering",
+      "card": "studies/awesome-chatgpt-trading.md",
+      "primary_url": "https://github.com/51bodila/awesome-chatgpt-trading",
+      "current_review_id": "awesome-chatgpt-trading-20261213-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "fd6a18436f88879f4cdab04ccfe9aa9af2abe4f45dfd5ad2a918e01e58a37e95",
+      "linked_materials": [
+        "reviews/awesome-chatgpt-trading/2026-12-13-intake.md",
+        "portfolio/2026-12-13/trading-research-intake.md"
+      ]
+    },
+    {
       "id": "benchshield",
       "title": "BenchShield — reward-integrity instrumentation",
       "kind": "paper",
@@ -1673,6 +1687,13 @@
   ],
   "versions": [
     {
+      "id": "awesome-chatgpt-trading-7e7beaeffc28",
+      "study_id": "awesome-chatgpt-trading",
+      "ref": "7e7beaeffc283f8b3f93e5bc888138cc217ea233",
+      "url": "https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233",
+      "unknown_reason": null
+    },
+    {
       "id": "bench-v1",
       "study_id": "benchshield",
       "ref": "arxiv:v1",
@@ -2779,6 +2800,20 @@
     }
   ],
   "reviews": [
+    {
+      "id": "awesome-chatgpt-trading-20261213-intake",
+      "study_ids": [
+        "awesome-chatgpt-trading"
+      ],
+      "version_ids": [
+        "awesome-chatgpt-trading-7e7beaeffc28"
+      ],
+      "date": "2026-12-13",
+      "document": "reviews/awesome-chatgpt-trading/2026-12-13-intake.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "Metadata, tree listing and documentation only; source/test audit, target seam and measured benefit unverified.",
+      "supersedes": null
+    },
     {
       "id": "bench-review",
       "study_ids": [
