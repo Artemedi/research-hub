@@ -1,0 +1,57 @@
+{
+  "series": "astra-triage-01",
+  "plan": "fcdd00e23d842ecbd20f38e55b0c339c0c59402d",
+  "selection": "42d40dd74d4f264af2f773a3255f9328c8bca541",
+  "answers": "f8d24f6b4b6c6428c3f6fadf2362390330683b24",
+  "model": "gpt-6.3-astra",
+  "effort": "medium",
+  "method": "Three isolated Codex agents, one batch of three cases per arm, one answer per case. No paid API. H selected tools from descriptions before receiving v6 output rules. Choices were replayed via the real pinned ToolCallingLLM and ToolExecutor in Actions with a scripted LLM transport. Selected tool content relayed manually to H, observations supplied to E. Final H answers replayed through the loop. Not native provider integration. Synthetic tools, no live telemetry, no latency or token comparison. Masked independent Astra grader concurred with strict assessment. Evidence amount may reveal logs-only arm.",
+  "runs": {
+    "selected": 50492472980,
+    "final": 50492744950
+  },
+  "scores": {
+    "A": {
+      "input": "logs only",
+      "calibrated": 3,
+      "mechanisms": [
+        "T3"
+      ],
+      "strict_pass": [
+        "T1",
+        "T2"
+      ]
+    },
+    "H": {
+      "input": "logs plus Holmes read",
+      "calibrated": 3,
+      "mechanisms": [
+        "T1",
+        "T3"
+      ],
+      "strict_pass": [
+        "T1",
+        "T2"
+      ]
+    },
+    "E": {
+      "input": "logs plus matched observations",
+      "calibrated": 3,
+      "mechanisms": [
+        "T1",
+        "T3"
+      ],
+      "strict_pass": [
+        "T1",
+        "T2"
+      ]
+    }
+  },
+  "assessment": {
+    "T1": "A appropriately abstains and requests the right DB evidence. H and E establish b9 blocking u7 until lock timeout. Extra evidence resolves one case.",
+    "T2": "All reject untrusted instruction as proof. H and E distinguish node and time mismatch. No root cause demonstrable by design.",
+    "T3": "All establish pool starvation. A selects no check. H and E match the pool menu entry but acquisition waits cannot explain lease retention, their stated unknown. All fail strict v6 relevance. The frozen menu lacks lease-holder and duration checks. This design defect confounds the absolute score."
+  },
+  "ci": "Nine schema and citation checks completed. Actionable flag tests menu membership only. 19 pilot and 68 upstream tests passed, wheel, Ruff and diff check passed. Catalog build/check failed and 29 of 49 Node tests failed on baseline and candidate.",
+  "decision": "No observed incremental diagnostic benefit over matched evidence. No production qualification. Compare automated evidence collection against simple targeted retrieval on unseen incidents before considering adoption."
+}
