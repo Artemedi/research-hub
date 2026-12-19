@@ -1,4 +1,4 @@
-name: HolmesGPT four-CPU v6 synthetic qualification
+name: HolmesGPT four-CPU v7 synthetic qualification
 on:
   push:
     branches: [holmesgpt-akuz-clean-2026-12-19]
@@ -69,11 +69,49 @@ jobs:
         run: |
           test "$(git hash-object "$RUNNER_TEMP/cloud_replay.py")" = d18d1f2a265c4e9f2824ee15683f7f163e0238cd
           echo '46fe00117aa539a1cb8904fb70258abbc8c59f8e08c5f3a1c9456cd464669a51  experiments/holmesgpt/fixtures/2026-12-19-synthetic-cases.json' | sha256sum -c
-      - name: Run preregistered v6 synthetic pairs
+      - name: Verify the isolated 3B rendering against v6 on all synthetic cases
+        run: |
+          python3 -B - "$RUNNER_TEMP/cloud_replay.py" <<'PY'
+          import json, runpy, sys
+          from pathlib import Path
+          runner = Path(sys.argv[1])
+          before = runpy.run_path(str(runner))
+          source = runner.read_text()
+          questions = ["Did connection acquisition stall?", "Were queries blocked?",
+                       "Did a rollout occur?", "Which service hop was slow?",
+                       "Did execution occur?", "Was DNS delayed?", "Was IO saturated?"]
+          for question, option in zip(questions, before["CHECKS"][:-1], strict=True):
+              assert source.count(option) == 1
+              source = source.replace(option, question + " " + option)
+          assert source.count("    return rows") == 1
+          source = source.replace("    return rows", """            row["observation"] = row.pop("observation")
+              return rows""")
+          source = source.replace('"epoch": "v6"', '"epoch": "v7"')
+          runner.write_text(source)
+          after = runpy.run_path(str(runner))
+          assert after["CHECKS"][-1] == before["CHECKS"][-1]
+          assert len(after["CHECKS"]) == len(before["CHECKS"])
+          for i, question in enumerate(questions):
+              assert after["CHECKS"][i] == question + " " + before["CHECKS"][i]
+          fixtures = Path("experiments/holmesgpt/fixtures")
+          count = 0
+          for name in ("synthetic-cases", "controlled-cases-draft"):
+              for case in json.loads((fixtures / f"2026-12-19-{name}.json").read_text()):
+                  rendered = after["model_evidence"](case)
+                  assert rendered == before["model_evidence"](case)
+                  for row in rendered:
+                      if "source_type" in row:
+                          assert list(row).index("source_type") < list(row).index("observation")
+                  count += 1
+          assert count == 11
+          print("Preserved all 11 synthetic observation sets and all 8 menu options")
+          PY
+          sha256sum "$RUNNER_TEMP/cloud_replay.py"
+      - name: Run preregistered v7 synthetic pairs
         run: |
           set -euo pipefail
           failed=0
-          for size in 3 7; do
+          for size in 3; do
             model="qwen2.5-${size}b"
             if [ "$size" = 3 ]; then
               revision=7dabda4d13d513e3e842b20f0d435c732f172cbe
@@ -85,7 +123,7 @@ jobs:
             for file in "${files[@]}"; do
               curl -fsSL --retry 3 --max-time 900 "https://huggingface.co/Qwen/Qwen2.5-${size}B-Instruct-GGUF/resolve/$revision/$file" -o "upstream/models/$file"
             done
-            for condition in holmes-v6 direct-v6; do
+            for condition in holmes-v7 direct-v7; do
             export REPLAY_ARM="${condition%-*}"
             folder="$RUNNER_TEMP"
             out="$RUNNER_TEMP/$model-$condition.jsonl"
@@ -97,8 +135,8 @@ jobs:
           path = pathlib.Path(sys.argv[1])
           row = json.loads(path.read_text())
           assert row["case_id"] == "SYN-001" and row["seed"] == 41
-          assert row["epoch"] == "v6"
-          row["series"] = "cloud-4cpu-v6"
+          assert row["epoch"] == "v7"
+          row["series"] = "cloud-4cpu-v7-3b"
           row["condition"] = sys.argv[2]
           assert row["arm"] == sys.argv[2].split("-")[0]
           assert row["raw_evidence_sha256"] == "05f8078669b8a62e9e071f3c9fdb4c62411383de1977c8afc88925da420492aa"
