@@ -43,7 +43,7 @@ jobs:
           .venv/bin/pip install -q --no-deps dist/*.whl
           .venv/bin/pip check
           git diff --exit-code -- poetry.lock
-      - name: Check frozen evidence through the upstream executor
+      - name: Verify selected sequences and measure both frozen arms
         run: |
           test "$(nproc)" = 4
           PYTHONPATH="$PWD/upstream" upstream/.venv/bin/python -B experiments/holmesgpt/astra50.py ${{ contains(github.event.head_commit.message, '[measure]') && '--measure' || '--tokenizer' }}
