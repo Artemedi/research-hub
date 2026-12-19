@@ -328,7 +328,7 @@ def main() -> None:
     parser.add_argument("--arm", choices=["holmes", "direct"], default="holmes")
     parser.add_argument("--cases", type=Path, required=True)
     parser.add_argument("--case-id", action="append")
-    parser.add_argument("--model", required=True, choices=["qwen2.5-3b", "qwen2.5-7b"])
+    parser.add_argument("--model", required=True, choices=["qwen2.5-3b", "qwen2.5-7b", "qwen3.5-9b"])
     parser.add_argument("--port", type=int, default=18080)
     parser.add_argument("--server-pid", type=int, required=True)
     parser.add_argument("--weight-sha256", action="append", required=True)
