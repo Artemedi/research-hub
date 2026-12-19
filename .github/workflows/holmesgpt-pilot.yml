@@ -48,22 +48,6 @@ jobs:
         if: success() || failure()
         run: |
           node --test --test-reporter=tap scripts/check.test.mjs scripts/entity-model.test.mjs scripts/document-assessment.test.mjs scripts/private-tmux.test.mjs
-      - name: Diagnose missing records and stale indexes
-        if: failure()
-        run: |
-          node --input-type=module <<'JS'
-          import fs from 'node:fs';
-          import { cardBodyHash } from './scripts/entity-model.mjs';
-          const read = p => fs.readFileSync(p, 'utf8');
-          const cards = new Set(JSON.parse(read('catalog/entities.json')).studies.map(s => s.card));
-          for (const p of JSON.parse(read('catalog/structure.json')).studies) {
-            if (!cards.has(p)) console.log('Missing record', p, cardBodyHash(read(p)));
-          }
-          JS
-          node scripts/build-catalog.mjs
-          git add -N catalog/studies
-          git diff --unified=0 -- '*.md'
-          node scripts/check.mjs
 
   upstream:
     runs-on: ubuntu-24.04
