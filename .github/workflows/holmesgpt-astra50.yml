@@ -1,0 +1,49 @@
+name: HolmesGPT Astra 50 paired transport
+on:
+  push:
+    branches: [holmesgpt-akuz-clean-2026-12-19]
+    paths: ['.github/workflows/holmesgpt-astra50.yml']
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.run_attempt == 1 && contains(github.event.head_commit.message, '[astra50]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      POETRY_VIRTUALENVS_IN_PROJECT: 'true'
+      LITELLM_LOCAL_MODEL_COST_MAP: 'True'
+      ENABLE_TELEMETRY: 'false'
+      TOOL_CALL_SAFEGUARDS_ENABLED: 'true'
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: HolmesGPT/holmesgpt
+          ref: 72ab2fa7795859a5b7f615f4bf2027d0762e5dac
+          path: upstream
+          persist-credentials: false
+      - name: Verify source and build wheel
+        working-directory: upstream
+        run: |
+          test "$(git rev-parse HEAD)" = 72ab2fa7795859a5b7f615f4bf2027d0762e5dac
+          echo '63e0490ed424d71f6383496b77d3adc8eced1fe89a9370722b37304b0e156cfd  poetry.lock' | sha256sum -c
+          python3 -V
+          python3 -m venv "$RUNNER_TEMP/poetry"
+          "$RUNNER_TEMP/poetry/bin/pip" install -q poetry==2.2.1
+          echo "$RUNNER_TEMP/poetry/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/poetry/bin/poetry" build -f wheel
+          sha256sum dist/*.whl
+      - name: Install locked main dependencies
+        working-directory: upstream
+        run: |
+          poetry install --only main,dev --no-root --no-interaction --no-ansi -q
+          .venv/bin/pip install -q --no-deps dist/*.whl
+          .venv/bin/pip check
+          git diff --exit-code -- poetry.lock
+      - name: Check frozen evidence through the upstream executor
+        run: |
+          test "$(nproc)" = 4
+          PYTHONPATH="$PWD/upstream" upstream/.venv/bin/python -B experiments/holmesgpt/astra50.py
