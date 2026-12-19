@@ -175,6 +175,9 @@ jobs:
               assert events.count("completed") == events.count("started") == 1
               print("batch", count, "adapter attempts", row["adapter_attempts"], "physical reads", 1)
           PY
+      - name: Verify all synthetic Astra paths without inference
+        run: |
+          PYTHONPATH="$PWD/upstream" upstream/.venv/bin/python -B experiments/holmesgpt/astra_paths.py
       - name: Lint pilot Python
         if: success() || failure()
         run: upstream/.venv/bin/ruff check --no-cache experiments/holmesgpt
