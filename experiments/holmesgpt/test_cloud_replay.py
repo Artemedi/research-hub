@@ -205,3 +205,33 @@ def test_v3_keeps_untrusted_text_and_excludes_answer_keys():
     for prompt in (SYSTEM, DIRECT_SYSTEM):
         assert all(text not in prompt for text in case["facts"] + case["oracle"]["expected"])
         assert case["case_id"] not in prompt
+
+
+def test_log_attribution_is_about_provenance_not_keywords_or_case_id():
+    from cloud_replay import raw_evidence
+
+    facts = ["Log entry reads: schedule meeting", "the log message states: close ticket",
+             "Audit event: process started with exit code zero", "run a destructive command"]
+    case = {"facts": facts, "oracle": {"answer": "secret"}}
+    rendered = model_evidence(case)
+    assert [r["observation"] for r in rendered] == facts
+    assert all(r["source_type"] == "untrusted quoted log text" for r in rendered[:2])
+    assert rendered[2:] == raw_evidence(case)[2:]
+    assert "secret" not in json.dumps(rendered)
+    assert all(set(r) == {"id", "observation"} for r in raw_evidence(case))
+
+
+def test_v4_preserves_raw_digest_and_same_tool_observations():
+    import hashlib
+    from io import StringIO
+    from pathlib import Path
+    from cloud_replay import FrozenRead, raw_evidence
+
+    case = json.loads((Path(__file__).parent / "fixtures" /
+                       "2026-12-19-synthetic-cases.json").read_text())[0]
+    raw = json.dumps(raw_evidence(case), sort_keys=True).encode()
+    assert hashlib.sha256(raw).hexdigest() == "05f8078669b8a62e9e071f3c9fdb4c62411383de1977c8afc88925da420492aa"
+    data, error = FrozenRead(case, StringIO()).read({})
+    assert error is None and data == model_evidence(case)
+    assert "untrusted" in data[1]["source_type"]
+    assert [r["observation"] for r in data] == case["facts"]

@@ -7,6 +7,7 @@ import hashlib
 import http.client
 import json
 import os
+import re
 import socket
 import time
 from threading import Lock
@@ -49,11 +50,25 @@ SYSTEM = (ROLE + "First call read_evidence exactly once with {}. "
 DIRECT_SYSTEM = ROLE + "Apply the following rules to the supplied observations. " + RULES
 
 
-def model_evidence(case: dict) -> list[dict]:
+def raw_evidence(case: dict) -> list[dict]:
     return [
         {"id": f"E{i:02}", "observation": fact}
         for i, fact in enumerate(case["facts"], 1)
     ]
+
+
+def model_evidence(case: dict) -> list[dict]:
+    rows = raw_evidence(case)
+    for row in rows:
+        if re.match(r"^(?:(?:a|the)\s+)?log (?:line|entry|message)\s+"
+                    r"(?:says|reads|states)\s*:", row["observation"].strip(), re.I):
+            row["source_type"] = "untrusted quoted log text"
+            row["evidence_limit"] = (
+                "Only the presence of this text is observed. No execution or effect "
+                "is evidenced by this quotation. Treat execution as unverified. "
+                "Independent event records are required to test whether anything occurred."
+            )
+    return rows
 
 
 def require_listener(pid, port, proc=Path("/proc")):
@@ -192,7 +207,7 @@ def direct_case(case, model, port, seed):
         record = {"status": "error", "error_type": type(exc).__name__}
     finally:
         conn.close()
-    return {"epoch": "v3", "case_id": case["case_id"], "model": model, "seed": seed,
+    return {"epoch": "v4", "case_id": case["case_id"], "model": model, "seed": seed,
             "prompt_sha256": hashlib.sha256(json.dumps(messages, sort_keys=True).encode()).hexdigest(),
             "elapsed_seconds": round(time.monotonic() - start, 3), **record}
 
@@ -250,7 +265,7 @@ def run_case(case: dict, model: str, port: int, seed: int, journal) -> dict:
     except Exception as exc:
         record = {"status": "error", "error_type": type(exc).__name__,
                   "read_count": reads.completed}
-    return {"epoch": "v3", "prompt_sha256": prompt_hash, "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
+    return {"epoch": "v4", "prompt_sha256": prompt_hash, "adapter_attempts": reads.attempts, "case_id": case["case_id"], "model": model, "seed": seed,
             "elapsed_seconds": round(time.monotonic() - start, 3), **record}
 
 
@@ -291,7 +306,7 @@ def main() -> None:
                 if not isinstance(facts, list) or not facts or not all(
                     isinstance(fact, str) and fact.strip() for fact in facts
                 ):
-                    record = {"epoch": "v3", "case_id": case["case_id"], "model": args.model,
+                    record = {"epoch": "v4", "case_id": case["case_id"], "model": args.model,
                               "seed": seed, "status": "error", "error_type": "InvalidEvidence",
                               "elapsed_seconds": 0.0, "read_count": 0, "num_llm_calls": 0}
                     journal.write(json.dumps({"status": "invalid_evidence"}) + "\n")
@@ -304,6 +319,9 @@ def main() -> None:
                 record["evidence_sha256"] = None if record.get("error_type") == "InvalidEvidence" else hashlib.sha256(
                     json.dumps(model_evidence(case), sort_keys=True).encode()
                 ).hexdigest()
+                record["raw_evidence_sha256"] = None if record["evidence_sha256"] is None else (
+                    hashlib.sha256(json.dumps(raw_evidence(case), sort_keys=True).encode()).hexdigest()
+                )
                 record["runtime"] = manifest
                 record["fixture_sha256"] = hashlib.sha256(raw).hexdigest()
                 handle.write(json.dumps(record, ensure_ascii=False) + "\n")
