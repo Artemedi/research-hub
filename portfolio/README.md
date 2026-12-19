@@ -9,10 +9,15 @@
 | Материал | Дата записи |
 | --- | --- |
 | [Исторические исследования — соответствие проектам](historical/project-fit.md) | 2026-11-03 |
+| [AKUZ — какие решения из пилота HolmesGPT стоит заимствовать](2026-12-19/holmesgpt-akuz.md) | 2026-12-19 |
+| [Portfolio review — keyboard-36KB](2026-12-18/review.md) | 2026-12-18 |
+| [Portfolio fit — LinkUnzip](2026-12-18/linkunzip.md) | 2026-12-18 |
+| [Portfolio fit — HolmesGPT](2026-12-18/holmesgpt.md) | 2026-12-18 |
+| [Portfolio fit — Gitdeck](2026-12-18/gitdeck.md) | 2026-12-18 |
 | [Freehand — ручной портфельный intake](2026-12-09/review.md) | 2026-12-09 |
 | [Model-Adaptive Harness Engineering — общий обзор Freehand и Anthropic](2026-12-09/model-adaptive-harness-engineering.md) | 2026-12-09 |
-| [MAHE — квалификация компонентов и дизайн H2](2026-12-09/model-adaptive-harness-engineering-qualification.md) | 2026-12-09 |
-| [MAHE — предварительный протокол](2026-12-09/model-adaptive-harness-engineering-protocol.md) | 2026-12-09 |
+| [MAHE — квалификация компонентов и проект эксперимента H2](2026-12-09/model-adaptive-harness-engineering-qualification.md) | 2026-12-09 |
+| [Model-Adaptive Harness Engineering (MAHE) — предварительный протокол](2026-12-09/model-adaptive-harness-engineering-protocol.md) | 2026-12-09 |
 | [MAHE — локальный отчёт о подготовке](2026-12-09/model-adaptive-harness-engineering-local-closeout.md) | 2026-12-09 |
 | [GitHub Community — очередь Paper2Project](2026-12-04/github-community-intake.md) | 2026-12-04 |
 | [Paper2Project — initial project-transfer checks and queue](2026-11-25/review.md) | 2026-11-25 |
