@@ -8,6 +8,7 @@
 
 | Обзор | Дата записи |
 | --- | --- |
+| [MAHE H2 independent review record](../experiments/model-adaptive-harness-engineering/MAHE-H2-INDEPENDENT-REVIEW.md) | 2026-12-09 |
 | [Claude Swarm Git worktree and tmux mock failure-injection counterchecks](../portfolio/2026-11-07/claude-swarm-failure-injection.md) | 2026-11-07 |
 | [Claude Swarm source-pinned worktree and worker-outcome repair A/B](../portfolio/2026-11-07/claude-swarm-repair-ab.md) | 2026-11-07 |
 | [20 distinct public research tasks: direct ZCode, fixed council and adaptive Claude Swarm](../portfolio/2026-11-07/claude-zcode-dag20-audit.md) | 2026-11-07 |
@@ -26,6 +27,7 @@
 | [Research-to-project source seam, effect and A/B protocol matrix](../portfolio/2026-11-09/targeted-fit.md) | 2026-11-09 |
 | [Source-pinned P0 independent A/B execution plan](../portfolio/2026-11-10-p0-execution-plan.md) | 2026-11-10 |
 | [P0 controlled synthetic trials and sixteen independent adoption gates](../portfolio/2026-11-10-p0-execution.md) | 2026-11-10 |
+| [MAHE H2 qualification closeout](../portfolio/2026-12-09/model-adaptive-harness-engineering-qualification-closeout.md) | 2026-12-09 |
 | [9NS — Windows DNS client — intake](9ns/2026-12-04-intake.md) | 2026-12-04 |
 | [Agent Error Dataset — Trace-Grounded Diagnosis and Replay — полнотекстовая научная проверка](agent-error-dataset/2026-11-05-full-text.md) | 2026-11-05 |
 | [Agent Error Dataset — checkpoint-bound correction and synthetic replay A/B](agent-error-dataset/2026-11-08-checkpoint-replay-ab.md) | 2026-11-08 |
@@ -88,6 +90,7 @@
 | [ExperienceIndex — Wiki_PG linked-document validity](experienceindex/2026-11-25-wiki-pg-linked-validity.md) | 2026-11-25 |
 | [Freehand — предварительный обзор и Paper2Project](freehand/2026-12-09-intake.md) | 2026-12-09 |
 | [GeoAgent — Paper2Project named-artifact binding](geoagent/2026-11-25-paper2project-artifact-binding.md) | 2026-11-25 |
+| [Gitdeck — UltraReview](gitdeck/2026-12-18-ultrareview.md) | 2026-12-18 |
 | [GAD full-source and pinned dsh-runtime DAG and root acceptance countercheck](goal-aware-dynamic-collaboration/2026-11-07.md) | 2026-11-07 |
 | [GAD × DSH Runtime — dependency acceptance review](goal-aware-dynamic-collaboration/2026-11-26-dependency-acceptance.md) | 2026-11-26 |
 | [Antigravity lifecycle probe](google-antigravity/2026-11-26.md) | 2026-11-26 |
@@ -97,6 +100,8 @@
 | [Полный текст Harness² — метод и ограничения](harness2/2026-11-05-full-text.md) | 2026-11-05 |
 | [Harness² — final selection review](harness2/2026-11-26-final-selection.md) | 2026-11-26 |
 | [HarnessSecurity-Bench × DSH Runtime — approval effects review](harnesssecurity-bench/2026-11-26-approval-effects.md) | 2026-11-26 |
+| [HolmesGPT — UltraReview](holmesgpt/2026-12-18-ultrareview.md) | 2026-12-18 |
+| [HolmesGPT — итоги пилота для AKUZ](holmesgpt/2026-12-19-akuz-closure.md) | 2026-12-19 |
 | [HTN-Orchestrate — paired ablation and synthetic DAG follow-up](htn-orchestrate/2026-11-08-paired-audit-followup.md) | 2026-11-08 |
 | [HTN-Orchestrate — deferred expansion review](htn-orchestrate/2026-11-26-deferred-expansion.md) | 2026-11-26 |
 | [Hyperresearch — проверка цитирования](hyperresearch/2026-11-04.md) | 2026-11-04 |
@@ -119,6 +124,7 @@
 | [Karpathy autoresearch — исходники и ограничения](karpathy-autoresearch/2026-11-04.md) | 2026-11-04 |
 | [BK-034 Karpathy/AI LABS and Wiki_PG autoloop](karpathy-autoresearch/2026-11-06-loop-audit.md) | 2026-11-06 |
 | [Karpathy AutoResearch — Paper2Project metrics and independent guard](karpathy-autoresearch/2026-11-25-paper2project-holdout.md) | 2026-11-25 |
+| [makes-sense/keyboard 36KB — UltraReview](keyboard-36kb/2026-12-18-ultrareview.md) | 2026-12-18 |
 | [KVSET — The KV Cache Working Set — полнотекстовая научная проверка](kvset/2026-11-05-full-text.md) | 2026-11-05 |
 | [KVSET — historical pilot package reconstruction](kvset/2026-11-25-pilot-archive-rebuild.md) | 2026-11-25 |
 | [KVTether — KV Cache Lifecycle Management in ReAct Agents — полнотекстовая научная проверка](kvtether/2026-11-05-full-text.md) | 2026-11-05 |
@@ -126,6 +132,7 @@
 | [KVTether × DSH Runtime — DeepSeek cache observation](kvtether/2026-11-27-deepseek-cache-observation.md) | 2026-11-27 |
 | [LAGO × DSH Runtime — verified option admission](lago/2026-11-27-option-admission.md) | 2026-11-27 |
 | [LemonSees — безагентный SSH security monitor — intake](lemonsees/2026-12-04-intake.md) | 2026-12-04 |
+| [LinkUnzip — UltraReview](linkunzip/2026-12-18-ultrareview.md) | 2026-12-18 |
 | [Local Knowledge Graph — граф рассуждений](local-knowledge-graph/2026-11-04.md) | 2026-11-04 |
 | [Local Knowledge Graph × sequential-rca — typed paths](local-knowledge-graph/2026-11-27-rca-paths.md) | 2026-11-27 |
 | [MAADBench — Multi-Agent Anomaly and Fault Benchmarks — полнотекстовая научная проверка](maadbench/2026-11-05-full-text.md) | 2026-11-05 |

@@ -4831,6 +4831,27 @@
       "title": "HolmesGPT — итоги пилота для AKUZ",
       "kind": "review",
       "date": "2026-12-19"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-local-closeout.md",
+      "title": "MAHE — локальный отчёт о подготовке",
+      "kind": "portfolio",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-protocol.md",
+      "title": "Model-Adaptive Harness Engineering (MAHE) — предварительный протокол",
+      "kind": "portfolio",
+      "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-09/model-adaptive-harness-engineering-qualification.md",
+      "title": "MAHE — квалификация компонентов и проект эксперимента H2",
+      "kind": "portfolio",
+      "date": "2026-12-09"
     }
   ]
 }

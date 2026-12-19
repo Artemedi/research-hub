@@ -2,7 +2,7 @@
 
 # Структурированные исследования
 
-111 источников. [Полный файловый каталог](../../studies/INDEX.md) содержит исходные аналитические карточки. [Проекты](../../projects/README.md).
+115 источников. [Полный файловый каталог](../../studies/INDEX.md) содержит исходные аналитические карточки. [Проекты](../../projects/README.md).
 
 - [BenchShield — reward-integrity instrumentation](benchshield.md); project fit: PARTIAL.
 - [DeepSeek Harness Creator Mode — демо-подсказки и offline plugin probe](dsh-creator-mode.md); project fit: PARTIAL.
@@ -115,3 +115,7 @@
 - [Awesome Codex Subagents — каталог ролей](awesome-codex-subagents.md); project fit: NO_DOCUMENTED_ASSESSMENT.
 - [Freehand: The Bitter Lesson Comes to Agent Harnesses](freehand.md); project fit: PARTIAL.
 - [Unhobbling agent harnesses — Anthropic](anthropic-unhobbling.md); project fit: PARTIAL.
+- [makes-sense/keyboard-36KB — tiny local language model in keyboard firmware](keyboard-36kb.md); project fit: NOT_MIGRATED.
+- [Gitdeck — локальная observability и triage-панель для GitHub-портфеля](gitdeck.md); project fit: NOT_MIGRATED.
+- [LinkUnzip — локальное выборочное извлечение из больших архивов](linkunzip.md); project fit: NOT_MIGRATED.
+- [HolmesGPT — многоисточниковый RCA-агент для incident investigation](holmesgpt.md); project fit: NOT_MIGRATED.
