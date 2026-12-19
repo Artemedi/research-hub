@@ -1,4 +1,4 @@
-name: HolmesGPT four-CPU v5 synthetic qualification
+name: HolmesGPT four-CPU v6 synthetic qualification
 on:
   push:
     branches: [holmesgpt-akuz-clean-2026-12-19]
@@ -67,9 +67,9 @@ jobs:
           sha256sum "$RUNNER_TEMP/launch.sh"
       - name: Check frozen runner and observations
         run: |
-          test "$(git hash-object "$RUNNER_TEMP/cloud_replay.py")" = 42477a72301110dcd7ccf700bddf369ce7e9e71e
+          test "$(git hash-object "$RUNNER_TEMP/cloud_replay.py")" = d18d1f2a265c4e9f2824ee15683f7f163e0238cd
           echo '46fe00117aa539a1cb8904fb70258abbc8c59f8e08c5f3a1c9456cd464669a51  experiments/holmesgpt/fixtures/2026-12-19-synthetic-cases.json' | sha256sum -c
-      - name: Run preregistered v5 synthetic pairs
+      - name: Run preregistered v6 synthetic pairs
         run: |
           set -euo pipefail
           failed=0
@@ -85,7 +85,7 @@ jobs:
             for file in "${files[@]}"; do
               curl -fsSL --retry 3 --max-time 900 "https://huggingface.co/Qwen/Qwen2.5-${size}B-Instruct-GGUF/resolve/$revision/$file" -o "upstream/models/$file"
             done
-            for condition in holmes-v5 direct-v5; do
+            for condition in holmes-v6 direct-v6; do
             export REPLAY_ARM="${condition%-*}"
             folder="$RUNNER_TEMP"
             out="$RUNNER_TEMP/$model-$condition.jsonl"
@@ -97,8 +97,8 @@ jobs:
           path = pathlib.Path(sys.argv[1])
           row = json.loads(path.read_text())
           assert row["case_id"] == "SYN-001" and row["seed"] == 41
-          assert row["epoch"] == "v5"
-          row["series"] = "cloud-4cpu-v5"
+          assert row["epoch"] == "v6"
+          row["series"] = "cloud-4cpu-v6"
           row["condition"] = sys.argv[2]
           assert row["arm"] == sys.argv[2].split("-")[0]
           assert row["raw_evidence_sha256"] == "05f8078669b8a62e9e071f3c9fdb4c62411383de1977c8afc88925da420492aa"
