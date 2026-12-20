@@ -4873,6 +4873,13 @@
       "title": "MAHE H2 corpus manifest",
       "kind": "data",
       "date": "2026-12-09"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-20/ai-agent-control-and-deception.md",
+      "title": "AI Agent Control & Deception Research — план исследований",
+      "kind": "portfolio",
+      "date": "2026-12-20"
     }
   ]
 }
