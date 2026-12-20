@@ -40,6 +40,8 @@
 | [google-skills](../catalog/studies/google-skills.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Воспроизводимое разрешение версий навыков и проверка вспомогательных скриптов. | [Обзор](../reviews/google-skills/2026-11-28.md) · [Основание](../reviews/google-skills/2026-11-28.md) |
 | [freehand](../catalog/studies/freehand.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Сокращение процедурных подсказок UltraReview без ослабления аудита. | [Обзор](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) · [Основание](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
 | [anthropic-unhobbling](../catalog/studies/anthropic-unhobbling.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Сокращение процедурных подсказок UltraReview без ослабления аудита. | [Обзор](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) · [Основание](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
+| [duodiscover](../catalog/studies/duodiscover.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | При дорогой оценке UltraReview можно проверить, сохраняет ли короткая выборка порядок вариантов. | [Обзор](../portfolio/2026-12-20/review.md) · [Основание](../portfolio/2026-12-20/review.md) |
+| [skills-best-practices](../catalog/studies/skills-best-practices.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Проверка метаданных навыков до сравнительных прогонов снижает риск неверного выбора навыка. | [Обзор](../portfolio/2026-12-20/review.md) · [Основание](../portfolio/2026-12-20/review.md) |
 
 ## Соответствие не подтверждено или применение отложено
 

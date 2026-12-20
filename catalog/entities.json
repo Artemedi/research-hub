@@ -1669,6 +1669,138 @@
         "reviews/holmesgpt/2026-12-19-akuz-closure.md",
         "portfolio/2026-12-19/holmesgpt-akuz.md"
       ]
+    },
+    {
+      "id": "mockd",
+      "title": "Mockd",
+      "kind": "engineering",
+      "card": "studies/mockd.md",
+      "primary_url": "https://github.com/getmockd/mockd",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "5cef0a0d9e93c3cd48fcbf98babb9f6cf09004c7d082a9ca185ff584bce50399",
+      "linked_materials": []
+    },
+    {
+      "id": "knowledge-wiki",
+      "title": "Knowledge Wiki",
+      "kind": "engineering",
+      "card": "studies/knowledge-wiki.md",
+      "primary_url": "https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "c8653036ade6f56c04005b36b62e2cf1bd6b14e0c483ddc8695ad0f9239f6b3f",
+      "linked_materials": []
+    },
+    {
+      "id": "graphify",
+      "title": "Graphify",
+      "kind": "engineering",
+      "card": "studies/graphify.md",
+      "primary_url": "https://github.com/Graphify-Labs/graphify",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "1dfc9a0647680407b086f0fbe8e387a8f570443346b73be442c8c8620884b0a0",
+      "linked_materials": []
+    },
+    {
+      "id": "duodiscover",
+      "title": "DuoDiscover",
+      "kind": "paper",
+      "card": "studies/duodiscover.md",
+      "primary_url": "https://arxiv.org/abs/2610.17184",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "4728b22d14b80cfc709d277e20152168ae08bc14cd010a812db39daa65d23477",
+      "linked_materials": []
+    },
+    {
+      "id": "skills-best-practices",
+      "title": "Skills Best Practices",
+      "kind": "engineering",
+      "card": "studies/skills-best-practices.md",
+      "primary_url": "https://github.com/mgechev/skills-best-practices",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "4531cd12cbe2f86a4349768a4e4f33c095e2c5597bb8ca99c08f551afb9956d8",
+      "linked_materials": []
+    },
+    {
+      "id": "lsp-enforcement-kit",
+      "title": "LSP Enforcement Kit",
+      "kind": "engineering",
+      "card": "studies/lsp-enforcement-kit.md",
+      "primary_url": "https://github.com/nesaminua/claude-code-lsp-enforcement-kit",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "7515a95ef68603cf4e19eeb8423215c0d1743e5691467b5f88cbe89fa43c1d5f",
+      "linked_materials": []
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "title": "UI UX Pro Max",
+      "kind": "engineering",
+      "card": "studies/ui-ux-pro-max-skill.md",
+      "primary_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "75398d7348fd16988f13dbfb3ab8501a5d15855b4c8a0c59cc89b7a948d33d9c",
+      "linked_materials": []
+    },
+    {
+      "id": "olmicro",
+      "title": "Olmicro",
+      "kind": "engineering",
+      "card": "studies/olmicro.md",
+      "primary_url": "https://allenai.org/blog/olmicro",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "f062c30c865833697407a22c93b0d95978288102f0933318cb80f0d252b39c9e",
+      "linked_materials": []
+    },
+    {
+      "id": "agentic-soc-platform",
+      "title": "Agentic SOC Platform",
+      "kind": "engineering",
+      "card": "studies/agentic-soc-platform.md",
+      "primary_url": "https://github.com/FunnyWolf/agentic-soc-platform",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "c31798a2bc505f40b910c049dfa28e4a83ed0985ce2455028b60abc94b1a078c",
+      "linked_materials": []
+    },
+    {
+      "id": "autosim",
+      "title": "AutoSim",
+      "kind": "paper",
+      "card": "studies/autosim.md",
+      "primary_url": "https://arxiv.org/abs/2612.11280",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "0f7fc9dbf974e705d74b986883f9fce79d906a8b352d306ead9f49a7fe1e51c3",
+      "linked_materials": []
+    },
+    {
+      "id": "anneal",
+      "title": "Anneal",
+      "kind": "engineering",
+      "card": "studies/anneal.md",
+      "primary_url": "https://github.com/google/anneal",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "ab86334af5cfee00e45944eb4da7b80b05fe9d5ed75cda9938634ed765b26382",
+      "linked_materials": []
+    },
+    {
+      "id": "rs-top",
+      "title": "rs-top",
+      "kind": "engineering",
+      "card": "studies/rs-top.md",
+      "primary_url": "https://github.com/ruiiiijiiiiang/rs-top",
+      "current_review_id": "december-intake-20261220",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "1638148379c6b7f9fa0b6e21a58bb057516fddd7aae1e0c1d072deca22550cc8",
+      "linked_materials": []
     }
   ],
   "versions": [
@@ -2775,6 +2907,90 @@
       "study_id": "holmesgpt",
       "ref": "72ab2fa7795859a5b7f615f4bf2027d0762e5dac",
       "url": "https://github.com/HolmesGPT/holmesgpt/tree/72ab2fa7795859a5b7f615f4bf2027d0762e5dac",
+      "unknown_reason": null
+    },
+    {
+      "id": "mockd-20261220",
+      "study_id": "mockd",
+      "ref": "45c2906b095a0428842faaa931afab0edbde3fdb",
+      "url": "https://github.com/getmockd/mockd",
+      "unknown_reason": null
+    },
+    {
+      "id": "knowledge-wiki-20261220",
+      "study_id": "knowledge-wiki",
+      "ref": "9089c6a3c9cee90dcc882aacad5a7b79589d890d",
+      "url": "https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki",
+      "unknown_reason": null
+    },
+    {
+      "id": "graphify-20261220",
+      "study_id": "graphify",
+      "ref": "05849b4d4fca94a4cba8b70501346720246106ed",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "unknown_reason": null
+    },
+    {
+      "id": "duodiscover-20261220",
+      "study_id": "duodiscover",
+      "ref": "2610.17184v1",
+      "url": "https://arxiv.org/abs/2610.17184",
+      "unknown_reason": null
+    },
+    {
+      "id": "skills-best-practices-20261220",
+      "study_id": "skills-best-practices",
+      "ref": "a0bfa56bbcd676383f6ca57bb7e344d0856bc38e",
+      "url": "https://github.com/mgechev/skills-best-practices",
+      "unknown_reason": null
+    },
+    {
+      "id": "lsp-enforcement-kit-20261220",
+      "study_id": "lsp-enforcement-kit",
+      "ref": "858f345341198b8019b746763c4a90291a862d73",
+      "url": "https://github.com/nesaminua/claude-code-lsp-enforcement-kit",
+      "unknown_reason": null
+    },
+    {
+      "id": "ui-ux-pro-max-skill-20261220",
+      "study_id": "ui-ux-pro-max-skill",
+      "ref": "8509e35047841af7ea840330e6b583047bdbb724",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "unknown_reason": null
+    },
+    {
+      "id": "olmicro-20261220",
+      "study_id": "olmicro",
+      "ref": null,
+      "url": "https://allenai.org/blog/olmicro",
+      "unknown_reason": "Датированный просмотр страницы Ai2 без SHA."
+    },
+    {
+      "id": "agentic-soc-platform-20261220",
+      "study_id": "agentic-soc-platform",
+      "ref": "2da9bb33a62bcc73fbfac364b1051da069b457ee",
+      "url": "https://github.com/FunnyWolf/agentic-soc-platform",
+      "unknown_reason": null
+    },
+    {
+      "id": "autosim-20261220",
+      "study_id": "autosim",
+      "ref": "2612.11280v2",
+      "url": "https://arxiv.org/abs/2612.11280",
+      "unknown_reason": null
+    },
+    {
+      "id": "anneal-20261220",
+      "study_id": "anneal",
+      "ref": "694bbfacf0d2e21181de4801a125525951070bff",
+      "url": "https://github.com/google/anneal",
+      "unknown_reason": null
+    },
+    {
+      "id": "rs-top-20261220",
+      "study_id": "rs-top",
+      "ref": "4b05a623bce6abff9dfb138725785e69b4cb8f02",
+      "url": "https://github.com/ruiiiijiiiiang/rs-top",
       "unknown_reason": null
     }
   ],
@@ -5632,6 +5848,42 @@
       "source_coverage": "BOUNDED_CODE_REVIEW",
       "limitations": "AKUZ pilot closed. No adoption. Synthetic replay does not establish production benefit.",
       "supersedes": "holmesgpt-ultrareview-20261218"
+    },
+    {
+      "id": "december-intake-20261220",
+      "study_ids": [
+        "mockd",
+        "knowledge-wiki",
+        "graphify",
+        "duodiscover",
+        "skills-best-practices",
+        "lsp-enforcement-kit",
+        "ui-ux-pro-max-skill",
+        "olmicro",
+        "agentic-soc-platform",
+        "autosim",
+        "anneal",
+        "rs-top"
+      ],
+      "version_ids": [
+        "mockd-20261220",
+        "knowledge-wiki-20261220",
+        "graphify-20261220",
+        "duodiscover-20261220",
+        "skills-best-practices-20261220",
+        "lsp-enforcement-kit-20261220",
+        "ui-ux-pro-max-skill-20261220",
+        "olmicro-20261220",
+        "agentic-soc-platform-20261220",
+        "autosim-20261220",
+        "anneal-20261220",
+        "rs-top-20261220"
+      ],
+      "date": "2026-12-20",
+      "document": "portfolio/2026-12-20/review.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "Выборочный анализ без запуска. Отложенные источники не имеют подтверждённого соответствия.",
+      "supersedes": null
     }
   ],
   "experiments": [
@@ -19169,6 +19421,153 @@
       "project_card_sha256": null,
       "unknown_reason": "Профильный отбор по project-registry@e75e113f0b7f40d746bc5254ef73de830cf3ff16; текущий source seam не проверен.",
       "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-mockd-concept-loom-desktop",
+      "study_id": "mockd",
+      "project_id": "concept-loom-desktop",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Повтор потока SSE даёт воспроизводимый сбой в ответе AI-коуча.",
+      "limitations": "Буферизация и таймеры могут скрыть обрыв. Записи только синтетические.",
+      "next_test": "Штатная заглушка против replay на 12 потоках с обрывом, ошибкой и повторами. Сверить события с эталоном, ноль ложных завершений и хотя бы один новый выявленный дефект.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 11,
+      "source_excerpt": "| [Mockd](../../studies/mockd.md) | [concept-loom-desktop](../../projects/concept-loom-desktop.md) | Повтор потока SSE даёт воспроизводимый сбой в ответе AI-коуча. | Буферизация и таймеры могут скрыть обрыв. Записи только синтетические. | Штатная заглушка против replay на 12 потоках с обрывом, ошибкой и повторами. Сверить события с эталоном, ноль ложных завершений и хотя бы один новый выявленный дефект. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-knowledge-wiki-dsh-team-context",
+      "study_id": "knowledge-wiki",
+      "project_id": "dsh-team-context",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Для базы знаний DSH важно различать отменённое решение и нерешённое противоречие.",
+      "limitations": "Ошибочное слияние теряет происхождение факта. Облачный пример исключён из пилота.",
+      "next_test": "Поиск по исходникам против локальной вики на 20 парах документов, включая ложные исправления. По ручной разметке сохранить все 8 конфликтов и повысить точность ссылок минимум на 10 п.п.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 12,
+      "source_excerpt": "| [Knowledge Wiki](../../studies/knowledge-wiki.md) | [dsh-team-context](../../projects/dsh-team-context.md) | Для базы знаний DSH важно различать отменённое решение и нерешённое противоречие. | Ошибочное слияние теряет происхождение факта. Облачный пример исключён из пилота. | Поиск по исходникам против локальной вики на 20 парах документов, включая ложные исправления. По ручной разметке сохранить все 8 конфликтов и повысить точность ссылок минимум на 10 п.п. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-graphify-agent-config",
+      "study_id": "graphify",
+      "project_id": "agent-config",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Граф импортов может дополнить файловую выборку при ревью изменений.",
+      "limitations": "Устаревшие рёбра, RAM и IO индекса. Исключить внешние модели.",
+      "next_test": "Сравнить выборку файлов с локальным AST-графом на 20 изменениях Python. Ручной список зависимостей, recall +10 п.п. при том же лимите контекста и ноль ссылок на удалённые цели.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 13,
+      "source_excerpt": "| [Graphify](../../studies/graphify.md) | [agent-config](../../projects/agent-config.md) | Граф импортов может дополнить файловую выборку при ревью изменений. | Устаревшие рёбра, RAM и IO индекса. Исключить внешние модели. | Сравнить выборку файлов с локальным AST-графом на 20 изменениях Python. Ручной список зависимостей, recall +10 п.п. при том же лимите контекста и ноль ссылок на удалённые цели. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-duodiscover-agent-skills",
+      "study_id": "duodiscover",
+      "project_id": "agent-skills",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "При дорогой оценке UltraReview можно проверить, сохраняет ли короткая выборка порядок вариантов.",
+      "limitations": "Прогрев съедает экономию, близкие варианты меняются местами. Ускорение TPU на ревью не переносится.",
+      "next_test": "Полный replay против отбора по четверти замороженных синтетических случаев для 10 вариантов. На независимой половине сверить с полным вердиктом, τ ≥ 0,9, ноль пропущенных критических отказов и экономия CPU ≥ 25% с прогревом.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 14,
+      "source_excerpt": "| [DuoDiscover](../../studies/duodiscover.md) | [agent-skills](../../projects/agent-skills.md) | При дорогой оценке UltraReview можно проверить, сохраняет ли короткая выборка порядок вариантов. | Прогрев съедает экономию, близкие варианты меняются местами. Ускорение TPU на ревью не переносится. | Полный replay против отбора по четверти замороженных синтетических случаев для 10 вариантов. На независимой половине сверить с полным вердиктом, τ ≥ 0,9, ноль пропущенных критических отказов и экономия CPU ≥ 25% с прогревом. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-skills-best-practices-agent-skills",
+      "study_id": "skills-best-practices",
+      "project_id": "agent-skills",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Проверка метаданных навыков до сравнительных прогонов снижает риск неверного выбора навыка.",
+      "limitations": "Формально допустимые описания могут пересекаться. Линтер не измеряет качество ответа.",
+      "next_test": "Текущая проверка против независимых правил на 30 описаниях, включая 10 мутаций границ длины. По ручной разметке поймать все 10 без ложных отказов и сравнить с baseline.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 15,
+      "source_excerpt": "| [Skills Best Practices](../../studies/skills-best-practices.md) | [agent-skills](../../projects/agent-skills.md) | Проверка метаданных навыков до сравнительных прогонов снижает риск неверного выбора навыка. | Формально допустимые описания могут пересекаться. Линтер не измеряет качество ответа. | Текущая проверка против независимых правил на 30 описаниях, включая 10 мутаций границ длины. По ручной разметке поймать все 10 без ложных отказов и сравнить с baseline. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-lsp-enforcement-kit-agent-config",
+      "study_id": "lsp-enforcement-kit",
+      "project_id": "agent-config",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "В шаблонах агентов можно оценить подсказку использовать LSP для поиска символов.",
+      "limitations": "Жёсткое ограничение ломает поиск текста, SQL и работу при недоступном сервере.",
+      "next_test": "Обычный поиск против рекомендации LSP на 20 задачах с ручным перечнем ссылок. Сократить объём чтения на 20% без потери полноты, включая выключенный LSP.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 16,
+      "source_excerpt": "| [LSP Enforcement Kit](../../studies/lsp-enforcement-kit.md) | [agent-config](../../projects/agent-config.md) | В шаблонах агентов можно оценить подсказку использовать LSP для поиска символов. | Жёсткое ограничение ломает поиск текста, SQL и работу при недоступном сервере. | Обычный поиск против рекомендации LSP на 20 задачах с ручным перечнем ссылок. Сократить объём чтения на 20% без потери полноты, включая выключенный LSP. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
+    },
+    {
+      "id": "december-intake-20261220-ui-ux-pro-max-skill-concept-loom-desktop",
+      "study_id": "ui-ux-pro-max-skill",
+      "project_id": "concept-loom-desktop",
+      "review_id": "december-intake-20261220",
+      "date": "2026-12-20",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Для учебного интерфейса полезна проверка навигации и доступности до ручного ревью.",
+      "limitations": "Общие рекомендации могут конфликтовать с дизайном. Генератор и установщик не нужны.",
+      "next_test": "Обычный чек-лист против выборки правил на 12 макетах с 8 заранее размеченными дефектами фокуса и навигации. Найти минимум на два больше при не более одном ложном срабатывании.",
+      "next_test_reason": null,
+      "source_document": "portfolio/2026-12-20/review.md",
+      "source_line": 17,
+      "source_excerpt": "| [UI UX Pro Max](../../studies/ui-ux-pro-max-skill.md) | [concept-loom-desktop](../../projects/concept-loom-desktop.md) | Для учебного интерфейса полезна проверка навигации и доступности до ручного ревью. | Общие рекомендации могут конфликтовать с дизайном. Генератор и установщик не нужны. | Обычный чек-лист против выборки правил на 12 макетах с 8 заранее размеченными дефектами фокуса и навигации. Найти минимум на два больше при не более одном ложном срабатывании. | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE |",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
+      "supersedes": null
     }
   ],
   "current_assessments": [
@@ -21836,6 +22235,41 @@
       "study_id": "anthropic-unhobbling",
       "project_id": "agent-config",
       "assessment_id": "model-adaptive-harness-engineering-20261209-anthropic-unhobbling-agent-config"
+    },
+    {
+      "study_id": "mockd",
+      "project_id": "concept-loom-desktop",
+      "assessment_id": "december-intake-20261220-mockd-concept-loom-desktop"
+    },
+    {
+      "study_id": "knowledge-wiki",
+      "project_id": "dsh-team-context",
+      "assessment_id": "december-intake-20261220-knowledge-wiki-dsh-team-context"
+    },
+    {
+      "study_id": "graphify",
+      "project_id": "agent-config",
+      "assessment_id": "december-intake-20261220-graphify-agent-config"
+    },
+    {
+      "study_id": "duodiscover",
+      "project_id": "agent-skills",
+      "assessment_id": "december-intake-20261220-duodiscover-agent-skills"
+    },
+    {
+      "study_id": "skills-best-practices",
+      "project_id": "agent-skills",
+      "assessment_id": "december-intake-20261220-skills-best-practices-agent-skills"
+    },
+    {
+      "study_id": "lsp-enforcement-kit",
+      "project_id": "agent-config",
+      "assessment_id": "december-intake-20261220-lsp-enforcement-kit-agent-config"
+    },
+    {
+      "study_id": "ui-ux-pro-max-skill",
+      "project_id": "concept-loom-desktop",
+      "assessment_id": "december-intake-20261220-ui-ux-pro-max-skill-concept-loom-desktop"
     }
   ],
   "relations": [

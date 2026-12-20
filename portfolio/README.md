@@ -9,6 +9,7 @@
 | Материал | Дата записи |
 | --- | --- |
 | [Исторические исследования — соответствие проектам](historical/project-fit.md) | 2026-11-03 |
+| [Отбор 14 источников — инженерные инструменты и методы оценки](2026-12-20/review.md) | 2026-12-20 |
 | [AI Agent Control & Deception Research — план исследований](2026-12-20/ai-agent-control-and-deception.md) | 2026-12-20 |
 | [AKUZ — какие решения из пилота HolmesGPT стоит заимствовать](2026-12-19/holmesgpt-akuz.md) | 2026-12-19 |
 | [Portfolio review — keyboard-36KB](2026-12-18/review.md) | 2026-12-18 |

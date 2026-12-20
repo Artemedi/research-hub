@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-115 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+127 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -15,8 +15,11 @@
 | [Agent Transfer Protocol (ATP) — Server-Mediated Communication](agent-transfer-protocol.md) | [2026-11-03 / agent-transfer-protocol-review](agent-transfer-protocol.md) · [2026-11-26 / agent-transfer-protocol-signed-queue-20261126](../reviews/agent-transfer-protocol/2026-11-26-signed-queue.md) |
 | [agent-risk](agent-risk.md) | [2026-11-03 / agent-risk-review](agent-risk.md) · [2026-11-09 / agent-risk-replay-assumptions-20261109](../reviews/agent-risk/2026-11-09-replay-assumptions.md) · [2026-11-26 / agent-risk-snapshot-admission-20261126](../reviews/agent-risk/2026-11-26-snapshot-admission.md) |
 | [Agentic Self-Awareness](agentic-self-awareness.md) | [2026-11-03 / agentic-self-awareness-review](agentic-self-awareness.md) · [2026-11-26 / agentic-self-awareness-paired-rca-20261126](../reviews/agentic-self-awareness/2026-11-26-paired-rca.md) |
+| [Agentic SOC Platform](agentic-soc-platform.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [alphaXiv OpenResearch](alphaxiv-openresearch.md) | [2026-11-04 / alphaxiv-openresearch-review](../reviews/alphaxiv-openresearch/2026-11-04.md) · [2026-11-06 / alphaxiv-openresearch-provenance-ab-20261106](../reviews/alphaxiv-openresearch/2026-11-06-provenance-ab.md) · [2026-11-25 / alphaxiv-openresearch-snapshot-portability-20261125](../reviews/alphaxiv-openresearch/2026-11-25-snapshot-portability.md) |
+| [Anneal](anneal.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Anthropic — scheduled agent automations](anthropic-agent-automations.md) | [2026-11-04 / anthropic-agent-automations-review](../reviews/anthropic-agent-automations/2026-11-04.md) · [2026-11-26 / anthropic-agent-automations-source-bookmarks-20261126](../reviews/anthropic-agent-automations/2026-11-26-source-bookmarks.md) |
+| [AutoSim](autosim.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [AvalancheBench — latent-world recovery and cascading analytical errors](avalanchebench.md) | [2026-11-11 / avalanchebench-20261111](../portfolio/2026-11-11/review.md) |
 | [Awesome Codex Subagents — каталог ролей](awesome-codex-subagents.md) | [2026-12-04 / awesome-codex-subagents-20261204-intake](../reviews/awesome-codex-subagents/2026-12-04-intake.md) |
 | [Behavior Beyond Text — Refusal Transfer Failure](behavior-beyond-text.md) | [2026-11-03 / behavior-beyond-text-review](behavior-beyond-text.md) · [2026-11-26 / behavior-beyond-text-effect-oracle-20261126](../reviews/behavior-beyond-text/2026-11-26-effect-oracle.md) |
@@ -36,6 +39,7 @@
 | [DRAG — Dynamic Retriever and Generator Selection](drag.md) | [2026-09-21 / drag-review](../archive/dsh/knowledge/research/2026-09-21-research-review-proposal.md) · [2026-11-05 / fulltext-drag-2026-11-05](../reviews/drag/2026-11-05-full-text.md) · [2026-11-06 / drag-offline-retrieval-ab-2026-11-06](../reviews/drag/2026-11-06-retrieval-ab.md) · [2026-11-06 / drag-evidence-guard-ab-2026-11-06](../reviews/drag/2026-11-06-evidence-gate-ab.md) · [2026-11-25 / drag-wiki-pg-fts-routing-20261125](../reviews/drag/2026-11-25-wiki-pg-fts-routing.md) |
 | [Drift Inspector — Atomic Contribution Claims для анализа научных направлений](drift-inspector.md) | [2026-11-13 / drift-inspector-20261113](../reviews/drift-inspector/2026-11-13.md) |
 | [DSH Superagent Prototype](dsh-superagent-prototype.md) | [2026-11-05 / dsh-superagent-prototype-review](../reviews/dsh-superagent-prototype/2026-11-05.md) · [2026-11-25 / dsh-superagent-paper2project-interruption-20261125](../reviews/dsh-superagent-prototype/2026-11-25-paper2project-interruption.md) |
+| [DuoDiscover](duodiscover.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [ExperienceIndex](experienceindex.md) | [2026-11-03 / experienceindex-review](experienceindex.md) · [2026-11-25 / experienceindex-wiki-pg-linked-validity-20261125](../reviews/experienceindex/2026-11-25-wiki-pg-linked-validity.md) · [ExperienceIndex full-source method recheck and explicit-link retrieval A/B](../reviews/experienceindex/2026-11-07.md) |
 | [Freehand: The Bitter Lesson Comes to Agent Harnesses](freehand.md) | [2026-12-09 / freehand-20261209-intake](../reviews/freehand/2026-12-09-intake.md) · [2026-12-09 / model-adaptive-harness-engineering-20261209](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
 | [GeoAgent — Contract-Constrained Agents](geoagent.md) | [2026-11-03 / geoagent-review](geoagent.md) · [2026-11-25 / geoagent-paper2project-artifact-binding-20261125](../reviews/geoagent/2026-11-25-paper2project-artifact-binding.md) |
@@ -46,6 +50,7 @@
 | [Google MCP Toolbox for Databases — PostgreSQL live read-only MCP](mcp-toolbox-postgres.md) | [2026-11-04 / mcp-toolbox-postgres-review](../reviews/mcp-toolbox-postgres/2026-11-04.md) · [2026-11-25 / mcp-toolbox-wiki-pg-temporal-20261125](../reviews/mcp-toolbox-postgres/2026-11-25-wiki-pg-temporal-contract.md) |
 | [Google Skills — проверка пяти инженерных навыков](google-skills.md) | [2026-11-28 / google-skills-20261128-audit](../reviews/google-skills/2026-11-28.md) |
 | [GPT-6 Astra — Rethinking skills and prompts (BK-009)](gpt6-astra-skills-prompts.md) | [2026-11-06 / bk009-gpt6-astra-live-ab-20261106](../reviews/gpt6-astra-skills-prompts/2026-11-06-live-astra-ab.md) |
+| [Graphify](graphify.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [gshell — remote execution, SFTP and Cloud Shell lifecycle](gshell.md) | [2026-11-27 / gshell-20261127-audit](../reviews/gshell/2026-11-27.md) |
 | [HarnessSecurity-Bench](harnesssecurity-bench.md) | [2026-11-03 / harnesssecurity-bench-review](harnesssecurity-bench.md) · [2026-11-26 / harnesssecurity-bench-approval-effects-20261126](../reviews/harnesssecurity-bench/2026-11-26-approval-effects.md) |
 | [Harness² — Recursive Agent Harnessing for an Open World](harness2.md) | [2026-11-04 / selection-review](../reviews/rrsi-harness2/2026-11-04.md) · [2026-11-05 / harness2-full-text-2026-11-05](../reviews/harness2/2026-11-05-full-text.md) · [2026-11-06 / rrsi-harness2-selector-ab-2026-11-06](../reviews/rrsi/2026-11-06-validation-ab.md) · [2026-11-26 / harness2-final-selection-20261126](../reviews/harness2/2026-11-26-final-selection.md) |
@@ -59,12 +64,14 @@
 | [JevAgentHarness](jevagentharness.md) | [2026-11-03 / jevagentharness-review](../portfolio/2026-10-12--2026-10-19/review.md) · [2026-11-27 / jevagentharness-tool-choice-shift-20261127](../reviews/jevagentharness/2026-11-27-tool-choice-shift.md) |
 | [Julia 1 — типизированная модель выбора](julia-1.md) | [2026-11-04 / julia-1-review](../reviews/julia-1/2026-11-04.md) · [2026-11-27 / julia-1-shortlist-replay-20261127](../reviews/julia-1/2026-11-27-shortlist-replay.md) |
 | [Karpathy AutoResearch и BK-034 — цикл экспериментов и приложение AI LABS](karpathy-autoresearch.md) | [2026-11-04 / karpathy-autoresearch-review](../reviews/karpathy-autoresearch/2026-11-04.md) · [2026-11-06 / karpathy-autoresearch-loop-audit-20261106](../reviews/karpathy-autoresearch/2026-11-06-loop-audit.md) · [2026-11-25 / karpathy-paper2project-holdout-20261125](../reviews/karpathy-autoresearch/2026-11-25-paper2project-holdout.md) |
+| [Knowledge Wiki](knowledge-wiki.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [KVSET — The KV Cache Working Set](kvset.md) | [2026-09-28 / kvset-review](../archive/dsh/knowledge/research/2026-09-28-research-review-proposal.md) · [2026-11-05 / fulltext-kvset-2026-11-05](../reviews/kvset/2026-11-05-full-text.md) · [2026-11-25 / kvset-pilot-archive-rebuild-20261125](../reviews/kvset/2026-11-25-pilot-archive-rebuild.md) |
 | [KVTether — KV Cache Lifecycle Management in ReAct Agents](kvtether.md) | [2026-10-05 / kvtether-review](../archive/dsh/knowledge/research/2026-10-05-research-review-decisions.md) · [2026-11-05 / fulltext-kvtether-2026-11-05](../reviews/kvtether/2026-11-05-full-text.md) · [2026-11-27 / kvtether-deepseek-cache-observation-20261127](../reviews/kvtether/2026-11-27-deepseek-cache-observation.md) · [KVTether full-source lifecycle ordering contract and backend adoption gate](../reviews/kvtether/2026-11-07-event-order.md) |
 | [LAGO](lago.md) | [2026-11-03 / lago-review](../portfolio/2026-10-12--2026-10-19/review.md) · [2026-11-27 / lago-option-admission-20261127](../reviews/lago/2026-11-27-option-admission.md) |
 | [LemonSees — безагентный SSH security monitor](lemonsees.md) | [2026-12-04 / lemonsees-20261204-intake](../reviews/lemonsees/2026-12-04-intake.md) |
 | [LinkUnzip — локальное выборочное извлечение из больших архивов](linkunzip.md) | [2026-12-18 / linkunzip-ultrareview-20261218](../reviews/linkunzip/2026-12-18-ultrareview.md) |
 | [Local Knowledge Graph — граф шагов рассуждения модели](local-knowledge-graph.md) | [2026-11-04 / local-knowledge-graph-review](../reviews/local-knowledge-graph/2026-11-04.md) · [2026-11-27 / local-knowledge-graph-rca-paths-20261127](../reviews/local-knowledge-graph/2026-11-27-rca-paths.md) |
+| [LSP Enforcement Kit](lsp-enforcement-kit.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [MAADBench — Multi-Agent Anomaly and Fault Benchmarks](maadbench.md) | [2026-10-05 / maadbench-review](../archive/dsh/knowledge/research/2026-10-05-research-review-decisions.md) · [2026-11-05 / fulltext-maadbench-2026-11-05](../reviews/maadbench/2026-11-05-full-text.md) · [2026-11-27 / maadbench-trace-attribution-20261127](../reviews/maadbench/2026-11-27-trace-attribution.md) |
 | [makes-sense/keyboard-36KB — tiny local language model in keyboard firmware](keyboard-36kb.md) | [2026-12-18 / keyboard-36kb-ultrareview-20261218](../reviews/keyboard-36kb/2026-12-18-ultrareview.md) |
 | [Matoi](matoi.md) | [2026-11-03 / matoi-review](../portfolio/2026-10-12--2026-10-19/review.md) · [2026-11-27 / matoi-effect-revalidation-20261127](../reviews/matoi/2026-11-27-effect-revalidation.md) |
@@ -73,8 +80,10 @@
 | [MemScope](memscope.md) | [2026-11-03 / memscope-review](../portfolio/2026-10-12--2026-10-19/review.md) |
 | [Microsoft Skill Recorder — запись действий и создание навыка](microsoft-skill-recorder.md) | [2026-11-04 / microsoft-skill-recorder-review](../reviews/microsoft-skill-recorder/2026-11-04.md) |
 | [MobileProbe — trajectory-aware injection testing for Android GUI agents](mobileprobe.md) | [2026-11-14 / mobileprobe-fulltext-20261114](../reviews/mobileprobe/2026-11-14.md) |
+| [Mockd](mockd.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [NovaFabric — tamper-evident agent run evidence](novafabric.md) | [2026-11-03 / novafabric-paper-review](../portfolio/2026-09-03--2026-09-15/review.md) · [2026-11-04 / novafabric-review](../reviews/novafabric/2026-11-04.md) |
 | [NVIDIA Auto Ontology — семантический слой и text-to-SQL](auto-ontology.md) | [2026-11-13 / auto-ontology-20261113](../reviews/auto-ontology/2026-11-13.md) · [2026-11-26 / auto-ontology-wiki-pg-semantic-selectors-20261126](../reviews/auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md) |
+| [Olmicro](olmicro.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Open Steps — понятные статусы и навыки агентной разработки](open-steps.md) | [2026-11-04 / open-steps-review](../reviews/open-steps/2026-11-04.md) |
 | [PackHallu](package-hallucination-rule-files.md) | [2026-11-03 / package-hallucination-rule-files-review](../portfolio/2026-10-06--2026-10-12/review.md) |
 | [Paper2Agent — Research Papers as Reliable AI Agents](paper2agent.md) | [2026-09-21 / paper2agent-review](../archive/dsh/knowledge/research/2026-09-21-research-review-proposal.md) · [2026-11-05 / fulltext-paper2agent-2026-11-05](../reviews/paper2agent/2026-11-05-full-text.md) · [2026-11-25 / paper2agent-qualified-handoff-20261125](../reviews/paper2agent/2026-11-25-paper2project-qualified-handoff.md) |
@@ -92,6 +101,7 @@
 | [REMORY](remory.md) | [2026-11-03 / remory-review](remory.md) |
 | [REVA — Reusable Evidence View Aggregation](reva.md) | [2026-11-03 / reva-review](../portfolio/2026-09-03--2026-09-15/review.md) · [2026-11-26 / reva-wiki-pg-frozen-span-views-20261126](../reviews/reva/2026-11-26-wiki-pg-frozen-span-views.md) |
 | [RRSI — Regularized Recursive Self-Improvement of Agent Harnesses](rrsi.md) | [2026-11-04 / selection-review](../reviews/rrsi-harness2/2026-11-04.md) · [2026-11-05 / rrsi-full-text-2026-11-05](../reviews/rrsi/2026-11-05-full-text.md) · [2026-11-06 / rrsi-harness2-selector-ab-2026-11-06](../reviews/rrsi/2026-11-06-validation-ab.md) · [2026-11-26 / rrsi-anchored-citations-20261126](../reviews/rrsi/2026-11-26-anchored-citations.md) |
+| [rs-top](rs-top.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Scaling Adaptive Prompt Injection Attacks with Agent Swarms](adaptive-prompt-injection-swarms.md) | [2026-11-11 / adaptive-prompt-injection-swarms-20261111](../portfolio/2026-11-11/review.md) |
 | [Self-Replicating Prompt Injections Exist](self-replicating-prompt-injections.md) | [2026-11-03 / self-replicating-prompt-injections-review](self-replicating-prompt-injections.md) |
 | [SENTINEL-X — объяснимый fraud risk](sentinel-x.md) | [2026-12-04 / sentinel-x-20261204-intake](../reviews/sentinel-x/2026-12-04-intake.md) |
@@ -99,6 +109,7 @@
 | [Silent Cue Loss — Formatting in Document Ingestion](silent-cue-loss.md) | [2026-11-03 / silent-cue-loss-review](../portfolio/2026-10-20--2026-10-26/review.md) · [2026-11-25 / silent-cue-loss-paper2project-pdf-20261125](../reviews/silent-cue-loss/2026-11-25-paper2project-pdf.md) · [2026-11-25 / silent-cue-loss-pdf-measurement-correction-20261125](../reviews/silent-cue-loss/2026-11-25-pdf-measurement-correction.md) · [2026-11-26 / silent-cue-loss-wiki-pg-markdown-cues-20261126](../reviews/silent-cue-loss/2026-11-26-wiki-pg-markdown-cues.md) |
 | [SIMURG — монитор целостности потоковой генерации](simurg.md) | [2026-11-04 / simurg-review](../reviews/simurg/2026-11-04.md) · [SIMURG verified original hash/sketch/SimHash cross-process determinism countercheck](../reviews/simurg/2026-11-07-hash-stability.md) |
 | [SkillDeck — управление агентными навыками](skilldeck.md) | [2026-12-04 / skilldeck-20261204-intake](../reviews/skilldeck/2026-12-04-intake.md) |
+| [Skills Best Practices](skills-best-practices.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Socktop — удалённый системный монитор](socktop.md) | [2026-12-04 / socktop-20261204-intake](../reviews/socktop/2026-12-04-intake.md) |
 | [SPILLWAY — separating action target admission from untrusted text sanitization](spillway.md) | [2026-11-14 / spillway-fulltext-20261114](../reviews/spillway/2026-11-14.md) |
 | [SquidAgent](squidagent.md) | [2026-11-03 / squidagent-review](squidagent.md) |
@@ -109,6 +120,7 @@
 | [ToolGrad — verified chain-first tool-use dataset generation](toolgrad.md) | [2026-11-03 / toolgrad-review](../portfolio/2026-09-03--2026-09-15/review.md) · [2026-11-06 / toolgrad-bk005-source-proxy-20261106](../reviews/toolgrad/2026-11-06-chain-validation-ab.md) · [2026-11-26 / toolgrad-paper2project-chain-evidence-20261126](../reviews/toolgrad/2026-11-26-paper2project-chain-evidence.md) |
 | [Training Small LMs for Transferable Tool Selection](transferable-tool-selection.md) | [2026-11-03 / transferable-tool-selection-review](../portfolio/2026-10-20--2026-10-26/review.md) |
 | [TufaZip v2 — online Transformer для lossless-сжатия enwik9](tufazip.md) | [2026-11-21 / tufazip-full-source-review-20261121](../reviews/tufazip/2026-11-21.md) |
+| [UI UX Pro Max](ui-ux-pro-max-skill.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Understand Anything — графы исходников и wiki](understand-anything.md) | [2026-11-04 / understand-anything-review](../reviews/understand-anything/2026-11-04.md) · [2026-11-08 / understand-anything-mcp-head-security-20261108](../reviews/understand-anything/2026-11-08-mcp-head-security.md) |
 | [Unhobbling agent harnesses — Anthropic](anthropic-unhobbling.md) | [2026-12-09 / model-adaptive-harness-engineering-20261209](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
 | [Unreal Agent — исходное видео и инженерные материалы](unreal-agent-bk025.md) | [2026-11-04 / unreal-access](../reviews/unreal-agent/2026-11-04.md) · [2026-11-06 / unreal-source-audit-2026-11-06](../reviews/unreal-agent/2026-11-06-source-audit.md) · [2026-11-26 / unreal-polling-source-triage-20261126](../reviews/unreal-agent/2026-11-26-polling-source-triage.md) |

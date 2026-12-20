@@ -118,7 +118,19 @@
     "studies/keyboard-36kb.md",
     "studies/gitdeck.md",
     "studies/holmesgpt.md",
-    "studies/linkunzip.md"
+    "studies/linkunzip.md",
+    "studies/mockd.md",
+    "studies/knowledge-wiki.md",
+    "studies/graphify.md",
+    "studies/duodiscover.md",
+    "studies/skills-best-practices.md",
+    "studies/lsp-enforcement-kit.md",
+    "studies/ui-ux-pro-max-skill.md",
+    "studies/olmicro.md",
+    "studies/agentic-soc-platform.md",
+    "studies/autosim.md",
+    "studies/anneal.md",
+    "studies/rs-top.md"
   ],
   "documents": [
     {
@@ -4878,6 +4890,13 @@
       "from": null,
       "to": "portfolio/2026-12-20/ai-agent-control-and-deception.md",
       "title": "AI Agent Control & Deception Research — план исследований",
+      "kind": "portfolio",
+      "date": "2026-12-20"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2026-12-20/review.md",
+      "title": "Отбор 14 источников — инженерные инструменты и методы оценки",
       "kind": "portfolio",
       "date": "2026-12-20"
     }

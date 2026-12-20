@@ -33,6 +33,8 @@
 | [agent-risk](../catalog/studies/agent-risk.md) | DOCUMENTED_CANDIDATE | PROJECT_PROFILE_MATCH / NEEDS_CURRENT_CODE | Профиль конфигурационного и hook/review слоя допускает применение метода к оценке policy/config changes до включения. | [Обзор](../reviews/agent-risk/2026-11-09-replay-assumptions.md) · [Основание](../portfolio/2026-11-09/agent-risk-project-fit.md) |
 | [freehand](../catalog/studies/freehand.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Адаптация объёма инструкций к модели и типу задачи. | [Обзор](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) · [Основание](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
 | [anthropic-unhobbling](../catalog/studies/anthropic-unhobbling.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Адаптация объёма инструкций к модели и типу задачи. | [Обзор](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) · [Основание](../portfolio/2026-12-09/model-adaptive-harness-engineering.md) |
+| [graphify](../catalog/studies/graphify.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Граф импортов может дополнить файловую выборку при ревью изменений. | [Обзор](../portfolio/2026-12-20/review.md) · [Основание](../portfolio/2026-12-20/review.md) |
+| [lsp-enforcement-kit](../catalog/studies/lsp-enforcement-kit.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | В шаблонах агентов можно оценить подсказку использовать LSP для поиска символов. | [Обзор](../portfolio/2026-12-20/review.md) · [Основание](../portfolio/2026-12-20/review.md) |
 
 ## Соответствие не подтверждено или применение отложено
 

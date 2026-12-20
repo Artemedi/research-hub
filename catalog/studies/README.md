@@ -2,7 +2,7 @@
 
 # Структурированные исследования
 
-115 источников. [Полный файловый каталог](../../studies/INDEX.md) содержит исходные аналитические карточки. [Проекты](../../projects/README.md).
+127 источников. [Полный файловый каталог](../../studies/INDEX.md) содержит исходные аналитические карточки. [Проекты](../../projects/README.md).
 
 - [BenchShield — reward-integrity instrumentation](benchshield.md); project fit: PARTIAL.
 - [DeepSeek Harness Creator Mode — демо-подсказки и offline plugin probe](dsh-creator-mode.md); project fit: PARTIAL.
@@ -119,3 +119,15 @@
 - [Gitdeck — локальная observability и triage-панель для GitHub-портфеля](gitdeck.md); project fit: NOT_MIGRATED.
 - [LinkUnzip — локальное выборочное извлечение из больших архивов](linkunzip.md); project fit: NOT_MIGRATED.
 - [HolmesGPT — многоисточниковый RCA-агент для incident investigation](holmesgpt.md); project fit: NOT_MIGRATED.
+- [Mockd](mockd.md); project fit: PARTIAL.
+- [Knowledge Wiki](knowledge-wiki.md); project fit: PARTIAL.
+- [Graphify](graphify.md); project fit: PARTIAL.
+- [DuoDiscover](duodiscover.md); project fit: PARTIAL.
+- [Skills Best Practices](skills-best-practices.md); project fit: PARTIAL.
+- [LSP Enforcement Kit](lsp-enforcement-kit.md); project fit: PARTIAL.
+- [UI UX Pro Max](ui-ux-pro-max-skill.md); project fit: PARTIAL.
+- [Olmicro](olmicro.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [Agentic SOC Platform](agentic-soc-platform.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [AutoSim](autosim.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [Anneal](anneal.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [rs-top](rs-top.md); project fit: NO_DOCUMENTED_ASSESSMENT.

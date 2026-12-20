@@ -11,6 +11,8 @@
 | Источник | Решение | Доказательность | Основание | Проверка |
 | --- | --- | --- | --- | --- |
 | [vercel-agent-desktop](../catalog/studies/vercel-agent-desktop.md) | CONDITIONAL_NEEDS_EVIDENCE | PROFILE_TRIAGE_ONLY | desktop learning: возможен отдельный сценарий, но конкретный consumer/contract не подтверждён; не implementation shortlist. | [Обзор](../reviews/vercel-agent-desktop/2026-11-05-wayland.md) · [Основание](../data/project-fit/vercel-agent-desktop/2026-11-05.json) |
+| [mockd](../catalog/studies/mockd.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Повтор потока SSE даёт воспроизводимый сбой в ответе AI-коуча. | [Обзор](../portfolio/2026-12-20/review.md) · [Основание](../portfolio/2026-12-20/review.md) |
+| [ui-ux-pro-max-skill](../catalog/studies/ui-ux-pro-max-skill.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Для учебного интерфейса полезна проверка навигации и доступности до ручного ревью. | [Обзор](../portfolio/2026-12-20/review.md) · [Основание](../portfolio/2026-12-20/review.md) |
 
 ## Соответствие не подтверждено или применение отложено
 
