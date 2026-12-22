@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-127 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+128 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -111,6 +111,7 @@
 | [SkillDeck — управление агентными навыками](skilldeck.md) | [2026-12-04 / skilldeck-20261204-intake](../reviews/skilldeck/2026-12-04-intake.md) |
 | [Skills Best Practices](skills-best-practices.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Socktop — удалённый системный монитор](socktop.md) | [2026-12-04 / socktop-20261204-intake](../reviews/socktop/2026-12-04-intake.md) |
+| [SpannerCG](spannercg.md) | [2026-12-22 / spannercg-20261222-intake](../reviews/spannercg/2026-12-22.md) |
 | [SPILLWAY — separating action target admission from untrusted text sanitization](spillway.md) | [2026-11-14 / spillway-fulltext-20261114](../reviews/spillway/2026-11-14.md) |
 | [SquidAgent](squidagent.md) | [2026-11-03 / squidagent-review](squidagent.md) |
 | [StateComp — State-Conditioned Context Compression](statecomp.md) | [2026-11-03 / statecomp-review](statecomp.md) · [2026-11-05 / fulltext-statecomp-2026-11-05](../reviews/statecomp/2026-11-05-full-text.md) |

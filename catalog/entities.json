@@ -1801,6 +1801,17 @@
       "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
       "card_body_sha256": "1638148379c6b7f9fa0b6e21a58bb057516fddd7aae1e0c1d072deca22550cc8",
       "linked_materials": []
+    },
+    {
+      "id": "spannercg",
+      "title": "SpannerCG",
+      "kind": "engineering",
+      "card": "studies/spannercg.md",
+      "primary_url": "https://github.com/cloudspannerecosystem/spannercg",
+      "current_review_id": "spannercg-20261222-intake",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "fb08319c58d4826b72042c6ae70e0b91668d85599ef79c53f5c83868644c0262",
+      "linked_materials": []
     }
   ],
   "versions": [
@@ -2991,6 +3002,13 @@
       "study_id": "rs-top",
       "ref": "4b05a623bce6abff9dfb138725785e69b4cb8f02",
       "url": "https://github.com/ruiiiijiiiiang/rs-top",
+      "unknown_reason": null
+    },
+    {
+      "id": "spannercg-20261222",
+      "study_id": "spannercg",
+      "ref": "0be8aa41994daa80a3f2262bed4c6ff12dc4494b",
+      "url": "https://github.com/cloudspannerecosystem/spannercg",
       "unknown_reason": null
     }
   ],
@@ -5883,6 +5901,20 @@
       "document": "portfolio/2026-12-20/review.md",
       "source_coverage": "PARTIAL_SOURCE_REVIEW",
       "limitations": "Выборочный анализ без запуска. Отложенные источники не имеют подтверждённого соответствия.",
+      "supersedes": null
+    },
+    {
+      "id": "spannercg-20261222-intake",
+      "study_ids": [
+        "spannercg"
+      ],
+      "version_ids": [
+        "spannercg-20261222"
+      ],
+      "date": "2026-12-22",
+      "document": "reviews/spannercg/2026-12-22.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "Выборочное чтение без запуска. Экономия и применимость к проектам не проверены.",
       "supersedes": null
     }
   ],

@@ -130,7 +130,8 @@
     "studies/agentic-soc-platform.md",
     "studies/autosim.md",
     "studies/anneal.md",
-    "studies/rs-top.md"
+    "studies/rs-top.md",
+    "studies/spannercg.md"
   ],
   "documents": [
     {
@@ -4899,6 +4900,13 @@
       "title": "Отбор 14 источников — инженерные инструменты и методы оценки",
       "kind": "portfolio",
       "date": "2026-12-20"
+    },
+    {
+      "from": null,
+      "to": "reviews/spannercg/2026-12-22.md",
+      "title": "SpannerCG — стоимость поиска зависимостей в Codex",
+      "kind": "review",
+      "date": "2026-12-22"
     }
   ]
 }
