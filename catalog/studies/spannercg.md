@@ -6,13 +6,14 @@
 
 ## Текущий обзор
 
-[spannercg-20261222-intake](../../reviews/spannercg/2026-12-22.md) — PARTIAL_SOURCE_REVIEW. Выборочное чтение без запуска. Экономия и применимость к проектам не проверены.
+[spannercg-python-20261222](../../reviews/spannercg/2026-12-22-python.md) — BOUNDED_CODE_REVIEW. 30 задач на пакетах Python. Полная стоимость сессии агента не измерена.
 
 
 
 ## Версии и история обзоров
 
 - [spannercg-20261222-intake](../../reviews/spannercg/2026-12-22.md), 2026-12-22; PARTIAL_SOURCE_REVIEW; заменяет: нет. Версии: [0be8aa41994daa80a3f2262bed4c6ff12dc4494b](https://github.com/cloudspannerecosystem/spannercg).
+- [spannercg-python-20261222](../../reviews/spannercg/2026-12-22-python.md), 2026-12-22; BOUNDED_CODE_REVIEW; заменяет: spannercg-20261222-intake. Версии: [0be8aa41994daa80a3f2262bed4c6ff12dc4494b](https://github.com/cloudspannerecosystem/spannercg).
 
 ## Применимость к проектам
 
@@ -22,7 +23,7 @@
 
 ## Эксперименты
 
-В модели нет отдельной записи эксперимента. Фактический охват и ссылки сохранены в исходной карточке и обзорах; это не утверждение NOT_RUN.
+- spannercg-python-20261222-offline: ISOLATED_INTEGRATION / OBSERVED. 30 запросов в трёх пакетах, три повтора. Точные наборы файлов у rg 23/30, у SpannerCG 20/30. Синтаксический эталон, локальный индекс, без независимого ревью. [Артефакт](../../data/results/spannercg/2026-12-22/results.json) · [Артефакт](../../data/results/spannercg/2026-12-22/plan.json) · [Артефакт](../../data/results/spannercg/2026-12-22/report.html)
 
 ## Ссылки из исходной карточки
 

@@ -1,0 +1,14 @@
+Проверка сохранённого прогона
+В распакованном архиве выполните sha256sum -c evidence.sha256, затем python stats.py.
+С установленным js-tiktoken 1.0.21 команда node score.cjs пересчитает results.json из сырых ответов.
+python render.py воссоздаёт отчёт с текстом выводов именно этого запуска. Для новых данных пересмотрите текст вручную.
+Для проверки страницы python test.py нужны playwright и /usr/bin/chromium.
+
+Повтор эксперимента
+Используйте чистую отдельную папку Linux с поддержкой unshare -Urn. Скопируйте туда скрипты, freeze, protocol.txt и plan.json.
+Подготовьте git checkout трёх репозиториев рядом со скриптами. Нужны каталоги flask (pallets/flask), fastapi (fastapi/fastapi), django (django/django) на SHA из plan.json.
+Среда: Python 3.12.14 (python), Node 24.22.3, rg 15.2.0 с PCRE2, js-tiktoken 1.0.21, git и tar. В PATH должен быть spannercg из cloudspannerecosystem/spannercg на 0be8aa41994daa80a3f2262bed4c6ff12dc4494b (npm ci --ignore-scripts и npm run build, dist/bin/codegraph.js). Для локальной конфигурации был ранее выбран Omni, но репозитории не привязаны к серверу. Индекс локальный, наблюдатель и daemon выключены. Новые снимки создаются из git archive. Папка corpus до запуска должна отсутствовать.
+Выполните bash replay.sh. Проверка хеша эталона прервёт прогон, если ревизии или результаты AST изменились. Индекс и ответы генерируются заново, временные характеристики зависят от машины.
+Сырые ответы могут содержать строки сторонних исходников. Лицензии исходников см. в соответствующих репозиториях.
+
+В Git-копии protocol.txt удалён один пробел в конце строки. Только для этого файла в freeze указан хеш нормализованной копии. Исходный хеш 0ca911d585ba41d9ab07f22be6e33695a605015a7a50dde9c98b433752bc9500 сохранён в evidence.sha256 и в архиве. Для запуска из Git перенесите plan.json из data/results/spannercg/2026-12-22 к скриптам. Шаблон отчёта, render.py и test.py входят в архив.

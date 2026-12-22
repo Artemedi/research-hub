@@ -175,6 +175,7 @@
 | [SIMURG verified original hash/sketch/SimHash cross-process determinism countercheck](simurg/2026-11-07-hash-stability.md) | 2026-11-07 |
 | [SkillDeck — управление агентными навыками — intake](skilldeck/2026-12-04-intake.md) | 2026-12-04 |
 | [Socktop — удалённый системный монитор — intake](socktop/2026-12-04-intake.md) | 2026-12-04 |
+| [SpannerCG и ripgrep на трёх пакетах Python](spannercg/2026-12-22-python.md) | 2026-12-22 |
 | [SpannerCG — стоимость поиска зависимостей в Codex](spannercg/2026-12-22.md) | 2026-12-22 |
 | [SPILLWAY — Separating Target Admission from Sanitization — full-text review 2026-11-14](spillway/2026-11-14.md) | 2026-11-14 |
 | [StateComp — State-Conditioned Context Compression — полнотекстовая научная проверка](statecomp/2026-11-05-full-text.md) | 2026-11-05 |

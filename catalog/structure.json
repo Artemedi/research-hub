@@ -4907,6 +4907,13 @@
       "title": "SpannerCG — стоимость поиска зависимостей в Codex",
       "kind": "review",
       "date": "2026-12-22"
+    },
+    {
+      "from": null,
+      "to": "reviews/spannercg/2026-12-22-python.md",
+      "title": "SpannerCG и ripgrep на трёх пакетах Python",
+      "kind": "review",
+      "date": "2026-12-22"
     }
   ]
 }

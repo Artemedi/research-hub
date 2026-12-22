@@ -1808,7 +1808,7 @@
       "kind": "engineering",
       "card": "studies/spannercg.md",
       "primary_url": "https://github.com/cloudspannerecosystem/spannercg",
-      "current_review_id": "spannercg-20261222-intake",
+      "current_review_id": "spannercg-python-20261222",
       "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
       "card_body_sha256": "fb08319c58d4826b72042c6ae70e0b91668d85599ef79c53f5c83868644c0262",
       "linked_materials": []
@@ -5916,6 +5916,20 @@
       "source_coverage": "PARTIAL_SOURCE_REVIEW",
       "limitations": "Выборочное чтение без запуска. Экономия и применимость к проектам не проверены.",
       "supersedes": null
+    },
+    {
+      "id": "spannercg-python-20261222",
+      "study_ids": [
+        "spannercg"
+      ],
+      "version_ids": [
+        "spannercg-20261222"
+      ],
+      "date": "2026-12-22",
+      "document": "reviews/spannercg/2026-12-22-python.md",
+      "source_coverage": "BOUNDED_CODE_REVIEW",
+      "limitations": "30 задач на пакетах Python. Полная стоимость сессии агента не измерена.",
+      "supersedes": "spannercg-20261222-intake"
     }
   ],
   "experiments": [
@@ -7144,6 +7158,22 @@
       "limitations": "Bounded tool replay. Visible token counts exclude hidden usage.",
       "artifacts": [
         "data/results/holmesgpt/astra50/results.json"
+      ]
+    },
+    {
+      "id": "spannercg-python-20261222-offline",
+      "study_ids": [
+        "spannercg"
+      ],
+      "review_id": "spannercg-python-20261222",
+      "environment": "ISOLATED_INTEGRATION",
+      "result": "OBSERVED",
+      "scope": "30 запросов в трёх пакетах, три повтора. Точные наборы файлов у rg 23/30, у SpannerCG 20/30.",
+      "limitations": "Синтаксический эталон, локальный индекс, без независимого ревью.",
+      "artifacts": [
+        "data/results/spannercg/2026-12-22/results.json",
+        "data/results/spannercg/2026-12-22/plan.json",
+        "data/results/spannercg/2026-12-22/report.html"
       ]
     }
   ],
