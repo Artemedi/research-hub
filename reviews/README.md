@@ -208,3 +208,5 @@
 | [YouTube Skills pinned API and secret bootstrap instructions boundary audit](youtube-skills/2026-11-07-provider-boundary.md) | 2026-11-07 |
 | [0-CODE — состояние и фильтры](zero-code/2026-11-04.md) | 2026-11-04 |
 | [0-CODE pinned JSONC parser conformance and duplicate-key consumer boundary](zero-code/2026-11-07-jsonc-countercheck.md) | 2026-11-07 |
+| [Zword — Paper2Project разбор](zword/2026-12-23-paper2project.md) | 2026-12-23 |
+| [Zword — первичный инженерный intake](zword/2026-12-23.md) | 2026-12-23 |

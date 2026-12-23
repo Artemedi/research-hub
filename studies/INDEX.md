@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-128 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+129 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -136,3 +136,4 @@
 | [Yahont CE — поиск и корпоративный контекст](yahont-ce.md) | [2026-11-04 / yahont-ce-review](../reviews/yahont-ce/2026-11-04.md) · [2026-11-26 / yahont-wiki-pg-source-identity-20261126](../reviews/yahont-ce/2026-11-26-wiki-pg-source-identity.md) |
 | [Your Policy Is Secretly a Harness — Decision Geometry](decision-geometry-harness.md) | [2026-11-03 / decision-geometry-harness-review](decision-geometry-harness.md) · [2026-11-26 / decision-geometry-harness-order-isolation-20261126](../reviews/decision-geometry-harness/2026-11-26-order-isolation.md) · [Decision Geometry exact two-action bandit source reproduction and project-fit gate](../reviews/decision-geometry-harness/2026-11-07-bandit-countercheck.md) · [Decision Geometry practical schema and observation order A/B using pinned DSH serializer and ZCode](../reviews/decision-geometry-harness/2026-11-07-interface-order-ab.md) · [Decision Geometry native provider tool-use A/B and inert tool-result continuation](../reviews/decision-geometry-harness/2026-11-07-native-tool-ab.md) |
 | [youtube-skills — инструкции к TranscriptAPI](youtube-skills.md) | [2026-11-04 / youtube-skills-review](../reviews/youtube-skills/2026-11-04.md) · [YouTube Skills pinned API and secret bootstrap instructions boundary audit](../reviews/youtube-skills/2026-11-07-provider-boundary.md) |
+| [Zword — Rust-декомпилятор и MCP-сервер для reverse engineering](zword.md) | [2026-12-23 / zword-20261223](../reviews/zword/2026-12-23.md) · [Zword — Paper2Project разбор](../reviews/zword/2026-12-23-paper2project.md) |
