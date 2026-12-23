@@ -131,7 +131,8 @@
     "studies/autosim.md",
     "studies/anneal.md",
     "studies/rs-top.md",
-    "studies/spannercg.md"
+    "studies/spannercg.md",
+    "studies/zword.md"
   ],
   "documents": [
     {
@@ -4914,6 +4915,13 @@
       "title": "SpannerCG и ripgrep на трёх пакетах Python",
       "kind": "review",
       "date": "2026-12-22"
+    },
+    {
+      "from": null,
+      "to": "reviews/zword/2026-12-23.md",
+      "title": "Zword — первичный инженерный intake",
+      "kind": "review",
+      "date": "2026-12-23"
     }
   ]
 }
