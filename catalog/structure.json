@@ -4922,6 +4922,13 @@
       "title": "Zword — первичный инженерный intake",
       "kind": "review",
       "date": "2026-12-23"
+    },
+    {
+      "from": null,
+      "to": "reviews/zword/2026-12-23-paper2project.md",
+      "title": "Zword — Paper2Project разбор",
+      "kind": "review",
+      "date": "2026-12-23"
     }
   ]
 }
