@@ -14,6 +14,7 @@
 
 - [freehand-20261209-intake](../../reviews/freehand/2026-12-09-intake.md), 2026-12-09; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2612.02442v1](https://arxiv.org/abs/2612.02442v1).
 - [model-adaptive-harness-engineering-20261209](../../portfolio/2026-12-09/model-adaptive-harness-engineering.md), 2026-12-09; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [2612.02442v1](https://arxiv.org/abs/2612.02442v1), [2026-12-08](https://claude.dev/blog/unhobbling-agent-harnesses/).
+- [veriharness-freehand-ultrareview-benchmark-20261224](../../reviews/veriharness/2026-12-24-ultrareview-benchmark.md), 2026-12-24; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2610.00972v1), [2612.02442v1](https://arxiv.org/abs/2612.02442v1).
 
 ## Применимость к проектам
 

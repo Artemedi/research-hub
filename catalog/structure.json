@@ -4929,6 +4929,13 @@
       "title": "Zword — Paper2Project разбор",
       "kind": "review",
       "date": "2026-12-23"
+    },
+    {
+      "from": null,
+      "to": "reviews/veriharness/2026-12-24-ultrareview-benchmark.md",
+      "title": "VeriHarness и Freehand — слепой бенчмарк UltraReview на трёх репозиториях",
+      "kind": "review",
+      "date": "2026-12-24"
     }
   ]
 }

@@ -6195,6 +6195,22 @@
       "source_coverage": "PARTIAL_SOURCE_REVIEW",
       "limitations": "README и quickstart изучены, upstream SHA и независимый benchmark не закреплены.",
       "supersedes": null
+    },
+    {
+      "id": "veriharness-freehand-ultrareview-benchmark-20261224",
+      "study_ids": [
+        "veriharness",
+        "freehand"
+      ],
+      "version_ids": [
+        "verified-veriharness-2026-11-05",
+        "freehand-arxiv-v1"
+      ],
+      "date": "2026-12-24",
+      "document": "reviews/veriharness/2026-12-24-ultrareview-benchmark.md",
+      "source_coverage": "BOUNDED_CODE_REVIEW",
+      "limitations": "Blind static/pure-expression benchmark on 3 frozen snapshots (56 defects, n=1 multi-track run per case); stress test n=12 with explicit guards; freehand ablation n=1 on small 10-file snapshot; no full upstream LLM harness run or token telemetry.",
+      "supersedes": null
     }
   ],
   "experiments": [

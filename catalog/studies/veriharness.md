@@ -25,6 +25,7 @@
 - [fulltext-veriharness-2026-11-05](../../reviews/veriharness/2026-11-05-full-text.md), 2026-11-05; FULL_TEXT_REVIEWED; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2610.00972v1).
 - [veriharness-locality-ab-2026-11-06](../../reviews/veriharness/2026-11-06-citation-locality-ab.md), 2026-11-06; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2610.00972v1).
 - [veriharness-paper2project-consensus-evidence-20261126](../../reviews/veriharness/2026-11-26-paper2project-consensus-evidence.md), 2026-11-26; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [не установлена](https://arxiv.org/abs/2610.00972).
+- [veriharness-freehand-ultrareview-benchmark-20261224](../../reviews/veriharness/2026-12-24-ultrareview-benchmark.md), 2026-12-24; BOUNDED_CODE_REVIEW; заменяет: нет. Версии: [arxiv:v1](https://arxiv.org/html/2610.00972v1), [2612.02442v1](https://arxiv.org/abs/2612.02442v1).
 
 ## Применимость к проектам
 

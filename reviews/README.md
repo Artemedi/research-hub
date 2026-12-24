@@ -201,6 +201,7 @@
 | [VeriHarness — Evidence-Grounded Agentic Verification — полнотекстовая научная проверка](veriharness/2026-11-05-full-text.md) | 2026-11-05 |
 | [VeriHarness/agent-config — offline A/B по близости цитаты](veriharness/2026-11-06-citation-locality-ab.md) | 2026-11-06 |
 | [VeriHarness — Paper2Project consensus and evidence checks](veriharness/2026-11-26-paper2project-consensus-evidence.md) | 2026-11-26 |
+| [VeriHarness и Freehand — слепой бенчмарк UltraReview на трёх репозиториях](veriharness/2026-12-24-ultrareview-benchmark.md) | 2026-12-24 |
 | [Warp Skill Doctor — атрибуция и приватность](warp-skill-doctor/2026-11-04.md) | 2026-11-04 |
 | [Yahont CE — поиск, ACL и лицензия](yahont-ce/2026-11-04.md) | 2026-11-04 |
 | [Yahont CE — source identity comparison with Wiki_PG](yahont-ce/2026-11-26-wiki-pg-source-identity.md) | 2026-11-26 |
