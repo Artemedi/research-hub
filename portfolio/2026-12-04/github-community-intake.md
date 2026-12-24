@@ -19,10 +19,18 @@ Pinned project-registry: [f77fdfc26494](https://github.com/Artemedi/project-regi
 
 ## Paper2Project — readiness и гейты
 
-- Local tool: Paper2Project 1.0.2, commit 57991e6681ad683a5be8111b7d470fed5d53625b; selftest PASS 7/7; doctor обнаружил podman. Это readiness инструмента, не результат исследования; запуск контейнера не подтверждён.
+- Local tool: Paper2Project 1.0.2, commit 57991e6681ad683a5be8111b7d470fed5d53625b1; selftest PASS 7/7; doctor обнаружил podman. Это readiness инструмента, не результат исследования; запуск контейнера не подтверждён.
 - G0: pinned source, licence/dependency review и актуальный registry target; если отсутствует — BLOCKED.
 - G1: pinned project source, конкретный seam, baseline и ограничения; текстовая оценка не выше ANALYSIS_ONLY.
 - G2: независимый oracle, frozen inputs, offline baseline/candidate, ресурсный бюджет, повторения и критерии до запуска.
 - G3: сохранить результаты и hashes, отдельный reviewer, ограниченный verdict. Не переносить PASS на production.
 
 Все девять новых source-to-project экспериментов NOT_RUN; Chartli имеет прежние ограниченные эксперименты, новый follow-up NOT_RUN. Приоритет P1: Depthline, BigText, LemonSees, Awesome Codex Subagents и follow-up Chartli; порядок не является approval.
+
+### Awesome ChatGPT Trading (added 2026-12-13)
+
+- Source card: [Awesome ChatGPT Trading](../../studies/awesome-chatgpt-trading.md); pinned revision [7e7beae](https://github.com/51bodila/awesome-chatgpt-trading/tree/7e7beaeffc283f8b3f93e5bc888138cc217ea233).
+- Priority: **P1 / intake-only**.
+- Possible target: **ТрейдАгент** (outside pinned project-registry; HYPOTHESIS, not an assessment).
+- Screened README, LICENSE and tree-level safety/reproducibility surfaces. The pinned tree contains a desk CLI, six skills, 13 strategy scripts and tests; Alpaca MCP is disabled by default but enabling it exposes trading toolsets, and the installer is partly unpinned.
+- Next gate: offline source/test audit with frozen dependencies, explicit no-network/no-order assertion and artifact hashes; no install.sh, integration or broker calls are authorized.
