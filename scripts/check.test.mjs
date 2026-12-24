@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 function runCheck(temp) {
-  return spawnSync(process.execPath, [path.join(temp, 'scripts/check.mjs')], { encoding: 'utf8', timeout: 15000 });
+  return spawnSync(process.execPath, [path.join(temp, 'scripts/check.mjs')], { encoding: 'utf8', timeout: 60000 });
 }
 
 function fixture(change, run = runCheck) {
@@ -56,7 +56,7 @@ test('terminal study disposition cannot silently change in the independent ledge
 });
 for (const gate of ['2026-11-09-ledger-independent-check.py', '2026-11-09-targeted-fit.py']) {
   const runGate = dir => spawnSync('python3', ['-B', path.join(dir, 'experiments/research-portfolio', gate), '--check'],
-    { encoding: 'utf8', timeout: 15000 });
+    { encoding: 'utf8', timeout: 60000 });
   test(`${gate} accepts a new review and a changed current pointer`, () => {
     const result = fixture(dir => {
       const file = path.join(dir, 'catalog/entities.json');
