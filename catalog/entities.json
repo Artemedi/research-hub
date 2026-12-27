@@ -1823,6 +1823,21 @@
       "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
       "card_body_sha256": "6d7430159476987ddfee7385d4736a493e255ec961bcdad078075b05b220a21d",
       "linked_materials": []
+    },
+    {
+      "id": "open-wearables",
+      "title": "Open Wearables — self-hosted слой носимых медицинских данных и MCP",
+      "kind": "engineering",
+      "card": "studies/open-wearables.md",
+      "primary_url": "https://github.com/the-momentum/open-wearables",
+      "current_review_id": "open-wearables-20261227",
+      "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
+      "card_body_sha256": "c933f434e546e63eb6eec30499d980ed62dbe6091e897233795242849b1f87b9",
+      "linked_materials": [
+        "reviews/open-wearables/2026-12-27.md",
+        "reviews/open-wearables/2026-12-27-paper2project.md",
+        "data/results/open-wearables/2026-12-27-paper2project.json"
+      ]
     }
   ],
   "versions": [
@@ -3028,6 +3043,13 @@
       "ref": "unknown",
       "url": "https://github.com/sai2fast/zword",
       "unknown_reason": "Upstream commit не закреплён перед воспроизведением."
+    },
+    {
+      "id": "open-wearables-20261227",
+      "study_id": "open-wearables",
+      "ref": "e0c0885a4bd2d413c2e3ec97d29ee8daa13fb182",
+      "url": "https://github.com/the-momentum/open-wearables/tree/e0c0885a4bd2d413c2e3ec97d29ee8daa13fb182",
+      "unknown_reason": null
     }
   ],
   "reviews": [
@@ -6210,6 +6232,20 @@
       "document": "reviews/veriharness/2026-12-24-ultrareview-benchmark.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
       "limitations": "Blind static/pure-expression benchmark on 3 frozen snapshots (56 defects, n=1 multi-track run per case); stress test n=12 with explicit guards; freehand ablation n=1 on small 10-file snapshot; no full upstream LLM harness run or token telemetry.",
+      "supersedes": null
+    },
+    {
+      "id": "open-wearables-20261227",
+      "study_ids": [
+        "open-wearables"
+      ],
+      "version_ids": [
+        "open-wearables-20261227"
+      ],
+      "date": "2026-12-27",
+      "document": "reviews/open-wearables/2026-12-27.md",
+      "source_coverage": "BOUNDED_CODE_REVIEW",
+      "limitations": "Проверены README, выбранные backend-модули и локальные статические проверки; полный pytest заблокирован отсутствием Docker socket, project fit и клиническая пригодность не измерялись.",
       "supersedes": null
     }
   ],

@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-129 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+130 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -85,6 +85,7 @@
 | [NVIDIA Auto Ontology — семантический слой и text-to-SQL](auto-ontology.md) | [2026-11-13 / auto-ontology-20261113](../reviews/auto-ontology/2026-11-13.md) · [2026-11-26 / auto-ontology-wiki-pg-semantic-selectors-20261126](../reviews/auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md) |
 | [Olmicro](olmicro.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Open Steps — понятные статусы и навыки агентной разработки](open-steps.md) | [2026-11-04 / open-steps-review](../reviews/open-steps/2026-11-04.md) |
+| [Open Wearables — self-hosted слой носимых медицинских данных и MCP](open-wearables.md) | [2026-12-27 / open-wearables-20261227](../reviews/open-wearables/2026-12-27.md) · [Open Wearables — Paper2Project разбор](../reviews/open-wearables/2026-12-27-paper2project.md) |
 | [PackHallu](package-hallucination-rule-files.md) | [2026-11-03 / package-hallucination-rule-files-review](../portfolio/2026-10-06--2026-10-12/review.md) |
 | [Paper2Agent — Research Papers as Reliable AI Agents](paper2agent.md) | [2026-09-21 / paper2agent-review](../archive/dsh/knowledge/research/2026-09-21-research-review-proposal.md) · [2026-11-05 / fulltext-paper2agent-2026-11-05](../reviews/paper2agent/2026-11-05-full-text.md) · [2026-11-25 / paper2agent-qualified-handoff-20261125](../reviews/paper2agent/2026-11-25-paper2project-qualified-handoff.md) |
 | [pgbot — deterministic PostgreSQL diagnostics for AI agents](pgbot.md) | [2026-11-04 / pgbot-review](../reviews/pgbot/2026-11-04.md) · [2026-11-25 / pgbot-wiki-pg-lock-evidence-20261125](../reviews/pgbot/2026-11-25-wiki-pg-lock-evidence.md) |

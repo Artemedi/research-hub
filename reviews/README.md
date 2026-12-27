@@ -146,6 +146,8 @@
 | [MobileProbe — Adaptive Security Evaluation of Mobile Agents — full-text review 2026-11-14](mobileprobe/2026-11-14.md) | 2026-11-14 |
 | [NovaFabric — капсулы, replay и проверка evidence](novafabric/2026-11-04.md) | 2026-11-04 |
 | [Open Steps — хуки и ограничения](open-steps/2026-11-04.md) | 2026-11-04 |
+| [Open Wearables — Paper2Project разбор](open-wearables/2026-12-27-paper2project.md) | 2026-12-27 |
+| [Open Wearables — первичный инженерный intake](open-wearables/2026-12-27.md) | 2026-12-27 |
 | [Paper2Agent — Research Papers as Reliable AI Agents — полнотекстовая научная проверка](paper2agent/2026-11-05-full-text.md) | 2026-11-05 |
 | [Paper2Agent — qualified handoff and snapshot revisions](paper2agent/2026-11-25-paper2project-qualified-handoff.md) | 2026-11-25 |
 | [pgbot — диагностические проверки PostgreSQL](pgbot/2026-11-04.md) | 2026-11-04 |

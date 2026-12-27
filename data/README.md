@@ -129,6 +129,7 @@
 | [data/results/model-adaptive-harness-engineering/2026-12-09-paper2project.json](results/model-adaptive-harness-engineering/2026-12-09-paper2project.json) | Результат ограниченной проверки |
 | [data/results/model-adaptive-harness-engineering/2026-12-09-qualification.json](results/model-adaptive-harness-engineering/2026-12-09-qualification.json) | Результат ограниченной проверки |
 | [data/results/novafabric/2026-11-04.json](results/novafabric/2026-11-04.json) | Результат ограниченной проверки |
+| [data/results/open-wearables/2026-12-27-paper2project.json](results/open-wearables/2026-12-27-paper2project.json) | Результат ограниченной проверки |
 | [data/results/paper2agent/2026-11-25-paper2project-qualified-handoff.json](results/paper2agent/2026-11-25-paper2project-qualified-handoff.json) | Результат ограниченной проверки |
 | [data/results/pgbot/2026-11-25-wiki-pg-lock-evidence.json](results/pgbot/2026-11-25-wiki-pg-lock-evidence.json) | Результат ограниченной проверки |
 | [data/results/postgresql-2026-11-minor-releases/2026-11-25-wiki-pg-inventory.json](results/postgresql-2026-11-minor-releases/2026-11-25-wiki-pg-inventory.json) | Результат ограниченной проверки |

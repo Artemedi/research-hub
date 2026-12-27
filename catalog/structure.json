@@ -132,7 +132,8 @@
     "studies/anneal.md",
     "studies/rs-top.md",
     "studies/spannercg.md",
-    "studies/zword.md"
+    "studies/zword.md",
+    "studies/open-wearables.md"
   ],
   "documents": [
     {
@@ -4936,6 +4937,27 @@
       "title": "VeriHarness и Freehand — слепой бенчмарк UltraReview на трёх репозиториях",
       "kind": "review",
       "date": "2026-12-24"
+    },
+    {
+      "from": null,
+      "to": "reviews/open-wearables/2026-12-27.md",
+      "title": "Open Wearables — первичный инженерный intake",
+      "kind": "review",
+      "date": "2026-12-27"
+    },
+    {
+      "from": null,
+      "to": "reviews/open-wearables/2026-12-27-paper2project.md",
+      "title": "Open Wearables — Paper2Project разбор",
+      "kind": "review",
+      "date": "2026-12-27"
+    },
+    {
+      "from": null,
+      "to": "data/results/open-wearables/2026-12-27-paper2project.json",
+      "title": "Open Wearables — Paper2Project machine result",
+      "kind": "data",
+      "date": "2026-12-27"
     }
   ]
 }
