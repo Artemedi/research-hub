@@ -133,7 +133,8 @@
     "studies/rs-top.md",
     "studies/spannercg.md",
     "studies/zword.md",
-    "studies/open-wearables.md"
+    "studies/open-wearables.md",
+    "studies/ramulus.md"
   ],
   "documents": [
     {
@@ -4956,6 +4957,20 @@
       "from": null,
       "to": "data/results/open-wearables/2026-12-27-paper2project.json",
       "title": "Open Wearables — Paper2Project machine result",
+      "kind": "data",
+      "date": "2026-12-27"
+    },
+    {
+      "from": null,
+      "to": "reviews/ramulus/2026-12-27.md",
+      "title": "Ramulus — первичный инженерно-исследовательский обзор",
+      "kind": "review",
+      "date": "2026-12-27"
+    },
+    {
+      "from": null,
+      "to": "data/results/ramulus/2026-12-27-verification.json",
+      "title": "Ramulus — локальная численная и engine-проверка",
       "kind": "data",
       "date": "2026-12-27"
     }

@@ -2,7 +2,7 @@
 
 # Структурированные исследования
 
-130 источников. [Полный файловый каталог](../../studies/INDEX.md) содержит исходные аналитические карточки. [Проекты](../../projects/README.md).
+131 источников. [Полный файловый каталог](../../studies/INDEX.md) содержит исходные аналитические карточки. [Проекты](../../projects/README.md).
 
 - [BenchShield — reward-integrity instrumentation](benchshield.md); project fit: PARTIAL.
 - [DeepSeek Harness Creator Mode — демо-подсказки и offline plugin probe](dsh-creator-mode.md); project fit: PARTIAL.
@@ -134,3 +134,4 @@
 - [SpannerCG](spannercg.md); project fit: NO_DOCUMENTED_ASSESSMENT.
 - [Zword — Rust-декомпилятор и MCP-сервер для reverse engineering](zword.md); project fit: NO_DOCUMENTED_ASSESSMENT.
 - [Open Wearables — self-hosted слой носимых медицинских данных и MCP](open-wearables.md); project fit: NO_DOCUMENTED_ASSESSMENT.
+- [Ramulus — мультиагентная система длительного математического исследования](ramulus.md); project fit: NO_DOCUMENTED_ASSESSMENT.
