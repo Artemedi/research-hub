@@ -30,5 +30,26 @@
     }
   },
   "evidence_boundary": "Local reproduction confirms the published numerical verification scripts and offline engine smoke. It does not constitute a line-by-line independent human audit of the mathematical proofs or project benefit.",
-  "decision": "KEEP_HIGH_PRIORITY_OFFLINE_EVALUATION_NO_PRODUCTION_INTEGRATION"
+  "decision": "KEEP_HIGH_PRIORITY_OFFLINE_EVALUATION_NO_PRODUCTION_INTEGRATION",
+  "lifecycle_smoke": {
+    "synthetic_workspace": "/tmp/ramulus-synthetic",
+    "campaign_creation": "PASS",
+    "init_and_status": "PASS",
+    "pause_resume": "PASS",
+    "limits_change": "PASS",
+    "checkpoint_and_report": "PASS",
+    "audit": "PASS",
+    "tamper_canary_restoration": "PASS",
+    "agent_api_calls": "NOT_RUN"
+  },
+  "doctor": {
+    "python": "3.12.16",
+    "codex": "codex-cli 0.172.0-alpha.2",
+    "required_codex_minimum": "0.177.1",
+    "child_configuration": "FAIL",
+    "child_configuration_detail": "Read-only file system (os error 30)",
+    "sandbox_write_confinement": "PASS",
+    "full_agent_campaign": "BLOCKED_UNTIL_CODEX_AND_CHILD_CONFIGURATION_FIXED"
+  },
+  "test_boundary": "No API-funded multi-agent campaign was started. The recorded checks are offline and synthetic."
 }

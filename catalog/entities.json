@@ -1847,7 +1847,7 @@
       "primary_url": "https://github.com/MoGuanlin/Ramulus",
       "current_review_id": "ramulus-20261227",
       "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
-      "card_body_sha256": "3ad4fcc615b49a462696904ce351fab1d2d5fa98a77a764905c124d778782e9f",
+      "card_body_sha256": "fc06ada150ca55b403279cdc0e06fcadd8d9f237bba673c37cd6d9320705715c",
       "linked_materials": [
         "reviews/ramulus/2026-12-27.md",
         "data/results/ramulus/2026-12-27-verification.json"
