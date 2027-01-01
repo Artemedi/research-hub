@@ -33,3 +33,4 @@
 
 - [reviews/openai-math/2027-01-01-dec31-ultrareview.md](../../reviews/openai-math/2027-01-01-dec31-ultrareview.md)
 - [archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md](../../archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md)
+- [portfolio/2027-01-01/review.md](../../portfolio/2027-01-01/review.md)

@@ -33,4 +33,4 @@
 
 - **Корпус целиком (включая выпуск `31.12.2026` и неформализованные тома `Family 389`):** **Рассмотрен и отложен** (`REVIEWED_DEFERRED` — `AUTHOR_REPORTED` / `NEEDS_EVIDENCE`, внешнее peer review отсутствует, локальный прогон Lean `NOT_RUN`).
 - **Инженерный слой (`ComparatorChallenges`, `lean/patches`, журнал `withdrawn`):** кандидат для дальнейшего использования в портфеле (`DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE`; обратные ссылки в приватном `project-registry` не обновлялись — `REGISTRY_BACKLINKS_PENDING`).
-- Подробности: [Независимый аудит релиза 31.12.2026](../reviews/openai-math/2027-01-01-dec31-ultrareview.md) · [Архивная оценка снимка от 07.10.2026](../archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md).
+- Подробности: [Независимый аудит релиза 31.12.2026](../reviews/openai-math/2027-01-01-dec31-ultrareview.md) · [Портфельная сводка периода](../portfolio/2027-01-01/review.md) · [Архивная оценка снимка от 07.10.2026](../archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md).

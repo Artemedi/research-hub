@@ -4944,6 +4944,13 @@
       "title": "OpenAI Math — аудит релиза 31.12.2026, Lean Comparator и границ доверия",
       "kind": "review",
       "date": "2027-01-01"
+    },
+    {
+      "from": null,
+      "to": "portfolio/2027-01-01/review.md",
+      "title": "Обзор поступлений 21 декабря 2026 – 1 января 2027 — OpenAI Math и границы формальной верификации",
+      "kind": "portfolio",
+      "date": "2027-01-01"
     }
   ]
 }

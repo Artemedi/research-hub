@@ -1832,10 +1832,11 @@
       "primary_url": "https://github.com/openai/math",
       "current_review_id": "openai-math-2027-01-01-dec31-ultrareview",
       "fit_coverage": "PARTIAL",
-      "card_body_sha256": "eba113b289dfad9db3f0e7458a7ce26c6e21efcca32c72419d51984b23ab24dd",
+      "card_body_sha256": "1d8a9cdde7621b466c2b90f140b595ae67aab50e6e2acb84b262e77808f12e90",
       "linked_materials": [
         "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
-        "archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md"
+        "archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md",
+        "portfolio/2027-01-01/review.md"
       ]
     }
   ],
