@@ -11,6 +11,7 @@
 | Источник | Решение | Доказательность | Основание | Проверка |
 | --- | --- | --- | --- | --- |
 | [jetstream](../catalog/studies/jetstream.md) | DOCUMENTED_CANDIDATE | PROJECT_PROFILE_MATCH / NEEDS_EVIDENCE | Есть отдельный PostgreSQL 18 twin для EXPLAIN и проверки планов; необходимо понять пределы специальных ускорителей, но целевой исполнитель не построен | [Обзор](../reviews/jetstream/2026-11-14.md) · [Основание](../portfolio/2026-11-14/review.md) |
+| [openai-math](../catalog/studies/openai-math.md) | DOCUMENTED_CANDIDATE | DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE | Перенос паттерна замороженного оракула, сертификации графовых разбиений и явного UNKNOWN для неразрешимого остатка в планировании проверок. | [Обзор](../reviews/openai-math/2027-01-01-dec31-ultrareview.md) · [Основание](../reviews/openai-math/2027-01-01-dec31-ultrareview.md) |
 
 ## Соответствие не подтверждено или применение отложено
 

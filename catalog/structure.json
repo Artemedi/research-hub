@@ -132,7 +132,8 @@
     "studies/anneal.md",
     "studies/rs-top.md",
     "studies/spannercg.md",
-    "studies/zword.md"
+    "studies/zword.md",
+    "studies/openai-math.md"
   ],
   "documents": [
     {
@@ -4936,6 +4937,13 @@
       "title": "VeriHarness и Freehand — слепой бенчмарк UltraReview на трёх репозиториях",
       "kind": "review",
       "date": "2026-12-24"
+    },
+    {
+      "from": null,
+      "to": "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+      "title": "OpenAI Math — аудит релиза 31.12.2026, Lean Comparator и границ доверия",
+      "kind": "review",
+      "date": "2027-01-01"
     }
   ]
 }

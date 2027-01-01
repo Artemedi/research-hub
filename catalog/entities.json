@@ -1823,6 +1823,20 @@
       "fit_coverage": "NO_DOCUMENTED_ASSESSMENT",
       "card_body_sha256": "6d7430159476987ddfee7385d4736a493e255ec961bcdad078075b05b220a21d",
       "linked_materials": []
+    },
+    {
+      "id": "openai-math",
+      "title": "OpenAI Math — корпус математических препринтов ИИ и формальная верификация в Lean 4",
+      "kind": "engineering",
+      "card": "studies/openai-math.md",
+      "primary_url": "https://github.com/openai/math",
+      "current_review_id": "openai-math-2027-01-01-dec31-ultrareview",
+      "fit_coverage": "PARTIAL",
+      "card_body_sha256": "eba113b289dfad9db3f0e7458a7ce26c6e21efcca32c72419d51984b23ab24dd",
+      "linked_materials": [
+        "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+        "archive/dsh/knowledge/research/2026-10-07-math-models-assessment.md"
+      ]
     }
   ],
   "versions": [
@@ -3028,6 +3042,12 @@
       "ref": "unknown",
       "url": "https://github.com/sai2fast/zword",
       "unknown_reason": "Upstream commit не закреплён перед воспроизведением."
+    },
+    {
+      "id": "openai-math-20261231-a2bbc6fd",
+      "study_id": "openai-math",
+      "ref": "a2bbc6fd79ca59f967fa6599169d1e688ca75185",
+      "url": "https://github.com/openai/math/tree/a2bbc6fd79ca59f967fa6599169d1e688ca75185"
     }
   ],
   "reviews": [
@@ -6210,6 +6230,20 @@
       "document": "reviews/veriharness/2026-12-24-ultrareview-benchmark.md",
       "source_coverage": "BOUNDED_CODE_REVIEW",
       "limitations": "Blind static/pure-expression benchmark on 3 frozen snapshots (56 defects, n=1 multi-track run per case); stress test n=12 with explicit guards; freehand ablation n=1 on small 10-file snapshot; no full upstream LLM harness run or token telemetry.",
+      "supersedes": null
+    },
+    {
+      "id": "openai-math-2027-01-01-dec31-ultrareview",
+      "study_ids": [
+        "openai-math"
+      ],
+      "version_ids": [
+        "openai-math-20261231-a2bbc6fd"
+      ],
+      "date": "2027-01-01",
+      "document": "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+      "source_coverage": "PARTIAL_SOURCE_REVIEW",
+      "limitations": "Read-only аудит метаданных, formalization.yaml, ComparatorChallenges, lean/patches и исходников семейств 388–391/158; локальная компиляция Lean/comparator/nanoda/con-leche NOT_RUN; 52 021 файл в lean/OAI/ исчерпывающе не сканировались.",
       "supersedes": null
     }
   ],
@@ -20132,6 +20166,87 @@
       "project_card_sha256": null,
       "unknown_reason": "Документальная оценка по профилю 0663360f51e146e002aae7d50f4b48650bfe3ca7, интеграция не проверена.",
       "supersedes": null
+    },
+    {
+      "id": "openai-math-2027-01-01-dec31-ultrareview-akuz-optimizer-twin",
+      "study_id": "openai-math",
+      "project_id": "akuz-optimizer-twin",
+      "review_id": "openai-math-2027-01-01-dec31-ultrareview",
+      "date": "2027-01-01",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Перенос паттерна замороженного оракула, сертификации графовых разбиений и явного UNKNOWN для неразрешимого остатка в планировании проверок.",
+      "limitations": "Прямого гомоморфизма чистой математики на SQL/UI нет; локальный прогон Lean имеет статус NOT_RUN.",
+      "next_test": "Офлайн A/B: жадное планирование vs детерминированная раскраска с сертификатом отсутствия конфликтов и явный UNKNOWN для непокрытого остатка.",
+      "source_document": "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+      "source_line": 53,
+      "source_excerpt": "| OpenAI Math (`ComparatorChallenges`, `withdrawn` log) | [akuz-optimizer-twin](../../projects/akuz-optimizer-twin.md) | Разделение генератора и замороженного оракула, сертификатная раскраска графов конфликтности и явный `UNKNOWN` для неразрешимого остатка в планировании проверок | Прямого гомоморфизма чистой математики на SQL/UI нет; локальные Lean-проверки `NOT_RUN` | Офлайн A/B: жадное планирование vs детерминированная раскраска с сертификатом отсутствия конфликтов, явный `UNKNOWN` для непокрытого остатка | `DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE` |",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка; исходники проектов в данном шаге не привязаны к project-registry и обратные ссылки находятся в REGISTRY_BACKLINKS_PENDING.",
+      "supersedes": null
+    },
+    {
+      "id": "openai-math-2027-01-01-dec31-ultrareview-agent-skills",
+      "study_id": "openai-math",
+      "project_id": "agent-skills",
+      "review_id": "openai-math-2027-01-01-dec31-ultrareview",
+      "date": "2027-01-01",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Перенос правил spec_origin (stdlib/canonical/custom), вектора A10 и запрета экстраполяции частичной формализации в ultrareview, circumlab и research-intake.",
+      "limitations": "Требуется проверка, что новые правила не размывают существующий контракт скиллов и проходят автоматические тесты.",
+      "next_test": "Контрактные тесты frontmatter/правил и ретроспективный тест на синтетических кейсах ослабленной спецификации.",
+      "source_document": "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+      "source_line": 54,
+      "source_excerpt": "| OpenAI Math (`ComparatorChallenges`, `definition_names`, `withdrawn`) | [agent-skills](../../projects/agent-skills.md) | Перенос правил `spec_origin` (`stdlib`/`canonical`/`custom`), вектора `A10` (дрейф спецификации оракула) и запрета экстраполяции частичной верификации в `ultrareview`, `circumlab`, `research-intake` | Требуется слепая проверка, что новые правила не размывают существующий контракт скиллов | Автоматические контрактные тесты frontmatter/правил и ретроспективный тест на кейсах ослабленной спецификации | `DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE` |",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка; исходники проектов в данном шаге не привязаны к project-registry и обратные ссылки находятся в REGISTRY_BACKLINKS_PENDING.",
+      "supersedes": null
+    },
+    {
+      "id": "openai-math-2027-01-01-dec31-ultrareview-dsh-paper2agent",
+      "study_id": "openai-math",
+      "project_id": "dsh-paper2agent",
+      "review_id": "openai-math-2027-01-01-dec31-ultrareview",
+      "date": "2027-01-01",
+      "decision": "DOCUMENTED_CANDIDATE",
+      "source_decision": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "evidence": "DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE",
+      "reason": "Раздельный учёт верифицированного ядра и длинных неформализованных цепочек зависимостей, content-addressed переиспользование проверенных артефактов.",
+      "limitations": "Математическая верификация вне контура контейнеров; локальная компиляция Lean имеет статус NOT_RUN.",
+      "next_test": "Офлайн-проверка Stage 2 досье на многошаговой связке препринтов: пометка вершины NEEDS_EVIDENCE при пробеле в базовой лемме.",
+      "source_document": "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+      "source_line": 55,
+      "source_excerpt": "| OpenAI Math (`Family 389` башня, `withdrawn` каскад) | [dsh-paper2agent](../../projects/dsh-paper2agent.md) | Раздельный учёт верифицированного ядра и длинных неформализованных цепочек зависимостей, content-addressed переиспользование проверенных артефактов | Математическая верификация вне контура контейнеров; локальная компиляция Lean `NOT_RUN` | Офлайн-проверка Stage 2 досье на многошаговой связке препринтов: пометка вершины `NEEDS_EVIDENCE` при пробеле в базовой лемме | `DOCUMENTED_CANDIDATE / NEEDS_EVIDENCE` |",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка; исходники проектов в данном шаге не привязаны к project-registry и обратные ссылки находятся в REGISTRY_BACKLINKS_PENDING.",
+      "supersedes": null
+    },
+    {
+      "id": "openai-math-2027-01-01-dec31-ultrareview-akuz",
+      "study_id": "openai-math",
+      "project_id": "AKUZ",
+      "review_id": "openai-math-2027-01-01-dec31-ultrareview",
+      "date": "2027-01-01",
+      "decision": "DOCUMENTED_NO_FIT",
+      "source_decision": "NO_DIRECT_FIT",
+      "evidence": "NO_DIRECT_FIT",
+      "reason": "Предметные теоремы (Навье–Стокс, вакуумная ОТО, ζ(s), задача 6 тел) не относятся к OLTP SQL, бизнес-правилам и релизным проверкам прикладной системы.",
+      "limitations": "Нет прямого предметного контракта и измеримой метрики полезности.",
+      "next_test": null,
+      "next_test_reason": "Отдельный эксперимент не нужен без появления прямой прикладной задачи.",
+      "source_document": "reviews/openai-math/2027-01-01-dec31-ultrareview.md",
+      "source_line": 56,
+      "source_excerpt": "| OpenAI Math (теоремы Навье–Стокса, ОТО, `ζ(s)`, 6 тел) | [AKUZ](../../projects/AKUZ.md) | Предметные теоремы не относятся к OLTP SQL, бизнес-правилам и релизным проверкам прикладной системы | Нет прямого предметного контракта и измеримой метрики полезности | Не требуется до появления прямой прикладной задачи | `NO_DIRECT_FIT` |",
+      "project_revision": null,
+      "project_card_sha256": null,
+      "unknown_reason": "Документальная оценка; исходники проектов в данном шаге не привязаны к project-registry и обратные ссылки находятся в REGISTRY_BACKLINKS_PENDING.",
+      "supersedes": null
     }
   ],
   "current_assessments": [
@@ -22834,6 +22949,26 @@
       "study_id": "ui-ux-pro-max-skill",
       "project_id": "concept-loom-desktop",
       "assessment_id": "december-intake-20261220-ui-ux-pro-max-skill-concept-loom-desktop"
+    },
+    {
+      "study_id": "openai-math",
+      "project_id": "akuz-optimizer-twin",
+      "assessment_id": "openai-math-2027-01-01-dec31-ultrareview-akuz-optimizer-twin"
+    },
+    {
+      "study_id": "openai-math",
+      "project_id": "agent-skills",
+      "assessment_id": "openai-math-2027-01-01-dec31-ultrareview-agent-skills"
+    },
+    {
+      "study_id": "openai-math",
+      "project_id": "dsh-paper2agent",
+      "assessment_id": "openai-math-2027-01-01-dec31-ultrareview-dsh-paper2agent"
+    },
+    {
+      "study_id": "openai-math",
+      "project_id": "AKUZ",
+      "assessment_id": "openai-math-2027-01-01-dec31-ultrareview-akuz"
     }
   ],
   "relations": [
