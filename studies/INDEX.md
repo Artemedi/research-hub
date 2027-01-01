@@ -2,7 +2,7 @@
 
 # Каталог исследований
 
-130 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
+132 карточка источников. Дата проверки и доказательные ограничения находятся внутри карточки. Наличие карточки не означает воспроизведение или разрешение внедрения.
 
 [Обзоры](../reviews/README.md) · [Портфельные сводки](../portfolio/README.md) · [Telegram](../collections/telegram/README.md) · [История индекса](../docs/history/2026-11-05-study-index.md)
 
@@ -85,6 +85,7 @@
 | [NVIDIA Auto Ontology — семантический слой и text-to-SQL](auto-ontology.md) | [2026-11-13 / auto-ontology-20261113](../reviews/auto-ontology/2026-11-13.md) · [2026-11-26 / auto-ontology-wiki-pg-semantic-selectors-20261126](../reviews/auto-ontology/2026-11-26-wiki-pg-semantic-selectors.md) |
 | [Olmicro](olmicro.md) | [2026-12-20 / december-intake-20261220](../portfolio/2026-12-20/review.md) |
 | [Open Steps — понятные статусы и навыки агентной разработки](open-steps.md) | [2026-11-04 / open-steps-review](../reviews/open-steps/2026-11-04.md) |
+| [Open Wearables — self-hosted слой носимых медицинских данных и MCP](open-wearables.md) | [2026-12-27 / open-wearables-20261227](../reviews/open-wearables/2026-12-27.md) · [Open Wearables — Paper2Project разбор](../reviews/open-wearables/2026-12-27-paper2project.md) |
 | [OpenAI Math — корпус математических препринтов ИИ и формальная верификация в Lean 4](openai-math.md) | [2027-01-01 / openai-math-2027-01-01-dec31-ultrareview](../reviews/openai-math/2027-01-01-dec31-ultrareview.md) |
 | [PackHallu](package-hallucination-rule-files.md) | [2026-11-03 / package-hallucination-rule-files-review](../portfolio/2026-10-06--2026-10-12/review.md) |
 | [Paper2Agent — Research Papers as Reliable AI Agents](paper2agent.md) | [2026-09-21 / paper2agent-review](../archive/dsh/knowledge/research/2026-09-21-research-review-proposal.md) · [2026-11-05 / fulltext-paper2agent-2026-11-05](../reviews/paper2agent/2026-11-05-full-text.md) · [2026-11-25 / paper2agent-qualified-handoff-20261125](../reviews/paper2agent/2026-11-25-paper2project-qualified-handoff.md) |
@@ -93,6 +94,7 @@
 | [POLAR](polar.md) | [2026-11-03 / polar-review](../portfolio/2026-10-06--2026-10-12/review.md) |
 | [PostgreSQL 19 GA — 2026-11-19](postgresql-19-ga-2026.md) | [2026-11-23 / postgresql-19-ga-2026-release-notes](../portfolio/2026-11-23/review.md) · [2026-11-25 / postgresql-19-wiki-pg-settings-20261125](../reviews/postgresql-19-ga-2026/2026-11-25-wiki-pg-settings.md) |
 | [PostgreSQL 2026-11-12 minor maintenance releases](postgresql-2026-11-minor-releases.md) | [2026-11-16 / postgresql-2026-11-minor-releases-release-notes](../portfolio/2026-11-16/review.md) · [2026-11-25 / postgresql-maintenance-wiki-pg-inventory-20261125](../reviews/postgresql-2026-11-minor-releases/2026-11-25-wiki-pg-inventory.md) |
+| [Ramulus — мультиагентная система длительного математического исследования](ramulus.md) | [2026-12-27 / ramulus-20261227](../reviews/ramulus/2026-12-27.md) |
 | [Random Attention — KV eviction for reasoning](random-attention.md) | [2026-11-03 / random-attention-review](../portfolio/2026-09-03--2026-09-15/review.md) |
 | [REA — Reverse Engineer Anything](reverse-engineer-anything.md) | [2026-11-05 / rea-boundaries](../reviews/reverse-engineer-anything/2026-11-05-source-boundaries.md) · [2026-11-05 / rea-pe](../reviews/reverse-engineer-anything/2026-11-05-pe-layout.md) · [2026-11-26 / rea-managed-metadata-20261126](../reviews/reverse-engineer-anything/2026-11-26-managed-metadata.md) |
 | [ReA-Bench — auditing responsible agent trajectories](rea-bench.md) | [2026-11-14 / rea-bench-fulltext-20261114](../reviews/rea-bench/2026-11-14.md) |

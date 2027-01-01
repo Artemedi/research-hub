@@ -146,6 +146,8 @@
 | [MobileProbe — Adaptive Security Evaluation of Mobile Agents — full-text review 2026-11-14](mobileprobe/2026-11-14.md) | 2026-11-14 |
 | [NovaFabric — капсулы, replay и проверка evidence](novafabric/2026-11-04.md) | 2026-11-04 |
 | [Open Steps — хуки и ограничения](open-steps/2026-11-04.md) | 2026-11-04 |
+| [Open Wearables — Paper2Project разбор](open-wearables/2026-12-27-paper2project.md) | 2026-12-27 |
+| [Open Wearables — первичный инженерный intake](open-wearables/2026-12-27.md) | 2026-12-27 |
 | [OpenAI Math — аудит релиза 31.12.2026, Lean Comparator и границ доверия](openai-math/2027-01-01-dec31-ultrareview.md) | 2027-01-01 |
 | [Paper2Agent — Research Papers as Reliable AI Agents — полнотекстовая научная проверка](paper2agent/2026-11-05-full-text.md) | 2026-11-05 |
 | [Paper2Agent — qualified handoff and snapshot revisions](paper2agent/2026-11-25-paper2project-qualified-handoff.md) | 2026-11-25 |
@@ -153,6 +155,7 @@
 | [PGBot and Wiki_PG — PostgreSQL lock evidence and count units](pgbot/2026-11-25-wiki-pg-lock-evidence.md) | 2026-11-25 |
 | [PostgreSQL 19 — version-aware settings evidence in Wiki_PG](postgresql-19-ga-2026/2026-11-25-wiki-pg-settings.md) | 2026-11-25 |
 | [PostgreSQL 15.20 and 18.7 — Wiki_PG index inventory](postgresql-2026-11-minor-releases/2026-11-25-wiki-pg-inventory.md) | 2026-11-25 |
+| [Ramulus — первичный инженерно-исследовательский обзор](ramulus/2026-12-27.md) | 2026-12-27 |
 | [ReA-Bench — Benchmarking Responsible Agent Auditing — full-text review 2026-11-14](rea-bench/2026-11-14.md) | 2026-11-14 |
 | [REALM — Retrieval-Driven Memory Reconsolidation — полнотекстовая научная проверка](realm/2026-11-05-full-text.md) | 2026-11-05 |
 | [REALM — reversible Wiki_PG retrieval feedback](realm/2026-11-25-wiki-pg-retrieval-feedback.md) | 2026-11-25 |

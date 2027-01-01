@@ -1,0 +1,96 @@
+{
+  "job_id": "job-5ed1484fdef24faa",
+  "created_at": "2026-12-27T08:57:20.640903+00:00",
+  "source": {
+    "id": "open-wearables",
+    "snapshot": "1fbc08f3d7efbf4da4c2f88e640af6f8c9dc608a8c05bda73734de9024c49b22",
+    "origin": "https://github.com/the-momentum/open-wearables",
+    "coverage": "PROVIDED_TEXT_COMPLETENESS_UNATTESTED"
+  },
+  "project_snapshots": [
+    {
+      "id": "trinmedicalbot",
+      "snapshot": "cf65916afae9a01327e26800a7aaebe13ef9efdcaba215239e32a7d95792b1a4",
+      "revision": 1
+    },
+    {
+      "id": "akuz",
+      "snapshot": "7d3839e6f6669c7bae5dc758796d425789c6c4e2cdf24d7d5cd46441495dbbbc",
+      "revision": 1
+    }
+  ],
+  "analysis_author": "Trin / Codex",
+  "summary": "Open Wearables is a strong engineering candidate for a separate, self-hosted wearable-data ingestion layer around TrinMedicalBot, but the current evidence does not establish a safe production integration. The fit to AKUZ is indirect because the AKUZ snapshot describes DBA and operational materials without a wearable-data consumer or confirmed extension point. This is a grounded source-to-project assessment only. No benefit, safety, clinical correctness, or production readiness is demonstrated.",
+  "assessments": [
+    {
+      "project_id": "trinmedicalbot",
+      "relevance": "candidate",
+      "rationale": "Open Wearables exposes a unified REST/MCP access layer for sleep, activity, workouts and heart-rate data, which could supply optional context to a medical-assistant profile. TrinMedicalBot is explicitly a medical-assistant profile, and its own registry snapshot names risk-aware medical explanation and triage consistency as relevant research areas. The candidate boundary is an external read-only context producer. The current snapshot does not identify a confirmed consumer API, health-data schema contract, consent flow, clinician-reviewed oracle, or a safe failure policy, so this remains a candidate for an isolated feasibility test rather than an integration decision.",
+      "missing_evidence": [
+        "Current TrinMedicalBot source and a confirmed read-only consumer seam for wearable context",
+        "Open Wearables pinned release, source-level security review and provider-specific data coverage",
+        "Consent, tenant isolation, retention and deletion behavior for health data",
+        "Clinician-reviewed oracle and safety policy showing that wearable context cannot silently drive unsafe medical advice",
+        "Offline replay benchmark comparing no wearable context against wearable context on de-identified synthetic cases"
+      ]
+    },
+    {
+      "project_id": "akuz",
+      "relevance": "needs_evidence",
+      "rationale": "Open Wearables uses PostgreSQL, Redis, background workers and REST/MCP interfaces, but the AKUZ snapshot describes a mixed SQL, PowerShell, Python and C# DBA repository with no confirmed wearable-data subsystem or integration point. A separate service could be useful for a future healthcare-data ingestion study, yet the current evidence does not show that it belongs inside AKUZ or that it would improve DBA operations. Treat the relationship as an architectural hypothesis only, with no production integration or deployment recommendation.",
+      "missing_evidence": [
+        "A current AKUZ subsystem that consumes wearable or patient telemetry",
+        "A pinned source path and API contract for a read-only integration",
+        "A non-production PostgreSQL/Redis deployment boundary and operational owner",
+        "A workload and oracle showing benefit to DBA diagnostics rather than merely adding another data service"
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "project_id": "trinmedicalbot",
+      "decision": "ANALYSIS_ONLY",
+      "relevance": "candidate",
+      "review_current": false
+    },
+    {
+      "project_id": "akuz",
+      "decision": "NEEDS_PROJECT_EVIDENCE",
+      "relevance": "needs_evidence",
+      "review_current": false
+    }
+  ],
+  "limitations": [
+    "Citation validity does not prove semantic correctness.",
+    "A successful author-code reproduction does not establish project benefit.",
+    "A demonstrated benefit holds only for the declared inputs, metrics and snapshots; synthetic or unrepresentative inputs say nothing about production."
+  ],
+  "citation_warnings": [
+    {
+      "project_id": "trinmedicalbot",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz",
+      "citation_index": 1,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz",
+      "citation_index": 4,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz",
+      "citation_index": 5,
+      "code": "NEGATION_MISMATCH"
+    },
+    {
+      "project_id": "akuz",
+      "citation_index": 7,
+      "code": "POSSIBLE_CONDITION_OMISSION"
+    }
+  ],
+  "redaction": "Source and project excerpts were removed before publication. See the dated review for the bounded interpretation."
+}

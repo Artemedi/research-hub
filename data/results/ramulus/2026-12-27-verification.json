@@ -1,0 +1,55 @@
+{
+  "source": "https://github.com/MoGuanlin/Ramulus",
+  "commit": "8f14e077dc45392cd1d20ea3f7674a469717de46",
+  "verification_date": "2026-12-27",
+  "proof_assets": {
+    "proof_chains_pages": 101,
+    "proof_direct_pages": 115
+  },
+  "numerical_verification": {
+    "command": "PYTHON=.venv/bin/python ./delaunay-stretch-factor/verify_all.sh",
+    "programs": 14,
+    "passed": 14,
+    "status": "PASS",
+    "dependencies": {
+      "python": "3.12.16",
+      "python-flint": "0.8.0",
+      "sympy": "1.12"
+    }
+  },
+  "engine_smoke": {
+    "compileall": "PASS",
+    "outer_cli": "PASS",
+    "inner_cli": "PASS",
+    "bundled_pack_render": "PASS",
+    "protocol_rules": 510,
+    "protocol_rule_tiers": {
+      "code": 264,
+      "permission": 35,
+      "prompt": 211
+    }
+  },
+  "evidence_boundary": "Local reproduction confirms the published numerical verification scripts and offline engine smoke. It does not constitute a line-by-line independent human audit of the mathematical proofs or project benefit.",
+  "decision": "KEEP_HIGH_PRIORITY_OFFLINE_EVALUATION_NO_PRODUCTION_INTEGRATION",
+  "lifecycle_smoke": {
+    "synthetic_workspace": "/tmp/ramulus-synthetic",
+    "campaign_creation": "PASS",
+    "init_and_status": "PASS",
+    "pause_resume": "PASS",
+    "limits_change": "PASS",
+    "checkpoint_and_report": "PASS",
+    "audit": "PASS",
+    "tamper_canary_restoration": "PASS",
+    "agent_api_calls": "NOT_RUN"
+  },
+  "doctor": {
+    "python": "3.12.16",
+    "codex": "codex-cli 0.172.0-alpha.2",
+    "required_codex_minimum": "0.177.1",
+    "child_configuration": "FAIL",
+    "child_configuration_detail": "Read-only file system (os error 30)",
+    "sandbox_write_confinement": "PASS",
+    "full_agent_campaign": "BLOCKED_UNTIL_CODEX_AND_CHILD_CONFIGURATION_FIXED"
+  },
+  "test_boundary": "No API-funded multi-agent campaign was started. The recorded checks are offline and synthetic."
+}
